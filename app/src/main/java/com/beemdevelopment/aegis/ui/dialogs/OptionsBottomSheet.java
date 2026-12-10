@@ -11,6 +11,7 @@ import android.widget.TextView;
 
 import androidx.annotation.ArrayRes;
 import androidx.annotation.DrawableRes;
+import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
@@ -76,8 +77,8 @@ public class OptionsBottomSheet {
     }
 
     /**
-     * Shows the options as large tiles instead of a list: up to three in one row, otherwise
-     * in rows of two.
+     * Shows the options as tiles instead of a list: the first option over the full width,
+     * the others below it in one row.
      */
     public OptionsBottomSheet setTiles(boolean tiles) {
         _tiles = tiles;
@@ -171,42 +172,40 @@ public class OptionsBottomSheet {
     }
 
     private void addTiles(ViewGroup cards, List<Option> options) {
-        LayoutInflater inflater = LayoutInflater.from(cards.getContext());
-        int columns = options.size() <= 3 ? options.size() : 2;
+        if (options.isEmpty()) {
+            return;
+        }
+
+        cards.addView(createTile(cards, R.layout.item_sheet_wide_tile, options.get(0)));
+        if (options.size() == 1) {
+            return;
+        }
+
         int gap = cards.getResources().getDimensionPixelSize(R.dimen.sheet_tile_gap);
-        LinearLayout row = null;
-        for (int i = 0; i < options.size(); i++) {
-            if (i % columns == 0) {
-                row = new LinearLayout(cards.getContext());
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                // The tiles have half a gap on each side
-                params.setMarginStart(-gap / 2);
-                params.setMarginEnd(-gap / 2);
-                params.topMargin = i == 0 ? 0 : gap;
-                cards.addView(row, params);
-            }
+        LinearLayout row = new LinearLayout(cards.getContext());
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        // The tiles have half a gap on each side
+        params.setMarginStart(-gap / 2);
+        params.setMarginEnd(-gap / 2);
+        params.topMargin = gap;
+        cards.addView(row, params);
 
-            Option option = options.get(i);
-            View tile = inflater.inflate(R.layout.item_sheet_big_tile, row, false);
-            ((ImageView) tile.findViewById(R.id.sheet_tile_icon)).setImageResource(option.iconId);
-            ((TextView) tile.findViewById(R.id.sheet_tile_label)).setText(option.label);
-            tile.setOnClickListener(v -> {
-                _dialog.dismiss();
-                option.action.run();
-            });
-            row.addView(tile);
+        for (int i = 1; i < options.size(); i++) {
+            row.addView(createTile(row, R.layout.item_sheet_big_tile, options.get(i)));
         }
+    }
 
-        // Keep the tiles of an incomplete last row as wide as the others
-        while (row != null && row.getChildCount() < columns) {
-            View space = new View(cards.getContext());
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, 1, 1f);
-            params.setMarginStart(gap / 2);
-            params.setMarginEnd(gap / 2);
-            row.addView(space, params);
-        }
+    private View createTile(ViewGroup parent, @LayoutRes int layoutId, Option option) {
+        View tile = LayoutInflater.from(parent.getContext()).inflate(layoutId, parent, false);
+        ((ImageView) tile.findViewById(R.id.sheet_tile_icon)).setImageResource(option.iconId);
+        ((TextView) tile.findViewById(R.id.sheet_tile_label)).setText(option.label);
+        tile.setOnClickListener(v -> {
+            _dialog.dismiss();
+            option.action.run();
+        });
+        return tile;
     }
 
     private static class Option {
