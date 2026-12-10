@@ -21,6 +21,7 @@ import com.beemdevelopment.aegis.crypto.KeyStoreHandleException;
 import com.beemdevelopment.aegis.helpers.BiometricSlotInitializer;
 import com.beemdevelopment.aegis.helpers.BiometricsHelper;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.ui.preferences.SwitchPreference;
 import com.beemdevelopment.aegis.ui.tasks.PasswordSlotDecryptTask;
 import com.beemdevelopment.aegis.vault.VaultFileCredentials;
@@ -215,17 +216,11 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
                     .map(f -> getString(f.getStringRes()))
                     .toArray(String[]::new);
 
-            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.pref_password_reminder_title)
-                    .setSingleChoiceItems(textItems, currFreq.ordinal(), (dialog, which) -> {
-                        int i = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
-                        PassReminderFreq freq = PassReminderFreq.fromInteger(i);
-                        _prefs.setPasswordReminderFrequency(freq);
-                        _passwordReminderPreference.setSummary(getPasswordReminderSummary());
-                        dialog.dismiss();
-                    })
-                    .setNegativeButton(android.R.string.cancel, null);
-            Dialogs.showSecureDialog(builder.create());
+            OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_password_reminder_title, textItems, currFreq.ordinal(), i -> {
+                PassReminderFreq freq = PassReminderFreq.fromInteger(i);
+                _prefs.setPasswordReminderFrequency(freq);
+                _passwordReminderPreference.setSummary(getPasswordReminderSummary());
+            });
             return false;
         });
 

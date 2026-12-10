@@ -10,6 +10,7 @@ import com.beemdevelopment.aegis.CopyBehavior;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class BehaviorPreferencesFragment extends PreferencesFragment {
@@ -69,16 +70,10 @@ public class BehaviorPreferencesFragment extends PreferencesFragment {
         copyBehaviorPreference.setOnPreferenceClickListener(preference -> {
             int currentCopyBehavior1 = _prefs.getCopyBehavior().ordinal();
 
-            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(getString(R.string.choose_copy_behavior))
-                    .setSingleChoiceItems(R.array.copy_behavior_titles, currentCopyBehavior1, (dialog, which) -> {
-                        int i = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
-                        _prefs.setCopyBehavior(CopyBehavior.fromInteger(i));
-                        copyBehaviorPreference.setSummary(String.format("%s: %s", getString(R.string.selected), getResources().getStringArray(R.array.copy_behavior_titles)[i]));
-                        dialog.dismiss();
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .create());
+            OptionsBottomSheet.showSingleChoice(requireContext(), R.string.choose_copy_behavior, R.array.copy_behavior_titles, currentCopyBehavior1, i -> {
+                _prefs.setCopyBehavior(CopyBehavior.fromInteger(i));
+                copyBehaviorPreference.setSummary(String.format("%s: %s", getString(R.string.selected), getResources().getStringArray(R.array.copy_behavior_titles)[i]));
+            });
 
             return true;
         });

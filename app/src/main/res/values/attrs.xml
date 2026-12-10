@@ -12,6 +12,10 @@
     <attr name="colorCodeExpiring" format="color" />
     <attr name="colorMonogram" format="color" />
     <attr name="colorOnMonogram" format="color" />
+    <!-- OTP Valid: colors of the dialog theme -->
+    <attr name="dialogSurfaceColor" format="color" />
+    <attr name="dialogPrimaryButtonColor" format="color" />
+    <attr name="dialogOnPrimaryButtonColor" format="color" />
 
     <declare-styleable name="SlideIndicator">
         <attr name="dot_radius" format="dimension" />
