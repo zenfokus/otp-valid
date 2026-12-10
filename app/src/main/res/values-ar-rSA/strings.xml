@@ -521,7 +521,6 @@
     <string name="switch_camera">بدّل الكاميرا</string>
     <string name="empty_list">لا توجد رموز لعرضها. ابدأ بإضافة مدخلات بالنقر على علامة الزائد في أسفل الركن الأيسر</string>
     <string name="empty_list_title">لم يُعثر على مدخلات</string>
-    <string name="empty_group_list">لا توجد مجموعات لعرضها. أضف مجموعات من خلال شاشة التعديل لأحد المدخلات</string>
     <string name="empty_group_list_title">لم يُعثر على مجموعات</string>
     <string name="no_icon_packs">لم يتم استيراد أي حزم أيقونات بعد. انقر فوق علامة الزائد لاستيراد حزمة. نصيحة: جرب <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">لا توجد حزم أيقونات</string>

@@ -474,7 +474,6 @@
     <string name="switch_camera">Virar câmera</string>
     <string name="empty_list">Não há códigos para mostrar. Comece adicionando itens tocando no sinal de mais no canto inferior direito</string>
     <string name="empty_list_title">Nenhum item encontrado</string>
-    <string name="empty_group_list">Não há grupos para mostrar. Adicione grupos na tela de edição de um item</string>
     <string name="empty_group_list_title">Nenhum grupo encontrado</string>
     <string name="no_icon_packs">Nenhum pacote de ícones foi importado ainda. Toque no sinal de mais para importar um. Dica: experimente o <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nenhum pacote de ícones</string>

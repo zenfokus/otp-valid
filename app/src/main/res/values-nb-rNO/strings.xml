@@ -419,7 +419,6 @@
     <string name="switch_camera">Bytt kamera</string>
     <string name="empty_list">Det er ingen koder å vise. Legg til oppføringer ved å trykke på pluss-ikonet nederst til høyre</string>
     <string name="empty_list_title">Ingen oppføringer funnet</string>
-    <string name="empty_group_list">Det er ingen grupper å vise. Legg til grupper når du redigerer oppføringer</string>
     <string name="empty_group_list_title">Ingen grupper funnet</string>
     <string name="no_icon_packs">Ingen importerte ikonpakker enda. Trykk på pluss-ikonet for å importere en. Tips: prøv <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Ingen ikonpakker</string>

@@ -357,7 +357,6 @@
     <string name="switch_camera">कैमरा स्विच करें</string>
     <string name="empty_list">दिखाए जाने के लिए कोई कोड नहीं हैं। नीचे दाएं कोने में प्लस साइन टैप करके प्रविष्टियां जोड़ना प्रारंभ करें</string>
     <string name="empty_list_title">कोई प्रविष्टियाँ नहीं मिलीं</string>
-    <string name="empty_group_list">दिखाए जाने के लिये कोई समूह नहीं हैं। एक प्रविष्टि के संपादन स्क्रीन में समूह जोड़ें</string>
     <string name="empty_group_list_title">कोई समूह नहीं मिले</string>
     <string name="no_icon_packs">अभी तक कोई आइकन पैक आयात नहीं किया गया है। एक आयात करने के लिए प्लस चिह्न टैप करें। युक्ति: <a href="https://aegis-icons.github.io">एजिस-आइकन</a> आज़माएं।</string>
     <string name="no_icon_packs_title">कोई आइकन पैक नहीं</string>

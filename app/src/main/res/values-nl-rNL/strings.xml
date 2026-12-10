@@ -474,7 +474,6 @@
     <string name="switch_camera">Camera wisselen</string>
     <string name="empty_list">Er zijn geen codes om te tonen. Begin met het toevoegen van items door op het plusteken in de rechteronderhoek te tikken</string>
     <string name="empty_list_title">Geen items gevonden</string>
-    <string name="empty_group_list">Er zijn geen groepen om te tonen. Voeg groepen toe in het bewerkingsscherm van een item</string>
     <string name="empty_group_list_title">Geen groepen gevonden</string>
     <string name="no_icon_packs">Er zijn nog geen pictogrampakketten geïmporteerd. Tik op het plusteken om er een te importeren. Tip: probeer <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Geen pictogrampakketten</string>

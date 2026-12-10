@@ -395,7 +395,6 @@
     <string name="switch_camera">Cambiar de cámara</string>
     <string name="empty_list">Nun hai nengún códigu p\'amosar. Comienza a amestar entraes pente\'l botón «+» de la esquina baxera derecha</string>
     <string name="empty_list_title">Nun s\'atopó nenguna entrada</string>
-    <string name="empty_group_list">Nun hai nengún grupu p\'amosar. Amiesta grupos na pantalla d\'edición de cualesquier entrada</string>
     <string name="empty_group_list_title">Nun s\'atopó nengún grupu</string>
     <string name="no_icon_packs">Entá nun s\'importó nengún paquete d\'iconos. Toca\'l botón «+» pa importar unu. Conseyu: prueba <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nun hai nengún paquete d\'iconos</string>

@@ -498,7 +498,6 @@
     <string name="switch_camera">Přepnout fotoaparát</string>
     <string name="empty_list">Žádné kódy. Začněte přidáním položek pomocí tlačítka + v pravém dolním rohu.</string>
     <string name="empty_list_title">Žádné záznamy nenalezeny</string>
-    <string name="empty_group_list">Žádné skupiny k zobrazení. Skupiny můžete přidat z obrazovky úprav položky.</string>
     <string name="empty_group_list_title">Nenalezeny žádné skupiny</string>
     <string name="no_icon_packs">Zatím nebyly importovány žádné balíčky ikon. Pro import klepněte na tlačítko plus. Tip: zkuste <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Žádné balíčky ikon</string>

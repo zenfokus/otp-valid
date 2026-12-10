@@ -381,7 +381,6 @@
     <string name="switch_camera">ക്യാമറ മാറുക</string>
     <string name="empty_list">കാണിക്കാൻ കോഡുകളൊന്നുമില്ല. ചുവടെ വലത് കോണിലുള്ള പ്ലസ് ചിഹ്നത്തിൽ ടാപ്പുചെയ്‌ത് എൻട്രികൾ ചേർക്കുന്നത് ആരംഭിക്കുക</string>
     <string name="empty_list_title">എൻട്രികളൊന്നും കണ്ടെത്തിയില്ല</string>
-    <string name="empty_group_list">കാണിക്കാൻ ഗ്രൂപ്പുകളൊന്നുമില്ല. ഒരു എൻട്രിയുടെ എഡിറ്റ് സ്ക്രീനിൽ ഗ്രൂപ്പുകൾ ചേർക്കുക</string>
     <string name="empty_group_list_title">ഗ്രൂപ്പുകളൊന്നും കണ്ടെത്തിയില്ല</string>
     <string name="no_icon_packs">ഐക്കൺ പാക്കുകളൊന്നും ഇതുവരെ ഇറക്കുമതി ചെയ്തിട്ടില്ല. ഒരെണ്ണം ഇറക്കുമതി ചെയ്യാൻ പ്ലസ് ചിഹ്നത്തിൽ ടാപ്പ് ചെയ്യുക. നുറുങ്ങ്: <a href="https://aegis-icons.github.io">aegis-icons</a> പരീക്ഷിക്കുക.</string>
     <string name="no_icon_packs_title">ഐക്കൺ പായ്ക്കുകളൊന്നുമില്ല</string>

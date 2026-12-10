@@ -485,7 +485,6 @@
     <string name="switch_camera">Pārslēgt kameru</string>
     <string name="empty_list">Nav kodu, ko attēlot. Ierakstus var pievienot, piesitot apakšējā labajā stūrī esošajai \"+\" zīmei</string>
     <string name="empty_list_title">Nav atrastu ierakstu</string>
-    <string name="empty_group_list">Nav kopu, ko attēlot. Tās var pievienot ieraksta labošanas skatā</string>
     <string name="empty_group_list_title">Nav atrastu kopu</string>
     <string name="no_icon_packs">Pagaidām nav ievietota neviena ikonu pakotne. Jāpiesit \"+\", lai kādu pievienotu. Padoms: var izmēģināt <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nav ikonu pakotņu</string>

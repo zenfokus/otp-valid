@@ -471,7 +471,6 @@
     <string name="switch_camera">Kamerayı değiştir</string>
     <string name="empty_list">Gösterilecek kod yok. Girdi eklemeye sağ alt köşedeki artı işaretine dokunarak başlayın.</string>
     <string name="empty_list_title">Hiçbir girdi bulunamadı.</string>
-    <string name="empty_group_list">Gösterilecek grup bulunamadı. Bir girdinin düzenleme ekranından grup ekleyin</string>
     <string name="empty_group_list_title">Grup bulunamadı</string>
     <string name="no_icon_packs">Henüz hiçbir ikon paketi içe aktarılmadı. Yeni bir tane eklemek için lütfen artı tuşuna basın. Tavsiye: <a href="https://aegis-icons.github.io">aegis-icons</a>\'u deneyin.</string>
     <string name="no_icon_packs_title">Simge paketi yok</string>

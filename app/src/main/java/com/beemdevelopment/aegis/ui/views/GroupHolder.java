@@ -10,26 +10,32 @@ import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.vault.VaultGroup;
 
 public class GroupHolder extends RecyclerView.ViewHolder {
-    private TextView _slotName;
-    private ImageView _buttonEdit;
-    private ImageView _buttonDelete;
+    private final View _row;
+    private final TextView _slotName;
+    private final TextView _slotCount;
+    private final ImageView _dragHandle;
+    private final View _divider;
 
     public GroupHolder(final View view) {
         super(view);
+        _row = view.findViewById(R.id.group_row);
         _slotName = view.findViewById(R.id.text_group_name);
-        _buttonEdit = view.findViewById(R.id.button_edit);
-        _buttonDelete = view.findViewById(R.id.button_delete);
+        _slotCount = view.findViewById(R.id.text_group_count);
+        _dragHandle = view.findViewById(R.id.button_drag);
+        _divider = view.findViewById(R.id.group_divider);
     }
 
-    public void setData(VaultGroup group) {
+    public void setData(VaultGroup group, int entryCount, boolean isLast) {
         _slotName.setText(group.getName());
+        _slotCount.setText(itemView.getResources().getQuantityString(R.plurals.folder_account_count, entryCount, entryCount));
+        _divider.setVisibility(isLast ? View.GONE : View.VISIBLE);
     }
 
-    public void setOnEditClickListener(View.OnClickListener listener) {
-        _buttonEdit.setOnClickListener(listener);
+    public void setOnRowClickListener(View.OnClickListener listener) {
+        _row.setOnClickListener(listener);
     }
 
-    public void setOnDeleteClickListener(View.OnClickListener listener) {
-        _buttonDelete.setOnClickListener(listener);
+    public View getDragHandle() {
+        return _dragHandle;
     }
 }

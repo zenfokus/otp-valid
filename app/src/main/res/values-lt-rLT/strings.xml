@@ -337,7 +337,6 @@
     <string name="switch_camera">Perjungti kamerą</string>
     <string name="empty_list">Nėra kodų, kuriuos rodyti. Pridėkite įrašus, baksteldami apatinėje ekrano dešinėje esantį pliuso ženkliuką</string>
     <string name="empty_list_title">Nerasta jokių įrašų</string>
-    <string name="empty_group_list">Nėra jokių grupių, kurias galima būtų rodyti. Pridėkite grupių bet kurio įrašo taisymo lange</string>
     <string name="empty_group_list_title">Nerasta jokių grupių</string>
     <string name="no_icon_packs">Kol kas nėra importuoti jokie piktogramų paketai. Bakstelėkite pliuso ženkliuką norėdami importuoti. Patarimas: išbandykite <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nėra piktogramų paketų</string>

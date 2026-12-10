@@ -474,7 +474,6 @@
     <string name="switch_camera">Skift kamera</string>
     <string name="empty_list">Der er ingen koder at vise. Begynd at tilføje poster ved at trykke på plus-tegnet i nederste højre hjørne</string>
     <string name="empty_list_title">Ingen poster fundet</string>
-    <string name="empty_group_list">Der er ingen grupper at vise. Tilføj grupper på redigeringsskærmen for en post</string>
     <string name="empty_group_list_title">Ingen grupper fundet</string>
     <string name="no_icon_packs">Ingen ikonpakker importeret endnu. Tryk på plus-tegnet for at importere en. Tip: Prøv <a href="https://aegis-icons.github.io">aegis-ikoner</a>.</string>
     <string name="no_icon_packs_title">Ingen ikonpakker</string>

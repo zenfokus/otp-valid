@@ -495,7 +495,6 @@
     <string name="switch_camera">Змінити камеру</string>
     <string name="empty_list">Немає кодів для показу. Почніть додавати записи, натискаючи на знак плюса в нижньому правому куті</string>
     <string name="empty_list_title">Записів не знайдено</string>
-    <string name="empty_group_list">Немає груп для показу. Додайте групи на екрані редагування запису</string>
     <string name="empty_group_list_title">Групи не знайдено</string>
     <string name="no_icon_packs">Пакети піктограм ще не імпортовано. Натисніть \"+\" для імпорту. Порада: спробуйте <a href="https://aegis-icons.github.io">aegis-icon</a>.</string>
     <string name="no_icon_packs_title">Немає пакетів піктограм</string>

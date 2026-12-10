@@ -474,7 +474,6 @@
     <string name="switch_camera">Cambiar cámara</string>
     <string name="empty_list">Todavía no tienes ningún código; añade alguno pulsando en el botón «+» de la esquina inferior derecha</string>
     <string name="empty_list_title">No hay ninguna clave</string>
-    <string name="empty_group_list">Todavía no hay ningún grupo; añade uno en la pantalla de editar claves</string>
     <string name="empty_group_list_title">No se encontraron grupos</string>
     <string name="no_icon_packs">Aún no se ha importado ningún paquete de iconos. Pulsa «+» para importar uno. Consejo: te recomendamos que pruebes <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">No parece haber ningún paquete de iconos</string>

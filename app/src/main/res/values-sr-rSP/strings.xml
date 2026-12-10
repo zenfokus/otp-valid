@@ -485,7 +485,6 @@
     <string name="switch_camera">Промени камеру</string>
     <string name="empty_list">Нема кодова за приказ. Почните да додајете уносе додиром на знак плус у доњем десном углу</string>
     <string name="empty_list_title">Нема пронађених уноса</string>
-    <string name="empty_group_list">Нема група за приказ. Додајте групе на екран за уређивање уноса</string>
     <string name="empty_group_list_title">Нема пронађених група</string>
     <string name="no_icon_packs">Још увек није увезен ниједан пакет иконица. Додирните знак плус да бисте га увезли. Савет: испробајте <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Нема пакета иконица</string>

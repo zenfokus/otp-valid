@@ -465,7 +465,6 @@
     <string name="switch_camera">Vaihda kameraa</string>
     <string name="empty_list">Ei näytettäviä koodeja. Aloita kohteiden lisääminen napauttamalla plusmerkkiä oikeassa alakulmassa</string>
     <string name="empty_list_title">Ei kohteita</string>
-    <string name="empty_group_list">Ei näytettäviä ryhmiä. Lisää ryhmiä kohteen muokkausruudun kautta</string>
     <string name="empty_group_list_title">Ei ryhmiä</string>
     <string name="no_icon_packs">Kuvakepaketteja ei ole vielä tuotu. Tuo yksi napauttamalla plus-merkkiä. Vihje: kokeile <a href="https://aegis-icons.github.io">aegis-iconseja</a>.</string>
     <string name="no_icon_packs_title">Ei kuvakepaketteja</string>

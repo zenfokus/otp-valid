@@ -463,7 +463,6 @@
     <string name="switch_camera">Đổi camera</string>
     <string name="empty_list">Chưa có mã nào. Thêm mã mới bằng cách nhấn vào dấu cộng ở góc dưới bên phải</string>
     <string name="empty_list_title">Chưa có mục nào</string>
-    <string name="empty_group_list">Hãy thêm nhóm khi chỉnh sửa mục</string>
     <string name="empty_group_list_title">Chưa có nhóm nào</string>
     <string name="no_icon_packs">Chưa nhập gói biểu tượng nào. Hãy nhấn vào ký hiệu dấu cộng để nhập một gói. Mẹo: thử <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Chưa có gói biểu tượng</string>

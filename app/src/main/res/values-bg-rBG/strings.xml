@@ -474,7 +474,6 @@
     <string name="switch_camera">Смяна на камера</string>
     <string name="empty_list">Няма кодове, които да бъдат показани. Добавете записи от бутона със знак плюс в долния десен ъгъл</string>
     <string name="empty_list_title">Не са открити записи</string>
-    <string name="empty_group_list">Няма групи, които да бъдат показани. Добавете групи в екрана за промяна на запис</string>
     <string name="empty_group_list_title">Не са намерени групи</string>
     <string name="no_icon_packs">Не са внесени пакети с икони. Докоснете бутона със знак плюс. Съвет: пробвайте <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Липсват икони</string>

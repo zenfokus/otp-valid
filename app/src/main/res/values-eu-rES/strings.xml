@@ -466,7 +466,6 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
     <string name="switch_camera">Aldatu kamera</string>
     <string name="empty_list">Ez dago erakutsi beharreko sarrerarik. Sarrerak gehitzen hasteko, ukitu beheko eskuineko izkinako plus ikurra</string>
     <string name="empty_list_title">Ez da sarrerarik aurkitu</string>
-    <string name="empty_group_list">Ez dago erakutsi beharreko talderik. Gehitu taldeak sarrerak editatzeko pantailan</string>
     <string name="empty_group_list_title">Ez da talderik aurkitu</string>
     <string name="no_icon_packs">Ez duzu ikono multzorik inportatu. Sakatu + ikurra bat inportatzeko. Aholkua: probatu <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Ez dago ikono multzorik</string>

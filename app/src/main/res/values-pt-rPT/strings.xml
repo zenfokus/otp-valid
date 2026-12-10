@@ -465,7 +465,6 @@
     <string name="switch_camera">Trocar câmara</string>
     <string name="empty_list">Não há códigos a mostrar. Comece a adicionar entradas através do botão + no canto inferior direito</string>
     <string name="empty_list_title">Nenhuma entrada encontrada</string>
-    <string name="empty_group_list">Não existem grupos a mostrar. Adicione grupos no ecrã de edição de uma entrada</string>
     <string name="empty_group_list_title">Nenhum grupo encontrado</string>
     <string name="no_icon_packs">Ainda não foram importados quaisquer pacotes de ícones. Toque no botão + para importar um. Dica: experimente os <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Sem pacotes de ícones</string>

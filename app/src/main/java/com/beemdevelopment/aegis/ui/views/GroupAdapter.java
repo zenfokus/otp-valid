@@ -1,9 +1,12 @@
 package com.beemdevelopment.aegis.ui.views;
 
+import android.annotation.SuppressLint;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.beemdevelopment.aegis.R;
@@ -15,8 +18,8 @@ import java.util.ArrayList;
 import java.util.UUID;
 
 public class GroupAdapter extends RecyclerView.Adapter<GroupHolder> implements ItemTouchHelperAdapter {
-    private GroupAdapter.Listener _listener;
-    private ArrayList<VaultGroup> _groups;
+    private final GroupAdapter.Listener _listener;
+    private final ArrayList<VaultGroup> _groups;
 
     public GroupAdapter(GroupAdapter.Listener listener) {
         _listener = listener;
@@ -31,11 +34,22 @@ public class GroupAdapter extends RecyclerView.Adapter<GroupHolder> implements I
             notifyDataSetChanged();
         } else {
             notifyItemInserted(position);
+            // The previous last row now needs its divider
+            notifyItemChanged(position - 1);
         }
     }
 
     public ArrayList<VaultGroup> getGroups() {
         return _groups;
+    }
+
+    public boolean hasGroupNamed(String name) {
+        for (VaultGroup group : _groups) {
+            if (group.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void replaceGroup(UUID uuid, VaultGroup newGroup) {
@@ -47,26 +61,40 @@ public class GroupAdapter extends RecyclerView.Adapter<GroupHolder> implements I
 
     public void removeGroup(VaultGroup group) {
         int position = _groups.indexOf(group);
+        if (position < 0) {
+            return;
+        }
         _groups.remove(position);
         notifyItemRemoved(position);
+        if (position > 0 && position == _groups.size()) {
+            // The new last row must not show a divider
+            notifyItemChanged(position - 1);
+        }
     }
 
+    @NonNull
     @Override
-    public GroupHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+    public GroupHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.card_group, parent, false);
         return new GroupHolder(view);
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     @Override
-    public void onBindViewHolder(GroupHolder holder, int position) {
-        holder.setData(_groups.get(position));
-        holder.setOnEditClickListener(v -> {
-            int position12 = holder.getAdapterPosition();
-            _listener.onEditGroup(_groups.get(position12));
+    public void onBindViewHolder(@NonNull GroupHolder holder, int position) {
+        VaultGroup group = _groups.get(position);
+        holder.setData(group, _listener.getEntryCount(group), position == _groups.size() - 1);
+        holder.setOnRowClickListener(v -> {
+            int pos = holder.getBindingAdapterPosition();
+            if (pos != RecyclerView.NO_POSITION) {
+                _listener.onGroupClick(_groups.get(pos));
+            }
         });
-        holder.setOnDeleteClickListener(v -> {
-            int position12 = holder.getAdapterPosition();
-            _listener.onRemoveGroup(_groups.get(position12));
+        holder.getDragHandle().setOnTouchListener((v, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                _listener.onStartDrag(holder);
+            }
+            return false;
         });
     }
 
@@ -81,6 +109,14 @@ public class GroupAdapter extends RecyclerView.Adapter<GroupHolder> implements I
 
     @Override
     public void onItemDrop(int position) { }
+
+    /**
+     * Rebinds all rows so that the dividers match the order after a drag.
+     */
+    @SuppressLint("NotifyDataSetChanged")
+    public void refreshDividers() {
+        notifyItemRangeChanged(0, getItemCount());
+    }
 
     private VaultGroup getGroupByUUID(UUID uuid) {
         for (VaultGroup group : _groups) {
@@ -97,7 +133,8 @@ public class GroupAdapter extends RecyclerView.Adapter<GroupHolder> implements I
     }
 
     public interface Listener {
-        void onEditGroup(VaultGroup group);
-        void onRemoveGroup(VaultGroup group);
+        void onGroupClick(VaultGroup group);
+        void onStartDrag(RecyclerView.ViewHolder holder);
+        int getEntryCount(VaultGroup group);
     }
 }

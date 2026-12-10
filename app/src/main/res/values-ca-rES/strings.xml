@@ -472,7 +472,6 @@ No s\'han desat els canvis    </string>
     <string name="switch_camera">Canvia la càmera</string>
     <string name="empty_list">No hi ha codis a mostrar. Afegeix entrades tocant el signe més de la cantonada inferior dreta</string>
     <string name="empty_list_title">No s\'ha trobat cap entrada</string>
-    <string name="empty_group_list">No hi ha grups a mostrar. Afegeix grups a la pantalla d\'edició d\'una entrada</string>
     <string name="empty_group_list_title">No s\'ha trobat cap grup</string>
     <string name="no_icon_packs">No s\'ha importat cap pack d\'icones. Toca el signe més per a importar-ne un. Truc: Prova <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">No hi ha cap pack d\'icones</string>

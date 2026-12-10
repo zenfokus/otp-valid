@@ -461,7 +461,6 @@
     <string name="switch_camera">切換鏡頭</string>
     <string name="empty_list">尚無驗證碼。輕觸右下角的加號開始新增條目</string>
     <string name="empty_list_title">找不到條目</string>
-    <string name="empty_group_list">沒有可以顯示的群組，請先在條目編輯頁面增加一個群組</string>
     <string name="empty_group_list_title">找不到任何群組</string>
     <string name="no_icon_packs">尚未匯入任何圖示主題集。點選「+」號以匯入。提示：試試看<a href="https://aegis-icons.github.io">aegis-icons</a>。</string>
     <string name="no_icon_packs_title">沒有圖示合輯</string>

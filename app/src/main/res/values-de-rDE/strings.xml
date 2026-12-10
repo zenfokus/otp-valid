@@ -486,7 +486,6 @@
     <string name="switch_camera">Kamera wechseln</string>
     <string name="empty_list">Es gibt keine zu zeigenden Codes. Füge Einträge hinzu, indem du das Plus-Zeichen in der unteren rechten Ecke antippst</string>
     <string name="empty_list_title">Keine Einträge gefunden</string>
-    <string name="empty_group_list">Es gibt keine anzuzeigenden Ordner. Füge Ordner im Bearbeitungsbildschirm eines Eintrags hinzu</string>
     <string name="empty_group_list_title">Keine Ordner gefunden</string>
     <string name="no_icon_packs">Bisher wurden noch keine Symbolpakete importiert. Tippe auf das Plus-Zeichen, um eines zu importieren. Tipp: Probiere <a href="https://aegis-icons.github.io">OTP Valid-Icons</a>.</string>
     <string name="no_icon_packs_title">Keine Symbolpakete</string>
@@ -626,5 +625,10 @@
     <plurals name="folder_account_count">
         <item quantity="one">%d Konto</item>
         <item quantity="other">%d Konten</item>
+    </plurals>
+    <string name="reorder_folder">Ordner verschieben</string>
+    <plurals name="folder_count">
+        <item quantity="one">%d Ordner</item>
+        <item quantity="other">%d Ordner</item>
     </plurals>
 </resources>

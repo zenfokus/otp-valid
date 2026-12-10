@@ -268,7 +268,6 @@
     <string name="switch_camera">تغییر دوربین</string>
     <string name="empty_list">کدی برای نمایش موجود ندارد. لطفا برای اضافه کردن از دکمه به علاوه در پایین صفحه استفاده کنید.</string>
     <string name="empty_list_title">آیتمی پیدا نشد.</string>
-    <string name="empty_group_list">هیچ گروهی پیدا نشد. شما می‌توانید در صفحه ویرایش هر آیتم، گروه اضافه کنید.</string>
     <string name="empty_group_list_title">گروهی پیدا نشد</string>
     <string name="done">انجام شد</string>
     <string name="next">بعدی</string>

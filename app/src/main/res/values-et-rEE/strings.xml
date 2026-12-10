@@ -469,7 +469,6 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
     <string name="switch_camera">Vaheta kaamerat</string>
     <string name="empty_list">Me ei saa sulle näidata ühtegi koodi. Kirjete lisamiseks klõpsi + ikooni lehe all paremas nurgas</string>
     <string name="empty_list_title">Ühtegi kirjet ei leidu</string>
-    <string name="empty_group_list">Ühtegi gruppi pole näidatud. Saad neid lisada kirje muutmisvaatest</string>
     <string name="empty_group_list_title">Ühtegi gruppi ei leidu</string>
     <string name="no_icon_packs">Ühtegi ikoonipakki pole veel imporditud. Mõne sellise importimisejs klõpsi + ikooni. Soovitus: vaata ka <a href="https://aegis-icons.github.io">aegise ikoone</a>.</string>
     <string name="no_icon_packs_title">Ikoonipakke pole</string>

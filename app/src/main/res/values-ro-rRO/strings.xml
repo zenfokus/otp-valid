@@ -466,7 +466,6 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
     <string name="switch_camera">Comută camera foto</string>
     <string name="empty_list">Nu există coduri care să fie afișate. Începe să adaugi intrări apăsând pe semnul plus în colțul din dreapta jos</string>
     <string name="empty_list_title">Nicio intrare găsită</string>
-    <string name="empty_group_list">Nu există grupuri care să fie afișate. Adaugă grupuri în ecranul de editare al unei intrări</string>
     <string name="empty_group_list_title">Niciun grup găsit</string>
     <string name="no_icon_packs">Nu au fost importate încă pachete de pictograme. Apăsați pe semnul plus pentru a importa unul. Sfat: încercați <a href="https://aegis-icons.github.io">aegis-icon-uri</a>.</string>
     <string name="no_icon_packs_title">Niciun pachet de pictograme</string>

@@ -498,7 +498,6 @@
     <string name="switch_camera">Переключить камеру</string>
     <string name="empty_list">Коды для отображения отсутствуют. Начните добавление записей, нажав на знак плюса в правом нижнем углу.</string>
     <string name="empty_list_title">Не найдено записей</string>
-    <string name="empty_group_list">Нет групп для отображения. Добавьте группы на экране редактирования записи.</string>
     <string name="empty_group_list_title">Группы не найдены</string>
     <string name="no_icon_packs">Наборы значков ещё не импортированы. Нажмите кнопку «+» для импортирования. Совет: попробуйте набор <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Нет наборов значков</string>

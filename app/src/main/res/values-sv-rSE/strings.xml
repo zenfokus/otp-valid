@@ -474,7 +474,6 @@
     <string name="switch_camera">Byt kamera</string>
     <string name="empty_list">Det finns inga koder att visa. Börja lägga till poster genom att trycka på plustecknet i det nedre högra hörnet.</string>
     <string name="empty_list_title">Inga poster hittades</string>
-    <string name="empty_group_list">Det finns inga grupper att visa. Lägg till grupper i redigeringsläget för en post.</string>
     <string name="empty_group_list_title">Inga grupper hittades</string>
     <string name="no_icon_packs">Inga ikonpaket har importerats ännu. Tryck på plustecknet för att importera ett. Tips: testa <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Inga ikonpaket</string>

@@ -454,7 +454,6 @@
     <string name="switch_camera">החלפת מצלמה</string>
     <string name="empty_list">אין קודים שיוצגו. התחל להוסיף ערכים על-ידי הקשה על סימן הפלוס בפינה השמאלית התחתונה</string>
     <string name="empty_list_title">לא נמצאו נתונים</string>
-    <string name="empty_group_list">אין קבוצות להצגה. אפשר להוסי, קבוצות במסך העריכה של רשומה</string>
     <string name="empty_group_list_title">לא נמצאו קבוצות</string>
     <string name="no_icon_packs">עדיין לא יובאו חבילות סמלים. הקש על סימן החיבור כדי לייבא סימן חיבור. טיפ: נסו <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">אין חבילות סמלים</string>

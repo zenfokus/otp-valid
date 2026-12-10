@@ -512,7 +512,6 @@
 
     <string name="empty_list">There are no codes to be shown. Start adding entries by tapping the plus sign in the bottom right corner</string>
     <string name="empty_list_title">No entries found</string>
-    <string name="empty_group_list">There are no folders to be shown. Add folders in the edit screen of an entry</string>
     <string name="empty_group_list_title">No folders found</string>
     <string name="no_icon_packs">No icon packs have been imported yet. Tap the plus sign to import one. Tip: try <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">No icon packs</string>
@@ -665,5 +664,10 @@
     <plurals name="folder_account_count">
         <item quantity="one">%d account</item>
         <item quantity="other">%d accounts</item>
+    </plurals>
+    <string name="reorder_folder">Reorder folder</string>
+    <plurals name="folder_count">
+        <item quantity="one">%d folder</item>
+        <item quantity="other">%d folders</item>
     </plurals>
 </resources>
