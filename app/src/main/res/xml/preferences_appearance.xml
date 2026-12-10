@@ -23,6 +23,12 @@
             android:title="@string/pref_lang_title"
             android:defaultValue="system"
             app:iconSpaceReserved="false"/>
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="pref_support_hint"
+            android:title="@string/pref_support_hint_title"
+            app:iconSpaceReserved="false"/>
     </PreferenceCategory>
 
     <PreferenceCategory

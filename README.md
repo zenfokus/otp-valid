@@ -64,7 +64,7 @@ Free, open source and offline. Built on Aegis Authenticator.
   page with QR codes.
 - **No internet permission.** Your secrets never leave the device unless you
   export them.
-- **Open source** under GPL-3.0. The vault format stays compatible with Aegis.
+- **Open source** under GPL-3.0, free and without ads. The vault format stays compatible with Aegis.
 
 ## Install
 
@@ -116,6 +116,14 @@ keyPassword=...
 
 Without it, `assembleRelease` produces an unsigned APK. Never commit the
 keystore or its passwords.
+
+## Support
+
+OTP Valid is free and has no ads. If it is useful to you, you can buy me a
+coffee on Ko-fi. The app itself has no internet access; the link opens in your
+browser.
+
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20OTP%20Valid-6FA3D8?style=flat-square)](https://ko-fi.com/otpvalid)
 
 ## Credits & License
 

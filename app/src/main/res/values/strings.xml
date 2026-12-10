@@ -685,4 +685,9 @@
     </plurals>
     <string name="import_replace_backup">Create a backup first</string>
     <string name="import_replace_confirm">Replace</string>
+    <string name="kofi_url" translatable="false">https://ko-fi.com/otpvalid</string>
+    <string name="kofi_name" translatable="false">Ko-fi</string>
+    <string name="support_title">Support OTP Valid</string>
+    <string name="support_no_browser">No browser found</string>
+    <string name="pref_support_hint_title">Show support notice</string>
 </resources>

@@ -500,6 +500,24 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     }
 
     @Override
+    public void onSupportClick() {
+        if (_listener != null) {
+            _listener.onSupportClick();
+        }
+    }
+
+    @Override
+    public void onSupportClose() {
+        if (_listener != null) {
+            _listener.onSupportClose();
+        }
+    }
+
+    public void setShowSupportHint(boolean show) {
+        _adapter.setShowSupportHint(show);
+    }
+
+    @Override
     public void onAddClick(boolean inOverview) {
         if (_listener != null) {
             _listener.onAddClick(inOverview);
@@ -729,6 +747,8 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         void onFolderOpen(FolderListBuilder.FolderLink link);
         void onFolderLongClick(FolderListBuilder.FolderLink link);
         void onAddClick(boolean inOverview);
+        void onSupportClick();
+        void onSupportClose();
         void onEntrySwiped(VaultEntry entry, boolean toRight);
     }
 
