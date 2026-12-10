@@ -43,7 +43,8 @@ describe Aegis.
 ./gradlew assembleDebug
 ```
 
-Requires JDK 21 and the Android SDK.
+Requires JDK 21 and the Android SDK. The APK is built locally only: this
+repository has no GitHub Actions workflows on purpose.
 
 ## License
 
