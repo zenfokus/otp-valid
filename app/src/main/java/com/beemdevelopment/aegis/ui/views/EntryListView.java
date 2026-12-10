@@ -86,6 +86,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     private ViewMode _viewMode;
     private ViewMode _preferredViewMode;
     private LinearLayout _emptyStateView;
+    private View _noResultsView;
 
     private UiRefresher _refresher;
 
@@ -196,6 +197,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         });
 
         _emptyStateView = view.findViewById(R.id.vEmptyList);
+        _noResultsView = view.findViewById(R.id.vNoResults);
         return view;
     }
 
@@ -655,6 +657,15 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     }
 
     private void updateEmptyState() {
+        // OTP Valid: a search without any match shows a calm "no results" state
+        boolean noResults = !Strings.isNullOrEmpty(_adapter.getSearchFilter()) && _adapter.getShownEntriesCount() == 0;
+        _noResultsView.setVisibility(noResults ? View.VISIBLE : View.GONE);
+        if (noResults) {
+            _recyclerView.setVisibility(View.GONE);
+            _emptyStateView.setVisibility(View.GONE);
+            return;
+        }
+
         // With folder navigation, the overview and every folder always have rows to
         // show (at least the "add" row), so the list itself acts as the empty state
         if (_adapter.getShownEntriesCount() > 0 || _adapter.isFolderView()) {

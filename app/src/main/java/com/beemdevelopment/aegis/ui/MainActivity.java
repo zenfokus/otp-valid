@@ -25,6 +25,13 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.util.TypedValue;
+import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
+import android.transition.AutoTransition;
+import android.transition.TransitionManager;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
@@ -83,6 +90,8 @@ import com.beemdevelopment.aegis.vault.VaultRepositoryException;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.color.MaterialColors;
+import androidx.core.content.ContextCompat;
+import com.beemdevelopment.aegis.helpers.MetricsHelper;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -1502,10 +1511,12 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             boolean enabled = _submittedSearchQuery != null;
             _searchViewBackPressHandler.setEnabled(enabled);
             updateGroupChipVisibility();
+            onSearchExpandedChanged(false);
             return false;
         });
 
         _searchView.setQueryHint(getString(R.string.search));
+        styleSearchView();
         _searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String s) {
@@ -1530,6 +1541,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                     _entryListView.setSearchFilter(_pendingSearchQuery);
                 }
 
+                updateSearchClearButton(s);
+
                 return false;
             }
         });
@@ -1537,11 +1550,13 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             String query = _submittedSearchQuery != null ? _submittedSearchQuery : _pendingSearchQuery;
             _groupChip.setVisibility(View.GONE);
             _searchView.setQuery(query, false);
+            onSearchExpandedChanged(true);
         });
 
         if (_pendingSearchQuery != null) {
             _searchView.setIconified(false);
             _searchView.setQuery(_pendingSearchQuery, false);
+            onSearchExpandedChanged(true);
             _searchViewBackPressHandler.setEnabled(true);
         } else if (_submittedSearchQuery != null) {
             setTitle(getString(R.string.search));
@@ -1550,6 +1565,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             _searchViewBackPressHandler.setEnabled(true);
         } else if (_prefs.getFocusSearchEnabled() && !_isRecreated) {
             _searchView.setIconified(false);
+            onSearchExpandedChanged(true);
             _searchView.setFocusable(true);
             _searchView.requestFocus();
             _searchView.requestFocusFromTouch();
@@ -1561,7 +1577,10 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
-        if (itemId == android.R.id.home && _openFolder != null) {
+        if (itemId == android.R.id.home && _searchView != null && !_searchView.isIconified()) {
+            // OTP Valid: the back button next to the search field closes the search
+            _searchViewBackPressHandler.handleOnBackPressed();
+        } else if (itemId == android.R.id.home && _openFolder != null) {
             closeFolder();
         } else if (itemId == R.id.action_toggle_view_mode) {
             toggleViewMode();
@@ -1588,6 +1607,84 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         updateGroupChipVisibility();
         _searchView.setQuery(null, false);
         _searchView.setIconified(true);
+        onSearchExpandedChanged(false);
+    }
+
+    /**
+     * OTP Valid: gives the search field the look of the app: a pill without underline, a
+     * magnifier in front of the text and a small round button to clear the text.
+     */
+    private void styleSearchView() {
+        View plate = _searchView.findViewById(androidx.appcompat.R.id.search_plate);
+        if (plate != null) {
+            plate.setBackground(null);
+        }
+        View submitArea = _searchView.findViewById(androidx.appcompat.R.id.submit_area);
+        if (submitArea != null) {
+            submitArea.setBackground(null);
+        }
+
+        int muted = MaterialColors.getColor(_searchView, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        TextView text = _searchView.findViewById(androidx.appcompat.R.id.search_src_text);
+        if (text != null) {
+            text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            text.setTextColor(MaterialColors.getColor(_searchView, com.google.android.material.R.attr.colorOnSurface));
+            text.setHintTextColor(muted);
+            // A plain hint: the magnifier stays in front of the text, also while typing
+            text.setHint(getString(R.string.search));
+
+            Drawable icon = ContextCompat.getDrawable(this, R.drawable.ic_otp_search);
+            if (icon != null) {
+                icon = icon.mutate();
+                icon.setTint(muted);
+                int size = MetricsHelper.convertDpToPixels(this, 20);
+                icon.setBounds(0, 0, size, size);
+                text.setCompoundDrawablesRelative(icon, null, null, null);
+                text.setCompoundDrawablePadding(MetricsHelper.convertDpToPixels(this, 10));
+            }
+        }
+
+        ImageView clear = _searchView.findViewById(androidx.appcompat.R.id.search_close_btn);
+        if (clear != null) {
+            int size = MetricsHelper.convertDpToPixels(this, 28);
+            ViewGroup.LayoutParams params = clear.getLayoutParams();
+            params.width = size;
+            params.height = size;
+            if (params instanceof ViewGroup.MarginLayoutParams) {
+                ((ViewGroup.MarginLayoutParams) params).setMarginEnd(MetricsHelper.convertDpToPixels(this, 6));
+            }
+            clear.setLayoutParams(params);
+            int padding = MetricsHelper.convertDpToPixels(this, 6);
+            clear.setPadding(padding, padding, padding, padding);
+            clear.setBackgroundResource(R.drawable.bg_search_clear);
+            clear.setImageResource(R.drawable.ic_outline_close_24);
+            clear.setImageTintList(ColorStateList.valueOf(MaterialColors.getColor(_searchView,
+                    com.google.android.material.R.attr.colorOnSurface)));
+        }
+    }
+
+    /**
+     * OTP Valid: the clear button is only shown while there is text to clear. Closing the
+     * search is done with the back button next to the field.
+     */
+    private void updateSearchClearButton(@Nullable CharSequence query) {
+        View clear = _searchView.findViewById(androidx.appcompat.R.id.search_close_btn);
+        if (clear != null) {
+            clear.setVisibility(Strings.isNullOrEmpty(query == null ? null : query.toString()) ? View.GONE : View.VISIBLE);
+        }
+    }
+
+    private void onSearchExpandedChanged(boolean expanded) {
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        if (toolbar != null) {
+            TransitionManager.beginDelayedTransition(toolbar, new AutoTransition().setDuration(180));
+        }
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(expanded || _openFolder != null);
+        }
+        if (expanded) {
+            updateSearchClearButton(_searchView.getQuery());
+        }
     }
 
     private void loadEntries() {

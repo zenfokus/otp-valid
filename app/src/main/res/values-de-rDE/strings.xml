@@ -631,4 +631,5 @@
         <item quantity="one">%d Ordner</item>
         <item quantity="other">%d Ordner</item>
     </plurals>
+    <string name="search_no_results">Keine Treffer</string>
 </resources>
