@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Biztonság</string>
     <string name="pref_section_security_summary">Titkosítás, biometrikus feloldás, automatikus zárolás és más biztonsági beállítások megadása.</string>
     <string name="pref_section_import_export_title">Importálás és exportálás</string>
-    <string name="pref_section_import_export_summary">Az AuthFolder vagy más hitelesítő alkalmazás mentésének importálása. Kézi exportálások készítése az AuthFolder-széfjéről.</string>
+    <string name="pref_section_import_export_summary">Az OTP Valid vagy más hitelesítő alkalmazás mentésének importálása. Kézi exportálások készítése az OTP Valid-széfjéről.</string>
     <string name="pref_section_audit_log_title">Auditnapló</string>
     <string name="pref_section_audit_log_summary">Az alkalmazáson belül történt összes bejelentett fontos esemény listája.</string>
     <string name="pref_section_backups_title">Biztonsági mentések</string>
@@ -56,14 +56,14 @@
     <string name="pref_import_file_title">Importálás fájlból</string>
     <string name="pref_import_file_summary">Tokenek importálása fájlból</string>
     <string name="pref_android_backups_title">Android felhős mentések</string>
-    <string name="pref_android_backups_summary">Engedélyezés az Android felhős biztonsági mentési rendszer számára, hogy automatikus mentse az AuthFolder széfjét. Ez csak titkosított széf esetén lehetséges.</string>
+    <string name="pref_android_backups_summary">Engedélyezés az Android felhős biztonsági mentési rendszer számára, hogy automatikus mentse az OTP Valid széfjét. Ez csak titkosított széf esetén lehetséges.</string>
     <string name="pref_android_backups_hint"><i>Az eszközök közti (D2) biztonsági mentések mindig engedélyezettek, a fenti beállítástól függetlenül</i></string>
     <string name="pref_backups_title">A széf automatikus mentése</string>
     <string name="pref_backups_summary">Biztonsági mentések automatikus készítése a széfről a külső tárolóra, ha változás történik. Ez csak titkosított széfek esetén támogatott.</string>
     <string name="pref_backups_reminder_title">Biztonsági mentési emlékeztető</string>
     <string name="pref_backups_reminder_summary">Emlékeztető megjelenítése, ha a legutóbbi változtatásokról nem készült biztonsági mentés.</string>
     <string name="pref_backups_reminder_dialog_title">Biztonsági mentési emlékeztető kikapcsolása</string>
-    <string name="pref_backups_reminder_dialog_summary">Az emlékeztető kikapcsolása után az AuthFolder nem fogja jelezni hogy a változásokról készült-e biztonsági mentés. Ezzel az adatvesztést kockáztatja. Biztos, hogy kikapcsolja az emlékeztetőt?</string>
+    <string name="pref_backups_reminder_dialog_summary">Az emlékeztető kikapcsolása után az OTP Valid nem fogja jelezni hogy a változásokról készült-e biztonsági mentés. Ezzel az adatvesztést kockáztatja. Biztos, hogy kikapcsolja az emlékeztetőt?</string>
     <string name="pref_backups_versioning_strategy_title">Biztonsági mentési stratégia</string>
     <string name="pref_backups_versioning_strategy_keep_x_versions">Több verzió megtartása</string>
     <string name="pref_backups_versioning_strategy_single_backup">Egyszeri biztonsági mentés</string>
@@ -103,7 +103,7 @@
     <string name="pref_auto_lock_title">Automatikus zárolás</string>
     <string name="pref_auto_lock_summary">Ennyi idő után: %s</string>
     <string name="pref_auto_lock_summary_disabled">Kikapcsolva</string>
-    <string name="pref_auto_lock_prompt">Az AuthFolder automatikus lezárása, ha</string>
+    <string name="pref_auto_lock_prompt">Az OTP Valid automatikus lezárása, ha</string>
     <string name="pref_auto_lock_type_back_button">A vissza gomb megnyomásakor</string>
     <string name="pref_auto_lock_type_minimize">Az alkalmazás minimalizálásra kerül</string>
     <string name="pref_auto_lock_type_device_lock">Az eszköz zárolásra kerül</string>
@@ -145,8 +145,8 @@
     <string name="today_at_time">Ma %1$s-kor</string>
     <string name="day_of_week_at_time">%1$s %2$s-kor</string>
     <string name="export_encrypted">A széf titkosítása</string>
-    <string name="export_help">Ez a művelet exportálja a széfet az AuthFolder belső tárolójából. Válassza ki az exportálás formátumát:</string>
-    <string name="export_warning_unencrypted">Arra készül, hogy egy titkosítatlan AuthFolder széfet exportáljon. <b>Ez nem ajánlott</b>.</string>
+    <string name="export_help">Ez a művelet exportálja a széfet az OTP Valid belső tárolójából. Válassza ki az exportálás formátumát:</string>
+    <string name="export_warning_unencrypted">Arra készül, hogy egy titkosítatlan OTP Valid széfet exportáljon. <b>Ez nem ajánlott</b>.</string>
     <string name="export_warning_password">Az exportok titkosítása egy külön jelszóval történik, amely a Biztonsági beállítások allatt adható meg.</string>
     <string name="understand_risk_accept">Megértettem a kockázatot</string>
     <string name="export_format_aegis">Aegis (.JSON)</string>
@@ -160,9 +160,9 @@
         <item quantity="other">%d csoport kiválasztva</item>
     </plurals>
     <string name="export_no_groups_selected">Nincs exportálandó csoport kiválasztva</string>
-    <string name="export_html_title" comment="The title of an HTML export document">AuthFolder hitelesítő exportja</string>
+    <string name="export_html_title" comment="The title of an HTML export document">OTP Valid hitelesítő exportja</string>
     <string name="choose_authentication_method">Biztonság</string>
-    <string name="authentication_method_explanation">Az AuthFolder egy biztonságközpontú kétfaktoros hitelesítő alkalmazás. A tokenek egy széfben vannak tárolva, mely akár tetszőleges jelszóval titkosítható. Ha egy támadó megszerzi a titkosított széffájlt, a jelszó ismerete nélkül akkor sem fog tudni hozzáférni a tartalmához.\n\nElőre ezt a beállítást választottuk, mert úgy véljük ez lenne a legmegfelelőbb az eszköze számára.</string>
+    <string name="authentication_method_explanation">Az OTP Valid egy biztonságközpontú kétfaktoros hitelesítő alkalmazás. A tokenek egy széfben vannak tárolva, mely akár tetszőleges jelszóval titkosítható. Ha egy támadó megszerzi a titkosított széffájlt, a jelszó ismerete nélkül akkor sem fog tudni hozzáférni a tartalmához.\n\nElőre ezt a beállítást választottuk, mert úgy véljük ez lenne a legmegfelelőbb az eszköze számára.</string>
     <string name="authentication_method_none">Nincs</string>
     <string name="authentication_method_none_description">Nem szükséges jelszó a széf zárolásához, és nem lesz titkosítva.<b>Ez a beállítás nem ajánlott</b>.</string>
     <string name="authentication_method_password">Jelszó</string>
@@ -178,17 +178,17 @@
     <string name="set_number">Adjon meg egy számot</string>
     <string name="set_password_confirm">Erősítse meg a jelszót</string>
     <string name="invalid_password">A jelszó helytelen</string>
-    <string name="invalidated_biometrics">Változás történt az eszköze biztonsági beállításaiban. Ugorjon az „AuthFolder -&gt; Beállítások -&gt; Biztonság -&gt; Biometrikus feloldás” részhez, hogy ki-, majd újból bekapcsolja a biometrikus feloldást.</string>
+    <string name="invalidated_biometrics">Változás történt az eszköze biztonsági beállításaiban. Ugorjon az „OTP Valid -&gt; Beállítások -&gt; Biztonság -&gt; Biometrikus feloldás” részhez, hogy ki-, majd újból bekapcsolja a biometrikus feloldást.</string>
     <string name="password_reminder">Adja meg a jelszavát. Időnként megkérjük erre, hogy biztosan ne felejtse el.</string>
     <string name="password_reminder_dialog_title">Biometrikus feloldás alapértelmezetten</string>
-    <string name="password_reminder_dialog_message">Időnként bekérjük a jelszavát, hogy ne felejtse el és ne zárja ki magát. Miután sikeres az ellenőrzés az AuthFolder visszaáll az alapértelmezett biometrikus feloldásra a következő ellenőrzésig.</string>
+    <string name="password_reminder_dialog_message">Időnként bekérjük a jelszavát, hogy ne felejtse el és ne zárja ki magát. Miután sikeres az ellenőrzés az OTP Valid visszaáll az alapértelmezett biometrikus feloldásra a következő ellenőrzésig.</string>
     <string name="password_reminder_freq_never">Soha</string>
     <string name="password_reminder_freq_weekly">Hetente</string>
     <string name="password_reminder_freq_biweekly">Kéthetente</string>
     <string name="password_reminder_freq_monthly">Havonta</string>
     <string name="password_reminder_freq_quarterly">Negyedévente</string>
     <string name="enter_password_2fas_message">Úgy tűnik, hogy ez a 2FAS mentés titkosított. Adja meg a jelszót alul.</string>
-    <string name="enter_password_authy_message">Úgy tűnik, hogy az Authy tokenek titkosítottak. Zárja be az AuthFoldert, nyissa meg az Authyt, és oldja fel a tokeneket a jelszavával. Vagy az AuthFolder is megpróbálhatja visszafejteni az Authy tokeneket, ha megadja a jelszót alább.</string>
+    <string name="enter_password_authy_message">Úgy tűnik, hogy az Authy tokenek titkosítottak. Zárja be az OTP Validt, nyissa meg az Authyt, és oldja fel a tokeneket a jelszavával. Vagy az OTP Valid is megpróbálhatja visszafejteni az Authy tokeneket, ha megadja a jelszót alább.</string>
     <string name="enter_password_aegis_title">Adja meg az importálási jelszót</string>
     <string name="period_hint">Időtartam (másodpercben)</string>
     <string name="algorithm_hint">Hash függvény</string>
@@ -251,9 +251,9 @@
     <string name="saving_profile_error">Hiba a profil mentésekor</string>
     <string name="saving_assign_icons_error">Hiba az ikonok hozzárendelésekor</string>
     <string name="welcome">Üdvözöljük</string>
-    <string name="app_description">Az AuthFolder egy szabad, biztonságos és nyílt forráskódú kétfaktoros hitelesítő alkalmazás</string>
+    <string name="app_description">Az OTP Valid egy szabad, biztonságos és nyílt forráskódú kétfaktoros hitelesítő alkalmazás</string>
     <string name="setup_completed">Beállítás kész</string>
-    <string name="setup_completed_description">Az AuthFolder beállításra került, és használatra kész.</string>
+    <string name="setup_completed_description">Az OTP Valid beállításra került, és használatra kész.</string>
     <string name="vault_not_found">Széf nem található, beállítás indítása…</string>
     <string name="copied">Másolva</string>
     <string name="errors_copied">Hibák a vágólapra másolva</string>
@@ -300,7 +300,7 @@
     <string name="file_not_found">Hiba: A fájl nem található</string>
     <string name="reading_file_error">Hiba történt a fájl olvasásakor</string>
     <string name="app_lookup_error">Hiba: Az alkalmazás nincs telepítve</string>
-    <string name="app_version_error">A telepített %s verziója nem támogatott. Az újabb verziók elkezdték titkosítani a belső tároló egyes fájljait, így az AuthFolder nem tud hozzáférni az importáláshoz szükséges információkhoz. Az importálás megkísérlése valószínűleg hibát fog eredményezni. Szeretné mégis folytatni?</string>
+    <string name="app_version_error">A telepített %s verziója nem támogatott. Az újabb verziók elkezdték titkosítani a belső tároló egyes fájljait, így az OTP Valid nem tud hozzáférni az importáláshoz szükséges információkhoz. Az importálás megkísérlése valószínűleg hibát fog eredményezni. Szeretné mégis folytatni?</string>
     <string name="root_error">Hiba: nem szerezhető root jogosultság</string>
     <plurals name="imported_entries_count">
         <item quantity="one">%d bejegyzés importálva</item>
@@ -318,7 +318,7 @@
     <string name="encryption_enable_biometrics_error">Hiba történt a biometrikus feloldás engedélyezésekor. Egyes eszközök rossz minőségű biometrikus hitelesítési megvalósítással rendelkeznek, és valószínűleg az Öné is ilyen. Fontolja meg, hogy jelszavas beállításra váltson.</string>
     <string name="no_cameras_available">Nem érhető el kamera</string>
     <string name="read_qr_error">Hiba történt a QR-kód beolvasásakor</string>
-    <string name="read_qr_error_phonefactor">Az AuthFolder nem kompatiblis a Microsoft zárt 2FA algoritmusával. Győződjön meg arról, hogy az „Alkalmazás telepítése értesítések nélkül” lehetőséget választja, amikor beállítja az Office 365 2FA-t.</string>
+    <string name="read_qr_error_phonefactor">Az OTP Valid nem kompatiblis a Microsoft zárt 2FA algoritmusával. Győződjön meg arról, hogy az „Alkalmazás telepítése értesítések nélkül” lehetőséget választja, amikor beállítja az Office 365 2FA-t.</string>
     <string name="partial_google_auth_import">Hiányos Google Authenticator export észlelve</string>
     <string name="partial_google_auth_import_warning">Néhány QR-kód hiányzik az importból. Ezek a kódok nem találhatók:\n\n<b>%s</b>\n\nFolytathatja a részleges export importálását, de javasoljuk, hogy próbálja újra az összes QR-kóddal, hogy ne kockáztassa a hozzáférése elvesztését egyetlen tokennél sem.</string>
     <string name="missing_qr_code_descriptor">• %d. QR-kód</string>
@@ -405,8 +405,8 @@
     <string name="unknown_issuer">Ismeretlen kibocsátó</string>
     <string name="unknown_account_name">Ismeretlen fióknév</string>
     <plurals name="import_error_dialog">
-        <item quantity="one">Az AuthFolder nem tudott importálni %d tokent. Ez a token ki lesz hagyva. A hibával kapcsolatos további információkért nyomja meg a „részletek” feliratot.</item>
-        <item quantity="other">Az AuthFolder nem tudott importálni %d tokent. Ezek a tokenek ki lesznek hagyva. A hibával kapcsolatos további információkért nyomja meg a „részletek” feliratot.</item>
+        <item quantity="one">Az OTP Valid nem tudott importálni %d tokent. Ez a token ki lesz hagyva. A hibával kapcsolatos további információkért nyomja meg a „részletek” feliratot.</item>
+        <item quantity="other">Az OTP Valid nem tudott importálni %d tokent. Ezek a tokenek ki lesznek hagyva. A hibával kapcsolatos további információkért nyomja meg a „részletek” feliratot.</item>
     </plurals>
     <string name="unable_to_process_deeplink">Az alkalmazáshivatkozás nem dolgozható fel</string>
     <string name="unable_to_read_qrcode_file">A QR-kód nem olvasható le és dolgozható fel a fájlból: %s.</string>
@@ -420,16 +420,16 @@
     <string name="toggle_checkboxes">Jelölőmezők be/ki</string>
     <string name="search">Keresés</string>
     <string name="channel_name_lock_status">Állapot zárolása</string>
-    <string name="channel_description_lock_status">Az AuthFolder állandó értesítést tud megjeleníteni, ha a széf zárolva van</string>
+    <string name="channel_description_lock_status">Az OTP Valid állandó értesítést tud megjeleníteni, ha a széf zárolva van</string>
     <string name="vault_unlocked_state">A széf fel van oldva. Koppintson a zároláshoz.</string>
     <string name="version">Verzió</string>
     <string name="changelog">Változáslista</string>
     <string name="whats_new">Újdonságok</string>
     <string name="github_description">Forráskód, problémák és információk</string>
     <string name="license">Licenc</string>
-    <string name="license_description">Az AuthFolderra a GPLv3 licenc érvényes</string>
+    <string name="license_description">Az OTP Validra a GPLv3 licenc érvényes</string>
     <string name="third_party_licenses">Harmadik felek licencei</string>
-    <string name="third_party_licenses_description">Az AuthFolder által használt, harmadik féltől származó programkönyvtárok licencei</string>
+    <string name="third_party_licenses_description">Az OTP Valid által használt, harmadik féltől származó programkönyvtárok licencei</string>
     <string name="country_netherlands">Hollandia</string>
     <string name="email_us">Írjon egy e-mailt</string>
     <string name="visit_website">Keresse fel weboldalunkat</string>
@@ -439,7 +439,7 @@
     <string name="webview_error">Ez az eszköz nem támogatja a webes nézetet, amely szükséges a változásnapló és a licenc megtekintéséhez. Ez egy hiányzó rendszerösszetevő.</string>
     <string name="email">E-mail</string>
     <string name="time_sync_warning_title">Automatikus időszinkronizálás</string>
-    <string name="time_sync_warning_message">Az AuthFolder a rendszeridőre támaszkodik a helyes kódok előállításánál. Néhány másodperces eltérés is hibás kódok előállítását eredményezheti. Úgy tűnik az eszközön nincs bekapcsolva az automatikus időszinkronizálás. Be akarja most ezt kapcsolni?</string>
+    <string name="time_sync_warning_message">Az OTP Valid a rendszeridőre támaszkodik a helyes kódok előállításánál. Néhány másodperces eltérés is hibás kódok előállítását eredményezheti. Úgy tűnik az eszközön nincs bekapcsolva az automatikus időszinkronizálás. Be akarja most ezt kapcsolni?</string>
     <string name="time_sync_warning_disable">Ne figyelmeztessen. Tudom mit csinálok.</string>
     <string name="google_qr_export_unrelated">Nem kapcsolódó QR-kód található. Próbálja meg újraindítani a QR-kód-olvasót.</string>
     <plurals name="google_qr_export_scanned">
@@ -452,9 +452,9 @@
         Egy közelmúltbeli, az %1$s használó széfmentés sikertelen volt, mert hiba történt. A biztonsági mentés ekkor volt megpróbálva: %2$s. Ellenőrizze a biztonsági mentési beállításokat, hogy biztosítsa a mentések sikeres végrehajtását.
     </string>
     <string name="backup_permission_error_dialog_details" comment="The first parameter is the type of backup (e.g. built-in or Android backup). The second parameter is an elapsed time in the style of 'x seconds/minutes/days ago'.">
-        Egy közelmúltbeli, az %1$s használó széfmentés sikertelen volt, mert az AuthFoldernek nem volt engedélye, hogy a mentési célra írjon. A biztonsági mentés ekkor volt megpróbálva: %2$s. Ez a hiba akkor történhet, ha áthelyezte/átnevezte a biztonsági mentés célját, vagy ha nemrég állította vissza mentésből az AuthFoldert. Állítsa be újra a biztonsági mentés célját.
+        Egy közelmúltbeli, az %1$s használó széfmentés sikertelen volt, mert az OTP Validnek nem volt engedélye, hogy a mentési célra írjon. A biztonsági mentés ekkor volt megpróbálva: %2$s. Ez a hiba akkor történhet, ha áthelyezte/átnevezte a biztonsági mentés célját, vagy ha nemrég állította vissza mentésből az OTP Validt. Állítsa be újra a biztonsági mentés célját.
     </string>
-    <string name="backup_system_builtin">AuthFolder beépített biztonsági mentését</string>
+    <string name="backup_system_builtin">OTP Valid beépített biztonsági mentését</string>
     <string name="backup_system_android">Android felhős mentési rendszerét</string>
     <string name="backup_reminder_bar_message_with_latest" comment="The parameter is an elapsed time in the style of 'x seconds/minutes/days ago'">
         A legfrissebb biztonsági mentés elavult (%s)
@@ -491,7 +491,7 @@
     <string name="uri_copied_to_clipboard">Az URI a vágólapra másolva</string>
     <string name="transfer_entry_description">Olvassa le ezt a QR-kódot azzal hitelesítő alkalmazással, amelybe át akarja vinni</string>
     <string name="transfer_entry_brightness">Koppintson a QR-kódra a teljes fényerő be- és kikapcsolásához</string>
-    <string name="google_auth_compatible_transfer_description">Olvassa le ezeket a QR-kódokat az AuthFolderszel vagy a Google Hitelesítővel.\n\nA Google Hitelesítő korlátozásai miatt csak az SHA1-et használó és 6 számjegyű kódot előállító TOTP és HOTP tokenek szerepelnek itt.</string>
+    <string name="google_auth_compatible_transfer_description">Olvassa le ezeket a QR-kódokat az OTP Validszel vagy a Google Hitelesítővel.\n\nA Google Hitelesítő korlátozásai miatt csak az SHA1-et használó és 6 számjegyű kódot előállító TOTP és HOTP tokenek szerepelnek itt.</string>
     <string name="password_strength_very_weak">Nagyon gyenge</string>
     <string name="password_strength_weak">Gyenge</string>
     <string name="password_strength_fair">Tűrhető</string>
@@ -514,7 +514,7 @@
     <string name="dialog_wipe_entries_checkbox">Széf ürítése</string>
     <string name="import_from_clipboard_title">Importálás a vágólapról</string>
     <string name="import_from_clipboard_message">Egy érvényes otpauth URI-t találtunk a vágólapon.\n\n<b>Név</b>: %1$s\n<b>Kiállító</b>:%2$s\n\nHasználja ezt a bejegyzés kitöltéséhez?</string>
-    <string name="panic_trigger_ignore_toast">Az AuthFolder pánikgombja meg lett nyomva, de a beállítás ki van kapcsolva, figyelmen kívül hagyás</string>
+    <string name="panic_trigger_ignore_toast">Az OTP Valid pánikgombja meg lett nyomva, de a beállítás ki van kapcsolva, figyelmen kívül hagyás</string>
     <string name="pref_panic_trigger_title">A széf törlése a pánikgomb megnyomásakor</string>
     <string name="pref_panic_trigger_summary">A széf törlése, ha a Ripple megnyomja a pánikgombot</string>
     <string name="import_vault">Aegis-széf importálása</string>
@@ -535,7 +535,7 @@
     <string name="importer_help_freeotp">FreeOTP 2: Egy biztonsági mentési fájlt tárol.\nFeeOTP 1.x: A következő biztonsági mentési fájl másolatát: <b>/data/data/org.fedorahosted.freeotp/shared_prefs/tokens.xml</b> tárolja, amely a FreeOTP belső tárolási könyvtárában található.</string>
     <string name="importer_help_freeotp_plus">Adja meg a FreeOTP+ egy exportfájlját.</string>
     <string name="importer_warning_title_freeotp2">FreeOTP 2 kompatibilitás</string>
-    <string name="importer_warning_message_freeotp2">A FreeOTP 2-ben számos olyan probléma van, amely hibás biztonsági mentéseket eredményezhet. Az AuthFolder megpróbálja megmenteni a lehető legtöbb bejegyzést, de lehetséges, hogy néhány vagy akár az összes bejegyzés importálása sikertelen lesz.</string>
+    <string name="importer_warning_message_freeotp2">A FreeOTP 2-ben számos olyan probléma van, amely hibás biztonsági mentéseket eredményezhet. Az OTP Valid megpróbálja megmenteni a lehető legtöbb bejegyzést, de lehetséges, hogy néhány vagy akár az összes bejegyzés importálása sikertelen lesz.</string>
     <string name="importer_help_google_authenticator"><b>Csak a Google Hitelesítő v5.10 és korábbi verziói támogatottak</b>.\n\nAdja meg a <b>/data/data/com.google.android.apps.authenticator2/databases/databases</b> másolatát, mely a Google Hitelesítő belső háttértáron lévő mappájában található.</string>
     <string name="importer_help_microsoft_authenticator">Adja meg a <b>/data/data/com.azure.authenticator/databases/PhoneFactor</b> másolatát, mely a Microsoft Authenticator belső háttértáron levő mappájában található.</string>
     <string name="importer_help_plain_text">Adjon meg egy szöveges fájlt, melynek minden sorában Google Hitelesítő URI található.</string>
@@ -547,7 +547,7 @@
     <string name="import_assign_icons_dialog_title">Ikonok hozzárendelése</string>
     <string name="import_assign_icons_dialog_text">Hozzárendeli az ikonokat az importált bejegyzésekhez?</string>
     <string name="importer_encrypted_exception_google_authenticator">Titkosított bejegyzés kihagyva: %s</string>
-    <string name="importer_help_direct">Bejegyzések közvetlen importálása a következőből: %s. Ehhez szükséges, hogy telepítve legyen az alkalmazás, és hogy biztosítsa a root hozzáférést az AuthFolder számára.</string>
+    <string name="importer_help_direct">Bejegyzések közvetlen importálása a következőből: %s. Ehhez szükséges, hogy telepítve legyen az alkalmazás, és hogy biztosítsa a root hozzáférést az OTP Valid számára.</string>
     <string name="groups">Csoportok</string>
     <string name="pref_focus_search">A keresésre fókuszálás az alkalmazás indításakor</string>
     <string name="pref_focus_search_summary">Azonnali fókuszálás a keresésre az alkalmazás megnyitásakor.</string>

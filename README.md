@@ -1,14 +1,10 @@
 <img align="left" width="80" height="80" src="app/src/main/res/drawable/app_icon.png" alt="App icon">
 
-# AuthFolder (working title)
+# OTP Valid
 
 <br>
 
-> **Placeholder name.** "AuthFolder" and the package ID
-> `com.zenfokus.authfolder` are working titles until a final app name is
-> chosen.
-
-AuthFolder is a free and open source two-factor authentication (2FA) app for
+OTP Valid is a free and open source two-factor authentication (2FA) app for
 Android with HOTP and TOTP support. The goal is a clean interface with folders
 for organizing tokens.
 
@@ -25,7 +21,7 @@ to them.
 
 ### Changes compared to Aegis
 
-- Own app name (placeholder) and application ID, so it can be installed next to
+- Own app name and application ID, so it can be installed next to
   Aegis.
 - Own placeholder icon (a folder with a keyhole) instead of the Aegis logo.
 - The About screen links to this repository and no longer routes support mail,

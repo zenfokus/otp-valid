@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">AuthFolder</string>
-    <string name="app_name_full" translatable="false">AuthFolder</string>
+    <string name="app_name" translatable="false">OTP Valid</string>
+    <string name="app_name_full" translatable="false">OTP Valid</string>
     <string name="org_name_full" translatable="false">Original Aegis authors (Beem Development)</string>
     <string name="action_settings">Settings</string>
     <string name="action_about">About</string>
@@ -31,7 +31,7 @@
     <string name="pref_section_security_title">Security</string>
     <string name="pref_section_security_summary">Configure encryption, biometric unlock, auto lock and other security settings.</string>
     <string name="pref_section_import_export_title">Import &amp; Export</string>
-    <string name="pref_section_import_export_summary">Import backups of Aegis, AuthFolder or other authenticator apps. Create manual exports of your AuthFolder vault.</string>
+    <string name="pref_section_import_export_summary">Import backups of Aegis, OTP Valid or other authenticator apps. Create manual exports of your OTP Valid vault.</string>
     <string name="pref_section_audit_log_title">Audit log</string>
     <string name="pref_section_audit_log_summary">Find a list of all reported important events that happened within the app.</string>
     <string name="pref_section_backups_title">Backups</string>
@@ -59,14 +59,14 @@
     <string name="pref_import_file_title">Import from file</string>
     <string name="pref_import_file_summary">Import tokens from a file</string>
     <string name="pref_android_backups_title">Android cloud backups</string>
-    <string name="pref_android_backups_summary">Allow Android\'s cloud backup system to include AuthFolder\'s vault in its backups. This is only supported for encrypted vaults.</string>
+    <string name="pref_android_backups_summary">Allow Android\'s cloud backup system to include OTP Valid\'s vault in its backups. This is only supported for encrypted vaults.</string>
     <string name="pref_android_backups_hint"><i>Device-to-device (D2D) backups are always allowed, regardless of the setting above</i></string>
     <string name="pref_backups_title">Automatically back up the vault</string>
     <string name="pref_backups_summary">Automatically create backups of the vault on external storage when changes are made. This is only supported for encrypted vaults.</string>
     <string name="pref_backups_reminder_title">Backup reminder</string>
     <string name="pref_backups_reminder_summary">Show a reminder to backup your vault in case you haven\'t backed up your latest changes.</string>
     <string name="pref_backups_reminder_dialog_title">Disable backup reminder</string>
-    <string name="pref_backups_reminder_dialog_summary">Disabling this reminder means AuthFolder won\'t tell you whether or not you have changes that are not backed up yet. This puts you at risk of losing access to your tokens. Are you sure you want to disable the reminder?</string>
+    <string name="pref_backups_reminder_dialog_summary">Disabling this reminder means OTP Valid won\'t tell you whether or not you have changes that are not backed up yet. This puts you at risk of losing access to your tokens. Are you sure you want to disable the reminder?</string>
     <string name="pref_backups_versioning_strategy_title">Backup strategy</string>
     <string name="pref_backups_versioning_strategy_keep_x_versions">Keep a number of versions</string>
     <string name="pref_backups_versioning_strategy_single_backup">Single backup</string>
@@ -106,7 +106,7 @@
     <string name="pref_auto_lock_title">Auto lock</string>
     <string name="pref_auto_lock_summary">When %s</string>
     <string name="pref_auto_lock_summary_disabled">Disabled</string>
-    <string name="pref_auto_lock_prompt">Automatically lock AuthFolder when</string>
+    <string name="pref_auto_lock_prompt">Automatically lock OTP Valid when</string>
     <string name="pref_auto_lock_type_back_button">The back button is pressed</string>
     <string name="pref_auto_lock_type_minimize">The app is minimized</string>
     <string name="pref_auto_lock_type_device_lock">The device is locked</string>
@@ -151,8 +151,8 @@
     <string name="day_of_week_at_time">%1$s at %2$s</string>
 
     <string name="export_encrypted">Encrypt the vault</string>
-    <string name="export_help">This action will export the vault out of AuthFolder\'s internal storage. Select the format you\'d like your export to be in:</string>
-    <string name="export_warning_unencrypted">You are about to export an unencrypted copy of your AuthFolder vault. <b>This is not recommended</b>.</string>
+    <string name="export_help">This action will export the vault out of OTP Valid\'s internal storage. Select the format you\'d like your export to be in:</string>
+    <string name="export_warning_unencrypted">You are about to export an unencrypted copy of your OTP Valid vault. <b>This is not recommended</b>.</string>
     <string name="export_warning_password">Exports are encrypted using a separate password configured in Security settings.</string>
     <string name="understand_risk_accept">I understand the risk</string>
     <string name="export_format_aegis">Aegis (.JSON)</string>
@@ -166,10 +166,10 @@
         <item quantity="other">%d groups selected</item>
     </plurals>
     <string name="export_no_groups_selected">No groups selected to export</string>
-    <string name="export_html_title" comment="The title of an HTML export document">AuthFolder Export</string>
+    <string name="export_html_title" comment="The title of an HTML export document">OTP Valid Export</string>
 
     <string name="choose_authentication_method">Security</string>
-    <string name="authentication_method_explanation">AuthFolder is a security-focused 2FA app. Tokens are stored in a vault, that can optionally be encrypted with a password of your choosing. If an attacker obtains your encrypted vault file, they will not be able to access the contents without knowing the password.\n\nWe\'ve preselected the option that we think would fit best for your device.</string>
+    <string name="authentication_method_explanation">OTP Valid is a security-focused 2FA app. Tokens are stored in a vault, that can optionally be encrypted with a password of your choosing. If an attacker obtains your encrypted vault file, they will not be able to access the contents without knowing the password.\n\nWe\'ve preselected the option that we think would fit best for your device.</string>
     <string name="authentication_method_none">None</string>
     <string name="authentication_method_none_description">No password is needed to unlock the vault and it will not be encrypted. <b>This option is not recommended</b>.</string>
     <string name="authentication_method_password">Password</string>
@@ -186,10 +186,10 @@
     <string name="set_number">Please enter a number</string>
     <string name="set_password_confirm">Please confirm the password</string>
     <string name="invalid_password">The password is incorrect</string>
-    <string name="invalidated_biometrics">A change in your device\'s security settings has been detected. Please go to \"AuthFolder -> Settings -> Security -> Biometric unlock\" to disable and re-enable biometric unlock.</string>
+    <string name="invalidated_biometrics">A change in your device\'s security settings has been detected. Please go to \"OTP Valid -> Settings -> Security -> Biometric unlock\" to disable and re-enable biometric unlock.</string>
     <string name="password_reminder">Please enter your password. We occasionally ask you to do this so that you don\'t forget it.</string>
     <string name="password_reminder_dialog_title">Biometric unlock by default</string>
-    <string name="password_reminder_dialog_message">We occasionally prompt you to enter your password instead to ensure you haven\'t forgotten it and won\'t get locked out of your vault. After entering your password once, AuthFolder will default back to biometric unlock until it\'s time for another password reminder.</string>
+    <string name="password_reminder_dialog_message">We occasionally prompt you to enter your password instead to ensure you haven\'t forgotten it and won\'t get locked out of your vault. After entering your password once, OTP Valid will default back to biometric unlock until it\'s time for another password reminder.</string>
     <string name="password_reminder_freq_never">Never</string>
     <string name="password_reminder_freq_weekly">Weekly</string>
     <string name="password_reminder_freq_biweekly">Biweekly</string>
@@ -197,7 +197,7 @@
     <string name="password_reminder_freq_quarterly">Quarterly</string>
     <string name="enter_password_proton_message">It looks like this Proton Authenticator backup is encrypted. Please enter the password below.</string>
     <string name="enter_password_2fas_message">It looks like this 2FAS backup is encrypted. Please enter the password below.</string>
-    <string name="enter_password_authy_message">It looks like your Authy tokens are encrypted. Please close AuthFolder, open Authy and unlock the tokens with your password. Instead, AuthFolder can also attempt to decrypt your Authy tokens for you, if you enter your password below.</string>
+    <string name="enter_password_authy_message">It looks like your Authy tokens are encrypted. Please close OTP Valid, open Authy and unlock the tokens with your password. Instead, OTP Valid can also attempt to decrypt your Authy tokens for you, if you enter your password below.</string>
     <string name="enter_password_aegis_title">Please enter the import password</string>
 
     <string name="period_hint">Period (seconds)</string>
@@ -261,9 +261,9 @@
     <string name="saving_profile_error">Error saving profile</string>
     <string name="saving_assign_icons_error">Error assigning icons</string>
     <string name="welcome">Welcome</string>
-    <string name="app_description">AuthFolder is a free, secure and open source 2FA app</string>
+    <string name="app_description">OTP Valid is a free, secure and open source 2FA app</string>
     <string name="setup_completed">Setup completed</string>
-    <string name="setup_completed_description">AuthFolder has been set up and is ready to go.</string>
+    <string name="setup_completed_description">OTP Valid has been set up and is ready to go.</string>
     <string name="vault_not_found">Vault not found, starting setup…</string>
     <string name="copied">Copied</string>
     <string name="errors_copied">Errors copied to the clipboard</string>
@@ -275,8 +275,8 @@
     <string name="saving_error">An error occurred while trying to save the vault</string>
     <string name="vault_init_error">An error occurred while trying to initialize the vault</string>
     <string name="vault_load_error">An error occurred while trying to load the vault from storage</string>
-    <string name="biometric_decrypt_error">An error occurred while trying to decrypt the vault with biometric authentication. This usually only happens if the security settings of your device were changed. Please unlock the vault with your password and reconfigure biometric authentication in the settings of AuthFolder.</string>
-    <string name="biometric_init_error">An error occurred while trying to prepare biometric authentication. This usually only happens if the security settings of your device were changed. Please unlock the vault with your password and reconfigure biometric authentication in the settings of AuthFolder.</string>
+    <string name="biometric_decrypt_error">An error occurred while trying to decrypt the vault with biometric authentication. This usually only happens if the security settings of your device were changed. Please unlock the vault with your password and reconfigure biometric authentication in the settings of OTP Valid.</string>
+    <string name="biometric_init_error">An error occurred while trying to prepare biometric authentication. This usually only happens if the security settings of your device were changed. Please unlock the vault with your password and reconfigure biometric authentication in the settings of OTP Valid.</string>
     <string name="disable_encryption">Disable encryption</string>
     <string name="disable_encryption_description">Are you sure you want to disable encryption? This will cause the vault to be stored in plain text. <b>Automatic backups will also be disabled</b>.</string>
     <string name="enable_encryption_error">An error occurred while enabling encryption</string>
@@ -310,7 +310,7 @@
     <string name="file_not_found">Error: File not found</string>
     <string name="reading_file_error">An error occurred while trying to read the file</string>
     <string name="app_lookup_error">Error: App is not installed</string>
-    <string name="app_version_error">The version of %s that\'s installed is not supported. Recent versions have started encrypting some of the files in the internal storage directory, making AuthFolder unable to access the information it needs for the import. Attempting to import is likely to result in an error. Would you like to continue anyway?</string>
+    <string name="app_version_error">The version of %s that\'s installed is not supported. Recent versions have started encrypting some of the files in the internal storage directory, making OTP Valid unable to access the information it needs for the import. Attempting to import is likely to result in an error. Would you like to continue anyway?</string>
     <string name="root_error">Error: Unable to obtain root access</string>
     <plurals name="imported_entries_count">
         <item quantity="one">Imported %d entry</item>
@@ -328,7 +328,7 @@
     <string name="encryption_enable_biometrics_error">An error occurred while trying to enable biometric unlock. Some devices have poor implementations of biometric authentication and it is likely that yours is one of them. Consider switching to a password-only configuration instead.</string>
     <string name="no_cameras_available">No cameras available</string>
     <string name="read_qr_error">An error occurred while trying to read the QR code</string>
-    <string name="read_qr_error_phonefactor">AuthFolder is not compatible with Microsoft\'s proprietary 2FA algorithm. Please make sure to select \"Setup application without notifications\" when configuring 2FA in Office 365.</string>
+    <string name="read_qr_error_phonefactor">OTP Valid is not compatible with Microsoft\'s proprietary 2FA algorithm. Please make sure to select \"Setup application without notifications\" when configuring 2FA in Office 365.</string>
     <string name="partial_google_auth_import">Incomplete Google Authenticator export detected</string>
     <string name="partial_google_auth_import_warning">Some QR codes are missing from your import. The following codes were not found:\n\n<b>%s</b>\n\nYou may continue importing this partial export but we recommend retrying with all of the QR codes so you don\'t risk losing access to any tokens.</string>
     <string name="missing_qr_code_descriptor">• QR code %d</string>
@@ -419,8 +419,8 @@
     <string name="unknown_issuer">Unknown issuer</string>
     <string name="unknown_account_name">Unknown account name</string>
     <plurals name="import_error_dialog">
-        <item quantity="one">AuthFolder could not import %d token. This token will be skipped. Press \'details\' to see more information about the error.</item>
-        <item quantity="other">AuthFolder could not import %d tokens. These tokens will be skipped. Press \'details\' to see more information about the errors.</item>
+        <item quantity="one">OTP Valid could not import %d token. This token will be skipped. Press \'details\' to see more information about the error.</item>
+        <item quantity="other">OTP Valid could not import %d tokens. These tokens will be skipped. Press \'details\' to see more information about the errors.</item>
     </plurals>
     <string name="unable_to_process_deeplink">Unable to process deep link</string>
     <string name="unable_to_read_qrcode_file">Unable to read and process QR code from file: %s.</string>
@@ -435,7 +435,7 @@
     <string name="toggle_checkboxes">Toggle checkboxes</string>
     <string name="search">Search</string>
     <string name="channel_name_lock_status">Lock status</string>
-    <string name="channel_description_lock_status">AuthFolder can create a persistent notification to notify you when the vault is locked</string>
+    <string name="channel_description_lock_status">OTP Valid can create a persistent notification to notify you when the vault is locked</string>
     <string name="vault_unlocked_state">Vault is unlocked. Tap here to lock.</string>
     <string name="version">Version</string>
     <string name="changelog">Changelog</string>
@@ -443,9 +443,9 @@
     <string name="github" translatable="false">GitHub</string>
     <string name="github_description">Source code, issues and information</string>
     <string name="license">License</string>
-    <string name="license_description">AuthFolder is based on Aegis Authenticator and licensed under GPLv3</string>
+    <string name="license_description">OTP Valid is based on Aegis Authenticator and licensed under GPLv3</string>
     <string name="third_party_licenses">Third-party licenses</string>
-    <string name="third_party_licenses_description">Licenses of the third-party libraries AuthFolder uses</string>
+    <string name="third_party_licenses_description">Licenses of the third-party libraries OTP Valid uses</string>
     <string name="author_alex" translatable="false">Alexander Bakker</string>
     <string name="country_netherlands">Netherlands</string>
     <string name="author_michael" translatable="false">Michael Schättgen</string>
@@ -457,7 +457,7 @@
     <string name="webview_error">This device doesn\'t support web view, which is necessary to view the changelog and the license. It is missing a system component.</string>
     <string name="email">Email</string>
     <string name="time_sync_warning_title">Automatic time synchronization</string>
-    <string name="time_sync_warning_message">AuthFolder relies on the system time to be in sync to generate correct codes. A deviation of only a few seconds could result in incorrect codes. It looks like your device is not configured to automatically synchronize the time. Would you like to do so now?</string>
+    <string name="time_sync_warning_message">OTP Valid relies on the system time to be in sync to generate correct codes. A deviation of only a few seconds could result in incorrect codes. It looks like your device is not configured to automatically synchronize the time. Would you like to do so now?</string>
     <string name="time_sync_warning_disable">Stop warning me. I know what I\'m doing.</string>
     <string name="google_qr_export_unrelated">Unrelated QR code found. Try restarting the scanner.</string>
     <plurals name="google_qr_export_scanned">
@@ -474,9 +474,9 @@
     <string
         name="backup_permission_error_dialog_details"
         comment="The first parameter is the type of backup (e.g. built-in or Android backup). The second parameter is an elapsed time in the style of 'x seconds/minutes/days ago'.">
-        A recent vault backup attempt using %1$s failed because AuthFolder did not have permission to write to the backup destination. The backup was attempted %2$s. This error can occur if you moved/renamed the backup destination or if you recently restored AuthFolder from a backup. Please reconfigure the backup destination.
+        A recent vault backup attempt using %1$s failed because OTP Valid did not have permission to write to the backup destination. The backup was attempted %2$s. This error can occur if you moved/renamed the backup destination or if you recently restored OTP Valid from a backup. Please reconfigure the backup destination.
     </string>
-    <string name="backup_system_builtin">AuthFolder\'s built-in automatic backups</string>
+    <string name="backup_system_builtin">OTP Valid\'s built-in automatic backups</string>
     <string name="backup_system_android">Android\'s cloud backup system</string>
     <string
         name="backup_reminder_bar_message_with_latest"
@@ -516,7 +516,7 @@
     <string name="uri_copied_to_clipboard">URI copied to clipboard</string>
     <string name="transfer_entry_description">Scan this QR code with the authenticator app you would like to transfer this entry to</string>
     <string name="transfer_entry_brightness">Tap the QR code to toggle full screen brightness</string>
-    <string name="google_auth_compatible_transfer_description">Scan these QR codes with AuthFolder or Google Authenticator.\n\nDue to limitations of the Google Authenticator app, only TOTP &amp; HOTP tokens that use SHA1 and produce 6-digit codes are included</string>
+    <string name="google_auth_compatible_transfer_description">Scan these QR codes with OTP Valid or Google Authenticator.\n\nDue to limitations of the Google Authenticator app, only TOTP &amp; HOTP tokens that use SHA1 and produce 6-digit codes are included</string>
 
     <string name="password_strength_very_weak">Very weak</string>
     <string name="password_strength_weak">Weak</string>
@@ -544,7 +544,7 @@
 
     <string name="import_from_clipboard_message">We found a valid otpauth uri on your clipboard.\n\n<b>Name</b>: %1$s\n<b>Issuer</b>: %2$s\n\nDo you want to use it to prefill this entry?</string>
 
-    <string name="panic_trigger_ignore_toast">AuthFolder received panic trigger but setting is disabled, ignoring</string>
+    <string name="panic_trigger_ignore_toast">OTP Valid received panic trigger but setting is disabled, ignoring</string>
     <string name="pref_panic_trigger_title">Delete vault on panic trigger</string>
     <string name="pref_panic_trigger_summary">Delete vault when a panic trigger is received from Ripple</string>
 
@@ -566,7 +566,7 @@
     <string name="importer_help_freeotp">FreeOTP 2: Supply a backup file.\nFreeOTP 1.x: Supply a copy of <b>/data/data/org.fedorahosted.freeotp/shared_prefs/tokens.xml</b>, located in the internal storage directory of FreeOTP.</string>
     <string name="importer_help_freeotp_plus">Supply a FreeOTP+ export file.</string>
     <string name="importer_warning_title_freeotp2">FreeOTP 2 compatibility</string>
-    <string name="importer_warning_message_freeotp2">There are a number of issues in FreeOTP 2 that can result in corrupt backups. AuthFolder will try to salvage as many entries as possible, but it\'s possible that some or even all of them fail to import.</string>
+    <string name="importer_warning_message_freeotp2">There are a number of issues in FreeOTP 2 that can result in corrupt backups. OTP Valid will try to salvage as many entries as possible, but it\'s possible that some or even all of them fail to import.</string>
     <string name="importer_help_google_authenticator"><b>Only database files from Google Authenticator v5.10 and prior are supported</b>.\n\nSupply a copy of <b>/data/data/com.google.android.apps.authenticator2/databases/databases</b>, located in the internal storage directory of Google Authenticator.</string>
     <string name="importer_help_microsoft_authenticator">Supply a copy of <b>/data/data/com.azure.authenticator/databases/PhoneFactor</b>, located in the internal storage directory of Microsoft Authenticator.</string>
     <string name="importer_help_plain_text">Supply a plain text file with a Google Authenticator URI on each line.</string>
@@ -580,7 +580,7 @@
 
     <string name="importer_encrypted_exception_google_authenticator">Encrypted entry was skipped: %s</string>
 
-    <string name="importer_help_direct">Import entries directly from %s. This requires the app to be installed on this device and for root access to be granted to AuthFolder.</string>
+    <string name="importer_help_direct">Import entries directly from %s. This requires the app to be installed on this device and for root access to be granted to OTP Valid.</string>
     <string name="groups">Groups</string>
     <string name="pref_focus_search">Focus search on app start</string>
     <string name="pref_focus_search_summary">Focus the search immediately after opening the app.</string>
