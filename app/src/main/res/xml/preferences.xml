@@ -7,7 +7,7 @@
     <Preference
         android:key="pref_support"
         android:widgetLayout="@layout/pref_widget_external_link"
-        app:icon="@drawable/ic_otp_heart"
+        app:icon="@drawable/ic_otp_coffee"
         app:title="@string/support_title" />
 
     <Preference
