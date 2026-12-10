@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Sicherheit</string>
     <string name="pref_section_security_summary">Verschlüsselung, biometrisches Entsperren, automatisches Sperren und andere Sicherheitseinstellungen konfigurieren.</string>
     <string name="pref_section_import_export_title">Importieren und exportieren</string>
-    <string name="pref_section_import_export_summary">Sicherungskopien von OTP Valid oder anderen Authentifizierungs-Apps importieren und Exportdateien der OTP-Valid-Datenbank erstellen.</string>
+    <string name="pref_section_import_export_summary">Sicherungskopien von Aegis, OTP Valid oder anderen Authentifizierungs-Apps importieren und Exportdateien der OTP-Valid-Datenbank erstellen.</string>
     <string name="pref_section_audit_log_title">Auditprotokoll</string>
     <string name="pref_section_audit_log_summary">Liste aller wichtigen Ereignisse, die innerhalb der App registriert wurden.</string>
     <string name="pref_section_backups_title">Sicherungen</string>
