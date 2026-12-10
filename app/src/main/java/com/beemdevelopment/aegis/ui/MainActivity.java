@@ -258,7 +258,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _entryListView.setSearchBehaviorMask(_prefs.getSearchBehaviorMask());
         _entryListView.setFolderView(_prefs.isFolderViewEnabled(), _prefs.getCollapsedFolders());
         _folderNavigation = _prefs.isFolderViewEnabled();
-        _entryListView.setShowOverview(_folderNavigation);
         // With folder navigation, the opened folder decides what is shown, not the saved chip filter
         _prefGroupFilter = _folderNavigation ? null : _prefs.getGroupFilter();
 
@@ -289,6 +288,9 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _groupChip = findViewById(R.id.groupChipGroup);
         _fabScrollHelper = new FabScrollHelper(fab);
         _selectedEntries = new ArrayList<>();
+
+        // Refreshes the list, which calls back into onListChange, so the FAB helper must exist first
+        _entryListView.setShowOverview(_folderNavigation);
 
         if (_folderNavigation) {
             // The "add" row at the end of every list replaces the floating action button
