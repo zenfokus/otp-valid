@@ -39,6 +39,7 @@ import com.beemdevelopment.aegis.SortCategory;
 import com.beemdevelopment.aegis.VibrationPatterns;
 import com.beemdevelopment.aegis.ViewMode;
 import com.beemdevelopment.aegis.helpers.AnimationsHelper;
+import com.beemdevelopment.aegis.helpers.FolderListBuilder;
 import com.beemdevelopment.aegis.helpers.MetricsHelper;
 import com.beemdevelopment.aegis.helpers.SimpleItemTouchHelperCallback;
 import com.beemdevelopment.aegis.helpers.UiRefresher;
@@ -410,6 +411,40 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     }
 
     @Override
+    public void onFolderOpen(FolderListBuilder.FolderLink link) {
+        if (_listener != null) {
+            _listener.onFolderOpen(link);
+        }
+    }
+
+    @Override
+    public void onFolderLongClick(FolderListBuilder.FolderLink link) {
+        if (_listener != null) {
+            _listener.onFolderLongClick(link);
+        }
+    }
+
+    @Override
+    public void onAddClick(boolean inOverview) {
+        if (_listener != null) {
+            _listener.onAddClick(inOverview);
+        }
+    }
+
+    public void setOverviewGroups(Collection<VaultGroup> groups) {
+        _adapter.setOverviewGroups(groups);
+    }
+
+    public void setShowOverview(boolean showOverview) {
+        _adapter.setShowOverview(showOverview);
+        updateEmptyState();
+    }
+
+    public boolean isOverviewShown() {
+        return _adapter.isOverviewShown();
+    }
+
+    @Override
     public void onListChange() {
         if (_listener != null) {
             _listener.onListChange();
@@ -561,7 +596,9 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     }
 
     private void updateEmptyState() {
-        if (_adapter.getShownEntriesCount() > 0) {
+        // With folder navigation, the overview and every folder always have rows to
+        // show (at least the "add" row), so the list itself acts as the empty state
+        if (_adapter.getShownEntriesCount() > 0 || _adapter.isFolderView()) {
             _recyclerView.setVisibility(View.VISIBLE);
             _emptyStateView.setVisibility(View.GONE);
         } else {
@@ -586,6 +623,9 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         void onSaveGroupFilter(Set<UUID> groupFilter);
         void onSaveCollapsedFolders(Set<String> collapsedFolders);
         void onEntryListTouch();
+        void onFolderOpen(FolderListBuilder.FolderLink link);
+        void onFolderLongClick(FolderListBuilder.FolderLink link);
+        void onAddClick(boolean inOverview);
     }
 
     private class VerticalSpaceItemDecoration extends RecyclerView.ItemDecoration {
@@ -820,6 +860,11 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         }
 
         private boolean startsNewGroup(int previous, int next) {
+            // The "add" row is a card of its own
+            if (_adapter.isPositionAddRow(previous) || _adapter.isPositionAddRow(next)) {
+                return true;
+            }
+
             if (_adapter.isFolderView()) {
                 return false;
             }
