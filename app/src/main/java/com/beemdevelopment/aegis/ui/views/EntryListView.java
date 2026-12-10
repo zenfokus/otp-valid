@@ -8,6 +8,8 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.Region;
+import android.os.Build;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.TypedValue;
@@ -883,10 +885,26 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             boolean rtl = parent.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
             int baseAlpha = Color.alpha(_dividerPaint.getColor());
 
+            // A row that is dragged floats above the list: the dividers of the other rows
+            // must not be drawn over it, and it has no divider of its own while it moves
+            c.save();
+            for (int i = 0; i < parent.getChildCount(); i++) {
+                View child = parent.getChildAt(i);
+                if (isDragged(child)) {
+                    float left = child.getLeft() + child.getTranslationX();
+                    float top = child.getTop() + child.getTranslationY();
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        c.clipOutRect(left, top, left + child.getWidth(), top + child.getHeight());
+                    } else {
+                        c.clipRect(left, top, left + child.getWidth(), top + child.getHeight(), Region.Op.DIFFERENCE);
+                    }
+                }
+            }
+
             for (int i = 0; i < parent.getChildCount(); i++) {
                 View child = parent.getChildAt(i);
                 int position = parent.getChildAdapterPosition(child);
-                if (position == NO_POSITION || !isEntry(position) || isFirstInGroup(position)) {
+                if (position == NO_POSITION || !isEntry(position) || isFirstInGroup(position) || isDragged(child)) {
                     continue;
                 }
 
@@ -897,6 +915,11 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
                 c.drawRect(left, top, right, top + _dividerHeight, _dividerPaint);
             }
             _dividerPaint.setAlpha(baseAlpha);
+            c.restore();
+        }
+
+        private boolean isDragged(View child) {
+            return child.getTranslationY() != 0 && child.getTranslationX() == 0;
         }
 
         private boolean isEntry(int position) {

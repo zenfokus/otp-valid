@@ -9,13 +9,16 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.ui.views.EntryAdapter;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
+import com.google.android.material.shape.CornerFamily;
 import com.beemdevelopment.aegis.vault.VaultEntry;
 
 public class SimpleItemTouchHelperCallback extends ItemTouchHelper.Callback {
@@ -92,10 +95,16 @@ public class SimpleItemTouchHelperCallback extends ItemTouchHelper.Callback {
             swipeFlags = ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT;
         }
 
+        // OTP Valid: only the selected entry can be dragged. Rows without an entry (folder links,
+        // the add row) are never dragged, even when no entry is selected, and neither are entries
+        // outside of the selection mode, where a long press opens the account sheet instead.
+        VaultEntry entry = adapter.getEntryAtPosition(position);
         if (adapter.isPositionFooter(position)
                 || adapter.isPositionErrorCard(position)
                 || adapter.isPositionFolderHeader(position)
-                || adapter.getEntryAtPosition(position) != _selectedEntry
+                || entry == null
+                || entry != _selectedEntry
+                || !adapter.isSelectionActive()
                 || !isLongPressDragEnabled()) {
             return makeMovementFlags(0, swipeFlags);
         }
@@ -165,8 +174,26 @@ public class SimpleItemTouchHelperCallback extends ItemTouchHelper.Callback {
     }
 
     @Override
+    public void onSelectedChanged(@Nullable RecyclerView.ViewHolder viewHolder, int actionState) {
+        super.onSelectedChanged(viewHolder, actionState);
+
+        // OTP Valid: a row that is lifted out of its rounded group is drawn as a rounded card
+        if (actionState == ItemTouchHelper.ACTION_STATE_DRAG && viewHolder != null
+                && viewHolder.itemView instanceof MaterialCardView) {
+            MaterialCardView card = (MaterialCardView) viewHolder.itemView;
+            float radius = MetricsHelper.convertDpToPixels(card.getContext(), 14);
+            card.setShapeAppearanceModel(card.getShapeAppearanceModel().toBuilder()
+                    .setAllCorners(CornerFamily.ROUNDED, radius)
+                    .build());
+        }
+    }
+
+    @Override
     public void clearView(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder) {
         super.clearView(recyclerView, viewHolder);
+
+        // OTP Valid: give the row the corners of its place in the group again
+        recyclerView.invalidateItemDecorations();
 
         if (_positionChanged) {
             _adapter.onItemDrop(viewHolder.getBindingAdapterPosition());
