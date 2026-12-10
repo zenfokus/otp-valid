@@ -79,6 +79,13 @@
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Aegis.AlertDialog</item>
         <item name="snackbarStyle">@style/Widget.Aegis.Snackbar</item>
         <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.NavigationButton</item>
+        <item name="sheetSurfaceColor">?attr/colorSurfaceContainerLow</item>
+        <item name="sheetCardColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
+        <item name="sheetHandleColor">?attr/colorOutline</item>
+        <item name="sheetAccentColor">?attr/colorPrimary</item>
+        <item name="sheetDestructiveColor">?attr/colorError</item>
+        <item name="sheetPillColor">?attr/colorSecondaryContainer</item>
         <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
         <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
         <item name="dialogPrimaryButtonColor">?attr/colorPrimary</item>
@@ -162,6 +169,13 @@
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Aegis.AlertDialog</item>
         <item name="snackbarStyle">@style/Widget.Aegis.Snackbar</item>
         <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.NavigationButton</item>
+        <item name="sheetSurfaceColor">?attr/colorSurfaceContainerLow</item>
+        <item name="sheetCardColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
+        <item name="sheetHandleColor">?attr/colorOutline</item>
+        <item name="sheetAccentColor">?attr/colorPrimary</item>
+        <item name="sheetDestructiveColor">?attr/colorError</item>
+        <item name="sheetPillColor">?attr/colorSecondaryContainer</item>
         <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
         <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
         <item name="dialogPrimaryButtonColor">?attr/colorPrimary</item>
@@ -209,6 +223,14 @@
         <item name="dialogSurfaceColor">@color/otp_amoled_dialog</item>
         <item name="dialogPrimaryButtonColor">@color/otp_amoled_text</item>
         <item name="dialogOnPrimaryButtonColor">@color/otp_amoled_background</item>
+        <!-- OTP Valid: bottom sheets with lighter cards -->
+        <item name="sheetSurfaceColor">@color/otp_amoled_card</item>
+        <item name="sheetCardColor">@color/otp_amoled_button</item>
+        <item name="sheetDividerColor">@color/otp_amoled_sheet_divider</item>
+        <item name="sheetHandleColor">@color/otp_amoled_sheet_handle</item>
+        <item name="sheetAccentColor">@color/otp_amoled_accent</item>
+        <item name="sheetDestructiveColor">@color/otp_amoled_destructive</item>
+        <item name="sheetPillColor">@color/otp_amoled_sheet_divider</item>
     </style>
 
     <style name="ThemeOverlay.Aegis.Dynamic.Dark" parent="ThemeOverlay.Material3.DynamicColors.Dark">
@@ -276,12 +298,21 @@
     </style>
 
     <!-- OTP Valid: account sheet that opens on a long press in list and grid mode -->
-    <style name="ThemeOverlay.Aegis.EntrySheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/Widget.Aegis.EntrySheet</item>
+    <style name="ThemeOverlay.Aegis.EntrySheet" parent="ThemeOverlay.Aegis.Sheet" />
+
+    <!-- OTP Valid: one look for all bottom sheets: plain surface, cards on top, slim handle -->
+    <style name="ThemeOverlay.Aegis.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Aegis.Sheet</item>
+        <item name="bottomSheetDragHandleStyle">@style/Widget.Aegis.SheetHandle</item>
     </style>
 
-    <style name="Widget.Aegis.EntrySheet" parent="Widget.Material3.BottomSheet">
-        <item name="backgroundTint">?attr/colorSurfaceContainer</item>
+    <style name="Widget.Aegis.Sheet" parent="Widget.Material3.BottomSheet">
+        <item name="backgroundTint">?attr/sheetSurfaceColor</item>
+    </style>
+
+    <style name="Widget.Aegis.SheetHandle" parent="Widget.Material3.BottomSheet.DragHandle">
+        <item name="srcCompat">@drawable/bg_sheet_handle</item>
+        <item name="tint">?attr/sheetHandleColor</item>
     </style>
 
     <!-- OTP Valid: entry row inside a grouped list (ViewMode.LIST) -->
@@ -395,20 +426,14 @@
     </style>
 
     <!-- OTP Valid: sheet with a list of options (see OptionsBottomSheet) -->
-    <style name="ThemeOverlay.Aegis.OptionsSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/Widget.Aegis.OptionsSheet</item>
-    </style>
+    <style name="ThemeOverlay.Aegis.OptionsSheet" parent="ThemeOverlay.Aegis.Sheet" />
 
-    <style name="Widget.Aegis.OptionsSheet" parent="Widget.Material3.BottomSheet">
-        <item name="backgroundTint">?attr/colorSurfaceContainerLow</item>
-    </style>
-
-    <!-- OTP Valid: rounded dark snackbar -->
     <!-- OTP Valid: round grey back button in every toolbar -->
     <style name="Widget.Aegis.Toolbar.NavigationButton" parent="Widget.AppCompat.Toolbar.Button.Navigation">
         <item name="android:background">@drawable/bg_header_circle_button</item>
     </style>
 
+    <!-- OTP Valid: rounded dark snackbar -->
     <style name="Widget.Aegis.Snackbar" parent="Widget.Material3.Snackbar">
         <item name="backgroundTint">@color/otp_snackbar_background</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Aegis.Snackbar</item>

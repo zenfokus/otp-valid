@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- OTP Valid: account sheet that opens on a long press in list and grid mode -->
+<!-- OTP Valid: account sheet that opens on a long press in list and grid mode.
+     Header, code card, quick action tiles, a card with rows and a card for deleting. -->
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -10,7 +11,9 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp"
         android:orientation="vertical">
 
         <com.google.android.material.bottomsheet.BottomSheetDragHandleView
@@ -20,8 +23,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -36,7 +39,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="14dp"
+                android:layout_marginStart="12dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -46,8 +49,8 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:includeFontPadding="false"
-                    android:fontFamily="@font/inter_medium"
-                    android:textSize="17sp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:textSize="16sp"
                     android:textColor="?attr/colorOnSurface"
                     tools:text="Issuer" />
 
@@ -65,125 +68,159 @@
             </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout
+        <!-- Code card: tap to copy -->
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/sheet_code_area"
+            style="@style/Widget.Material3.CardView.Filled"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="12dp"
-            android:layout_marginTop="12dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="28dp"
-            android:paddingBottom="28dp"
-            android:clipChildren="false"
-            android:clipToPadding="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:background="?attr/selectableItemBackground"
+            android:layout_marginTop="16dp"
             android:clickable="true"
-            android:focusable="true">
+            android:focusable="true"
+            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="?attr/sheetCardColor">
 
-            <!-- The next code is drawn below the code without taking up space -->
-            <FrameLayout
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:clipChildren="false">
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="16dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/sheet_code"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- The next code is drawn below the code without taking up space -->
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:clipChildren="false">
+
+                    <TextView
+                        android:id="@+id/sheet_code"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layoutDirection="ltr"
+                        android:maxLines="1"
+                        android:includeFontPadding="false"
+                        android:fontFamily="@font/jetbrains_mono_medium"
+                        android:textSize="34sp"
+                        android:textColor="?attr/colorCode"
+                        tools:text="012 345" />
+
+                    <TextView
+                        android:id="@+id/sheet_next_code"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:translationY="47.5sp"
+                        android:layoutDirection="ltr"
+                        android:maxLines="1"
+                        android:includeFontPadding="false"
+                        android:fontFamily="@font/jetbrains_mono_medium"
+                        android:textSize="12sp"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:alpha="0"
+                        tools:alpha="1"
+                        tools:text="next 412 643" />
+                </FrameLayout>
+
+                <FrameLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layoutDirection="ltr"
-                    android:maxLines="1"
-                    android:includeFontPadding="false"
-                    android:fontFamily="@font/jetbrains_mono_medium"
-                    android:textSize="34sp"
-                    android:textColor="?attr/colorCode"
-                    tools:text="012 345" />
+                    android:layout_marginStart="12dp">
 
-                <TextView
-                    android:id="@+id/sheet_next_code"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:translationY="48.5sp"
-                    android:layoutDirection="ltr"
-                    android:maxLines="1"
-                    android:includeFontPadding="false"
-                    android:fontFamily="@font/jetbrains_mono_medium"
-                    android:textSize="12sp"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:alpha="0"
-                    tools:alpha="1"
-                    tools:text="next 412 643" />
-            </FrameLayout>
+                    <com.beemdevelopment.aegis.ui.views.TotpProgressBar
+                        android:id="@+id/sheet_progress"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:minWidth="26dp"
+                        android:maxWidth="26dp"
+                        android:minHeight="26dp"
+                        android:maxHeight="26dp"
+                        android:indeterminate="false"
+                        android:max="5000"
+                        android:importantForAccessibility="no"
+                        android:progressDrawable="@drawable/progress_ring" />
 
-            <FrameLayout
+                    <ImageView
+                        android:id="@+id/sheet_copy_done"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:src="@drawable/ic_copy_done"
+                        android:visibility="gone"
+                        android:contentDescription="@string/copied"
+                        app:tint="?attr/sheetAccentColor" />
+
+                    <ImageView
+                        android:id="@+id/sheet_refresh"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="4dp"
+                        android:visibility="gone"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="@string/counter"
+                        android:src="@drawable/ic_outline_refresh_24"
+                        android:background="?android:attr/selectableItemBackgroundBorderless" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- The space above the button holds the next code, so nothing moves when it shows up -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/sheet_share_qr"
+                style="@style/Widget.Material3.Button.TonalButton.Icon"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp">
+                android:layout_height="40dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="30dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="@string/sheet_share_qr"
+                android:textColor="?attr/colorOnSurface"
+                app:icon="@drawable/ic_outline_qr_code_2_24"
+                app:iconTint="?attr/colorOnSurface"
+                app:backgroundTint="?attr/sheetPillColor" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-                <com.beemdevelopment.aegis.ui.views.TotpProgressBar
-                    android:id="@+id/sheet_progress"
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:minWidth="26dp"
-                    android:maxWidth="26dp"
-                    android:minHeight="26dp"
-                    android:maxHeight="26dp"
-                    android:indeterminate="false"
-                    android:max="5000"
-                    android:importantForAccessibility="no"
-                    android:progressDrawable="@drawable/progress_ring" />
+        <!-- Quick actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginStart="-4dp"
+            android:layout_marginEnd="-4dp"
+            android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/sheet_copy_done"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:src="@drawable/ic_copy_done"
-                    android:visibility="gone"
-                    android:contentDescription="@string/copied"
-                    app:tint="?attr/colorPrimary" />
+            <include
+                android:id="@+id/sheet_tile_copy"
+                layout="@layout/item_sheet_tile" />
 
-                <ImageView
-                    android:id="@+id/sheet_refresh"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:padding="4dp"
-                    android:visibility="gone"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="@string/counter"
-                    android:src="@drawable/ic_outline_refresh_24"
-                    android:background="?android:attr/selectableItemBackgroundBorderless" />
-            </FrameLayout>
+            <include
+                android:id="@+id/sheet_tile_pin"
+                layout="@layout/item_sheet_tile" />
+
+            <include
+                android:id="@+id/sheet_tile_edit"
+                layout="@layout/item_sheet_tile" />
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/sheet_share_qr"
-            style="@style/Widget.Material3.Button.TonalButton.Icon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="-8dp"
-            android:text="@string/sheet_share_qr"
-            app:icon="@drawable/ic_outline_qr_code_2_24" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="6dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginEnd="24dp"
-            android:background="?attr/colorOutlineVariant" />
-
+        <!-- Cards with rows, filled in by EntrySheet -->
         <LinearLayout
-            android:id="@+id/sheet_actions"
+            android:id="@+id/sheet_cards"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
             android:orientation="vertical" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

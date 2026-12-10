@@ -1,12 +1,10 @@
 package com.beemdevelopment.aegis.ui.dialogs;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.ArrayRes;
@@ -18,18 +16,20 @@ import androidx.annotation.StringRes;
 import com.beemdevelopment.aegis.R;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.android.material.color.MaterialColors;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * OTP Valid: a bottom sheet that lets the user pick one option from a list. It replaces the
- * list dialogs of the app. The sheet is closed by swiping it down or by tapping outside of it.
+ * OTP Valid: a bottom sheet that lets the user pick one option. It replaces the list dialogs
+ * of the app. The options are shown in a card; extra actions and destructive actions each get
+ * a card of their own below it. The sheet is closed by swiping it down or tapping outside of it.
  */
 public class OptionsBottomSheet {
     private final Context _context;
     private final List<Option> _options = new ArrayList<>();
+    private final List<Option> _extraOptions = new ArrayList<>();
+    private final List<Option> _destructiveOptions = new ArrayList<>();
     private CharSequence _title;
     private int _selectedIndex = -1;
     private BottomSheetDialog _dialog;
@@ -48,7 +48,7 @@ public class OptionsBottomSheet {
     }
 
     public OptionsBottomSheet addOption(@DrawableRes int iconId, @NonNull CharSequence label, @NonNull Runnable action) {
-        _options.add(new Option(iconId, label, false, action));
+        _options.add(new Option(iconId, label, action));
         return this;
     }
 
@@ -56,8 +56,19 @@ public class OptionsBottomSheet {
         return addOption(iconId, _context.getString(labelId), action);
     }
 
+    /**
+     * Adds an extra action (like "New folder") in a card of its own below the options.
+     */
+    public OptionsBottomSheet addExtraOption(@DrawableRes int iconId, @StringRes int labelId, @NonNull Runnable action) {
+        _extraOptions.add(new Option(iconId, _context.getString(labelId), action));
+        return this;
+    }
+
+    /**
+     * Adds a destructive action in a red card of its own at the bottom of the sheet.
+     */
     public OptionsBottomSheet addDestructiveOption(@DrawableRes int iconId, @StringRes int labelId, @NonNull Runnable action) {
-        _options.add(new Option(iconId, _context.getString(labelId), true, action));
+        _destructiveOptions.add(new Option(iconId, _context.getString(labelId), action));
         return this;
     }
 
@@ -105,22 +116,10 @@ public class OptionsBottomSheet {
             title.setText(_title);
         }
 
-        ViewGroup list = view.findViewById(R.id.options_list);
-        boolean hasIcons = false;
-        for (Option option : _options) {
-            hasIcons |= option.iconId != 0;
-        }
-        for (int i = 0; i < _options.size(); i++) {
-            if (i > 0) {
-                View divider = LayoutInflater.from(list.getContext()).inflate(R.layout.item_options_divider, list, false);
-                if (!hasIcons) {
-                    ((ViewGroup.MarginLayoutParams) divider.getLayoutParams()).setMarginStart(
-                            _context.getResources().getDimensionPixelSize(R.dimen.options_divider_inset_no_icon));
-                }
-                list.addView(divider);
-            }
-            addRow(list, _options.get(i), i == _selectedIndex);
-        }
+        ViewGroup cards = view.findViewById(R.id.options_cards);
+        addCard(cards, _options, false, _selectedIndex);
+        addCard(cards, _extraOptions, false, -1);
+        addCard(cards, _destructiveOptions, true, -1);
 
         _dialog.setOnShowListener(d -> {
             FrameLayout sheet = _dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
@@ -133,48 +132,36 @@ public class OptionsBottomSheet {
         Dialogs.showSecureDialog(_dialog);
     }
 
-    private void addRow(ViewGroup parent, Option option, boolean selected) {
-        View row = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_options_row, parent, false);
-        ImageView icon = row.findViewById(R.id.option_icon);
-        TextView label = row.findViewById(R.id.option_label);
-        ImageView check = row.findViewById(R.id.option_check);
-
-        label.setText(option.label);
-        if (option.iconId == 0) {
-            icon.setVisibility(View.GONE);
-        } else {
-            icon.setImageResource(option.iconId);
+    private void addCard(ViewGroup cards, List<Option> options, boolean destructive, int selectedIndex) {
+        if (options.isEmpty()) {
+            return;
         }
 
-        int textColor = option.destructive
-                ? MaterialColors.getColor(row, androidx.appcompat.R.attr.colorError)
-                : MaterialColors.getColor(row, com.google.android.material.R.attr.colorOnSurface);
-        int iconColor = option.destructive
-                ? textColor
-                : MaterialColors.getColor(row, com.google.android.material.R.attr.colorOnSurfaceVariant);
-        label.setTextColor(textColor);
-        icon.setImageTintList(ColorStateList.valueOf(iconColor));
+        boolean hasIcons = false;
+        for (Option option : options) {
+            hasIcons |= option.iconId != 0;
+        }
 
-        check.setVisibility(selected ? View.VISIBLE : View.GONE);
-        row.setSelected(selected);
-
-        row.setOnClickListener(v -> {
-            _dialog.dismiss();
-            option.action.run();
-        });
-        parent.addView(row);
+        ViewGroup rows = SheetViews.addCard(cards);
+        for (int i = 0; i < options.size(); i++) {
+            Option option = options.get(i);
+            int end = i == selectedIndex ? SheetViews.END_CHECK : SheetViews.END_NONE;
+            View row = SheetViews.addRow(rows, option.iconId, option.label, null, end, destructive, hasIcons);
+            row.setOnClickListener(v -> {
+                _dialog.dismiss();
+                option.action.run();
+            });
+        }
     }
 
     private static class Option {
         final int iconId;
         final CharSequence label;
-        final boolean destructive;
         final Runnable action;
 
-        Option(int iconId, CharSequence label, boolean destructive, Runnable action) {
+        Option(int iconId, CharSequence label, Runnable action) {
             this.iconId = iconId;
             this.label = label;
-            this.destructive = destructive;
             this.action = action;
         }
     }

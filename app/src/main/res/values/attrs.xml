@@ -14,6 +14,14 @@
     <attr name="colorOnMonogram" format="color" />
     <!-- OTP Valid: colors of the dialog theme -->
     <attr name="dialogSurfaceColor" format="color" />
+    <!-- OTP Valid: colors shared by all bottom sheets -->
+    <attr name="sheetSurfaceColor" format="color" />
+    <attr name="sheetCardColor" format="color" />
+    <attr name="sheetDividerColor" format="color" />
+    <attr name="sheetHandleColor" format="color" />
+    <attr name="sheetAccentColor" format="color" />
+    <attr name="sheetDestructiveColor" format="color" />
+    <attr name="sheetPillColor" format="color" />
     <attr name="dialogPrimaryButtonColor" format="color" />
     <attr name="dialogOnPrimaryButtonColor" format="color" />
 

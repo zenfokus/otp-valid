@@ -3,5 +3,6 @@
     <dimen name="fab_menu_item_image_size">24dp</dimen>
     <dimen name="list_item_height">48dp</dimen>
     <!-- OTP Valid: start inset of the line between rows without icons in an options sheet -->
-    <dimen name="options_divider_inset_no_icon">16dp</dimen>
+    <dimen name="sheet_divider_inset">52dp</dimen>
+    <dimen name="sheet_divider_inset_no_icon">16dp</dimen>
 </resources>

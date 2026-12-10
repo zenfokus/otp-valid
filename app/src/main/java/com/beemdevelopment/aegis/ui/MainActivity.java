@@ -102,6 +102,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
@@ -505,7 +506,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                 .addOption(R.drawable.ic_otp_image, R.string.add_scan_image, this::startScanImageActivity)
                 .addOption(R.drawable.ic_otp_keyboard, R.string.add_enter_manually, this::startEditEntryActivity);
         if (inOverview) {
-            sheet.addOption(R.drawable.ic_otp_folder_plus, R.string.new_folder, this::showNewFolderDialog);
+            sheet.addExtraOption(R.drawable.ic_otp_folder_plus, R.string.new_folder, () -> showNewFolderDialog(null));
         }
         sheet.show();
     }
@@ -534,7 +535,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
     @Override
     public void onEntrySheet(VaultEntry entry) {
-        EntrySheet.show(this, entry, _prefs, new EntrySheet.Listener() {
+        EntrySheet.show(this, entry, getFolderName(entry), _prefs, new EntrySheet.Listener() {
             @Override
             public void onCopy(VaultEntry entry) {
                 copyEntryCode(entry);
@@ -610,7 +611,9 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         List<VaultGroup> groups = new ArrayList<>(_vaultManager.getVault().getGroups());
         OptionsBottomSheet sheet = new OptionsBottomSheet(this)
                 .setTitle(R.string.move_to_folder)
-                .addOption(R.drawable.ic_otp_tray, R.string.folder_no_folder, () -> moveEntryToFolder(entry, null));
+                .addOption(R.drawable.ic_otp_tray, R.string.folder_no_folder, () -> moveEntryToFolder(entry, null))
+                .addExtraOption(R.drawable.ic_otp_folder_plus, R.string.new_folder,
+                        () -> showNewFolderDialog(group -> moveEntryToFolder(entry, group)));
         int checked = entry.getGroups().isEmpty() ? 0 : -1;
         for (int i = 0; i < groups.size(); i++) {
             VaultGroup group = groups.get(i);
@@ -634,17 +637,40 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _entryListView.setEntries(_vaultManager.getVault().getEntries());
     }
 
-    private void showNewFolderDialog() {
+    /**
+     * Asks for the name of a new folder and creates it. If onCreated is given, it is called with
+     * the new folder, or with the existing folder of that name.
+     */
+    private void showNewFolderDialog(@Nullable Consumer<VaultGroup> onCreated) {
         Dialogs.showTextInputDialog(this, R.string.new_folder, R.string.group_name_hint, text -> {
             String name = new String(text).trim();
-            if (name.isEmpty() || _vaultManager.getVault().findGroupByName(name) != null) {
+            if (name.isEmpty()) {
                 return;
             }
 
-            _vaultManager.getVault().addGroup(new VaultGroup(name));
-            saveAndBackupVault();
-            refreshGroups();
+            VaultGroup group = _vaultManager.getVault().findGroupByName(name);
+            if (group == null) {
+                group = new VaultGroup(name);
+                _vaultManager.getVault().addGroup(group);
+                saveAndBackupVault();
+                refreshGroups();
+            }
+            if (onCreated != null) {
+                onCreated.accept(group);
+            }
         });
+    }
+
+    /**
+     * Returns the name of the folder of the given entry, for the account sheet.
+     */
+    private String getFolderName(VaultEntry entry) {
+        for (VaultGroup group : _vaultManager.getVault().getGroups()) {
+            if (entry.getGroups().contains(group.getUUID())) {
+                return group.getName();
+            }
+        }
+        return getString(R.string.folder_no_folder);
     }
 
     private void refreshGroups() {

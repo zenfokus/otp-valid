@@ -45,6 +45,7 @@ public class EntrySheet {
 
     private final Activity _activity;
     private final VaultEntry _entry;
+    private final String _folderName;
     private final Preferences _prefs;
     private final Listener _listener;
     private final Handler _handler = new Handler(Looper.getMainLooper());
@@ -56,15 +57,17 @@ public class EntrySheet {
     private ImageView _copyDone;
     private ImageView _refresh;
 
-    private EntrySheet(Activity activity, VaultEntry entry, Preferences prefs, Listener listener) {
+    private EntrySheet(Activity activity, VaultEntry entry, String folderName, Preferences prefs, Listener listener) {
         _activity = activity;
         _entry = entry;
+        _folderName = folderName;
         _prefs = prefs;
         _listener = listener;
     }
 
-    public static void show(@NonNull Activity activity, @NonNull VaultEntry entry, @NonNull Preferences prefs, @NonNull Listener listener) {
-        new EntrySheet(activity, entry, prefs, listener).show();
+    public static void show(@NonNull Activity activity, @NonNull VaultEntry entry, @NonNull String folderName,
+                            @NonNull Preferences prefs, @NonNull Listener listener) {
+        new EntrySheet(activity, entry, folderName, prefs, listener).show();
     }
 
     private void show() {
@@ -128,13 +131,18 @@ public class EntrySheet {
             _listener.onShareQr(_entry);
         });
 
-        ViewGroup actions = view.findViewById(R.id.sheet_actions);
-        addAction(actions, R.drawable.ic_outline_content_copy_24, R.string.copy, false, () -> _listener.onCopy(_entry));
-        addAction(actions, R.drawable.ic_otp_pin, _entry.isFavorite() ? R.string.sheet_unpin : R.string.sheet_pin, false, () -> _listener.onTogglePin(_entry));
-        addAction(actions, R.drawable.ic_outline_edit_24, R.string.edit, false, () -> _listener.onEdit(_entry));
-        addAction(actions, R.drawable.ic_outline_folder_24, R.string.move_to_folder, false, () -> _listener.onMoveToFolder(_entry));
-        addAction(actions, R.drawable.ic_outline_check_24, R.string.sheet_select, false, () -> _listener.onSelect(_entry));
-        addAction(actions, R.drawable.ic_outline_delete_24, R.string.action_delete, true, () -> _listener.onDelete(_entry));
+        // Quick actions
+        setupTile(view.findViewById(R.id.sheet_tile_copy), R.drawable.ic_outline_content_copy_24, R.string.copy, () -> _listener.onCopy(_entry));
+        setupTile(view.findViewById(R.id.sheet_tile_pin), R.drawable.ic_otp_pin,
+                _entry.isFavorite() ? R.string.sheet_unpin : R.string.sheet_pin, () -> _listener.onTogglePin(_entry));
+        setupTile(view.findViewById(R.id.sheet_tile_edit), R.drawable.ic_outline_edit_24, R.string.edit, () -> _listener.onEdit(_entry));
+
+        // Rows: folder and selection, then deleting in a card of its own
+        ViewGroup cards = view.findViewById(R.id.sheet_cards);
+        ViewGroup rows = SheetViews.addCard(cards);
+        addRow(rows, R.drawable.ic_outline_folder_24, R.string.group, _folderName, SheetViews.END_CHEVRON, false, () -> _listener.onMoveToFolder(_entry));
+        addRow(rows, R.drawable.ic_outline_check_24, R.string.sheet_select, null, SheetViews.END_NONE, false, () -> _listener.onSelect(_entry));
+        addRow(SheetViews.addCard(cards), R.drawable.ic_outline_delete_24, R.string.action_delete, null, SheetViews.END_NONE, true, () -> _listener.onDelete(_entry));
 
         _dialog.setOnShowListener(d -> {
             FrameLayout sheet = _dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
@@ -154,27 +162,22 @@ public class EntrySheet {
         Dialogs.showSecureDialog(_dialog);
     }
 
-    private void addAction(ViewGroup parent, @DrawableRes int iconId, @StringRes int labelId, boolean destructive, Runnable action) {
-        View row = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_entry_sheet_action, parent, false);
-        ImageView icon = row.findViewById(R.id.sheet_action_icon);
-        TextView label = row.findViewById(R.id.sheet_action_label);
-        icon.setImageResource(iconId);
-        label.setText(labelId);
+    private void setupTile(View tile, @DrawableRes int iconId, @StringRes int labelId, Runnable action) {
+        ((ImageView) tile.findViewById(R.id.sheet_tile_icon)).setImageResource(iconId);
+        ((TextView) tile.findViewById(R.id.sheet_tile_label)).setText(labelId);
+        tile.setContentDescription(_activity.getString(labelId));
+        tile.setOnClickListener(v -> {
+            _dialog.dismiss();
+            action.run();
+        });
+    }
 
-        int color = destructive
-                ? MaterialColors.getColor(row, androidx.appcompat.R.attr.colorError)
-                : MaterialColors.getColor(row, com.google.android.material.R.attr.colorOnSurface);
-        int iconColor = destructive
-                ? color
-                : MaterialColors.getColor(row, com.google.android.material.R.attr.colorOnSurfaceVariant);
-        label.setTextColor(color);
-        icon.setImageTintList(ColorStateList.valueOf(iconColor));
-
+    private void addRow(ViewGroup rows, @DrawableRes int iconId, @StringRes int labelId, String value, int end, boolean destructive, Runnable action) {
+        View row = SheetViews.addRow(rows, iconId, _activity.getString(labelId), value, end, destructive, true);
         row.setOnClickListener(v -> {
             _dialog.dismiss();
             action.run();
         });
-        parent.addView(row);
     }
 
     private void updateCodes() {
