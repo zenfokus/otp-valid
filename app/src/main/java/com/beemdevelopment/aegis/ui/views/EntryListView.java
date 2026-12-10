@@ -130,7 +130,8 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             public int getSpanSize(int position) {
                 if (_viewMode == ViewMode.TILES
                         && (_adapter.isPositionFooter(position)
-                        || _adapter.isPositionErrorCard(position))) {
+                        || _adapter.isPositionErrorCard(position)
+                        || _adapter.isPositionFolderHeader(position))) {
                     return 2;
                 }
 
@@ -218,6 +219,11 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     public void setGroups(Collection<VaultGroup> groups) {
         _adapter.setGroups(groups);
         updateDividerDecoration();
+    }
+
+    public void setFolderView(boolean folderView, Set<String> collapsedFolders) {
+        _adapter.setFolderView(folderView);
+        _adapter.setCollapsedFolders(collapsedFolders);
     }
 
     public void setGroupFilter(Set<UUID> groups) {
@@ -384,6 +390,13 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             _progressBar.setVisibility(View.GONE);
             _progressBar.stop();
             onRefreshStop();
+        }
+    }
+
+    @Override
+    public void onFolderCollapseChanged(Set<String> collapsedFolders) {
+        if (_listener != null) {
+            _listener.onSaveCollapsedFolders(collapsedFolders);
         }
     }
 
@@ -560,6 +573,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         void onDeselect(VaultEntry entry);
         void onListChange();
         void onSaveGroupFilter(Set<UUID> groupFilter);
+        void onSaveCollapsedFolders(Set<String> collapsedFolders);
         void onEntryListTouch();
     }
 
@@ -596,6 +610,11 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
                 return;
             }
 
+            if (_adapter.isFolderView()) {
+                getFolderItemOffsets(outRect, view, adapterPosition);
+                return;
+            }
+
             int entryIndex = _adapter.translateEntryPosToIndex(adapterPosition);
             // The first entry should have a top margin, but only if the error card is not shown
             if (entryIndex == 0 && !_adapter.isErrorCardShown()) {
@@ -616,6 +635,24 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             }
 
             decorateFavoriteEntries((MaterialCardView) view, parent);
+        }
+
+        private void getFolderItemOffsets(@NonNull Rect outRect, @NonNull View view, int adapterPosition) {
+            if (_adapter.isPositionFolderHeader(adapterPosition)) {
+                // Give every folder except the first one some room above its header
+                boolean isFirst = adapterPosition == 0
+                        || (adapterPosition == 1 && _adapter.isErrorCardShown());
+                outRect.top = isFirst ? _offset : _offset * 3;
+                outRect.bottom = _offset;
+                return;
+            }
+
+            outRect.bottom = _offset;
+            if (view instanceof MaterialCardView) {
+                MaterialCardView card = (MaterialCardView) view;
+                card.setShapeAppearanceModel(_defaultShapeModel);
+                card.setClipToOutline(true);
+            }
         }
 
         private void decorateFavoriteEntries(@NonNull MaterialCardView view, @NonNull RecyclerView parent) {
@@ -674,7 +711,8 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             outRect.bottom = _offset;
 
             if (_adapter.isPositionErrorCard(adapterPosition)
-                    || (isInFirstEntryRow(adapterPosition) && !_adapter.isErrorCardShown())
+                    || (!_adapter.isFolderView() && isInFirstEntryRow(adapterPosition) && !_adapter.isErrorCardShown())
+                    || _adapter.isPositionFolderHeader(adapterPosition)
                     || _adapter.isPositionFooter(adapterPosition)) {
                 outRect.top *= 2;
             }
@@ -699,7 +737,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             }
 
             VaultEntry entry = _adapter.getEntryAtPosition(position);
-            if (!entry.hasIcon()) {
+            if (entry == null || !entry.hasIcon()) {
                 return Collections.emptyList();
             }
 

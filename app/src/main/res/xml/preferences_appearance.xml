@@ -36,6 +36,13 @@
 
         <androidx.preference.SwitchPreferenceCompat
             android:defaultValue="true"
+            android:key="pref_folder_view"
+            android:title="@string/pref_folder_view_title"
+            android:summary="@string/pref_folder_view_summary"
+            app:iconSpaceReserved="false"/>
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="true"
             android:key="pref_show_icons"
             android:title="@string/pref_show_icons_title"
             android:summary="@string/pref_show_icons_summary"

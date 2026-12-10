@@ -25,6 +25,7 @@ import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.SortCategory;
 import com.beemdevelopment.aegis.ViewMode;
+import com.beemdevelopment.aegis.helpers.FolderListBuilder;
 import com.beemdevelopment.aegis.helpers.ItemTouchHelperAdapter;
 import com.beemdevelopment.aegis.helpers.comparators.FavoriteComparator;
 import com.beemdevelopment.aegis.otp.HotpInfo;
@@ -43,6 +44,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -80,6 +82,8 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     private Handler _dimHandler;
     private Handler _doubleTapHandler;
     private boolean _pauseFocused;
+    private boolean _folderView;
+    private Set<String> _collapsedFolders = new HashSet<>();
 
     // keeps track of the EntryHolders that are currently bound
     private List<EntryHolder> _holders;
@@ -149,20 +153,45 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         _pauseFocused = pauseFocused;
     }
 
+    public void setFolderView(boolean folderView) {
+        _folderView = folderView;
+    }
+
+    public boolean isFolderView() {
+        return _folderView;
+    }
+
+    public void setCollapsedFolders(@NonNull Set<String> collapsedFolders) {
+        _collapsedFolders = new HashSet<>(collapsedFolders);
+    }
+
+    private void toggleFolder(@NonNull String key) {
+        if (!_collapsedFolders.remove(key)) {
+            _collapsedFolders.add(key);
+        }
+
+        _view.onFolderCollapseChanged(new HashSet<>(_collapsedFolders));
+        refreshEntryList();
+    }
+
     public void setErrorCardInfo(ErrorCardInfo info) {
         if (Objects.equals(info, _entryList.getErrorCardInfo())) {
             return;
         }
 
-        replaceEntryList(new EntryList(
+        replaceEntryList(createEntryList(
                 _entryList.getEntries(),
                 _entryList.getShownEntries(),
                 info
         ));
     }
 
+    /**
+     * Returns the entry at the given position, or null if there is no entry at that position.
+     */
+    @Nullable
     public VaultEntry getEntryAtPosition(int position) {
-        return _entryList.getShownEntries().get(_entryList.translateEntryPosToIndex(position));
+        return _entryList.getEntryAtPosition(position);
     }
 
     public int getEntryPosition(VaultEntry entry) {
@@ -176,7 +205,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             entry.setLastUsedTimestamp(_lastUsedTimestamps.containsKey(entry.getUUID()) ? _lastUsedTimestamps.get(entry.getUUID()) : 0);
         }
 
-        replaceEntryList(new EntryList(
+        replaceEntryList(createEntryList(
                 entries,
                 calculateShownEntries(entries),
                 _entryList.getErrorCardInfo()
@@ -275,7 +304,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     }
 
     private void refreshEntryList() {
-        replaceEntryList(new EntryList(
+        replaceEntryList(createEntryList(
                 _entryList.getEntries(),
                 calculateShownEntries(_entryList.getEntries()),
                 _entryList.getErrorCardInfo()
@@ -294,6 +323,16 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         diffRes.dispatchUpdatesTo(this);
         _view.scrollToPosition(scrollPos);
         _view.onListChange();
+    }
+
+    private EntryList createEntryList(List<VaultEntry> entries, List<VaultEntry> shownEntries, @Nullable ErrorCardInfo errorCardInfo) {
+        List<FolderListBuilder.Row> rows = null;
+        if (_folderView) {
+            // While searching, all folders are expanded so that every match is visible
+            rows = FolderListBuilder.build(shownEntries, _groups, _collapsedFolders, _searchFilter != null);
+        }
+
+        return new EntryList(entries, shownEntries, rows, errorCardInfo);
     }
 
     private List<VaultEntry> calculateShownEntries(List<VaultEntry> entries) {
@@ -336,7 +375,12 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
     public Map<UUID, Integer> getUsageCounts() { return _usageCounts; }
 
-    public void setGroups(Collection<VaultGroup> groups) { _groups = groups; }
+    public void setGroups(Collection<VaultGroup> groups) {
+        _groups = groups;
+        if (_folderView) {
+            refreshEntryList();
+        }
+    }
 
     public void setLastUsedTimestamps(Map<UUID, Long> lastUsedTimestamps) { _lastUsedTimestamps = lastUsedTimestamps; }
 
@@ -359,8 +403,10 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             return;
         }
 
-        int index = _entryList.translateEntryPosToIndex(position);
-        _view.onEntryDrop(_entryList.getShownEntries().get(index));
+        VaultEntry entry = _entryList.getEntryAtPosition(position);
+        if (entry != null) {
+            _view.onEntryDrop(entry);
+        }
     }
 
     @Override
@@ -373,21 +419,51 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             return;
         }
 
+        // In the folder view, entries can only be moved within their own folder
+        if (!canMoveEntry(firstPosition, secondPosition)) {
+            return;
+        }
+
         // Notify the vault about the entry position change first
-        int firstIndex = _entryList.translateEntryPosToIndex(firstPosition);
-        int secondIndex = _entryList.translateEntryPosToIndex(secondPosition);
-        VaultEntry firstEntry = _entryList.getShownEntries().get(firstIndex);
-        VaultEntry secondEntry = _entryList.getShownEntries().get(secondIndex);
+        VaultEntry firstEntry = _entryList.getEntryAtPosition(firstPosition);
+        VaultEntry secondEntry = _entryList.getEntryAtPosition(secondPosition);
         _view.onEntryMove(firstEntry, secondEntry);
 
         // Then update the visual end
         List<VaultEntry> newEntries = new ArrayList<>(_entryList.getEntries());
         CollectionUtils.move(newEntries, newEntries.indexOf(firstEntry), newEntries.indexOf(secondEntry));
-        replaceEntryList(new EntryList(
+        replaceEntryList(createEntryList(
                 newEntries,
                 calculateShownEntries(newEntries),
                 _entryList.getErrorCardInfo()
         ));
+    }
+
+    /**
+     * Reports whether the entry at the first position may be moved to the second position.
+     */
+    public boolean canMoveEntry(int fromPosition, int toPosition) {
+        if (fromPosition == NO_POSITION || toPosition == NO_POSITION
+                || _entryList.isPositionFooter(fromPosition) || _entryList.isPositionFooter(toPosition)
+                || _entryList.isPositionErrorCard(fromPosition) || _entryList.isPositionErrorCard(toPosition)) {
+            return false;
+        }
+
+        if (_entryList.hasRows()) {
+            FolderListBuilder.Row from = _entryList.getRow(fromPosition);
+            FolderListBuilder.Row to = _entryList.getRow(toPosition);
+            return from != null && to != null
+                    && !from.isHeader() && !to.isHeader()
+                    && from.getSection().getType() != FolderListBuilder.Section.Type.FAVORITES
+                    && from.getSection().getKey().equals(to.getSection().getKey());
+        }
+
+        // Favorites stay on top and can't be moved
+        return _entryList.translateEntryPosToIndex(toPosition) >= getShownFavoritesCount();
+    }
+
+    public boolean isPositionFolderHeader(int position) {
+        return _entryList.isPositionHeader(position);
     }
 
     @Override
@@ -398,6 +474,10 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
         if (_entryList.isPositionFooter(position)) {
             return R.layout.card_footer;
+        }
+
+        if (_entryList.isPositionHeader(position)) {
+            return R.layout.card_folder_header;
         }
 
         return _viewMode.getLayoutId();
@@ -414,6 +494,8 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             holder = new ErrorCardHolder(view, Objects.requireNonNull(_entryList.getErrorCardInfo()));
         }  else if (viewType == R.layout.card_footer) {
             holder = new FooterView(view);
+        } else if (viewType == R.layout.card_folder_header) {
+            holder = new FolderHeaderHolder(view);
         } else {
             holder = new EntryHolder(view);
         }
@@ -437,8 +519,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     public void onBindViewHolder(final RecyclerView.ViewHolder holder, int position) {
         if (holder instanceof EntryHolder) {
             EntryHolder entryHolder = (EntryHolder) holder;
-            int index = _entryList.translateEntryPosToIndex(position);
-            VaultEntry entry = _entryList.getShownEntries().get(index);
+            VaultEntry entry = Objects.requireNonNull(_entryList.getEntryAtPosition(position));
 
             boolean hidden = _tapToReveal && !entry.equals(_focusedEntry);
             boolean paused = _pauseFocused && entry.equals(_focusedEntry);
@@ -525,8 +606,12 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                         entryHolder.setFocusedAndAnimate(true);
                     }
 
-                    int index = _entryList.translateEntryPosToIndex(position);
-                    boolean returnVal = _view.onLongEntryClick(_entryList.getShownEntries().get(index));
+                    VaultEntry longClickedEntry = _entryList.getEntryAtPosition(position);
+                    if (longClickedEntry == null) {
+                        return false;
+                    }
+
+                    boolean returnVal = _view.onLongEntryClick(longClickedEntry);
                     if (_selectedEntries.size() == 0 || isEntryDraggable(entry)) {
                         _view.startDrag(entryHolder);
                     }
@@ -567,6 +652,10 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             });
 
             _holders.add(entryHolder);
+        } else if (holder instanceof FolderHeaderHolder) {
+            FolderListBuilder.Section section = _entryList.getRow(position).getSection();
+            ((FolderHeaderHolder) holder).setData(section);
+            holder.itemView.setOnClickListener(v -> toggleFolder(section.getKey()));
         } else if (holder instanceof FooterView) {
             ((FooterView) holder).refresh();
         }
@@ -725,9 +814,9 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     public void deselectAllEntries() {
         for (VaultEntry entry: _selectedEntries) {
             for (EntryHolder holder : _holders) {
+                // An entry can be shown in multiple folders, so don't stop at the first match
                 if (holder.getEntry().equals(entry)) {
                     holder.setFocusedAndAnimate(false);
-                    break;
                 }
             }
         }
@@ -808,19 +897,23 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     private static class EntryList {
         private final List<VaultEntry> _entries;
         private final List<VaultEntry> _shownEntries;
+        // Only set when the folder view is enabled
+        private final List<FolderListBuilder.Row> _rows;
         private final ErrorCardInfo _errorCardInfo;
 
         public EntryList() {
-            this(new ArrayList<>(), new ArrayList<>(), null);
+            this(new ArrayList<>(), new ArrayList<>(), null, null);
         }
 
         public EntryList(
                 @NonNull List<VaultEntry> entries,
                 @NonNull List<VaultEntry> shownEntries,
+                @Nullable List<FolderListBuilder.Row> rows,
                 @Nullable ErrorCardInfo errorCardInfo
         ) {
             _entries = entries;
             _shownEntries = shownEntries;
+            _rows = rows;
             _errorCardInfo = errorCardInfo;
         }
 
@@ -832,6 +925,14 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             return _shownEntries;
         }
 
+        public boolean hasRows() {
+            return _rows != null;
+        }
+
+        private int getContentCount() {
+            return _rows != null ? _rows.size() : _shownEntries.size();
+        }
+
         public int getItemCount() {
             // Always at least one item because of the footer
             // Two in case there's also an error card
@@ -840,7 +941,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                 baseCount++;
             }
 
-            return baseCount + getShownEntries().size();
+            return baseCount + getContentCount();
         }
 
         @Nullable
@@ -860,12 +961,58 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             return position == (getItemCount() - 1);
         }
 
+        private int translatePosToContentIndex(int position) {
+            if (position == NO_POSITION) {
+                return NO_POSITION;
+            }
+
+            int index = isErrorCardShown() ? position - 1 : position;
+            if (index < 0 || index >= getContentCount()) {
+                return NO_POSITION;
+            }
+
+            return index;
+        }
+
+        /**
+         * Returns the folder row at the given position, or null if there is none.
+         */
+        @Nullable
+        public FolderListBuilder.Row getRow(int position) {
+            if (_rows == null) {
+                return null;
+            }
+
+            int index = translatePosToContentIndex(position);
+            return index == NO_POSITION ? null : _rows.get(index);
+        }
+
+        public boolean isPositionHeader(int position) {
+            FolderListBuilder.Row row = getRow(position);
+            return row != null && row.isHeader();
+        }
+
+        @Nullable
+        public VaultEntry getEntryAtPosition(int position) {
+            int index = translatePosToContentIndex(position);
+            if (index == NO_POSITION) {
+                return null;
+            }
+
+            return _rows != null ? _rows.get(index).getEntry() : _shownEntries.get(index);
+        }
+
         /**
          * Translates the given entry position in the recycler view, to its index in the shown entries list.
          */
         public int translateEntryPosToIndex(int position) {
             if (position == NO_POSITION) {
                 return NO_POSITION;
+            }
+
+            if (_rows != null) {
+                VaultEntry entry = getEntryAtPosition(position);
+                return entry == null ? NO_POSITION : _shownEntries.indexOf(entry);
             }
 
             if (isErrorCardShown()) {
@@ -877,10 +1024,27 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
         /**
          * Translates the given entry index in the shown entries list, to its position in the recycler view.
+         * In the folder view, this is the first position the entry is shown at, if any.
          */
         public int translateEntryIndexToPos(int index) {
             if (index == NO_POSITION) {
                 return NO_POSITION;
+            }
+
+            if (_rows != null) {
+                VaultEntry entry = _shownEntries.get(index);
+                int rowIndex = NO_POSITION;
+                for (int i = 0; i < _rows.size(); i++) {
+                    if (entry.equals(_rows.get(i).getEntry())) {
+                        rowIndex = i;
+                        break;
+                    }
+                }
+
+                if (rowIndex == NO_POSITION) {
+                    return NO_POSITION;
+                }
+                index = rowIndex;
             }
 
             if (isErrorCardShown()) {
@@ -890,6 +1054,24 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             return index;
         }
 
+        /**
+         * Returns a key that identifies the item at the given position, for use with DiffUtil.
+         */
+        @NonNull
+        public String getItemId(int position) {
+            if (isPositionErrorCard(position)) {
+                return "error";
+            }
+            if (isPositionFooter(position)) {
+                return "footer";
+            }
+            if (_rows != null) {
+                return _rows.get(translatePosToContentIndex(position)).getId();
+            }
+
+            VaultEntry entry = getEntryAtPosition(position);
+            return entry == null ? "none" : "entry:" + entry.getUUID();
+        }
     }
 
     private static class DiffCallback extends DiffUtil.Callback {
@@ -913,24 +1095,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
         @Override
         public boolean areItemsTheSame(int oldItemPosition, int newItemPosition) {
-            if (_old.isPositionErrorCard(oldItemPosition) != _new.isPositionErrorCard(newItemPosition)
-                    || _old.isPositionFooter(oldItemPosition) != _new.isPositionFooter(newItemPosition)) {
-                return false;
-            }
-
-            if ((_old.isPositionFooter(oldItemPosition) && _new.isPositionFooter(newItemPosition))
-                    || (_old.isPositionErrorCard(oldItemPosition) && _new.isPositionErrorCard(newItemPosition))) {
-                return true;
-            }
-
-            int oldEntryIndex = _old.translateEntryPosToIndex(oldItemPosition);
-            int newEntryIndex = _new.translateEntryPosToIndex(newItemPosition);
-            if (oldEntryIndex < 0 || newEntryIndex < 0) {
-                return false;
-            }
-
-            return _old.getShownEntries().get(oldEntryIndex).getUUID()
-                    .equals(_new.getShownEntries().get(newEntryIndex).getUUID());
+            return _old.getItemId(oldItemPosition).equals(_new.getItemId(newItemPosition));
         }
 
         @Override
@@ -943,10 +1108,13 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                 return Objects.equals(_old.getErrorCardInfo(), _new.getErrorCardInfo());
             }
 
-            int oldEntryIndex = _old.translateEntryPosToIndex(oldItemPosition);
-            int newEntryIndex = _new.translateEntryPosToIndex(newItemPosition);
-            return _old.getShownEntries().get(oldEntryIndex)
-                    .equals(_new.getShownEntries().get(newEntryIndex));
+            if (_old.isPositionHeader(oldItemPosition) && _new.isPositionHeader(newItemPosition)) {
+                return _old.getRow(oldItemPosition).getSection()
+                        .equals(_new.getRow(newItemPosition).getSection());
+            }
+
+            return Objects.equals(_old.getEntryAtPosition(oldItemPosition),
+                    _new.getEntryAtPosition(newItemPosition));
         }
     }
 
@@ -961,5 +1129,6 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         void onSelect(VaultEntry entry);
         void onDeselect(VaultEntry entry);
         void onListChange();
+        void onFolderCollapseChanged(Set<String> collapsedFolders);
     }
 }

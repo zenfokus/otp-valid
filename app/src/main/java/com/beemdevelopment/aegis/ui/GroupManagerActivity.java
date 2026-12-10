@@ -31,6 +31,7 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
     private RecyclerView _groupsView;
     private View _emptyStateView;
     private BackPressHandler _backPressHandler;
+    private boolean _hasChanges;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +74,8 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
                 int targetIndex = target.getBindingAdapterPosition();
 
                 _adapter.onItemMove(draggedItemIndex, targetIndex);
+                // The order of the groups is also the order of the folders in the entry list
+                setHasChanges();
 
                 return true;
             }
@@ -118,7 +121,7 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
                 VaultGroup newGroup = Cloner.clone(group);
                 newGroup.setName(newGroupName);
                 _adapter.replaceGroup(group.getUUID(), newGroup);
-                _backPressHandler.setEnabled(true);
+                setHasChanges();
             }
         };
 
@@ -134,7 +137,7 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
                     _removedGroups.add(group.getUUID());
                     _adapter.removeGroup(group);
-                    _backPressHandler.setEnabled(true);
+                    setHasChanges();
                     updateEmptyState();
                 })
                 .setNegativeButton(android.R.string.no, null)
@@ -154,7 +157,7 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
                         _removedGroups.add(group.getUUID());
                         _adapter.removeGroup(group);
                     }
-                    _backPressHandler.setEnabled(true);
+                    setHasChanges();
                     updateEmptyState();
                 })
                 .setNegativeButton(android.R.string.no, null)
@@ -175,7 +178,7 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
     }
 
     private void discardAndFinish() {
-        if (_removedGroups.isEmpty()) {
+        if (!_hasChanges) {
             finish();
             return;
         }
@@ -205,6 +208,11 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
         }
 
         return true;
+    }
+
+    private void setHasChanges() {
+        _hasChanges = true;
+        _backPressHandler.setEnabled(true);
     }
 
     private void updateEmptyState() {

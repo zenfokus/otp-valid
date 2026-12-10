@@ -159,6 +159,18 @@ public class Preferences {
 
     public boolean onlyShowNecessaryAccountNames() { return _prefs.getBoolean("pref_shared_issuer_account_name", false); }
 
+    public boolean isFolderViewEnabled() {
+        return _prefs.getBoolean("pref_folder_view", true);
+    }
+
+    public Set<String> getCollapsedFolders() {
+        return new HashSet<>(_prefs.getStringSet("pref_collapsed_folders", Collections.emptySet()));
+    }
+
+    public void setCollapsedFolders(Set<String> keys) {
+        _prefs.edit().putStringSet("pref_collapsed_folders", new HashSet<>(keys)).apply();
+    }
+
     public boolean isIconVisible() {
         return _prefs.getBoolean("pref_show_icons", true);
     }

@@ -69,6 +69,7 @@ public class SimpleItemTouchHelperCallback extends ItemTouchHelper.Callback {
         int swipeFlags = 0;
         if (adapter.isPositionFooter(position)
                 || adapter.isPositionErrorCard(position)
+                || adapter.isPositionFolderHeader(position)
                 || adapter.getEntryAtPosition(position) != _selectedEntry
                 || !isLongPressDragEnabled()) {
             return makeMovementFlags(0, swipeFlags);
@@ -80,13 +81,13 @@ public class SimpleItemTouchHelperCallback extends ItemTouchHelper.Callback {
     @Override
     public boolean onMove(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder,
                           RecyclerView.ViewHolder target) {
-        int targetIndex = _adapter.translateEntryPosToIndex(target.getBindingAdapterPosition());
-        if (targetIndex < _adapter.getShownFavoritesCount()) {
-            return false;
-        }
-
         int firstPosition = viewHolder.getLayoutPosition();
         int secondPosition = target.getBindingAdapterPosition();
+
+        // Favorites can't be moved, and in the folder view, entries can only be moved within their folder
+        if (!_adapter.canMoveEntry(firstPosition, secondPosition)) {
+            return false;
+        }
 
         _adapter.onItemMove(firstPosition, secondPosition);
         _positionChanged = true;
