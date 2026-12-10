@@ -51,8 +51,8 @@ android {
         applicationId "${appId}"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode 82
-        versionName "0.1.0"
+        versionCode 83
+        versionName "0.1.1"
         multiDexEnabled true
         buildConfigField "String", "GIT_HASH", "\"${getGitHash()}\""
         buildConfigField "String", "GIT_BRANCH", "\"${getGitBranch()}\""
