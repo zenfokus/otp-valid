@@ -78,6 +78,7 @@
         <item name="actionModeTheme">@style/ThemeOverlay.Aegis.ActionMode</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Aegis.AlertDialog</item>
         <item name="snackbarStyle">@style/Widget.Aegis.Snackbar</item>
+        <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.NavigationButton</item>
         <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
         <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
         <item name="dialogPrimaryButtonColor">?attr/colorPrimary</item>
@@ -160,6 +161,7 @@
         <item name="actionModeTheme">@style/ThemeOverlay.Aegis.ActionMode</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Aegis.AlertDialog</item>
         <item name="snackbarStyle">@style/Widget.Aegis.Snackbar</item>
+        <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.NavigationButton</item>
         <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
         <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
         <item name="dialogPrimaryButtonColor">?attr/colorPrimary</item>
@@ -402,6 +404,11 @@
     </style>
 
     <!-- OTP Valid: rounded dark snackbar -->
+    <!-- OTP Valid: round grey back button in every toolbar -->
+    <style name="Widget.Aegis.Toolbar.NavigationButton" parent="Widget.AppCompat.Toolbar.Button.Navigation">
+        <item name="android:background">@drawable/bg_header_circle_button</item>
+    </style>
+
     <style name="Widget.Aegis.Snackbar" parent="Widget.Material3.Snackbar">
         <item name="backgroundTint">@color/otp_snackbar_background</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Aegis.Snackbar</item>

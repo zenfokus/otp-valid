@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
@@ -56,15 +55,6 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
-        // OTP Valid: round grey back button, matching the button pill on the right
-        toolbar.post(() -> {
-            for (int i = 0; i < toolbar.getChildCount(); i++) {
-                View child = toolbar.getChildAt(i);
-                if (child instanceof ImageButton && ((ImageButton) child).getDrawable() == toolbar.getNavigationIcon()) {
-                    child.setBackgroundResource(R.drawable.bg_header_circle);
-                }
-            }
-        });
         _backPressHandler = new BackPressHandler();
         getOnBackPressedDispatcher().addCallback(this, _backPressHandler);
 
