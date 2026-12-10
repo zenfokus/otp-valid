@@ -636,6 +636,9 @@
     <string name="folder_section_own">My folders</string>
     <string name="folder_all_accounts">All accounts</string>
     <string name="folder_no_folder">No folder</string>
+    <string name="move_to_folder">Move to folder</string>
+    <string name="edit_folders">Edit folders</string>
+    <string name="folder_empty">No accounts in this folder yet</string>
     <string name="add_folder_or_account">Add folder or account</string>
     <string name="add_account">Add account</string>
     <string name="folder_overview_title">Folders</string>

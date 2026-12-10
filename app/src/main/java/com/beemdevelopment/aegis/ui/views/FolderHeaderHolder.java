@@ -52,7 +52,9 @@ public class FolderHeaderHolder extends RecyclerView.ViewHolder {
                 showCount = false;
                 break;
             case FOLDER:
-                name = context.getResources().getQuantityString(R.plurals.folder_account_count, section.getCount(), section.getCount());
+                name = section.getCount() == 0
+                        ? context.getString(R.string.folder_empty)
+                        : context.getResources().getQuantityString(R.plurals.folder_account_count, section.getCount(), section.getCount());
                 showIcon = false;
                 showCount = false;
                 break;

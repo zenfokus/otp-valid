@@ -2,11 +2,20 @@ package com.beemdevelopment.aegis.helpers;
 
 import static androidx.recyclerview.widget.RecyclerView.NO_POSITION;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.ui.views.EntryAdapter;
+import com.google.android.material.color.MaterialColors;
 import com.beemdevelopment.aegis.vault.VaultEntry;
 
 public class SimpleItemTouchHelperCallback extends ItemTouchHelper.Callback {
@@ -17,6 +26,9 @@ public class SimpleItemTouchHelperCallback extends ItemTouchHelper.Callback {
     private boolean _positionChanged = false;
     private boolean _isLongPressDragEnabled = true;
     private int _dragFlags = ItemTouchHelper.UP | ItemTouchHelper.DOWN;
+    // OTP Valid: swipe right to pin, swipe left for edit/move (list mode only)
+    private boolean _swipeEnabled = false;
+    private final Paint _swipePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     public SimpleItemTouchHelperCallback(EntryAdapter adapter) {
         _adapter = adapter;
@@ -44,7 +56,16 @@ public class SimpleItemTouchHelperCallback extends ItemTouchHelper.Callback {
 
     @Override
     public boolean isItemViewSwipeEnabled() {
-        return false;
+        return _swipeEnabled;
+    }
+
+    public void setSwipeEnabled(boolean enabled) {
+        _swipeEnabled = enabled;
+    }
+
+    @Override
+    public float getSwipeThreshold(@NonNull RecyclerView.ViewHolder viewHolder) {
+        return 0.3f;
     }
 
     public void setDragFlags(int dragFlags) {
@@ -67,6 +88,10 @@ public class SimpleItemTouchHelperCallback extends ItemTouchHelper.Callback {
         }
 
         int swipeFlags = 0;
+        if (_swipeEnabled && adapter.getEntryAtPosition(position) != null && !adapter.isSelectionActive()) {
+            swipeFlags = ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT;
+        }
+
         if (adapter.isPositionFooter(position)
                 || adapter.isPositionErrorCard(position)
                 || adapter.isPositionFolderHeader(position)
@@ -96,7 +121,47 @@ public class SimpleItemTouchHelperCallback extends ItemTouchHelper.Callback {
 
     @Override
     public void onSwiped(RecyclerView.ViewHolder viewHolder, int direction) {
-        _adapter.onItemDismiss(viewHolder.getBindingAdapterPosition());
+        _adapter.onItemSwiped(viewHolder.getBindingAdapterPosition(), direction == ItemTouchHelper.RIGHT);
+    }
+
+    @Override
+    public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder,
+                            float dX, float dY, int actionState, boolean isCurrentlyActive) {
+        if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE && dX != 0) {
+            drawSwipeBackground(c, viewHolder.itemView, dX);
+        }
+
+        super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
+    }
+
+    /**
+     * Draws the action that a swipe will trigger behind the row: pin when swiping
+     * right, edit/move when swiping left.
+     */
+    private void drawSwipeBackground(Canvas c, View itemView, float dX) {
+        Context context = itemView.getContext();
+        boolean right = dX > 0;
+
+        _swipePaint.setColor(MaterialColors.getColor(itemView, com.google.android.material.R.attr.colorPrimaryContainer));
+        float left = right ? itemView.getLeft() : itemView.getRight() + dX;
+        float rightEdge = right ? itemView.getLeft() + dX : itemView.getRight();
+        c.drawRect(left, itemView.getTop(), rightEdge, itemView.getBottom(), _swipePaint);
+
+        Drawable icon = ContextCompat.getDrawable(context, right ? R.drawable.ic_otp_pin : R.drawable.ic_outline_edit_24);
+        if (icon == null) {
+            return;
+        }
+
+        int size = MetricsHelper.convertDpToPixels(context, 20);
+        int margin = MetricsHelper.convertDpToPixels(context, 24);
+        int top = itemView.getTop() + (itemView.getHeight() - size) / 2;
+        int iconLeft = right ? itemView.getLeft() + margin : itemView.getRight() - margin - size;
+        icon = icon.mutate();
+        icon.setTint(MaterialColors.getColor(itemView, com.google.android.material.R.attr.colorOnPrimaryContainer));
+        icon.setBounds(iconLeft, top, iconLeft + size, top + size);
+        if (Math.abs(dX) > margin + size) {
+            icon.draw(c);
+        }
     }
 
     @Override

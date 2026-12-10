@@ -459,6 +459,24 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
     }
 
+    /**
+     * Called when an entry row was swiped. The row is put back in place, the action
+     * itself (pin, or edit/move) is up to the listener.
+     */
+    public void onItemSwiped(int position, boolean toRight) {
+        VaultEntry entry = _entryList.getEntryAtPosition(position);
+        if (position != NO_POSITION) {
+            notifyItemChanged(position);
+        }
+        if (entry != null) {
+            _view.onEntrySwiped(entry, toRight);
+        }
+    }
+
+    public boolean isSelectionActive() {
+        return !_selectedEntries.isEmpty();
+    }
+
     @Override
     public void onItemDrop(int position) {
         // moving entries is not allowed when a filter is applied
@@ -1245,5 +1263,6 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         void onFolderOpen(FolderListBuilder.FolderLink link);
         void onFolderLongClick(FolderListBuilder.FolderLink link);
         void onAddClick(boolean inOverview);
+        void onEntrySwiped(VaultEntry entry, boolean toRight);
     }
 }

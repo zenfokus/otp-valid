@@ -16,29 +16,33 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:paddingHorizontal="48dp"
-            android:paddingTop="48dp"
+            android:paddingHorizontal="40dp"
+            android:paddingTop="72dp"
+            android:gravity="center_horizontal"
             android:orientation="vertical">
 
+            <!-- OTP Valid: calmer, centered lock screen -->
             <ImageView
-                android:layout_width="100dp"
-                android:layout_height="100dp"
-                android:layout_marginBottom="20dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginBottom="24dp"
+                android:importantForAccessibility="no"
                 app:srcCompat="@drawable/ic_app_logo" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-light"
+                android:gravity="center"
+                android:fontFamily="@font/inter_bold"
                 android:singleLine="false"
                 android:text="@string/authentication_multiline"
-                android:textStyle="bold"
-                android:textSize="32sp"/>
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="28sp"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="28dp"
                 android:orientation="vertical">
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -98,6 +102,10 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:minWidth="125dp"
+                    android:minHeight="48dp"
+                    android:gravity="center"
+                    android:textColor="?attr/colorPrimary"
+                    android:fontFamily="@font/inter_semibold"
                     android:text="@string/auth_use_biometrics"
                     android:visibility="gone" />
 
@@ -122,10 +130,11 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|center"
             android:text="@string/app_name_full"
-            android:textSize="15sp"
+            android:textSize="12sp"
+            android:letterSpacing="0.08"
             android:textAllCaps="true"
-            android:textStyle="bold"
-            android:textColor="?attr/colorOnSurfaceDim"
+            android:fontFamily="@font/inter_semibold"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:paddingVertical="50dp" />
     </LinearLayout>
 </ScrollView>

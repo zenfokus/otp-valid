@@ -311,6 +311,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         } else {
             _touchCallback.setDragFlags(ItemTouchHelper.UP | ItemTouchHelper.DOWN);
         }
+        _touchCallback.setSwipeEnabled(_viewMode == ViewMode.LIST);
 
         ((GridLayoutManager)_recyclerView.getLayoutManager()).setSpanCount(mode.getSpanCount());
     }
@@ -428,6 +429,13 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     public void onAddClick(boolean inOverview) {
         if (_listener != null) {
             _listener.onAddClick(inOverview);
+        }
+    }
+
+    @Override
+    public void onEntrySwiped(VaultEntry entry, boolean toRight) {
+        if (_listener != null) {
+            _listener.onEntrySwiped(entry, toRight);
         }
     }
 
@@ -626,6 +634,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         void onFolderOpen(FolderListBuilder.FolderLink link);
         void onFolderLongClick(FolderListBuilder.FolderLink link);
         void onAddClick(boolean inOverview);
+        void onEntrySwiped(VaultEntry entry, boolean toRight);
     }
 
     private class VerticalSpaceItemDecoration extends RecyclerView.ItemDecoration {

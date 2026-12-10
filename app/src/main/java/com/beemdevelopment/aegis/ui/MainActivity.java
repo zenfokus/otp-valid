@@ -176,6 +176,14 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     private final ActivityResultLauncher<Intent> preferenceResultLauncher =
             registerForActivityResult(new StartActivityForResult(), activityResult -> onPreferencesResult());
 
+    private final ActivityResultLauncher<Intent> manageFoldersResultLauncher =
+            registerForActivityResult(new StartActivityForResult(), activityResult -> {
+                if (_loaded) {
+                    refreshGroups();
+                    _entryListView.setEntries(_vaultManager.getVault().getEntries());
+                }
+            });
+
     private final ActivityResultLauncher<Intent> editEntryResultLauncher =
             registerForActivityResult(new StartActivityForResult(), activityResult -> {
                 if (activityResult.getResultCode() != RESULT_OK || activityResult.getData() == null) {
@@ -309,6 +317,18 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(_openFolder != null);
+        }
+        updateEditFoldersMenuItem();
+    }
+
+    private void updateEditFoldersMenuItem() {
+        if (_menu == null) {
+            return;
+        }
+
+        MenuItem item = _menu.findItem(R.id.action_edit_folders);
+        if (item != null) {
+            item.setVisible(_folderNavigation && _openFolder == null);
         }
     }
 
@@ -450,6 +470,63 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
                 .setTitle(inOverview ? R.string.add_folder_or_account : R.string.add_account)
                 .setItems(labels.toArray(new String[0]), (dialog, which) -> actions.get(which).run())
+                .create());
+    }
+
+    @Override
+    public void onEntrySwiped(VaultEntry entry, boolean toRight) {
+        if (toRight) {
+            // Swipe right: pin or unpin
+            _vaultManager.getVault().editEntry(entry, newEntry -> newEntry.setIsFavorite(!newEntry.isFavorite()));
+            saveAndBackupVault();
+            _entryListView.setEntries(_vaultManager.getVault().getEntries());
+            return;
+        }
+
+        // Swipe left: edit or move to another folder
+        String[] actions = new String[]{getString(R.string.edit), getString(R.string.move_to_folder)};
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                .setTitle(entry.getIssuer().isEmpty() ? entry.getName() : entry.getIssuer())
+                .setItems(actions, (dialog, which) -> {
+                    if (which == 0) {
+                        startEditEntryActivity(entry);
+                    } else {
+                        showMoveToFolderDialog(entry);
+                    }
+                })
+                .create());
+    }
+
+    /**
+     * Moves the entry into exactly one folder (or into no folder at all).
+     */
+    private void showMoveToFolderDialog(VaultEntry entry) {
+        List<VaultGroup> groups = new ArrayList<>(_vaultManager.getVault().getGroups());
+        String[] names = new String[groups.size() + 1];
+        names[0] = getString(R.string.folder_no_folder);
+        int checked = entry.getGroups().isEmpty() ? 0 : -1;
+        for (int i = 0; i < groups.size(); i++) {
+            names[i + 1] = groups.get(i).getName();
+            if (checked == -1 && entry.getGroups().contains(groups.get(i).getUUID())) {
+                checked = i + 1;
+            }
+        }
+
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.move_to_folder)
+                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                    Set<UUID> newGroups = new HashSet<>();
+                    if (which > 0) {
+                        newGroups.add(groups.get(which - 1).getUUID());
+                    }
+
+                    _vaultManager.getVault().editEntry(entry, newEntry -> newEntry.setGroups(newGroups));
+                    saveAndBackupVault();
+                    refreshGroups();
+                    _entryListView.setEntries(_vaultManager.getVault().getEntries());
+                    dialog.dismiss();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
                 .create());
     }
 
@@ -1231,6 +1308,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         updateLockIcon();
         updateSortCategoryMenu();
 
+        updateEditFoldersMenuItem();
+
         // OTP Valid: put the toolbar buttons into one rounded pill
         Toolbar toolbar = findViewById(R.id.toolbar);
         toolbar.post(() -> {
@@ -1314,6 +1393,9 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         int itemId = item.getItemId();
         if (itemId == android.R.id.home && _openFolder != null) {
             closeFolder();
+        } else if (itemId == R.id.action_edit_folders) {
+            // Rename, delete and sort folders
+            manageFoldersResultLauncher.launch(new Intent(this, GroupManagerActivity.class));
         } else if (itemId == R.id.action_settings) {
             startPreferencesActivity();
         } else if (itemId == R.id.action_about) {

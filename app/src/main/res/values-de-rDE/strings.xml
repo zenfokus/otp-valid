@@ -597,6 +597,9 @@
     <string name="folder_section_own">Eigene Ordner</string>
     <string name="folder_all_accounts">Alle Konten</string>
     <string name="folder_no_folder">Ohne Ordner</string>
+    <string name="move_to_folder">In Ordner verschieben</string>
+    <string name="edit_folders">Ordner bearbeiten</string>
+    <string name="folder_empty">Noch keine Konten in diesem Ordner</string>
     <string name="add_folder_or_account">Ordner oder Konto hinzufügen</string>
     <string name="add_account">Konto hinzufügen</string>
     <string name="folder_overview_title">Ordner</string>
