@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Own design: the launcher logo (shield with key) on its rounded dark tile, for in-app use. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#1C1F22"
+        android:pathData="M18,0H54A18,18 0,0 1,72 18V54A18,18 0,0 1,54 72H18A18,18 0,0 1,0 54V18A18,18 0,0 1,18 0Z" />
+    <group android:translateX="-18" android:translateY="-18">
+        <group android:pivotX="54" android:pivotY="54" android:scaleX="0.66" android:scaleY="0.66">
+            <path android:strokeColor="#6FA3D8" android:strokeWidth="8.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M79,40V30L54,21L29,30V52C29,69 39,81 54,87C66,82 75,73 78,62" />
+            <path android:strokeColor="#6FA3D8" android:strokeWidth="4.5" android:pathData="M47,44a7,7 0,1 0,14 0a7,7 0,1 0,-14 0" />
+            <path android:strokeColor="#6FA3D8" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M54,51V70M54,61H60M54,67.5H59" />
+        </group>
+    </group>
+</vector>
