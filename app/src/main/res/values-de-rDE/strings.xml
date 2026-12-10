@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Sicherheit</string>
     <string name="pref_section_security_summary">Verschlüsselung, biometrisches Entsperren, automatisches Sperren und andere Sicherheitseinstellungen konfigurieren.</string>
     <string name="pref_section_import_export_title">Importieren und exportieren</string>
-    <string name="pref_section_import_export_summary">Sicherungskopien von Aegis, OTP Valid oder anderen Authentifizierungs-Apps importieren und Exportdateien der OTP-Valid-Datenbank erstellen.</string>
+    <string name="pref_section_import_export_summary">Sicherungskopien von Aegis, OTP Valid oder anderen Authentifizierungs-Apps importieren und Exportdateien des OTP-Valid-Vaults erstellen.</string>
     <string name="pref_section_audit_log_title">Auditprotokoll</string>
     <string name="pref_section_audit_log_summary">Liste aller wichtigen Ereignisse, die innerhalb der App registriert wurden.</string>
     <string name="pref_section_backups_title">Sicherungen</string>
@@ -56,12 +56,12 @@
     <string name="pref_import_file_title">Aus Datei importieren</string>
     <string name="pref_import_file_summary">Token aus einer Datei importieren</string>
     <string name="pref_android_backups_title">Cloud-Sicherungen von Android</string>
-    <string name="pref_android_backups_summary">Dem Cloud-Sicherungssystem von Android erlauben, die Datenbank von OTP Valid in die Sicherungen aufzunehmen. Das wird nur für verschlüsselte Datenbanken unterstützt.</string>
+    <string name="pref_android_backups_summary">Dem Cloud-Sicherungssystem von Android erlauben, den Vault von OTP Valid in die Sicherungen aufzunehmen. Das wird nur für verschlüsselte Vaults unterstützt.</string>
     <string name="pref_android_backups_hint"><i>Gerät-zu-Gerät-Sicherungen (D2D) sind immer erlaubt – unabhängig von der obigen Einstellung</i></string>
-    <string name="pref_backups_title">Datenbank automatisch sichern</string>
-    <string name="pref_backups_summary">Sicherungskopie der Datenbank automatisch bei Änderungen auf externem Speicher erstellen. Nur für verschlüsselte Datenbanken unterstützt.</string>
+    <string name="pref_backups_title">Vault automatisch sichern</string>
+    <string name="pref_backups_summary">Sicherungskopie des Vaults automatisch bei Änderungen auf externem Speicher erstellen. Nur für verschlüsselte Vaults unterstützt.</string>
     <string name="pref_backups_reminder_title">Erinnerung für Sicherungen</string>
-    <string name="pref_backups_reminder_summary">Erinnerung zur Sicherung der Datenbank anzeigen, falls die letzten Änderungen nicht gesichert wurden.</string>
+    <string name="pref_backups_reminder_summary">Erinnerung zur Sicherung des Vaults anzeigen, falls die letzten Änderungen nicht gesichert wurden.</string>
     <string name="pref_backups_reminder_dialog_title">Erinnerung für Sicherungen deaktivieren</string>
     <string name="pref_backups_reminder_dialog_summary">Das Deaktivieren dieser Erinnerung bedeutet, dass OTP Valid nicht mitteilt, ob Änderungen vorgenommen wurden, die noch nicht gesichert sind. Dadurch besteht die Gefahr, dass der Zugriff auf deine Token verloren geht. Möchtest du die Erinnerung wirklich deaktivieren?</string>
     <string name="pref_backups_versioning_strategy_title">Sicherungsstrategie</string>
@@ -84,7 +84,7 @@
     <string name="pref_import_app_title">Aus App importieren</string>
     <string name="pref_import_app_summary">Token aus einer App importieren (benötigt Root-Zugriff)</string>
     <string name="pref_export_title">Exportieren</string>
-    <string name="pref_export_summary">Datenbank exportieren</string>
+    <string name="pref_export_summary">Vault exportieren</string>
     <string name="pref_password_reminder_title">Passworterinnerung</string>
     <string name="pref_google_auth_export_title">Für Google Authenticator exportieren</string>
     <string name="pref_google_auth_export_descriptor">Generiert QR-Codes zum Exportieren, die mit Google Authenticator kompatibel sind</string>
@@ -111,11 +111,11 @@
     <string name="pref_backup_password_title">Separates Passwort für Sicherung und Exportdatei</string>
     <string name="pref_backup_password_summary">Wenn diese Option aktiviert ist, kann das Passwort, das zum Entsperren der App verwendet wird, nicht mehr zum Entschlüsseln von Sicherungen und Exportdateien verwendet werden.</string>
     <string name="pref_backup_password_change_title">Passwort für Sicherung und Exportdatei ändern</string>
-    <string name="pref_backup_password_change_summary">Gib ein neues Passwort ein, mit dem die Datenbank während der Sicherung und des Exportierens verschlüsselt wird.</string>
+    <string name="pref_backup_password_change_summary">Gib ein neues Passwort ein, mit dem der Vault während der Sicherung und des Exportierens verschlüsselt wird.</string>
     <string name="pref_encryption_title">Verschlüsselung</string>
-    <string name="pref_encryption_summary">Datenbank verschlüsseln und sie mittels eines Passworts oder biometrischen Daten entsperren</string>
+    <string name="pref_encryption_summary">Vault verschlüsseln und ihn mittels eines Passworts oder biometrischen Daten entsperren</string>
     <string name="pref_biometrics_title">Biometrisches Entsperren</string>
-    <string name="pref_biometrics_summary">Biometrische Authentifizierung zum Entsperren der Datenbank erlauben</string>
+    <string name="pref_biometrics_summary">Biometrische Authentifizierung zum Entsperren des Vaults erlauben</string>
     <string name="pref_search_behavior_summary">Durchsuchen: %s</string>
     <string name="pref_search_behavior_prompt">Folgende Felder durchsuchen</string>
     <string name="pref_search_behavior_type_name">Name</string>
@@ -123,30 +123,30 @@
     <string name="pref_search_behavior_type_note">Notiz</string>
     <string name="pref_search_behavior_type_groups">Ordner</string>
     <string name="pref_set_password_title">Passwort ändern</string>
-    <string name="pref_set_password_summary">Ein neues Passwort zum Entsperren der Datenbank festlegen</string>
+    <string name="pref_set_password_summary">Ein neues Passwort zum Entsperren des Vaults festlegen</string>
     <string name="no_events_title">Keine gemeldeten Ereignisse</string>
     <string name="no_events_description">Es wurden keine wichtigen Ereignisse innerhalb der App gemeldet</string>
-    <string name="event_title_vault_unlocked">Datenbank entsperrt</string>
-    <string name="event_description_vault_unlocked">Die Datenbank wurde erfolgreich entsperrt</string>
+    <string name="event_title_vault_unlocked">Vault entsperrt</string>
+    <string name="event_description_vault_unlocked">Der Vault wurde erfolgreich entsperrt</string>
     <string name="event_title_backup_created">Sicherungsdatei erstellt</string>
     <string name="event_description_backup_created">Eine Sicherungsdatei wurde erfolgreich erstellt</string>
     <string name="event_title_android_backup_created">Sicherungsdatei von Android erstellt</string>
     <string name="event_description_android_backup_created">Eine Sicherungsdatei wurde erfolgreich von Android erstellt</string>
-    <string name="event_title_vault_exported">Datenbank exportiert</string>
-    <string name="event_description_vault_exported">Eine Kopie der Datenbank wurde exportiert</string>
+    <string name="event_title_vault_exported">Vault exportiert</string>
+    <string name="event_description_vault_exported">Eine Kopie des Vaults wurde exportiert</string>
     <string name="event_title_entry_shared">Eintrag geteilt</string>
     <string name="event_description_entry_shared">Ein Eintrag wurde geteilt</string>
-    <string name="event_title_vault_unlock_failed_password">Entsperren der Datenbank fehlgeschlagen (Passwort)</string>
-    <string name="event_description_vault_unlock_failed_password">Ein Versuch, die Datenbank mit dem Passwort zu entsperren, schlug fehl</string>
-    <string name="event_title_vault_unlock_failed_biometrics">Entsperren der Datenbank fehlgeschlagen (Biometrie)</string>
-    <string name="event_description_vault_unlock_failed_biometrics">Ein Versuch, die Datenbank mittels Biometrie zu entsperren, schlug fehl</string>
+    <string name="event_title_vault_unlock_failed_password">Entsperren des Vaults fehlgeschlagen (Passwort)</string>
+    <string name="event_description_vault_unlock_failed_password">Ein Versuch, den Vault mit dem Passwort zu entsperren, schlug fehl</string>
+    <string name="event_title_vault_unlock_failed_biometrics">Entsperren des Vaults fehlgeschlagen (Biometrie)</string>
+    <string name="event_description_vault_unlock_failed_biometrics">Ein Versuch, den Vault mittels Biometrie zu entsperren, schlug fehl</string>
     <string name="event_unknown">Unbekanntes Ereignis</string>
     <string name="audit_log_entry_deleted">(gelöscht)</string>
     <string name="today_at_time">Heute um %1$s</string>
     <string name="day_of_week_at_time">%1$s um %2$s</string>
-    <string name="export_encrypted">Datenbank verschlüsseln</string>
-    <string name="export_help">Mit dieser Aktion wird die Datenbank aus dem internen Speicher von OTP Valid exportiert. Wähle das Format aus, in dem der Export erfolgen soll:</string>
-    <string name="export_warning_unencrypted">Du bist dabei, eine unverschlüsselte Kopie deiner OTP-Valid-Datenbank zu exportieren. <b>Dies wird nicht empfohlen</b>.</string>
+    <string name="export_encrypted">Vault verschlüsseln</string>
+    <string name="export_help">Mit dieser Aktion wird der Vault aus dem internen Speicher von OTP Valid exportiert. Wähle das Format aus, in dem der Export erfolgen soll:</string>
+    <string name="export_warning_unencrypted">Du bist dabei, eine unverschlüsselte Kopie deines OTP-Valid-Vaults zu exportieren. <b>Dies wird nicht empfohlen</b>.</string>
     <string name="export_warning_password">Exportdateien werden mit einem separaten Passwort verschlüsselt, das in den Sicherheitseinstellungen konfiguriert wurde.</string>
     <string name="understand_risk_accept">Ich bin mir des Risikos bewusst</string>
     <string name="export_format_aegis">Aegis (.JSON)</string>
@@ -162,16 +162,16 @@
     <string name="export_no_groups_selected">Keine Ordner zum Exportieren ausgewählt</string>
     <string name="export_html_title" comment="The title of an HTML export document">OTP Valid-Authenticator-Exportdatei</string>
     <string name="choose_authentication_method">Sicherheit</string>
-    <string name="authentication_method_explanation">OTP Valid ist eine auf Sicherheit ausgerichtete 2FA-App. Die Token werden in einer Datenbank gespeichert, die optional mit einem Passwort deiner Wahl verschlüsselt werden kann. Wenn ein Angreifer an deine verschlüsselte Datenbankdatei gelangt, kann er ohne Kenntnis des Passworts nicht auf den Inhalt zugreifen.\n\nWir haben die Optionen voreingestellt, die unserer Meinung nach am besten zu deinem Gerät passen.</string>
+    <string name="authentication_method_explanation">OTP Valid ist eine auf Sicherheit ausgerichtete 2FA-App. Die Token werden in einem Vault gespeichert, der optional mit einem Passwort deiner Wahl verschlüsselt werden kann. Wenn ein Angreifer an deine verschlüsselte Vault-Datei gelangt, kann er ohne Kenntnis des Passworts nicht auf den Inhalt zugreifen.\n\nWir haben die Optionen voreingestellt, die unserer Meinung nach am besten zu deinem Gerät passen.</string>
     <string name="authentication_method_none">Keine</string>
-    <string name="authentication_method_none_description">Die Datenbank wird nicht verschlüsselt und es wird kein Passwort zum Entschlüsseln benötigt. <b>Diese Option wird nicht empfohlen</b>.</string>
+    <string name="authentication_method_none_description">Der Vault wird nicht verschlüsselt und es wird kein Passwort zum Entschlüsseln benötigt. <b>Diese Option wird nicht empfohlen</b>.</string>
     <string name="authentication_method_password">Passwort</string>
-    <string name="authentication_method_password_description">Zur Freischaltung der Datenbank wird ein Passwort benötigt.</string>
+    <string name="authentication_method_password_description">Zur Freischaltung des Vaults wird ein Passwort benötigt.</string>
     <string name="authentication_method_password_explanation">Warnung: Wenn du dein Passwort vergisst, verlierst du dauerhaft den Zugriff auf deine Token. Es gibt keine Möglichkeit, diese ohne das Passwort wiederherzustellen.</string>
     <string name="authentication_method_biometrics">Biometrie</string>
-    <string name="authentication_method_biometrics_description">Zusätzlich zu einem Passwort können biometrische Daten, die auf diesem Gerät registriert sind, wie ein Fingerabdruck oder dein Gesicht, verwendet werden, um die Datenbank zu entsperren.</string>
-    <string name="authentication">Datenbank entsperren</string>
-    <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Datenbank\nentsperren</string>
+    <string name="authentication_method_biometrics_description">Zusätzlich zu einem Passwort können biometrische Daten, die auf diesem Gerät registriert sind, wie ein Fingerabdruck oder dein Gesicht, verwendet werden, um den Vault zu entsperren.</string>
+    <string name="authentication">Vault entsperren</string>
+    <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Vault\nentsperren</string>
     <string name="auth_use_biometrics">Stattdessen <font fgcolor="#FF0D86C1">biometrische Daten</font> verwenden</string>
     <string name="set_password">Passwort eingeben</string>
     <string name="set_group">Ordnernamen eingeben</string>
@@ -181,7 +181,7 @@
     <string name="invalidated_biometrics">Es wurde eine Änderung in den Sicherheitseinstellungen deines Geräts erkannt. Bitte navigiere zu »OTP Valid -&gt; Einstellungen -&gt; Sicherheit -&gt; Biometrisches Entsperren«, um biometrisches Entsperren zu deaktivieren und wieder zu aktivieren.</string>
     <string name="password_reminder">Bitte gib dein Passwort ein. Wir fordern dich gelegentlich dazu auf, damit du es nicht vergisst.</string>
     <string name="password_reminder_dialog_title">Biometrisches Entsperren als Standard</string>
-    <string name="password_reminder_dialog_message">Wir fordern dich gelegentlich auf, dein Passwort einzugeben, um sicherzustellen, dass du es nicht vergessen hast und du nicht den Zugang zu deiner Datenbank verlierst. Nachdem du dein Passwort einmal eingegeben hast, verwendet OTP Valid wieder das biometrische Entsperren, bis es Zeit für eine weitere Passworterinnerung ist.</string>
+    <string name="password_reminder_dialog_message">Wir fordern dich gelegentlich auf, dein Passwort einzugeben, um sicherzustellen, dass du es nicht vergessen hast und du nicht den Zugang zu deinem Vault verlierst. Nachdem du dein Passwort einmal eingegeben hast, verwendet OTP Valid wieder das biometrische Entsperren, bis es Zeit für eine weitere Passworterinnerung ist.</string>
     <string name="password_reminder_freq_never">Niemals</string>
     <string name="password_reminder_freq_weekly">wöchentlich</string>
     <string name="password_reminder_freq_biweekly">alle 2 Wochen</string>
@@ -190,7 +190,7 @@
     <string name="enter_password_proton_message">Es sieht so aus, als wäre diese Proton-Authenticator-Sicherung verschlüsselt. Bitte gib unten das Passwort ein.</string>
     <string name="enter_password_2fas_message">Es sieht so aus, als ob diese 2FAS-Sicherung verschlüsselt ist. Bitte das Passwort unten eingeben.</string>
     <string name="enter_password_authy_message">Es sieht so aus, als ob deine Authy-Token verschlüsselt sind. Bitte schließe OTP Valid, öffne Authy und entsperre die Token mit deinem Passwort. OTP Valid kann ebenfalls versuchen, deine Authy-Token zu entschlüsseln, wenn du unten dein Passwort eingibst.</string>
-    <string name="enter_password_aegis_title">Gib das Passwort der zu importierenden Datenbank ein</string>
+    <string name="enter_password_aegis_title">Gib das Passwort des zu importierenden Vaults ein</string>
     <string name="period_hint">Zeitraum (Sekunden)</string>
     <string name="algorithm_hint">Hashfunktion</string>
     <string name="type">Art</string>
@@ -221,12 +221,12 @@
     <string name="show_password">Passwort anzeigen</string>
     <string name="new_entry">Neuer Eintrag</string>
     <string name="add_new_entry">Neuen Eintrag hinzufügen</string>
-    <string name="unlock_vault_error">Die Datenbank konnte nicht entsperrt werden</string>
+    <string name="unlock_vault_error">Der Vault konnte nicht entsperrt werden</string>
     <string name="unlock_vault_error_description">Falsches Passwort. Achte darauf, dass du dein Passwort nicht falsch eingibst.</string>
     <string name="password_equality_error">Passwörter sollten identisch und nicht leer sein</string>
     <string name="snackbar_authentication_method">Bitte wähle eine Authentifizierungsmethode aus</string>
-    <string name="encrypting_vault">Verschlüsselung der Datenbank</string>
-    <string name="exporting_vault">Exportieren der Datenbank</string>
+    <string name="encrypting_vault">Verschlüsselung des Vaults</string>
+    <string name="exporting_vault">Exportieren des Vaults</string>
     <string name="optimizing_icon">Symbol wird optimiert</string>
     <string name="optimizing_icon_multiple">Symbol %1$d/%2$d wird optimiert</string>
     <string name="reading_file">Datei wird gelesen</string>
@@ -234,8 +234,8 @@
     <string name="analyzing_qr">QR-Code wird analysiert</string>
     <string name="analyzing_qr_multiple">QR-Code %1$d von %2$d (%3$s) wird analysiert …</string>
     <plurals name="added_new_entries">
-        <item quantity="one">%d neuer Eintrag zur Datenbank hinzugefügt</item>
-        <item quantity="other">%d neue Einträge zur Datenbank hinzugefügt</item>
+        <item quantity="one">%d neuer Eintrag zum Vault hinzugefügt</item>
+        <item quantity="other">%d neue Einträge zum Vault hinzugefügt</item>
     </plurals>
     <string name="importing_icon_pack">Symbolpaket wird importiert</string>
     <string name="delete_entry">Eintrag löschen</string>
@@ -254,21 +254,21 @@
     <string name="app_description">OTP Valid ist eine kostenlose, sichere und quelloffene 2FA-App</string>
     <string name="setup_completed">Einrichtung abgeschlossen</string>
     <string name="setup_completed_description">OTP Valid wurde eingerichtet und ist nun bereit.</string>
-    <string name="vault_not_found">Datenbank nicht gefunden. Einrichtung wird gestartet …</string>
+    <string name="vault_not_found">Vault nicht gefunden. Einrichtung wird gestartet …</string>
     <string name="copied">Kopiert</string>
     <string name="errors_copied">Fehlermeldungen in die Zwischenablage kopiert</string>
     <string name="version_copied">Version in die Zwischenablage kopiert</string>
     <string name="error_required_field">Pflichtfeld</string>
     <string name="error_occurred">Ein Fehler ist aufgetreten</string>
-    <string name="decryption_error">Beim Entsperren der Datenbank ist ein Fehler aufgetreten</string>
-    <string name="decryption_corrupt_error">Beim Entsperren der Datenbank ist ein Fehler aufgetreten. Deine Datenbankdatei könnte beschädigt sein.</string>
-    <string name="saving_error">Beim Speichern der Datenbank ist ein Fehler aufgetreten</string>
-    <string name="vault_init_error">Beim Initialisieren der Datenbank ist ein Fehler aufgetreten</string>
-    <string name="vault_load_error">Beim Laden der Datenbank aus dem Speicher ist ein Fehler aufgetreten</string>
-    <string name="biometric_decrypt_error">Beim Versuch, die Datenbank mit biometrischer Authentifizierung zu entschlüsseln, ist ein Fehler aufgetreten. Dies geschieht in der Regel nur, wenn die Sicherheitseinstellungen deines Geräts geändert wurden. Bitte entsperre die Datenbank mit deinem Passwort und konfiguriere die biometrische Authentifizierung in den Einstellungen von OTP Valid neu.</string>
-    <string name="biometric_init_error">Beim Versuch, die biometrische Authentifizierung vorzubereiten, ist ein Fehler aufgetreten. Dies geschieht in der Regel nur, wenn die Sicherheitseinstellungen deines Geräts geändert wurden. Bitte entsperre die Datenbank mit deinem Passwort und konfiguriere die biometrische Authentifizierung in den Einstellungen von OTP Valid neu.</string>
+    <string name="decryption_error">Beim Entsperren des Vaults ist ein Fehler aufgetreten</string>
+    <string name="decryption_corrupt_error">Beim Entsperren des Vaults ist ein Fehler aufgetreten. Deine Vault-Datei könnte beschädigt sein.</string>
+    <string name="saving_error">Beim Speichern des Vaults ist ein Fehler aufgetreten</string>
+    <string name="vault_init_error">Beim Initialisieren des Vaults ist ein Fehler aufgetreten</string>
+    <string name="vault_load_error">Beim Laden des Vaults aus dem Speicher ist ein Fehler aufgetreten</string>
+    <string name="biometric_decrypt_error">Beim Versuch, den Vault mit biometrischer Authentifizierung zu entschlüsseln, ist ein Fehler aufgetreten. Dies geschieht in der Regel nur, wenn die Sicherheitseinstellungen deines Geräts geändert wurden. Bitte entsperre den Vault mit deinem Passwort und konfiguriere die biometrische Authentifizierung in den Einstellungen von OTP Valid neu.</string>
+    <string name="biometric_init_error">Beim Versuch, die biometrische Authentifizierung vorzubereiten, ist ein Fehler aufgetreten. Dies geschieht in der Regel nur, wenn die Sicherheitseinstellungen deines Geräts geändert wurden. Bitte entsperre den Vault mit deinem Passwort und konfiguriere die biometrische Authentifizierung in den Einstellungen von OTP Valid neu.</string>
     <string name="disable_encryption">Verschlüsselung deaktivieren</string>
-    <string name="disable_encryption_description">Möchtest du die Verschlüsselung wirklich deaktivieren? Dadurch wird die Datenbank im Klartext gespeichert. <b>Automatische Sicherungen werden ebenfalls deaktiviert</b>.</string>
+    <string name="disable_encryption_description">Möchtest du die Verschlüsselung wirklich deaktivieren? Dadurch wird der Vault im Klartext gespeichert. <b>Automatische Sicherungen werden ebenfalls deaktiviert</b>.</string>
     <string name="enable_encryption_error">Bei der Aktivierung der Verschlüsselung ist ein Fehler aufgetreten</string>
     <string name="disable_encryption_error">Bei der Deaktivierung der Verschlüsselung ist ein Fehler aufgetreten</string>
     <string name="backup_successful">Die Sicherung wurde erfolgreich durchgeführt</string>
@@ -310,10 +310,10 @@
         <item quantity="one">%d Eintrag angezeigt</item>
         <item quantity="other">%d Einträge angezeigt</item>
     </plurals>
-    <string name="intro_import_error_title">Beim Importieren der Datenbank ist ein Fehler aufgetreten</string>
+    <string name="intro_import_error_title">Beim Importieren des Vaults ist ein Fehler aufgetreten</string>
     <string name="import_error_title">Beim Importieren sind ein oder mehrere Fehler aufgetreten</string>
-    <string name="exporting_vault_error">Beim Exportieren der Datenbank ist ein Fehler aufgetreten</string>
-    <string name="exported_vault">Die Datenbank wurde exportiert</string>
+    <string name="exporting_vault_error">Beim Exportieren des Vaults ist ein Fehler aufgetreten</string>
+    <string name="exported_vault">Der Vault wurde exportiert</string>
     <string name="encryption_set_password_error">Beim Festlegen des Passworts ist ein Fehler aufgetreten.</string>
     <string name="encryption_enable_biometrics_error">Beim Versuch, biometrisches Entsperren zu aktivieren, ist ein Fehler aufgetreten. Einige Geräte haben eine schlechte Implementierung der biometrischen Authentifizierung und es ist wahrscheinlich, dass dieses Gerät dazugehört. Erwäge stattdessen den Wechsel zu einer nur passwortbasierten Konfiguration.</string>
     <string name="no_cameras_available">Keine Kameras verfügbar</string>
@@ -329,7 +329,7 @@
     <string name="import_google_auth_failure">Importieren von Google-Authenticator-Export fehlgeschlagen</string>
     <string name="unrelated_google_auth_batches_error">Die Exportdatei enthält Informationen über ein nicht zugehöriges Set. Versuche, jeweils 1 Set zu importieren.</string>
     <string name="no_tokens_can_be_imported">Daher können keine Token importiert werden</string>
-    <string name="unlocking_vault">Entsperren der Datenbank</string>
+    <string name="unlocking_vault">Entsperren des Vaults</string>
     <string name="rename_group">Ordner umbenennen</string>
     <string name="no_group_selection">Wenn ein Eintrag keinem Ordner zugewiesen ist, befindet er sich unter »Kein Ordner«.</string>
     <string name="remove_group">Ordner entfernen</string>
@@ -359,8 +359,8 @@
     <string name="preference_manage_groups">Ordner bearbeiten</string>
     <string name="preference_manage_groups_summary">Verwalten und Löschen von Ordnern</string>
     <string name="preference_reset_usage_count">Verwendungszähler zurücksetzen</string>
-    <string name="preference_reset_usage_count_summary">Verwendungszähler für jeden Eintrag in der Datenbank zurücksetzen</string>
-    <string name="preference_reset_usage_count_dialog">Den Verwendungszähler aller Einträge in der Datenbank auf 0 setzen?</string>
+    <string name="preference_reset_usage_count_summary">Verwendungszähler für jeden Eintrag im Vault zurücksetzen</string>
+    <string name="preference_reset_usage_count_dialog">Den Verwendungszähler aller Einträge im Vault auf 0 setzen?</string>
     <string name="note" comment="Users can add a note to an entry">Notiz</string>
     <string name="clear">Löschen</string>
     <string name="dialog_duplicate_entry_title" comment="'Duplicate' is a noun here">Eintrag bereits vorhanden</string>
@@ -430,13 +430,13 @@
     <string name="unable_to_generate_qrcode">QR-Code konnte nicht generiert werden</string>
     <string name="select_picture">Bild auswählen</string>
     <string name="select_icon">Symbol auswählen</string>
-    <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Datenbank öffnen</string>
+    <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Vault öffnen</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Scanner öffnen</string>
     <string name="toggle_checkboxes">Kontrollkästchen umschalten</string>
     <string name="search">Suchen</string>
     <string name="channel_name_lock_status">Sperrstatus</string>
-    <string name="channel_description_lock_status">OTP Valid kann eine dauerhafte Benachrichtigung erstellen, um dich zu benachrichtigen, wenn die Datenbank gesperrt ist</string>
-    <string name="vault_unlocked_state">Die Datenbank ist entsperrt. Hier antippen, um sie zu sperren.</string>
+    <string name="channel_description_lock_status">OTP Valid kann eine dauerhafte Benachrichtigung erstellen, um dich zu benachrichtigen, wenn der Vault gesperrt ist</string>
+    <string name="vault_unlocked_state">Der Vault ist entsperrt. Hier antippen, um ihn zu sperren.</string>
     <string name="version">Version</string>
     <string name="changelog">Änderungsprotokoll</string>
     <string name="whats_new">Was ist neu</string>
@@ -464,10 +464,10 @@
     <string name="google_qr_export_unexpected">QR-Code Nr. %1$d erwartet, stattdessen wurde Nr. %2$d gescannt</string>
     <string name="backup_error_bar_message"><b>Sicherungskopie ist kürzlich fehlgeschlagen</b></string>
     <string name="backup_error_dialog_details" comment="The first parameter is the type of backup (e.g. built-in or Android backup). The second parameter is an elapsed time in the style of 'x seconds/minutes/days ago'.">
-        Ein kürzlicher Sicherungsversuch der Datenbank mit %1$s ist fehlgeschlagen, da ein Fehler aufgetreten ist. Das Erstellen einer Sicherung wurde am %2$s versucht. Bitte überprüfe deine Sicherungseinstellungen, damit Sicherungen erfolgreich abgeschlossen werden können.
+        Ein kürzlicher Sicherungsversuch des Vaults mit %1$s ist fehlgeschlagen, da ein Fehler aufgetreten ist. Das Erstellen einer Sicherung wurde am %2$s versucht. Bitte überprüfe deine Sicherungseinstellungen, damit Sicherungen erfolgreich abgeschlossen werden können.
     </string>
     <string name="backup_permission_error_dialog_details" comment="The first parameter is the type of backup (e.g. built-in or Android backup). The second parameter is an elapsed time in the style of 'x seconds/minutes/days ago'.">
-        Ein kürzlicher Sicherungsversuch der Datenbank mit %1$s ist fehlgeschlagen, da OTP Valid keine Berechtigung zum Schreiben auf das Sicherungsziel hatte. Das Erstellen einer Sicherung wurde am %2$s versucht. Dieser Fehler kann auftreten, wenn das Sicherungsziel verschoben/umbenannt wurde oder wenn OTP Valid kürzlich aus einer Sicherung wiederhergestellt wurde. Bitte konfiguriere das Sicherungsziel neu.
+        Ein kürzlicher Sicherungsversuch des Vaults mit %1$s ist fehlgeschlagen, da OTP Valid keine Berechtigung zum Schreiben auf das Sicherungsziel hatte. Das Erstellen einer Sicherung wurde am %2$s versucht. Dieser Fehler kann auftreten, wenn das Sicherungsziel verschoben/umbenannt wurde oder wenn OTP Valid kürzlich aus einer Sicherung wiederhergestellt wurde. Bitte konfiguriere das Sicherungsziel neu.
     </string>
     <string name="backup_system_builtin">Automatische Sicherungen von OTP Valid</string>
     <string name="backup_system_android">Cloud-Sicherungssystem von Android</string>
@@ -477,12 +477,12 @@
     </string>
     <string name="backup_reminder_bar_dialog_title">Änderungen wurden noch nicht gesichert</string>
     <string name="backup_reminder_bar_dialog_summary">
-        Kürzliche Änderungen an der Datenbank wurden noch nicht gesichert. Es ist wichtig, regelmäßig Sicherungen zu erstellen, damit du den Zugriff auf deine Konten nicht verlierst. Bitte denke daran, automatische Sicherungen im Einstellungsmenü einzurichten.
+        Kürzliche Änderungen am Vault wurden noch nicht gesichert. Es ist wichtig, regelmäßig Sicherungen zu erstellen, damit du den Zugriff auf deine Konten nicht verlierst. Bitte denke daran, automatische Sicherungen im Einstellungsmenü einzurichten.
     </string>
     <string name="backup_reminder_bar_dialog_accept">Sicherung einrichten</string>
-    <string name="backup_plaintext_export_warning"><b>Die Datenbank wurde kürzlich im Klartext exportiert</b></string>
+    <string name="backup_plaintext_export_warning"><b>Der Vault wurde kürzlich im Klartext exportiert</b></string>
     <string name="pref_show_plaintext_warning_hint">Diese Warnung nicht erneut anzeigen</string>
-    <string name="backup_plaintext_warning_explanation">Diese Warnung wird angezeigt, weil du kürzlich eine unverschlüsselte Kopie der Datenbank exportiert hast. Um die Sicherheit deiner Token zu gewährleisten, empfehlen wir, diese Datei zu löschen, sobald sie nicht mehr benötigt wird.</string>
+    <string name="backup_plaintext_warning_explanation">Diese Warnung wird angezeigt, weil du kürzlich eine unverschlüsselte Kopie des Vaults exportiert hast. Um die Sicherheit deiner Token zu gewährleisten, empfehlen wir, diese Datei zu löschen, sobald sie nicht mehr benötigt wird.</string>
     <string name="switch_camera">Kamera wechseln</string>
     <string name="empty_list">Es gibt keine zu zeigenden Codes. Füge Einträge hinzu, indem du das Plus-Zeichen in der unteren rechten Ecke antippst</string>
     <string name="empty_list_title">Keine Einträge gefunden</string>
@@ -522,14 +522,14 @@
     <string name="title_activity_assign_icons">Symbole zuweisen</string>
     <string name="title_activity_licenses">Lizenzen von Dritten</string>
     <string name="dialog_wipe_entries_title">Einträge löschen</string>
-    <string name="dialog_wipe_entries_message">Deine Datenbank enthält bereits Einträge. Möchtest du diese Einträge entfernen, bevor diese Datei importiert wird?\n\n<b>Wenn du dies tust, verlierst du dauerhaft den Zugriff auf die vorhandenen Einträge in der Datenbank.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Datenbankinhalt löschen</string>
+    <string name="dialog_wipe_entries_message">Dein Vault enthält bereits Einträge. Möchtest du diese Einträge entfernen, bevor diese Datei importiert wird?\n\n<b>Wenn du dies tust, verlierst du dauerhaft den Zugriff auf die vorhandenen Einträge im Vault.</b></string>
+    <string name="dialog_wipe_entries_checkbox">Vault-Inhalt löschen</string>
     <string name="import_from_clipboard_title">Aus Zwischenablage importieren</string>
     <string name="import_from_clipboard_message">Gültige otpauth-URI in der Zwischenablage erkannt.\n\n<b>Name</b>: %1$s\n<b>Herausgeber</b>: %2$s\n\nMöchtest du damit diesen Eintrag ausfüllen?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid hat ein Paniksignal empfangen, aber die Einstellung ist deaktiviert – Paniksignal wird ignoriert</string>
-    <string name="pref_panic_trigger_title">Datenbank bei Paniksignal löschen</string>
-    <string name="pref_panic_trigger_summary">Datenbank löschen, wenn ein Paniksignal von Ripple empfangen wird</string>
-    <string name="import_vault">Aegis-Datenbank importieren</string>
+    <string name="pref_panic_trigger_title">Vault bei Paniksignal löschen</string>
+    <string name="pref_panic_trigger_summary">Vault löschen, wenn ein Paniksignal von Ripple empfangen wird</string>
+    <string name="import_vault">Aegis-Vault importieren</string>
     <string name="import_vault_hint">Möchtest du Daten aus einer anderen 2FA-App importieren? Schließe zuerst die Einrichtung ab. Anschließend kannst du die Einstellungen aufrufen.</string>
     <plurals name="import_duplicate_toast">
         <item quantity="one">Auswahl für %d potenzielles Duplikat aufgehoben. Bitte überprüfe die Einträge.</item>
@@ -621,7 +621,7 @@
     <string name="add_enter_manually">Manuell eingeben</string>
     <string name="rename_folder">Ordner umbenennen</string>
     <string name="delete_folder">Ordner löschen</string>
-    <string name="delete_folder_message">Der Ordner wird entfernt. Seine Konten bleiben im Tresor.</string>
+    <string name="delete_folder_message">Der Ordner wird entfernt. Seine Konten bleiben im Vault.</string>
     <plurals name="folder_account_count">
         <item quantity="one">%d Konto</item>
         <item quantity="other">%d Konten</item>
