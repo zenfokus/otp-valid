@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: small countdown ring for ViewMode.LIST. The level of the progress layer
+     (set by TotpProgressBar) decides how much of the ring is drawn. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape
+            android:shape="ring"
+            android:innerRadiusRatio="3"
+            android:thickness="2.5dp"
+            android:useLevel="false">
+            <solid android:color="?attr/colorSurfaceContainerHighest" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <rotate
+            android:fromDegrees="270"
+            android:toDegrees="270"
+            android:pivotX="50%"
+            android:pivotY="50%">
+            <shape
+                android:shape="ring"
+                android:innerRadiusRatio="3"
+                android:thickness="2.5dp"
+                android:useLevel="true">
+                <solid android:color="?attr/colorProgressbar" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

@@ -253,7 +253,7 @@ public class Preferences {
     }
 
     public Theme getCurrentTheme() {
-        return Theme.fromInteger(_prefs.getInt("pref_current_theme", Theme.SYSTEM.ordinal()));
+        return Theme.fromInteger(_prefs.getInt("pref_current_theme", Theme.AMOLED.ordinal()));
     }
 
     public void setCurrentTheme(Theme theme) {
@@ -261,11 +261,11 @@ public class Preferences {
     }
 
     public boolean isDynamicColorsEnabled() {
-        return _prefs.getBoolean("pref_dynamic_colors", false);
+        return _prefs.getBoolean("pref_dynamic_colors", true);
     }
 
     public ViewMode getCurrentViewMode() {
-        return ViewMode.fromInteger(_prefs.getInt("pref_current_view_mode", 0));
+        return ViewMode.fromInteger(_prefs.getInt("pref_current_view_mode", ViewMode.LIST.ordinal()));
     }
 
     public void setCurrentViewMode(ViewMode viewMode) {
@@ -273,7 +273,7 @@ public class Preferences {
     }
 
     public AccountNamePosition getAccountNamePosition() {
-        return AccountNamePosition.fromInteger(_prefs.getInt("pref_account_name_position", AccountNamePosition.END.ordinal()));
+        return AccountNamePosition.fromInteger(_prefs.getInt("pref_account_name_position", AccountNamePosition.BELOW.ordinal()));
     }
 
     public void setAccountNamePosition(AccountNamePosition accountNamePosition) {
@@ -585,7 +585,7 @@ public class Preferences {
     }
 
     public CopyBehavior getCopyBehavior() {
-        return CopyBehavior.fromInteger(_prefs.getInt("pref_current_copy_behavior", 0));
+        return CopyBehavior.fromInteger(_prefs.getInt("pref_current_copy_behavior", CopyBehavior.SINGLETAP.ordinal()));
     }
 
     public void setCopyBehavior(CopyBehavior copyBehavior) {

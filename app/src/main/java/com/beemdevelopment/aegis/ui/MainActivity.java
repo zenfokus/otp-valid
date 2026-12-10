@@ -231,6 +231,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _entryListView.setViewMode(_prefs.getCurrentViewMode());
         _entryListView.setSortCategory(_prefs.getCurrentSortCategory(), false);
         _entryListView.setCopyBehavior(_prefs.getCopyBehavior());
+        _entryListView.setHapticOnCopy(_prefs.isHapticFeedbackEnabled());
         _entryListView.setSearchBehaviorMask(_prefs.getSearchBehaviorMask());
         _entryListView.setFolderView(_prefs.isFolderViewEnabled(), _prefs.getCollapsedFolders());
         _prefGroupFilter = _prefs.getGroupFilter();

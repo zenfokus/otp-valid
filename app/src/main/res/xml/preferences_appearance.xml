@@ -12,7 +12,7 @@
             app:iconSpaceReserved="false"/>
 
         <androidx.preference.SwitchPreferenceCompat
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:key="pref_dynamic_colors"
             android:title="@string/pref_dynamic_colors_title"
             android:summary="@string/pref_dynamic_colors_summary"

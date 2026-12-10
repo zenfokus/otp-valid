@@ -4,9 +4,9 @@
     android:id="@+id/folder_header"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="48dp"
-    android:paddingStart="16dp"
-    android:paddingEnd="12dp"
+    android:minHeight="40dp"
+    android:paddingStart="6dp"
+    android:paddingEnd="6dp"
     android:paddingVertical="6dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
@@ -16,12 +16,12 @@
 
     <ImageView
         android:id="@+id/folder_icon"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:layout_marginEnd="12dp"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginEnd="8dp"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_outline_folder_24"
-        app:tint="?attr/colorPrimary" />
+        app:tint="?attr/colorOnSurfaceVariant" />
 
     <TextView
         android:id="@+id/folder_name"
@@ -30,8 +30,11 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="1"
-        android:textAppearance="?attr/textAppearanceTitleSmall"
-        android:textColor="?attr/colorOnSurface" />
+        android:fontFamily="@font/inter_semibold"
+        android:textSize="12sp"
+        android:letterSpacing="0.05"
+        android:textAllCaps="true"
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
     <TextView
         android:id="@+id/folder_count"
@@ -39,13 +42,14 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="4dp"
-        android:textAppearance="?attr/textAppearanceLabelMedium"
+        android:textSize="12sp"
+        android:fontFeatureSettings="tnum"
         android:textColor="?attr/colorOnSurfaceVariant" />
 
     <ImageView
         android:id="@+id/folder_chevron"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_outline_expand_more_24"
         app:tint="?attr/colorOnSurfaceVariant" />

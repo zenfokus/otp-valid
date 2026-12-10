@@ -3,10 +3,12 @@ package com.beemdevelopment.aegis.ui.views;
 import static androidx.recyclerview.widget.RecyclerView.NO_POSITION;
 
 import android.graphics.Typeface;
+import android.os.Build;
 import android.os.Handler;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.StyleSpan;
+import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -78,6 +80,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     private ViewMode _viewMode;
     private String _searchFilter;
     private boolean _isPeriodUniform = true;
+    private boolean _hapticOnCopy = true;
     private int _uniformPeriod = -1;
     private Handler _dimHandler;
     private Handler _doubleTapHandler;
@@ -146,6 +149,19 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     }
 
     public void setCopyBehavior(CopyBehavior copyBehavior) { _copyBehavior = copyBehavior; }
+
+    public void setHapticOnCopy(boolean hapticOnCopy) { _hapticOnCopy = hapticOnCopy; }
+
+    private void performCopyHaptic(View view) {
+        if (!_hapticOnCopy) {
+            return;
+        }
+
+        int feedback = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                ? HapticFeedbackConstants.CONFIRM
+                : HapticFeedbackConstants.VIRTUAL_KEY;
+        view.performHapticFeedback(feedback);
+    }
 
     public void setSearchBehaviorMask(int searchBehaviorMask) { _searchBehaviorMask = searchBehaviorMask; }
 
@@ -524,7 +540,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             boolean hidden = _tapToReveal && !entry.equals(_focusedEntry);
             boolean paused = _pauseFocused && entry.equals(_focusedEntry);
             boolean dimmed = (_highlightEntry || _tempHighlightEntry) && _focusedEntry != null && !_focusedEntry.equals(entry);
-            boolean showProgress = entry.getInfo() instanceof TotpInfo && ((TotpInfo) entry.getInfo()).getPeriod() != getMostFrequentPeriod();
+            boolean showProgress = entry.getInfo() instanceof TotpInfo && shouldShowEntryProgress((TotpInfo) entry.getInfo(), getMostFrequentPeriod());
             boolean showAccountName = true;
             if (_onlyShowNecessaryAccountNames) {
                 // Only show account name when there's multiple entries found with the same issuer.
@@ -564,6 +580,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                                 if (!handled) {
                                     _view.onEntryCopy(entry);
                                     entryHolder.animateCopyText();
+                                    performCopyHaptic(entryHolder.itemView);
                                     _clickedEntry = null;
                                 }
                                 break;
@@ -573,6 +590,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                                 if(entry == _clickedEntry) {
                                     _view.onEntryCopy(entry);
                                     entryHolder.animateCopyText();
+                                    performCopyHaptic(entryHolder.itemView);
                                     _clickedEntry = null;
                                 } else {
                                     _clickedEntry = entry;
@@ -673,11 +691,19 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
         for (EntryHolder holder : _holders) {
             if ((holder.getEntry().getInfo() instanceof TotpInfo)) {
-                holder.setShowProgress(((TotpInfo) holder.getEntry().getInfo()).getPeriod() != mostFrequentPeriod);
+                holder.setShowProgress(shouldShowEntryProgress((TotpInfo) holder.getEntry().getInfo(), mostFrequentPeriod));
             }
         }
 
         _view.onPeriodUniformityChanged(_isPeriodUniform, _uniformPeriod);
+    }
+
+    /**
+     * Reports whether an entry gets its own countdown. In list mode every TOTP entry shows
+     * its own small ring, otherwise only entries whose period differs from the rest.
+     */
+    private boolean shouldShowEntryProgress(TotpInfo info, int mostFrequentPeriod) {
+        return _viewMode == ViewMode.LIST || info.getPeriod() != mostFrequentPeriod;
     }
 
     public int getMostFrequentPeriod() {

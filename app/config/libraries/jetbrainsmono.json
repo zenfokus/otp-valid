@@ -1,0 +1,16 @@
+{
+    "uniqueId": "JetBrains:JetBrainsMono",
+    "funding": [],
+    "developers": [
+        {
+            "name": "The JetBrains Mono Project Authors"
+        }
+    ],
+    "artifactVersion": "2.304",
+    "description": "JetBrains Mono, a typeface for developers (font, bundled as res/font/jetbrains_mono_medium.ttf).",
+    "name": "JetBrains Mono (font)",
+    "website": "https://www.jetbrains.com/lp/mono/",
+    "licenses": [
+        "OFL-1.1"
+    ]
+}

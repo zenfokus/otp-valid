@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Ablaufende Codes mit einer anderen Farbe darstellen</string>
     <string name="pref_shared_issuer_account_name_title">Kontonamen nur bei Bedarf anzeigen</string>
     <string name="pref_shared_issuer_account_name_summary">Kontonamen nur anzeigen, wenn sie denselben Herausgeber haben. Andere Kontonamen werden ausgeblendet.</string>
-    <string name="pref_account_name_position_summary_override">Diese Einstellung wird durch die Kachelansicht überschrieben. Der Kontoname wird unterhalb des Herausgebers angezeigt.</string>
+    <string name="pref_account_name_position_summary_override">Diese Einstellung wird durch die gewählte Ansicht (Kacheln oder Liste) überschrieben. Der Kontoname wird unterhalb des Herausgebers angezeigt.</string>
     <string name="pref_import_file_title">Aus Datei importieren</string>
     <string name="pref_import_file_summary">Token aus einer Datei importieren</string>
     <string name="pref_android_backups_title">Cloud-Sicherungen von Android</string>
@@ -377,7 +377,7 @@
         <item quantity="other">Möchtest du wirklich %d Einträge mit folgendem Namen löschen?\n\n%s – %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Löschen bestätigen</string>
-    <string name="pref_haptic_feedback_summary">Gerät vibrieren lassen, wenn sich Codes aktualisieren</string>
+    <string name="pref_haptic_feedback_summary">Gerät vibrieren lassen, wenn sich Codes aktualisieren oder ein Code kopiert wird</string>
     <string name="pref_haptic_feedback_title">Haptisches Feedback</string>
     <string name="pref_highlight_entry_title">Token beim Antippen hervorheben</string>
     <string name="pref_highlight_entry_summary">Token beim Antippen hervorheben, um sie leichter voneinander unterscheiden zu können</string>
@@ -403,6 +403,8 @@
     <string name="compact_mode_title">Kompakt</string>
     <string name="small_mode_title">Klein</string>
     <string name="tiles_mode_title">Kacheln</string>
+    <string name="list_mode_title">Liste</string>
+    <string name="next_code_label">nächster %1$s</string>
     <string name="unknown_issuer">Unbekannter Herausgeber</string>
     <string name="unknown_account_name">Unbekannter Kontoname</string>
     <plurals name="import_error_dialog">

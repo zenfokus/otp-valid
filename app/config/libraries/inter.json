@@ -1,0 +1,16 @@
+{
+    "uniqueId": "rsms:inter",
+    "funding": [],
+    "developers": [
+        {
+            "name": "The Inter Project Authors"
+        }
+    ],
+    "artifactVersion": "4.1",
+    "description": "Inter, a typeface for computer screens (font, bundled as res/font/inter_*.ttf).",
+    "name": "Inter (font)",
+    "website": "https://rsms.me/inter/",
+    "licenses": [
+        "OFL-1.1"
+    ]
+}
