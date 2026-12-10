@@ -5,9 +5,5 @@
     <!-- OTP Valid: start inset of the line between rows without icons in an options sheet -->
     <dimen name="sheet_divider_inset">52dp</dimen>
     <dimen name="sheet_divider_inset_no_icon">16dp</dimen>
-    <!-- OTP Valid: distance of the next code chip from the top of the code -->
-    <dimen name="next_code_offset_row">29sp</dimen>
-    <dimen name="next_code_offset_grid">31sp</dimen>
-    <dimen name="next_code_offset_sheet">48sp</dimen>
     <dimen name="sheet_tile_gap">10dp</dimen>
 </resources>

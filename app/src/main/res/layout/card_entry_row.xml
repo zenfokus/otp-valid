@@ -19,7 +19,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="76dp"
+        android:minHeight="64dp"
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
         android:paddingTop="10dp"
@@ -102,8 +102,7 @@
                 android:visibility="gone" />
         </RelativeLayout>
 
-        <!-- The code alone sets the height of this block, so it is centered on the row and
-             the ring. The next code is drawn just below it without taking up space. -->
+        <!-- The next code is only shown in the account sheet -->
         <FrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -121,13 +120,12 @@
                 android:textColor="?attr/colorCode"
                 tools:text="012 345" />
 
+            <!-- Kept for EntryHolder -->
             <TextView
                 android:id="@+id/next_profile_code"
-                style="@style/Widget.Aegis.NextCodeChip"
-                android:layout_gravity="end"
-                android:translationY="@dimen/next_code_offset_row"
-                tools:alpha="1"
-                tools:text="412 643" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
         </FrameLayout>
 
         <FrameLayout

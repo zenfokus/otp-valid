@@ -48,7 +48,6 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     private static final float DIMMED_ALPHA = 0.2f;
     private static final char HIDDEN_CHAR = '●';
     // OTP Valid: how long before the code changes the next code is shown (list mode)
-    private static final int NEXT_CODE_WINDOW_MILLIS = 7000;
     private static final int COPY_DONE_MILLIS = 1400;
 
     private View _favoriteIndicator;
@@ -86,7 +85,6 @@ public class EntryHolder extends RecyclerView.ViewHolder {
 
     // OTP Valid: list and grid mode (ViewMode.LIST, ViewMode.GRID)
     private boolean _listMode;
-    private boolean _alwaysShowNextCode;
     private final ImageView _copyDone;
     private final ColorStateList _cardColor;
     private ValueAnimator _copyFlashAnim;
@@ -156,10 +154,8 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _copyAnimationHandler.removeCallbacksAndMessages(null);
         _expirationHandler.removeCallbacksAndMessages(null);
         resetCopyState();
-        // In list mode the next code is always prepared, but only shown shortly before
-        // the current one expires (unless the user wants to see it all the time)
-        _alwaysShowNextCode = showNextCode;
-        _showNextCode = entry.getInfo() instanceof TotpInfo && (showNextCode || _listMode);
+        // OTP Valid: list and grid mode show the next code only in the account sheet
+        _showNextCode = entry.getInfo() instanceof TotpInfo && showNextCode && !_listMode;
         _showExpirationState = _entry.getInfo() instanceof TotpInfo && showExpirationState;
 
         _favoriteIndicator.setVisibility(_entry.isFavorite() ? View.VISIBLE : View.INVISIBLE);
@@ -456,9 +452,7 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     }
 
     public void startExpirationAnimation() {
-        boolean nextWasShown = _nextProfileCode.getAlpha() > 0f;
         stopExpirationAnimation();
-        scheduleNextCodeReveal(nextWasShown);
         if (!_showExpirationState) {
             return;
         }
@@ -532,60 +526,6 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _profileCode.setAlpha(1f);
         setRingColor(MaterialColors.getColor(_progressBar, R.attr.colorProgressbar));
 
-        if (_listMode && !_alwaysShowNextCode) {
-            _nextProfileCode.animate().cancel();
-            _nextProfileCode.setAlpha(0f);
-        }
-    }
-
-    /**
-     * In list mode, shows the next code only during the last seconds of the current one.
-     */
-    private void scheduleNextCodeReveal(boolean wasShown) {
-        if (!_listMode || !_showNextCode) {
-            return;
-        }
-
-        _nextProfileCode.animate().cancel();
-        float restY = getNextCodeRestY();
-        _nextProfileCode.setTranslationY(restY);
-        if (_alwaysShowNextCode) {
-            _nextProfileCode.setAlpha(1f);
-            return;
-        }
-
-        TotpInfo info = (TotpInfo) _entry.getInfo();
-        long window = Math.min(NEXT_CODE_WINDOW_MILLIS, info.getPeriod() * 1000L / 2);
-        long millisTillRotation = info.getMillisTillNextRotation();
-        if (millisTillRotation <= window) {
-            _nextProfileCode.setAlpha(1f);
-        } else {
-            if (wasShown) {
-                // The chip's code has just become the current code: fade the chip out
-                _nextProfileCode.setAlpha(1f);
-                _nextProfileCode.animate().alpha(0f).setDuration(220).start();
-            } else {
-                _nextProfileCode.setAlpha(0f);
-            }
-            _expirationHandler.postDelayed(() -> revealNextCode(_nextProfileCode, restY),
-                    millisTillRotation - window);
-        }
-    }
-
-    private float getNextCodeRestY() {
-        int dimen = _viewMode == ViewMode.GRID ? R.dimen.next_code_offset_grid : R.dimen.next_code_offset_row;
-        return itemView.getResources().getDimension(dimen);
-    }
-
-    /**
-     * OTP Valid: lets the next code chip appear with a fade and a small slide from above.
-     */
-    public static void revealNextCode(View chip, float restY) {
-        float slide = 4 * chip.getResources().getDisplayMetrics().density;
-        chip.animate().cancel();
-        chip.setAlpha(0f);
-        chip.setTranslationY(restY - slide);
-        chip.animate().alpha(1f).translationY(restY).setDuration(300).start();
     }
 
     private void setRingColor(int color) {

@@ -5,6 +5,7 @@ import android.content.res.ColorStateList;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.TypedValue;
 import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -39,7 +40,6 @@ import com.google.android.material.color.MaterialColors;
  * It shows the current code and the actions for this account.
  */
 public class EntrySheet {
-    private static final int NEXT_CODE_WINDOW_MILLIS = 7000;
     private static final int COPY_DONE_MILLIS = 1400;
     private static final int UPDATE_INTERVAL_MILLIS = 500;
 
@@ -53,7 +53,9 @@ public class EntrySheet {
     private BottomSheetDialog _dialog;
     private TextView _code;
     private TextView _nextCode;
-    private boolean _nextShown;
+    private View _codes;
+    private float _codeTextSize;
+    private float _nextTextSize;
     private TotpProgressBar _progress;
     private ImageView _copyDone;
     private ImageView _refresh;
@@ -92,6 +94,14 @@ public class EntrySheet {
 
         _code = view.findViewById(R.id.sheet_code);
         _nextCode = view.findViewById(R.id.sheet_next_code);
+        _codes = view.findViewById(R.id.sheet_codes);
+        _codeTextSize = _code.getTextSize();
+        _nextTextSize = _nextCode.getTextSize();
+        _codes.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (r - l != or - ol) {
+                v.post(this::fitCodes);
+            }
+        });
         _progress = view.findViewById(R.id.sheet_progress);
         _copyDone = view.findViewById(R.id.sheet_copy_done);
         _refresh = view.findViewById(R.id.sheet_refresh);
@@ -198,26 +208,57 @@ public class EntrySheet {
         OtpInfo info = _entry.getInfo();
         if (info instanceof TotpInfo) {
             TotpInfo totp = (TotpInfo) info;
-            long window = Math.min(NEXT_CODE_WINDOW_MILLIS, totp.getPeriod() * 1000L / 2);
-            boolean showNext = _prefs.getShowNextCode() || totp.getMillisTillNextRotation() <= window;
-            if (showNext) {
-                String nextCode = getOtp(1);
-                if (!nextCode.contentEquals(_nextCode.getText())) {
-                    _nextCode.setText(nextCode);
-                    _nextCode.setContentDescription(_activity.getString(R.string.next_code_label, nextCode));
+            // OTP Valid: the next code is always shown to the right of the current one
+            String nextCode = getOtp(1);
+            if (!nextCode.contentEquals(_nextCode.getText())) {
+                boolean rotated = _nextCode.getText().length() > 0;
+                _nextCode.setText(nextCode);
+                _nextCode.setContentDescription(_activity.getString(R.string.next_code_label, nextCode));
+                if (rotated) {
+                    _nextCode.setAlpha(0.3f);
+                    _nextCode.animate().alpha(1f).setDuration(220).start();
                 }
-                if (!_nextShown) {
-                    _nextShown = true;
-                    EntryHolder.revealNextCode(_nextCode, _activity.getResources().getDimension(R.dimen.next_code_offset_sheet));
-                }
-            } else if (_nextShown) {
-                _nextShown = false;
-                _nextCode.animate().cancel();
-                _nextCode.animate().alpha(0f).setDuration(220).start();
+                _codes.post(this::fitCodes);
             }
 
             _handler.postDelayed(this::updateCodes, UPDATE_INTERVAL_MILLIS);
         }
+    }
+
+    /**
+     * OTP Valid: makes the code and the next code smaller when they don't fit on one line,
+     * for example with 8 digits on a narrow display.
+     */
+    private void fitCodes() {
+        int available = _codes.getWidth();
+        if (available <= 0) {
+            return;
+        }
+
+        float codeSize = _codeTextSize;
+        float nextSize = _nextTextSize;
+        float minNextSize = _nextTextSize * 0.8f;
+        for (int i = 0; i < 16; i++) {
+            _code.setTextSize(TypedValue.COMPLEX_UNIT_PX, codeSize);
+            _nextCode.setTextSize(TypedValue.COMPLEX_UNIT_PX, nextSize);
+            if (getCodesWidth() <= available) {
+                return;
+            }
+            codeSize *= 0.94f;
+            nextSize = Math.max(minNextSize, nextSize * 0.97f);
+        }
+    }
+
+    private float getCodesWidth() {
+        float width = _code.getPaint().measureText(_code.getText().toString());
+        if (_nextCode.getVisibility() == View.VISIBLE) {
+            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) _nextCode.getLayoutParams();
+            width += params.getMarginStart()
+                    + _nextCode.getCompoundPaddingLeft()
+                    + _nextCode.getCompoundPaddingRight()
+                    + _nextCode.getPaint().measureText(_nextCode.getText().toString());
+        }
+        return width;
     }
 
     private String getOtp(int offset) {
