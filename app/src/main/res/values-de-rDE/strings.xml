@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Name</string>
     <string name="pref_search_behavior_type_issuer">Herausgeber</string>
     <string name="pref_search_behavior_type_note">Notiz</string>
-    <string name="pref_search_behavior_type_groups">Gruppen</string>
+    <string name="pref_search_behavior_type_groups">Ordner</string>
     <string name="pref_set_password_title">Passwort ändern</string>
     <string name="pref_set_password_summary">Ein neues Passwort zum Entsperren der Datenbank festlegen</string>
     <string name="no_events_title">Keine gemeldeten Ereignisse</string>
@@ -153,13 +153,13 @@
     <string name="export_format_google_auth_uri">Textdatei (.TXT)</string>
     <string name="export_format_html">Webseite (.HTML)</string>
     <string name="export_format_hint">Exportformat</string>
-    <string name="export_all_groups">Alle Gruppen exportieren</string>
-    <string name="export_choose_groups">Gib an, welche Gruppen du exportieren möchtest</string>
+    <string name="export_all_groups">Alle Ordner exportieren</string>
+    <string name="export_choose_groups">Gib an, welche Ordner du exportieren möchtest</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d Gruppe ausgewählt</item>
-        <item quantity="other">%d Gruppen ausgewählt</item>
+        <item quantity="one">%d Ordner ausgewählt</item>
+        <item quantity="other">%d Ordner ausgewählt</item>
     </plurals>
-    <string name="export_no_groups_selected">Keine Gruppen zum Exportieren ausgewählt</string>
+    <string name="export_no_groups_selected">Keine Ordner zum Exportieren ausgewählt</string>
     <string name="export_html_title" comment="The title of an HTML export document">OTP Valid-Authenticator-Exportdatei</string>
     <string name="choose_authentication_method">Sicherheit</string>
     <string name="authentication_method_explanation">OTP Valid ist eine auf Sicherheit ausgerichtete 2FA-App. Die Token werden in einer Datenbank gespeichert, die optional mit einem Passwort deiner Wahl verschlüsselt werden kann. Wenn ein Angreifer an deine verschlüsselte Datenbankdatei gelangt, kann er ohne Kenntnis des Passworts nicht auf den Inhalt zugreifen.\n\nWir haben die Optionen voreingestellt, die unserer Meinung nach am besten zu deinem Gerät passen.</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Datenbank\nentsperren</string>
     <string name="auth_use_biometrics">Stattdessen <font fgcolor="#FF0D86C1">biometrische Daten</font> verwenden</string>
     <string name="set_password">Passwort eingeben</string>
-    <string name="set_group">Gruppennamen eingeben</string>
+    <string name="set_group">Ordnernamen eingeben</string>
     <string name="set_number">Eine Zahl eingeben</string>
     <string name="set_password_confirm">Bitte bestätige das Passwort</string>
     <string name="invalid_password">Das Passwort ist falsch</string>
@@ -211,9 +211,9 @@
     <string name="edit">Bearbeiten</string>
     <string name="select_all">Alle auswählen</string>
     <string name="assign_icons">Symbole zuweisen</string>
-    <string name="assign_groups">Einer Gruppe zuweisen</string>
-    <string name="assign_groups_dialog_summary">Wähle eine Gruppe aus, die du den ausgewählten Einträgen zuweisen möchtest.</string>
-    <string name="assign_groups_dialog_dropdown">Gruppe auswählen</string>
+    <string name="assign_groups">Einem Ordner zuweisen</string>
+    <string name="assign_groups_dialog_summary">Wähle einen Ordner aus, dem du die ausgewählten Einträge zuweisen möchtest.</string>
+    <string name="assign_groups_dialog_dropdown">Ordner auswählen</string>
     <string name="favorite" comment="Verb">Zu Favoriten hinzufügen</string>
     <string name="unfavorite" comment="Verb">Aus Favoriten entfernen</string>
     <string name="error_all_caps">FEHLER</string>
@@ -331,19 +331,19 @@
     <string name="unrelated_google_auth_batches_error">Die Exportdatei enthält Informationen über ein nicht zugehöriges Set. Versuche, jeweils 1 Set zu importieren.</string>
     <string name="no_tokens_can_be_imported">Daher können keine Token importiert werden</string>
     <string name="unlocking_vault">Entsperren der Datenbank</string>
-    <string name="rename_group">Gruppe umbenennen</string>
-    <string name="no_group_selection">Wenn ein Eintrag keiner Gruppe zugewiesen ist, befindet er sich unter »Keine Gruppe«.</string>
-    <string name="remove_group">Gruppe entfernen</string>
-    <string name="remove_group_description">Möchtest du diese Gruppe wirklich entfernen? Einträge in dieser Gruppe wechseln automatisch zu »Keine Gruppe«.</string>
-    <string name="remove_unused_groups">Nicht verwendete Gruppen löschen</string>
-    <string name="remove_unused_groups_description">Möchtest du wirklich alle Gruppen löschen, die keinem Eintrag zugewiesen sind?</string>
+    <string name="rename_group">Ordner umbenennen</string>
+    <string name="no_group_selection">Wenn ein Eintrag keinem Ordner zugewiesen ist, befindet er sich unter »Kein Ordner«.</string>
+    <string name="remove_group">Ordner entfernen</string>
+    <string name="remove_group_description">Möchtest du diesen Ordner wirklich entfernen? Einträge in diesem Ordner wechseln automatisch zu »Kein Ordner«.</string>
+    <string name="remove_unused_groups">Nicht verwendete Ordner löschen</string>
+    <string name="remove_unused_groups_description">Möchtest du wirklich alle Ordner löschen, die keinem Eintrag zugewiesen sind?</string>
     <string name="remove_icon_pack">Symbolpaket entfernen</string>
     <string name="remove_icon_pack_description">Möchtest du dieses Symbolpaket wirklich entfernen? Einträge, die Symbole aus diesem Paket verwenden, sind davon nicht betroffen.</string>
     <string name="details">Details</string>
     <string name="show_error_details">Fehlerdetails anzeigen</string>
     <string name="lock">Sperren</string>
     <string name="name">Name</string>
-    <string name="no_group">Keine Gruppe</string>
+    <string name="no_group">Kein Ordner</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Sortieren</string>
     <string name="sort_alphabetically">Herausgeber (A bis Z)</string>
     <string name="sort_alphabetically_reverse">Herausgeber (Z bis A)</string>
@@ -354,11 +354,11 @@
     <string name="sort_custom">Benutzerdefiniert</string>
     <string name="last_used">Zuletzt verwendet</string>
     <string name="last_used_never">niemals</string>
-    <string name="new_group">Neue Gruppe …</string>
-    <string name="group">Gruppe</string>
-    <string name="group_name_hint">Gruppenname</string>
-    <string name="preference_manage_groups">Gruppen bearbeiten</string>
-    <string name="preference_manage_groups_summary">Verwalten und Löschen von Gruppen</string>
+    <string name="new_group">Neuer Ordner …</string>
+    <string name="group">Ordner</string>
+    <string name="group_name_hint">Ordnername</string>
+    <string name="preference_manage_groups">Ordner bearbeiten</string>
+    <string name="preference_manage_groups_summary">Verwalten und Löschen von Ordnern</string>
     <string name="preference_reset_usage_count">Verwendungszähler zurücksetzen</string>
     <string name="preference_reset_usage_count_summary">Verwendungszähler für jeden Eintrag in der Datenbank zurücksetzen</string>
     <string name="preference_reset_usage_count_dialog">Den Verwendungszähler aller Einträge in der Datenbank auf 0 setzen?</string>
@@ -381,8 +381,8 @@
     <string name="pref_haptic_feedback_title">Haptisches Feedback</string>
     <string name="pref_highlight_entry_title">Token beim Antippen hervorheben</string>
     <string name="pref_highlight_entry_summary">Token beim Antippen hervorheben, um sie leichter voneinander unterscheiden zu können</string>
-    <string name="pref_groups_multiselect_title">Mehrere Gruppen auswählen</string>
-    <string name="pref_groups_multiselect_summary">Das Auswählen mehrerer Gruppen auf einmal ermöglichen</string>
+    <string name="pref_groups_multiselect_title">Mehrere Ordner auswählen</string>
+    <string name="pref_groups_multiselect_summary">Das Auswählen mehrerer Ordner auf einmal ermöglichen</string>
     <string name="pref_minimize_on_copy_title">Beim Kopieren minimieren</string>
     <string name="pref_minimize_on_copy_summary">App nach dem Kopieren eines Tokens minimieren</string>
     <string name="pref_copy_behavior_title">Token in die Zwischenablage kopieren</string>
@@ -486,8 +486,8 @@
     <string name="switch_camera">Kamera wechseln</string>
     <string name="empty_list">Es gibt keine zu zeigenden Codes. Füge Einträge hinzu, indem du das Plus-Zeichen in der unteren rechten Ecke antippst</string>
     <string name="empty_list_title">Keine Einträge gefunden</string>
-    <string name="empty_group_list">Es gibt keine anzuzeigenden Gruppen. Füge Gruppen im Bearbeitungsbildschirm eines Eintrags hinzu</string>
-    <string name="empty_group_list_title">Keine Gruppen gefunden</string>
+    <string name="empty_group_list">Es gibt keine anzuzeigenden Ordner. Füge Ordner im Bearbeitungsbildschirm eines Eintrags hinzu</string>
+    <string name="empty_group_list_title">Keine Ordner gefunden</string>
     <string name="no_icon_packs">Bisher wurden noch keine Symbolpakete importiert. Tippe auf das Plus-Zeichen, um eines zu importieren. Tipp: Probiere <a href="https://aegis-icons.github.io">OTP Valid-Icons</a>.</string>
     <string name="no_icon_packs_title">Keine Symbolpakete</string>
     <string name="pick_icon">Wähle ein Symbol aus</string>
@@ -514,7 +514,7 @@
     <string name="pref_pin_keyboard_title">PIN-Tastatur auf Sperrbildschirm verwenden</string>
     <string name="pref_pin_keyboard_summary">PIN-Tastatur auf dem Sperrbildschirm aktivieren. Das funktioniert nur bei numerischen Passwörtern</string>
     <string name="title_activity_preferences">Einstellungen</string>
-    <string name="title_activity_manage_groups">Gruppen verwalten</string>
+    <string name="title_activity_manage_groups">Ordner verwalten</string>
     <string name="title_activity_transfer">Einträge übertragen</string>
     <string name="title_activity_about">Über</string>
     <string name="title_activity_edit_entry">Eintrag bearbeiten</string>
@@ -561,7 +561,7 @@
     <string name="import_assign_icons_dialog_text">Möchtest du den importierten Einträgen Symbole zuweisen?</string>
     <string name="importer_encrypted_exception_google_authenticator">Verschlüsselter Eintrag wurde übersprungen: %s</string>
     <string name="importer_help_direct">Importiere Einträge direkt aus %s. Dazu muss die App auf diesem Gerät installiert sein und OTP Valid muss Root-Zugriff gewährt werden.</string>
-    <string name="groups">Gruppen</string>
+    <string name="groups">Ordner</string>
     <string name="pref_focus_search">Suche beim App-Start öffnen</string>
     <string name="pref_focus_search_summary">Die Suche wird sofort nach dem Öffnen der App ausgewählt.</string>
     <string name="pref_grouping_halves">Hälften</string>

@@ -124,7 +124,7 @@
     <string name="pref_search_behavior_type_name">Name</string>
     <string name="pref_search_behavior_type_issuer">Issuer</string>
     <string name="pref_search_behavior_type_note">Note</string>
-    <string name="pref_search_behavior_type_groups">Groups</string>
+    <string name="pref_search_behavior_type_groups">Folders</string>
     <string name="pref_set_password_title">Change password</string>
     <string name="pref_set_password_summary">Set a new password which you will need to unlock your vault</string>
 
@@ -159,13 +159,13 @@
     <string name="export_format_google_auth_uri">Text file (.TXT)</string>
     <string name="export_format_html">Web page (.HTML)</string>
     <string name="export_format_hint">Export format</string>
-    <string name="export_all_groups">Export all groups</string>
-    <string name="export_choose_groups">Select which groups to export</string>
+    <string name="export_all_groups">Export all folders</string>
+    <string name="export_choose_groups">Select which folders to export</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d group selected</item>
-        <item quantity="other">%d groups selected</item>
+        <item quantity="one">%d folder selected</item>
+        <item quantity="other">%d folders selected</item>
     </plurals>
-    <string name="export_no_groups_selected">No groups selected to export</string>
+    <string name="export_no_groups_selected">No folders selected to export</string>
     <string name="export_html_title" comment="The title of an HTML export document">OTP Valid Export</string>
 
     <string name="choose_authentication_method">Security</string>
@@ -182,7 +182,7 @@
 
     <string name="auth_use_biometrics">Or tap here to use <font fgcolor='#FF0D86C1'>biometrics</font></string>
     <string name="set_password">Please enter a password</string>
-    <string name="set_group">Please enter a group name</string>
+    <string name="set_group">Please enter a folder name</string>
     <string name="set_number">Please enter a number</string>
     <string name="set_password_confirm">Please confirm the password</string>
     <string name="invalid_password">The password is incorrect</string>
@@ -220,9 +220,9 @@
     <string name="edit">Edit</string>
     <string name="select_all">Select all</string>
     <string name="assign_icons">Assign icons</string>
-    <string name="assign_groups">Assign to group</string>
-    <string name="assign_groups_dialog_summary">Select a group you wish to assign the selected entries to.</string>
-    <string name="assign_groups_dialog_dropdown">Select group</string>
+    <string name="assign_groups">Assign to folder</string>
+    <string name="assign_groups_dialog_summary">Select a folder you wish to assign the selected entries to.</string>
+    <string name="assign_groups_dialog_dropdown">Select folder</string>
     <string name="favorite" comment="Verb">Favorite</string>
     <string name="unfavorite" comment="Verb">Unfavorite</string>
     <string name="error_all_caps">ERROR</string>
@@ -340,19 +340,19 @@
     <string name="unrelated_google_auth_batches_error">Export contains information for an unrelated batch. Try importing 1 batch at a time.</string>
     <string name="no_tokens_can_be_imported">No tokens can be imported as a result</string>
     <string name="unlocking_vault">Unlocking the vault</string>
-    <string name="rename_group">Rename Group</string>
-    <string name="no_group_selection">If an entry is not part of any group, it can be found under \"No group\".</string>
-    <string name="remove_group">Remove group</string>
-    <string name="remove_group_description">Are you sure you want to remove this group? Entries in this group will automatically switch to \'No group\'.</string>
-    <string name="remove_unused_groups">Delete unused groups</string>
-    <string name="remove_unused_groups_description">Are you sure you want to delete all groups that are not assigned to an entry?</string>
+    <string name="rename_group">Rename folder</string>
+    <string name="no_group_selection">If an entry is not part of any folder, it can be found under \"No folder\".</string>
+    <string name="remove_group">Remove folder</string>
+    <string name="remove_group_description">Are you sure you want to remove this folder? Entries in this folder will automatically switch to \'No folder\'.</string>
+    <string name="remove_unused_groups">Delete unused folders</string>
+    <string name="remove_unused_groups_description">Are you sure you want to delete all folders that are not assigned to an entry?</string>
     <string name="remove_icon_pack">Remove icon pack</string>
     <string name="remove_icon_pack_description">Are you sure you want to remove this icon pack? Entries that use icons from this pack will not be affected.</string>
     <string name="details">Details</string>
     <string name="show_error_details">Show error details</string>
     <string name="lock">Lock</string>
     <string name="name">Name</string>
-    <string name="no_group">No group</string>
+    <string name="no_group">No folder</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Sort</string>
     <string name="sort_alphabetically">Issuer (A to Z)</string>
     <string name="sort_alphabetically_reverse">Issuer (Z to A)</string>
@@ -363,11 +363,11 @@
     <string name="sort_custom">Custom</string>
     <string name="last_used">Last used</string>
     <string name="last_used_never">never</string>
-    <string name="new_group">New group…</string>
-    <string name="group">Group</string>
-    <string name="group_name_hint">Group name</string>
-    <string name="preference_manage_groups">Edit groups</string>
-    <string name="preference_manage_groups_summary">Manage and delete your groups here</string>
+    <string name="new_group">New folder…</string>
+    <string name="group">Folder</string>
+    <string name="group_name_hint">Folder name</string>
+    <string name="preference_manage_groups">Edit folders</string>
+    <string name="preference_manage_groups_summary">Manage and delete your folders here</string>
     <string name="preference_reset_usage_count">Reset usage count</string>
     <string name="preference_reset_usage_count_summary">Reset the usage count of every entry in your vault</string>
     <string name="preference_reset_usage_count_dialog">Are you sure you want to set the usage count of every entry in your vault to 0?</string>
@@ -393,8 +393,8 @@
     <string name="pref_haptic_feedback_title">Haptic feedback</string>
     <string name="pref_highlight_entry_title">Highlight tokens when tapped</string>
     <string name="pref_highlight_entry_summary">Make tokens easier to distinguish from each other by temporarily highlighting them when tapped</string>
-    <string name="pref_groups_multiselect_title">Multiselect groups</string>
-    <string name="pref_groups_multiselect_summary">Allow the selection of multiple groups at the same time</string>
+    <string name="pref_groups_multiselect_title">Multiselect folders</string>
+    <string name="pref_groups_multiselect_summary">Allow the selection of multiple folders at the same time</string>
     <string name="pref_minimize_on_copy_title">Minimize on copy</string>
     <string name="pref_minimize_on_copy_summary">Minimize the app after copying a token</string>
     <string name="pref_copy_behavior_title">Copy tokens to the clipboard</string>
@@ -512,8 +512,8 @@
 
     <string name="empty_list">There are no codes to be shown. Start adding entries by tapping the plus sign in the bottom right corner</string>
     <string name="empty_list_title">No entries found</string>
-    <string name="empty_group_list">There are no groups to be shown. Add groups in the edit screen of an entry</string>
-    <string name="empty_group_list_title">No groups found</string>
+    <string name="empty_group_list">There are no folders to be shown. Add folders in the edit screen of an entry</string>
+    <string name="empty_group_list_title">No folders found</string>
     <string name="no_icon_packs">No icon packs have been imported yet. Tap the plus sign to import one. Tip: try <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">No icon packs</string>
     <string name="pick_icon">Pick an icon</string>
@@ -542,7 +542,7 @@
     <string name="pref_pin_keyboard_summary">Enable this if you want to enable the PIN keyboard on the lockscreen. This only works for numeric passwords</string>
 
     <string name="title_activity_preferences">Settings</string>
-    <string name="title_activity_manage_groups">Manage groups</string>
+    <string name="title_activity_manage_groups">Manage folders</string>
     <string name="title_activity_transfer">Transfer entries</string>
     <string name="title_activity_about">About</string>
     <string name="title_activity_edit_entry">Edit entry</string>
@@ -595,7 +595,7 @@
     <string name="importer_encrypted_exception_google_authenticator">Encrypted entry was skipped: %s</string>
 
     <string name="importer_help_direct">Import entries directly from %s. This requires the app to be installed on this device and for root access to be granted to OTP Valid.</string>
-    <string name="groups">Groups</string>
+    <string name="groups">Folders</string>
     <string name="pref_focus_search">Focus search on app start</string>
     <string name="pref_focus_search_summary">Focus the search immediately after opening the app.</string>
 
