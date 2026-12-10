@@ -19,11 +19,13 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="56dp"
+        android:minHeight="64dp"
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -100,11 +102,12 @@
                 android:visibility="gone" />
         </RelativeLayout>
 
-        <LinearLayout
+        <!-- The code alone sets the height of this block, so it is centered on the row and
+             the ring. The next code is drawn just below it without taking up space. -->
+        <FrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="end"
-            android:orientation="vertical">
+            android:clipChildren="false">
 
             <TextView
                 android:id="@+id/profile_code"
@@ -114,6 +117,7 @@
                 android:includeFontPadding="false"
                 android:fontFamily="@font/jetbrains_mono_medium"
                 android:textSize="21sp"
+                android:layout_gravity="end"
                 android:textColor="?attr/colorCode"
                 tools:text="012 345" />
 
@@ -121,7 +125,8 @@
                 android:id="@+id/next_profile_code"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_gravity="end"
+                android:translationY="29.5sp"
                 android:layoutDirection="ltr"
                 android:includeFontPadding="false"
                 android:fontFamily="@font/jetbrains_mono_medium"
@@ -130,7 +135,7 @@
                 android:alpha="0"
                 tools:alpha="1"
                 tools:text="next 412 643" />
-        </LinearLayout>
+        </FrameLayout>
 
         <FrameLayout
             android:layout_width="wrap_content"
