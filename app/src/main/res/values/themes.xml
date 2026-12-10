@@ -85,7 +85,6 @@
         <item name="sheetHandleColor">?attr/colorOutline</item>
         <item name="sheetAccentColor">?attr/colorPrimary</item>
         <item name="sheetDestructiveColor">?attr/colorError</item>
-        <item name="sheetPillColor">?attr/colorSecondaryContainer</item>
         <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
         <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
         <item name="dialogPrimaryButtonColor">?attr/colorPrimary</item>
@@ -175,7 +174,6 @@
         <item name="sheetHandleColor">?attr/colorOutline</item>
         <item name="sheetAccentColor">?attr/colorPrimary</item>
         <item name="sheetDestructiveColor">?attr/colorError</item>
-        <item name="sheetPillColor">?attr/colorSecondaryContainer</item>
         <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
         <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
         <item name="dialogPrimaryButtonColor">?attr/colorPrimary</item>
@@ -230,7 +228,6 @@
         <item name="sheetHandleColor">@color/otp_amoled_sheet_handle</item>
         <item name="sheetAccentColor">@color/otp_amoled_accent</item>
         <item name="sheetDestructiveColor">@color/otp_amoled_destructive</item>
-        <item name="sheetPillColor">@color/otp_amoled_sheet_divider</item>
     </style>
 
     <style name="ThemeOverlay.Aegis.Dynamic.Dark" parent="ThemeOverlay.Material3.DynamicColors.Dark">

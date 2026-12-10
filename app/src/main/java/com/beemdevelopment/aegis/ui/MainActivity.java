@@ -502,11 +502,12 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     public void onAddClick(boolean inOverview) {
         OptionsBottomSheet sheet = new OptionsBottomSheet(this)
                 .setTitle(inOverview ? R.string.add_folder_or_account : R.string.add_account)
+                .setTiles(true)
                 .addOption(R.drawable.ic_qrcode_scan, R.string.add_scan_qr, this::startScanActivity)
                 .addOption(R.drawable.ic_otp_image, R.string.add_scan_image, this::startScanImageActivity)
                 .addOption(R.drawable.ic_otp_keyboard, R.string.add_enter_manually, this::startEditEntryActivity);
         if (inOverview) {
-            sheet.addExtraOption(R.drawable.ic_otp_folder_plus, R.string.new_folder, () -> showNewFolderDialog(null));
+            sheet.addOption(R.drawable.ic_otp_folder_plus, R.string.new_folder, () -> showNewFolderDialog(null));
         }
         sheet.show();
     }

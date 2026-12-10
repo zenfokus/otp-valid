@@ -5,4 +5,5 @@
     <!-- OTP Valid: start inset of the line between rows without icons in an options sheet -->
     <dimen name="sheet_divider_inset">52dp</dimen>
     <dimen name="sheet_divider_inset_no_icon">16dp</dimen>
+    <dimen name="sheet_tile_gap">10dp</dimen>
 </resources>
