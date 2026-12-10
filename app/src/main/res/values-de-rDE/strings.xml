@@ -411,6 +411,11 @@
     <string name="sheet_unpin">Lösen</string>
     <string name="sheet_share_qr">QR-Code teilen</string>
     <string name="sheet_select">Auswählen</string>
+    <string name="close">Schließen</string>
+    <string name="hide_notice">Hinweis ausblenden</string>
+    <string name="hide_until_next_launch">Bis zum nächsten Öffnen</string>
+    <string name="hide_permanently">Dauerhaft</string>
+    <string name="pref_backup_error_card_title">Backup-Fehler anzeigen</string>
     <string name="next_code_label">nächster %1$s</string>
     <string name="unknown_issuer">Unbekannter Herausgeber</string>
     <string name="unknown_account_name">Unbekannter Kontoname</string>

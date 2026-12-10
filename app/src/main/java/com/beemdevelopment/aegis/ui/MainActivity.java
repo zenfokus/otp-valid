@@ -93,6 +93,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
+import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -141,6 +142,10 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     // OTP Valid: folder navigation (overview as start screen, one folder at a time)
     private boolean _folderNavigation;
     private FolderListBuilder.FolderLink _openFolder;
+
+    // OTP Valid: notices hidden until the next launch (kept as long as the app process lives)
+    private enum ErrorCardType { BACKUP_ERROR, BACKUP_REMINDER, PLAINTEXT_WARNING }
+    private static final Set<ErrorCardType> _hiddenErrorCards = EnumSet.noneOf(ErrorCardType.class);
     private String _pendingOpenFolderKey;
     private FolderBackPressHandler _folderBackPressHandler;
 
@@ -1598,13 +1603,13 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
        ErrorCardInfo info = null;
 
        Preferences.BackupResult backupRes = _prefs.getErroredBackupResult();
-       if (backupRes != null) {
+       if (backupRes != null && _prefs.isBackupErrorCardEnabled() && !_hiddenErrorCards.contains(ErrorCardType.BACKUP_ERROR)) {
            info = new ErrorCardInfo(getString(R.string.backup_error_bar_message), view -> {
                Dialogs.showBackupErrorDialog(this, backupRes, (dialog, which) -> {
                    startPreferencesActivity(BackupsPreferencesFragment.class, "pref_backups");
                });
-           });
-       } else if (_prefs.isBackupsReminderNeeded() && _prefs.isBackupReminderEnabled()) {
+           }, view -> showHideErrorCardDialog(ErrorCardType.BACKUP_ERROR));
+       } else if (_prefs.isBackupsReminderNeeded() && _prefs.isBackupReminderEnabled() && !_hiddenErrorCards.contains(ErrorCardType.BACKUP_REMINDER)) {
            String text;
            Date date = _prefs.getLatestBackupOrExportTime();
            if (date != null) {
@@ -1622,13 +1627,44 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                        })
                        .setNegativeButton(android.R.string.cancel, null)
                        .create());
-           });
-       } else if (_prefs.isPlaintextBackupWarningNeeded()) {
-           info = new ErrorCardInfo(getString(R.string.backup_plaintext_export_warning), view -> showPlaintextExportWarningOptions());
+           }, view -> showHideErrorCardDialog(ErrorCardType.BACKUP_REMINDER));
+       } else if (_prefs.isPlaintextBackupWarningNeeded() && !_hiddenErrorCards.contains(ErrorCardType.PLAINTEXT_WARNING)) {
+           info = new ErrorCardInfo(getString(R.string.backup_plaintext_export_warning), view -> showPlaintextExportWarningOptions(),
+                   view -> showHideErrorCardDialog(ErrorCardType.PLAINTEXT_WARNING));
        }
 
        _entryListView.setErrorCardInfo(info);
    }
+
+    /**
+     * OTP Valid: hides a notice above the list, either until the next launch of the app or
+     * permanently. A permanently hidden notice is turned on again in the backup settings.
+     */
+    private void showHideErrorCardDialog(ErrorCardType type) {
+        String[] choices = new String[]{getString(R.string.hide_until_next_launch), getString(R.string.hide_permanently)};
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.hide_notice)
+                .setItems(choices, (dialog, which) -> {
+                    if (which == 0) {
+                        _hiddenErrorCards.add(type);
+                    } else {
+                        switch (type) {
+                            case BACKUP_ERROR:
+                                _prefs.setIsBackupErrorCardEnabled(false);
+                                break;
+                            case BACKUP_REMINDER:
+                                _prefs.setIsBackupReminderEnabled(false);
+                                break;
+                            case PLAINTEXT_WARNING:
+                                _prefs.setIsPlaintextBackupWarningDisabled(true);
+                                break;
+                        }
+                    }
+                    updateErrorCard();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .create());
+    }
 
     private void showPlaintextExportWarningOptions() {
         View view = LayoutInflater.from(this).inflate(R.layout.dialog_plaintext_warning, null);

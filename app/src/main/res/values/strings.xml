@@ -424,6 +424,11 @@
     <string name="sheet_unpin">Unpin</string>
     <string name="sheet_share_qr">Share QR code</string>
     <string name="sheet_select">Select</string>
+    <string name="close">Close</string>
+    <string name="hide_notice">Hide notice</string>
+    <string name="hide_until_next_launch">Until next launch</string>
+    <string name="hide_permanently">Permanently</string>
+    <string name="pref_backup_error_card_title">Show backup errors</string>
     <string name="next_code_label">next %1$s</string>
     <string name="unknown_issuer">Unknown issuer</string>
     <string name="unknown_account_name">Unknown account name</string>
