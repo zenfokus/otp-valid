@@ -652,7 +652,7 @@
     <string name="folder_empty">No accounts in this folder yet</string>
     <string name="add_folder_or_account">Add folder or account</string>
     <string name="add_account">Add account</string>
-    <string name="folder_overview_title">Folders</string>
+    <string name="folder_overview_title">Vault</string>
     <string name="new_folder">New folder</string>
     <string name="folder_link_description">%1$s, %2$d accounts</string>
     <string name="add_scan_qr">Scan QR code</string>
