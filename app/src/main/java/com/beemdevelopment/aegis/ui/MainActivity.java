@@ -82,6 +82,7 @@ import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -316,6 +317,12 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             setTitle(R.string.folder_overview_title);
         } else {
             setTitle(FolderLinkHolder.getName(this, _openFolder));
+        }
+
+        // The large title only picks up the toolbar title on its next layout, so set it directly
+        CollapsingToolbarLayout collapsingToolbar = findViewById(R.id.collapsing_toolbar);
+        if (collapsingToolbar != null) {
+            collapsingToolbar.setTitle(getTitle());
         }
 
         if (getSupportActionBar() != null) {
