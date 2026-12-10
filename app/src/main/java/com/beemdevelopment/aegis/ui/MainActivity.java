@@ -60,6 +60,7 @@ import com.beemdevelopment.aegis.otp.GoogleAuthInfo;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfoException;
 import com.beemdevelopment.aegis.otp.OtpInfoException;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.EntrySheet;
 import com.beemdevelopment.aegis.ui.fragments.preferences.BackupsPreferencesFragment;
 import com.beemdevelopment.aegis.ui.fragments.preferences.PreferencesFragment;
 import com.beemdevelopment.aegis.ui.models.ErrorCardInfo;
@@ -521,9 +522,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     public void onEntrySwiped(VaultEntry entry, boolean toRight) {
         if (toRight) {
             // Swipe right: pin or unpin
-            _vaultManager.getVault().editEntry(entry, newEntry -> newEntry.setIsFavorite(!newEntry.isFavorite()));
-            saveAndBackupVault();
-            _entryListView.setEntries(_vaultManager.getVault().getEntries());
+            togglePin(entry);
             return;
         }
 
@@ -539,6 +538,83 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                     }
                 })
                 .create());
+    }
+
+    private void togglePin(VaultEntry entry) {
+        _vaultManager.getVault().editEntry(entry, newEntry -> newEntry.setIsFavorite(!newEntry.isFavorite()));
+        saveAndBackupVault();
+        _entryListView.setEntries(_vaultManager.getVault().getEntries());
+    }
+
+    @Override
+    public void onEntrySheet(VaultEntry entry) {
+        EntrySheet.show(this, entry, _prefs, new EntrySheet.Listener() {
+            @Override
+            public void onCopy(VaultEntry entry) {
+                copyEntryCode(entry);
+            }
+
+            @Override
+            public void onTogglePin(VaultEntry entry) {
+                togglePin(entry);
+            }
+
+            @Override
+            public void onEdit(VaultEntry entry) {
+                startEditEntryActivity(entry);
+            }
+
+            @Override
+            public void onMoveToFolder(VaultEntry entry) {
+                showMoveToFolderDialog(entry);
+            }
+
+            @Override
+            public void onShareQr(VaultEntry entry) {
+                shareEntriesAsQr(Collections.singletonList(entry));
+            }
+
+            @Override
+            public void onSelect(VaultEntry entry) {
+                // Starts the Aegis selection mode, with its bulk actions and drag to reorder
+                onLongEntryClick(entry);
+            }
+
+            @Override
+            public void onDelete(VaultEntry entry) {
+                List<VaultEntry> entries = Collections.singletonList(entry);
+                Dialogs.showDeleteEntriesDialog(MainActivity.this, entries, (d, which) -> deleteEntries(entries));
+            }
+
+            @Override
+            public void onCounterIncrement(VaultEntry entry) {
+                saveAndBackupVault();
+                _entryListView.refresh(true);
+            }
+        });
+    }
+
+    private void shareEntriesAsQr(List<VaultEntry> entries) {
+        Intent intent = new Intent(getBaseContext(), TransferEntriesActivity.class);
+        ArrayList<GoogleAuthInfo> authInfos = new ArrayList<>();
+        for (VaultEntry entry : entries) {
+            GoogleAuthInfo authInfo = new GoogleAuthInfo(entry.getInfo(), entry.getName(), entry.getIssuer());
+            authInfos.add(authInfo);
+
+            _auditLogRepository.addEntrySharedEvent(entry.getUUID().toString());
+        }
+
+        intent.putExtra("authInfos", authInfos);
+        startActivity(intent);
+    }
+
+    private void deleteEntries(List<VaultEntry> entries) {
+        for (VaultEntry entry : entries) {
+            _vaultManager.getVault().removeEntry(entry);
+        }
+        saveAndBackupVault();
+        _entryListView.setGroups(_vaultManager.getVault().getUsedGroups());
+        _entryListView.setEntries(_vaultManager.getVault().getEntries());
     }
 
     /**
@@ -1865,27 +1941,11 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                 _entryListView.setEntries(_vaultManager.getVault().getEntries());
                 mode.finish();
             } else if (itemId == R.id.action_share_qr) {
-                Intent intent = new Intent(getBaseContext(), TransferEntriesActivity.class);
-                ArrayList<GoogleAuthInfo> authInfos = new ArrayList<>();
-                for (VaultEntry entry : _selectedEntries) {
-                    GoogleAuthInfo authInfo = new GoogleAuthInfo(entry.getInfo(), entry.getName(), entry.getIssuer());
-                    authInfos.add(authInfo);
-
-                    _auditLogRepository.addEntrySharedEvent(entry.getUUID().toString());
-                }
-
-                intent.putExtra("authInfos", authInfos);
-                startActivity(intent);
-
+                shareEntriesAsQr(_selectedEntries);
                 mode.finish();
             } else if (itemId == R.id.action_delete) {
                 Dialogs.showDeleteEntriesDialog(MainActivity.this, _selectedEntries, (d, which) -> {
-                    for (VaultEntry entry : _selectedEntries) {
-                        _vaultManager.getVault().removeEntry(entry);
-                    }
-                    saveAndBackupVault();
-                    _entryListView.setGroups(_vaultManager.getVault().getUsedGroups());
-                    _entryListView.setEntries(_vaultManager.getVault().getEntries());
+                    deleteEntries(_selectedEntries);
                     mode.finish();
                 });
             } else if (itemId == R.id.action_select_all) {

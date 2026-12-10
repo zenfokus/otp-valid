@@ -407,6 +407,10 @@
     <string name="grid_mode_title">Raster</string>
     <string name="grid_view">Rasteransicht</string>
     <string name="list_view">Listenansicht</string>
+    <string name="sheet_pin">Anheften</string>
+    <string name="sheet_unpin">Lösen</string>
+    <string name="sheet_share_qr">QR-Code teilen</string>
+    <string name="sheet_select">Auswählen</string>
     <string name="next_code_label">nächster %1$s</string>
     <string name="unknown_issuer">Unbekannter Herausgeber</string>
     <string name="unknown_account_name">Unbekannter Kontoname</string>

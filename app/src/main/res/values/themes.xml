@@ -259,6 +259,15 @@
         <item name="colorSurfaceContainerLow">?attr/colorSurface</item>
     </style>
 
+    <!-- OTP Valid: account sheet that opens on a long press in list and grid mode -->
+    <style name="ThemeOverlay.Aegis.EntrySheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Aegis.EntrySheet</item>
+    </style>
+
+    <style name="Widget.Aegis.EntrySheet" parent="Widget.Material3.BottomSheet">
+        <item name="backgroundTint">?attr/colorSurfaceContainer</item>
+    </style>
+
     <!-- OTP Valid: entry row inside a grouped list (ViewMode.LIST) -->
     <style name="Widget.Aegis.RowCardView" parent="Widget.Material3.CardView.Elevated">
         <item name="materialThemeOverlay">@style/ThemeOverlay.Aegis.EntryCardView</item>

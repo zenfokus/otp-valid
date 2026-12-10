@@ -708,6 +708,17 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             @Override
             public boolean onLongClick(View v) {
                 int adapterPosition = entryHolder.getBindingAdapterPosition();
+                // OTP Valid: in list and grid mode a long press opens the account sheet. The
+                // Aegis selection mode stays reachable from there, and keeps its long press.
+                if (_viewMode.isListStyle() && _selectedEntries.isEmpty()) {
+                    VaultEntry sheetEntry = _entryList.getEntryAtPosition(adapterPosition);
+                    if (sheetEntry == null) {
+                        return false;
+                    }
+                    _view.onEntrySheet(sheetEntry);
+                    return true;
+                }
+
                 if (_selectedEntries.isEmpty()) {
                     entryHolder.setFocusedAndAnimate(true);
                 }

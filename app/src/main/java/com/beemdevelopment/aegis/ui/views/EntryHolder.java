@@ -351,7 +351,7 @@ public class EntryHolder extends RecyclerView.ViewHolder {
             }
 
             if (!(info instanceof SteamInfo || info instanceof YandexInfo)) {
-                otp = formatCode(otp);
+                otp = formatCode(otp, _codeGrouping);
             }
         } catch (OtpInfoException e) {
             otp = _view.getResources().getString(R.string.error_all_caps);
@@ -360,11 +360,14 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         return otp;
     }
 
-    private String formatCode(String code) {
+    /**
+     * Splits the code into groups, as set in the preferences.
+     */
+    public static String formatCode(String code, Preferences.CodeGrouping codeGrouping) {
         int groupSize;
         StringBuilder sb = new StringBuilder();
 
-        switch (_codeGrouping) {
+        switch (codeGrouping) {
             case NO_GROUPING:
                 groupSize = code.length();
                 break;
@@ -372,7 +375,7 @@ public class EntryHolder extends RecyclerView.ViewHolder {
                 groupSize = (code.length() / 2) + (code.length() % 2);
                 break;
             default:
-                groupSize = _codeGrouping.getValue();
+                groupSize = codeGrouping.getValue();
                 if (groupSize <= 0) {
                     throw new IllegalArgumentException("Code group size cannot be zero or negative");
                 }

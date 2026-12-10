@@ -379,6 +379,12 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         }
     }
 
+    public void onEntrySheet(VaultEntry entry) {
+        if (_listener != null) {
+            _listener.onEntrySheet(entry);
+        }
+    }
+
     public boolean onLongEntryClick(VaultEntry entry) {
         if (_listener != null) {
             _listener.onLongEntryClick(entry);
@@ -667,6 +673,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         void onEntryChange(VaultEntry entry);
         void onEntryCopy(VaultEntry entry);
         void onLongEntryClick(VaultEntry entry);
+        void onEntrySheet(VaultEntry entry);
         void onScroll(int dx, int dy);
         void onSelect(VaultEntry entry);
         void onDeselect(VaultEntry entry);
