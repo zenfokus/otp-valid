@@ -314,8 +314,15 @@ public class EntryHolder extends RecyclerView.ViewHolder {
 
     public void refreshCode() {
         if (!_hidden && !_paused) {
+            CharSequence oldCode = _profileCode.getText();
             updateCodes();
             startExpirationAnimation();
+
+            // OTP Valid: a short crossfade when a new period begins
+            if (_listMode && oldCode.length() > 0 && !oldCode.toString().contentEquals(_profileCode.getText())) {
+                _profileCode.setAlpha(0.3f);
+                _profileCode.animate().alpha(1f).setDuration(220).start();
+            }
         }
     }
 
@@ -324,10 +331,8 @@ public class EntryHolder extends RecyclerView.ViewHolder {
 
         if (_showNextCode) {
             String nextCode = getOtp(1);
-            if (_listMode) {
-                nextCode = itemView.getContext().getString(R.string.next_code_label, nextCode);
-            }
             _nextProfileCode.setText(nextCode);
+            _nextProfileCode.setContentDescription(itemView.getContext().getString(R.string.next_code_label, nextCode));
         }
     }
 
@@ -451,8 +456,9 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     }
 
     public void startExpirationAnimation() {
+        boolean nextWasShown = _nextProfileCode.getAlpha() > 0f;
         stopExpirationAnimation();
-        scheduleNextCodeReveal();
+        scheduleNextCodeReveal(nextWasShown);
         if (!_showExpirationState) {
             return;
         }
@@ -535,12 +541,14 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     /**
      * In list mode, shows the next code only during the last seconds of the current one.
      */
-    private void scheduleNextCodeReveal() {
+    private void scheduleNextCodeReveal(boolean wasShown) {
         if (!_listMode || !_showNextCode) {
             return;
         }
 
         _nextProfileCode.animate().cancel();
+        float restY = getNextCodeRestY();
+        _nextProfileCode.setTranslationY(restY);
         if (_alwaysShowNextCode) {
             _nextProfileCode.setAlpha(1f);
             return;
@@ -552,10 +560,32 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         if (millisTillRotation <= window) {
             _nextProfileCode.setAlpha(1f);
         } else {
-            _nextProfileCode.setAlpha(0f);
-            _expirationHandler.postDelayed(() -> _nextProfileCode.animate().alpha(1f).setDuration(300).start(),
+            if (wasShown) {
+                // The chip's code has just become the current code: fade the chip out
+                _nextProfileCode.setAlpha(1f);
+                _nextProfileCode.animate().alpha(0f).setDuration(220).start();
+            } else {
+                _nextProfileCode.setAlpha(0f);
+            }
+            _expirationHandler.postDelayed(() -> revealNextCode(_nextProfileCode, restY),
                     millisTillRotation - window);
         }
+    }
+
+    private float getNextCodeRestY() {
+        int dimen = _viewMode == ViewMode.GRID ? R.dimen.next_code_offset_grid : R.dimen.next_code_offset_row;
+        return itemView.getResources().getDimension(dimen);
+    }
+
+    /**
+     * OTP Valid: lets the next code chip appear with a fade and a small slide from above.
+     */
+    public static void revealNextCode(View chip, float restY) {
+        float slide = 4 * chip.getResources().getDisplayMetrics().density;
+        chip.animate().cancel();
+        chip.setAlpha(0f);
+        chip.setTranslationY(restY - slide);
+        chip.animate().alpha(1f).translationY(restY).setDuration(300).start();
     }
 
     private void setRingColor(int color) {

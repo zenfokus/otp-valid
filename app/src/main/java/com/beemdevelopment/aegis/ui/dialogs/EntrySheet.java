@@ -53,6 +53,7 @@ public class EntrySheet {
     private BottomSheetDialog _dialog;
     private TextView _code;
     private TextView _nextCode;
+    private boolean _nextShown;
     private TotpProgressBar _progress;
     private ImageView _copyDone;
     private ImageView _refresh;
@@ -185,7 +186,13 @@ public class EntrySheet {
 
         String code = getOtp(0);
         if (!code.contentEquals(_code.getText())) {
+            boolean rotated = _code.getText().length() > 0;
             _code.setText(code);
+            if (rotated) {
+                // A short crossfade when a new period begins
+                _code.setAlpha(0.3f);
+                _code.animate().alpha(1f).setDuration(220).start();
+            }
         }
 
         OtpInfo info = _entry.getInfo();
@@ -194,16 +201,19 @@ public class EntrySheet {
             long window = Math.min(NEXT_CODE_WINDOW_MILLIS, totp.getPeriod() * 1000L / 2);
             boolean showNext = _prefs.getShowNextCode() || totp.getMillisTillNextRotation() <= window;
             if (showNext) {
-                String nextCode = _activity.getString(R.string.next_code_label, getOtp(1));
+                String nextCode = getOtp(1);
                 if (!nextCode.contentEquals(_nextCode.getText())) {
                     _nextCode.setText(nextCode);
+                    _nextCode.setContentDescription(_activity.getString(R.string.next_code_label, nextCode));
                 }
-                if (_nextCode.getAlpha() == 0f) {
-                    _nextCode.animate().alpha(1f).setDuration(300).start();
+                if (!_nextShown) {
+                    _nextShown = true;
+                    EntryHolder.revealNextCode(_nextCode, _activity.getResources().getDimension(R.dimen.next_code_offset_sheet));
                 }
-            } else if (_nextCode.getAlpha() != 0f) {
+            } else if (_nextShown) {
+                _nextShown = false;
                 _nextCode.animate().cancel();
-                _nextCode.setAlpha(0f);
+                _nextCode.animate().alpha(0f).setDuration(220).start();
             }
 
             _handler.postDelayed(this::updateCodes, UPDATE_INTERVAL_MILLIS);

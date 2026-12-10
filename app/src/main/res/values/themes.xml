@@ -84,6 +84,7 @@
         <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
         <item name="sheetHandleColor">?attr/colorOutline</item>
         <item name="sheetAccentColor">?attr/colorPrimary</item>
+        <item name="nextCodeChipColor">?attr/colorSurfaceContainerHighest</item>
         <item name="sheetDestructiveColor">?attr/colorError</item>
         <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
         <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
@@ -173,6 +174,7 @@
         <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
         <item name="sheetHandleColor">?attr/colorOutline</item>
         <item name="sheetAccentColor">?attr/colorPrimary</item>
+        <item name="nextCodeChipColor">?attr/colorSurfaceContainerHighest</item>
         <item name="sheetDestructiveColor">?attr/colorError</item>
         <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
         <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
@@ -227,6 +229,7 @@
         <item name="sheetDividerColor">@color/otp_amoled_sheet_divider</item>
         <item name="sheetHandleColor">@color/otp_amoled_sheet_handle</item>
         <item name="sheetAccentColor">@color/otp_amoled_accent</item>
+        <item name="nextCodeChipColor">@color/otp_amoled_button</item>
         <item name="sheetDestructiveColor">@color/otp_amoled_destructive</item>
     </style>
 
@@ -273,6 +276,28 @@
         <item name="android:tint">?attr/colorOnSurface</item>
         <item name="switchPreferenceCompatStyle">@style/Preference.Aegis.SwitchPreference</item>
         <item name="preferenceCategoryStyle">@style/Preference.Aegis.Category</item>
+    </style>
+
+    <!-- OTP Valid: the next code as a small chip with an arrow -->
+    <style name="Widget.Aegis.NextCodeChip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_next_code_chip</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layoutDirection">ltr</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:drawableStart">@drawable/ic_otp_next_arrow</item>
+        <item name="android:drawablePadding">4dp</item>
+        <item name="android:drawableTint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:alpha">0</item>
     </style>
 
     <!-- OTP Valid: section titles like the overview headings, without a divider line -->
