@@ -134,6 +134,68 @@ public class FolderListBuilderTest {
         assertEquals(4, ids.size());
     }
 
+    @Test
+    public void testOverviewListsPinnedSystemAndAllFolders() {
+        VaultGroup empty = new VaultGroup("Empty");
+        List<FolderListBuilder.Row> rows = FolderListBuilder.buildOverview(
+                Arrays.asList(_bank, _github, _mail, _loose),
+                Arrays.asList(_work, _private, empty));
+
+        // Pinned (1), System (all + no folder), Own folders (3, the empty one too), add row
+        assertEquals(2 + 3 + 4 + 1, rows.size());
+        assertHeader(rows.get(0), FolderListBuilder.KEY_FAVORITES, 1);
+        assertSame(_bank, rows.get(1).getEntry());
+        assertHeader(rows.get(2), FolderListBuilder.KEY_SYSTEM, 4);
+        assertLink(rows.get(3), FolderListBuilder.FolderLink.Type.ALL, 4);
+        assertLink(rows.get(4), FolderListBuilder.FolderLink.Type.UNGROUPED, 1);
+        assertHeader(rows.get(5), FolderListBuilder.KEY_FOLDERS, 3);
+        assertLink(rows.get(6), FolderListBuilder.FolderLink.Type.GROUP, 2);
+        assertEquals(_work.getUUID(), rows.get(6).getLink().getGroupUuid());
+        assertLink(rows.get(7), FolderListBuilder.FolderLink.Type.GROUP, 2);
+        assertLink(rows.get(8), FolderListBuilder.FolderLink.Type.GROUP, 0);
+        assertEquals("Empty", rows.get(8).getLink().getName());
+        assertTrue(rows.get(9).isAdd());
+
+        HashSet<String> ids = new HashSet<>();
+        for (FolderListBuilder.Row row : rows) {
+            assertTrue(ids.add(row.getId()));
+        }
+    }
+
+    @Test
+    public void testOverviewWithoutGroupsOrPins() {
+        List<FolderListBuilder.Row> rows = FolderListBuilder.buildOverview(
+                Collections.singletonList(_loose),
+                Collections.emptyList());
+
+        // System header, "all accounts" (no "no folder" link without any folders), add row
+        assertEquals(3, rows.size());
+        assertHeader(rows.get(0), FolderListBuilder.KEY_SYSTEM, 1);
+        assertLink(rows.get(1), FolderListBuilder.FolderLink.Type.ALL, 1);
+        assertTrue(rows.get(2).isAdd());
+    }
+
+    @Test
+    public void testFolderHasCountHeaderEntriesAndAddRow() {
+        List<FolderListBuilder.Row> rows = FolderListBuilder.buildFolder(Arrays.asList(_github, _mail));
+
+        assertEquals(4, rows.size());
+        assertHeader(rows.get(0), FolderListBuilder.KEY_FOLDER, 2);
+        assertFalse(rows.get(0).getSection().isCollapsible());
+        assertSame(_github, rows.get(1).getEntry());
+        assertSame(_mail, rows.get(2).getEntry());
+        assertTrue(rows.get(3).isAdd());
+        assertNull(rows.get(3).getEntry());
+    }
+
+    private static void assertLink(FolderListBuilder.Row row, FolderListBuilder.FolderLink.Type type, int count) {
+        assertTrue(row.isLink());
+        assertFalse(row.isHeader());
+        assertNull(row.getEntry());
+        assertEquals(type, row.getLink().getType());
+        assertEquals(count, row.getLink().getCount());
+    }
+
     private static void assertHeader(FolderListBuilder.Row row, String key, int count) {
         assertTrue(row.isHeader());
         assertNull(row.getEntry());

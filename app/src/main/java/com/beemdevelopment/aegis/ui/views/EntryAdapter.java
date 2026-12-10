@@ -87,6 +87,10 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     private boolean _pauseFocused;
     private boolean _folderView;
     private Set<String> _collapsedFolders = new HashSet<>();
+    // OTP Valid: folder navigation. The overview (start screen) lists the folders,
+    // an opened folder lists its entries. Both are only used with the folder view.
+    private boolean _showOverview;
+    private Collection<VaultGroup> _overviewGroups = new ArrayList<>();
 
     // keeps track of the EntryHolders that are currently bound
     private List<EntryHolder> _holders;
@@ -344,8 +348,17 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     private EntryList createEntryList(List<VaultEntry> entries, List<VaultEntry> shownEntries, @Nullable ErrorCardInfo errorCardInfo) {
         List<FolderListBuilder.Row> rows = null;
         if (_folderView) {
-            // While searching, all folders are expanded so that every match is visible
-            rows = FolderListBuilder.build(shownEntries, _groups, _collapsedFolders, _searchFilter != null);
+            if (_searchFilter != null) {
+                // While searching, all folders are expanded so that every match is visible
+                rows = FolderListBuilder.build(shownEntries, _groups, _collapsedFolders, true);
+            } else if (_showOverview) {
+                // The overview always counts all entries, whatever folder was open before
+                List<VaultEntry> allEntries = new ArrayList<>(entries);
+                sortEntries(allEntries, _sortCategory);
+                rows = FolderListBuilder.buildOverview(allEntries, _overviewGroups);
+            } else {
+                rows = FolderListBuilder.buildFolder(shownEntries);
+            }
         }
 
         return new EntryList(entries, shownEntries, rows, errorCardInfo);
@@ -398,6 +411,41 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         }
     }
 
+    /**
+     * Sets all groups of the vault (including empty ones) for the folder overview.
+     */
+    public void setOverviewGroups(@NonNull Collection<VaultGroup> groups) {
+        _overviewGroups = new ArrayList<>(groups);
+        if (_folderView && _showOverview) {
+            refreshEntryList();
+        }
+    }
+
+    public void setShowOverview(boolean showOverview) {
+        if (_showOverview == showOverview) {
+            return;
+        }
+
+        _showOverview = showOverview;
+        if (_folderView) {
+            refreshEntryList();
+        }
+    }
+
+    public boolean isOverviewShown() {
+        return _folderView && _showOverview && _searchFilter == null;
+    }
+
+    public boolean isPositionFolderLink(int position) {
+        FolderListBuilder.Row row = _entryList.getRow(position);
+        return row != null && row.isLink();
+    }
+
+    public boolean isPositionAddRow(int position) {
+        FolderListBuilder.Row row = _entryList.getRow(position);
+        return row != null && row.isAdd();
+    }
+
     public void setLastUsedTimestamps(Map<UUID, Long> lastUsedTimestamps) { _lastUsedTimestamps = lastUsedTimestamps; }
 
     public Map<UUID, Long> getLastUsedTimestamps() { return _lastUsedTimestamps; }
@@ -409,6 +457,24 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     @Override
     public void onItemDismiss(int position) {
 
+    }
+
+    /**
+     * Called when an entry row was swiped. The row is put back in place, the action
+     * itself (pin, or edit/move) is up to the listener.
+     */
+    public void onItemSwiped(int position, boolean toRight) {
+        VaultEntry entry = _entryList.getEntryAtPosition(position);
+        if (position != NO_POSITION) {
+            notifyItemChanged(position);
+        }
+        if (entry != null) {
+            _view.onEntrySwiped(entry, toRight);
+        }
+    }
+
+    public boolean isSelectionActive() {
+        return !_selectedEntries.isEmpty();
     }
 
     @Override
@@ -469,7 +535,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             FolderListBuilder.Row from = _entryList.getRow(fromPosition);
             FolderListBuilder.Row to = _entryList.getRow(toPosition);
             return from != null && to != null
-                    && !from.isHeader() && !to.isHeader()
+                    && from.getEntry() != null && to.getEntry() != null
                     && from.getSection().getType() != FolderListBuilder.Section.Type.FAVORITES
                     && from.getSection().getKey().equals(to.getSection().getKey());
         }
@@ -496,6 +562,14 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             return R.layout.card_folder_header;
         }
 
+        FolderListBuilder.Row row = _entryList.getRow(position);
+        if (row != null && row.isLink()) {
+            return R.layout.card_folder_link;
+        }
+        if (row != null && row.isAdd()) {
+            return R.layout.card_add_row;
+        }
+
         return _viewMode.getLayoutId();
     }
 
@@ -512,6 +586,10 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             holder = new FooterView(view);
         } else if (viewType == R.layout.card_folder_header) {
             holder = new FolderHeaderHolder(view);
+        } else if (viewType == R.layout.card_folder_link) {
+            holder = new FolderLinkHolder(view);
+        } else if (viewType == R.layout.card_add_row) {
+            holder = new AddRowHolder(view);
         } else {
             holder = new EntryHolder(view);
         }
@@ -673,7 +751,27 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         } else if (holder instanceof FolderHeaderHolder) {
             FolderListBuilder.Section section = _entryList.getRow(position).getSection();
             ((FolderHeaderHolder) holder).setData(section);
-            holder.itemView.setOnClickListener(v -> toggleFolder(section.getKey()));
+            if (section.isCollapsible()) {
+                holder.itemView.setOnClickListener(v -> toggleFolder(section.getKey()));
+            } else {
+                holder.itemView.setOnClickListener(null);
+                holder.itemView.setClickable(false);
+            }
+        } else if (holder instanceof FolderLinkHolder) {
+            FolderListBuilder.FolderLink link = Objects.requireNonNull(_entryList.getRow(position).getLink());
+            ((FolderLinkHolder) holder).setData(link);
+            holder.itemView.setOnClickListener(v -> _view.onFolderOpen(link));
+            holder.itemView.setOnLongClickListener(v -> {
+                if (link.getType() != FolderListBuilder.FolderLink.Type.GROUP) {
+                    return false;
+                }
+                _view.onFolderLongClick(link);
+                return true;
+            });
+        } else if (holder instanceof AddRowHolder) {
+            boolean inOverview = _entryList.getRow(position).getSection().getType() == FolderListBuilder.Section.Type.SYSTEM;
+            ((AddRowHolder) holder).setData(inOverview);
+            holder.itemView.setOnClickListener(v -> _view.onAddClick(inOverview));
         } else if (holder instanceof FooterView) {
             ((FooterView) holder).refresh();
         }
@@ -1139,6 +1237,12 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                         .equals(_new.getRow(newItemPosition).getSection());
             }
 
+            FolderListBuilder.Row oldRow = _old.getRow(oldItemPosition);
+            FolderListBuilder.Row newRow = _new.getRow(newItemPosition);
+            if (oldRow != null && newRow != null && oldRow.getEntry() == null && newRow.getEntry() == null) {
+                return oldRow.hasSameContents(newRow);
+            }
+
             return Objects.equals(_old.getEntryAtPosition(oldItemPosition),
                     _new.getEntryAtPosition(newItemPosition));
         }
@@ -1156,5 +1260,9 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         void onDeselect(VaultEntry entry);
         void onListChange();
         void onFolderCollapseChanged(Set<String> collapsedFolders);
+        void onFolderOpen(FolderListBuilder.FolderLink link);
+        void onFolderLongClick(FolderListBuilder.FolderLink link);
+        void onAddClick(boolean inOverview);
+        void onEntrySwiped(VaultEntry entry, boolean toRight);
     }
 }

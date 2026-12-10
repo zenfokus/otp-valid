@@ -38,7 +38,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.view.ActionMode;
+import androidx.appcompat.widget.ActionMenuView;
 import androidx.appcompat.widget.SearchView;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
@@ -63,7 +65,9 @@ import com.beemdevelopment.aegis.ui.models.ErrorCardInfo;
 import com.beemdevelopment.aegis.ui.models.VaultGroupModel;
 import com.beemdevelopment.aegis.ui.tasks.IconOptimizationTask;
 import com.beemdevelopment.aegis.ui.tasks.QrDecodeTask;
+import com.beemdevelopment.aegis.helpers.FolderListBuilder;
 import com.beemdevelopment.aegis.ui.views.EntryListView;
+import com.beemdevelopment.aegis.ui.views.FolderLinkHolder;
 import com.beemdevelopment.aegis.util.ClipboardUtils;
 import com.beemdevelopment.aegis.util.TimeUtils;
 import com.beemdevelopment.aegis.util.UUIDMap;
@@ -131,6 +135,12 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     private ActionModeBackPressHandler _actionModeBackPressHandler;
     private FabMenuBackPressHandler _fabMenuBackPressHandler;
 
+    // OTP Valid: folder navigation (overview as start screen, one folder at a time)
+    private boolean _folderNavigation;
+    private FolderListBuilder.FolderLink _openFolder;
+    private String _pendingOpenFolderKey;
+    private FolderBackPressHandler _folderBackPressHandler;
+
     private final ActivityResultLauncher<Intent> authResultLauncher =
             registerForActivityResult(new StartActivityForResult(), activityResult -> {
                 _isAuthenticating = false;
@@ -165,6 +175,14 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
     private final ActivityResultLauncher<Intent> preferenceResultLauncher =
             registerForActivityResult(new StartActivityForResult(), activityResult -> onPreferencesResult());
+
+    private final ActivityResultLauncher<Intent> manageFoldersResultLauncher =
+            registerForActivityResult(new StartActivityForResult(), activityResult -> {
+                if (_loaded) {
+                    refreshGroups();
+                    _entryListView.setEntries(_vaultManager.getVault().getEntries());
+                }
+            });
 
     private final ActivityResultLauncher<Intent> editEntryResultLauncher =
             registerForActivityResult(new StartActivityForResult(), activityResult -> {
@@ -205,10 +223,15 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             _submittedSearchQuery = savedInstanceState.getString("submittedSearchQuery");
             _isDoingIntro = savedInstanceState.getBoolean("isDoingIntro");
             _isAuthenticating = savedInstanceState.getBoolean("isAuthenticating");
+            _pendingOpenFolderKey = savedInstanceState.getString("openFolderKey");
         }
 
         _lockBackPressHandler = new LockBackPressHandler();
         getOnBackPressedDispatcher().addCallback(this, _lockBackPressHandler);
+        // Registered right after the lock handler, so that search, selection and the
+        // add menu are closed first, and going back to the overview comes before locking
+        _folderBackPressHandler = new FolderBackPressHandler();
+        getOnBackPressedDispatcher().addCallback(this, _folderBackPressHandler);
         _searchViewBackPressHandler = new SearchViewBackPressHandler();
         getOnBackPressedDispatcher().addCallback(this, _searchViewBackPressHandler);
         _actionModeBackPressHandler = new ActionModeBackPressHandler();
@@ -234,7 +257,10 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _entryListView.setHapticOnCopy(_prefs.isHapticFeedbackEnabled());
         _entryListView.setSearchBehaviorMask(_prefs.getSearchBehaviorMask());
         _entryListView.setFolderView(_prefs.isFolderViewEnabled(), _prefs.getCollapsedFolders());
-        _prefGroupFilter = _prefs.getGroupFilter();
+        _folderNavigation = _prefs.isFolderViewEnabled();
+        _entryListView.setShowOverview(_folderNavigation);
+        // With folder navigation, the opened folder decides what is shown, not the saved chip filter
+        _prefGroupFilter = _folderNavigation ? null : _prefs.getGroupFilter();
 
          View scrimOverlayLayout = LayoutInflater.from(this).inflate(R.layout.scrim_layout, null);
          View scrimOverlay = scrimOverlayLayout.findViewById(R.id.scrim);
@@ -263,13 +289,273 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _groupChip = findViewById(R.id.groupChipGroup);
         _fabScrollHelper = new FabScrollHelper(fab);
         _selectedEntries = new ArrayList<>();
+
+        if (_folderNavigation) {
+            // The "add" row at the end of every list replaces the floating action button
+            fabMenuLayout.setVisibility(View.GONE);
+            _groupChip.setVisibility(View.GONE);
+            updateFolderTitle();
+        }
+    }
+
+    private void updateGroupChipVisibility() {
+        boolean show = !_folderNavigation && _groups != null && !_groups.isEmpty();
+        _groupChip.setVisibility(show ? View.VISIBLE : View.GONE);
+    }
+
+    private void updateFolderTitle() {
+        if (!_folderNavigation) {
+            setTitle(R.string.app_name);
+            return;
+        }
+
+        if (_openFolder == null) {
+            setTitle(R.string.folder_overview_title);
+        } else {
+            setTitle(FolderLinkHolder.getName(this, _openFolder));
+        }
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(_openFolder != null);
+        }
+        updateEditFoldersMenuItem();
+    }
+
+    private void updateEditFoldersMenuItem() {
+        if (_menu == null) {
+            return;
+        }
+
+        MenuItem item = _menu.findItem(R.id.action_edit_folders);
+        if (item != null) {
+            item.setVisible(_folderNavigation && _openFolder == null);
+        }
+    }
+
+    @Override
+    public void onFolderOpen(FolderListBuilder.FolderLink link) {
+        openFolder(link);
+    }
+
+    private void openFolder(@NonNull FolderListBuilder.FolderLink link) {
+        if (_actionMode != null) {
+            _actionMode.finish();
+        }
+
+        Set<UUID> filter = new HashSet<>();
+        if (link.getType() == FolderListBuilder.FolderLink.Type.UNGROUPED) {
+            filter.add(null);
+        } else if (link.getType() == FolderListBuilder.FolderLink.Type.GROUP) {
+            filter.add(link.getGroupUuid());
+        }
+
+        _openFolder = link;
+        _groupFilter = filter;
+        _entryListView.setShowOverview(false);
+        _entryListView.setGroupFilter(filter);
+        _entryListView.scrollToPosition(0);
+        _folderBackPressHandler.setEnabled(true);
+        updateFolderTitle();
+    }
+
+    private void closeFolder() {
+        if (_actionMode != null) {
+            _actionMode.finish();
+        }
+
+        _openFolder = null;
+        _groupFilter = new HashSet<>();
+        _entryListView.setGroupFilter(_groupFilter);
+        _entryListView.setShowOverview(true);
+        _entryListView.scrollToPosition(0);
+        _folderBackPressHandler.setEnabled(false);
+        updateFolderTitle();
+    }
+
+    /**
+     * Opens the folder that was open before the activity was recreated, if it still exists.
+     */
+    private void restoreOpenFolder() {
+        String key = _pendingOpenFolderKey;
+        _pendingOpenFolderKey = null;
+        if (key == null || !_folderNavigation) {
+            return;
+        }
+
+        if (key.equals(FolderListBuilder.FolderLink.Type.ALL.name().toLowerCase())) {
+            openFolder(new FolderListBuilder.FolderLink(FolderListBuilder.FolderLink.Type.ALL, null, null, 0));
+        } else if (key.equals(FolderListBuilder.FolderLink.Type.UNGROUPED.name().toLowerCase())) {
+            openFolder(new FolderListBuilder.FolderLink(FolderListBuilder.FolderLink.Type.UNGROUPED, null, null, 0));
+        } else {
+            try {
+                VaultGroup group = _vaultManager.getVault().findGroupByUUID(UUID.fromString(key));
+                if (group != null) {
+                    openFolder(new FolderListBuilder.FolderLink(FolderListBuilder.FolderLink.Type.GROUP, group.getUUID(), group.getName(), 0));
+                }
+            } catch (IllegalArgumentException ignored) {
+                // Not a valid UUID, stay in the overview
+            }
+        }
+    }
+
+    @Override
+    public void onFolderLongClick(FolderListBuilder.FolderLink link) {
+        VaultGroup group = link.getGroupUuid() == null ? null : _vaultManager.getVault().findGroupByUUID(link.getGroupUuid());
+        if (group == null) {
+            return;
+        }
+
+        String[] actions = new String[]{getString(R.string.rename_folder), getString(R.string.delete_folder)};
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                .setTitle(group.getName())
+                .setItems(actions, (dialog, which) -> {
+                    if (which == 0) {
+                        showRenameFolderDialog(group);
+                    } else {
+                        showDeleteFolderDialog(group);
+                    }
+                })
+                .create());
+    }
+
+    private void showRenameFolderDialog(VaultGroup group) {
+        Dialogs.showTextInputDialog(this, R.string.rename_folder, R.string.group_name_hint, text -> {
+            String name = new String(text).trim();
+            if (name.isEmpty() || name.equals(group.getName())) {
+                return;
+            }
+
+            group.setName(name);
+            saveAndBackupVault();
+            refreshGroups();
+            if (_openFolder != null && group.getUUID().equals(_openFolder.getGroupUuid())) {
+                _openFolder = new FolderListBuilder.FolderLink(FolderListBuilder.FolderLink.Type.GROUP, group.getUUID(), name, 0);
+                updateFolderTitle();
+            }
+        }, group.getName());
+    }
+
+    private void showDeleteFolderDialog(VaultGroup group) {
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_Aegis_AlertDialog_Warning)
+                .setTitle(R.string.delete_folder)
+                .setMessage(R.string.delete_folder_message)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    _vaultManager.getVault().removeGroup(group);
+                    saveAndBackupVault();
+                    if (_openFolder != null && group.getUUID().equals(_openFolder.getGroupUuid())) {
+                        closeFolder();
+                    }
+                    refreshGroups();
+                    _entryListView.setEntries(_vaultManager.getVault().getEntries());
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .create());
+    }
+
+    @Override
+    public void onAddClick(boolean inOverview) {
+        List<String> labels = new ArrayList<>();
+        List<Runnable> actions = new ArrayList<>();
+        labels.add(getString(R.string.add_scan_qr));
+        actions.add(this::startScanActivity);
+        labels.add(getString(R.string.add_scan_image));
+        actions.add(this::startScanImageActivity);
+        labels.add(getString(R.string.add_enter_manually));
+        actions.add(this::startEditEntryActivity);
+        if (inOverview) {
+            labels.add(getString(R.string.new_folder));
+            actions.add(this::showNewFolderDialog);
+        }
+
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                .setTitle(inOverview ? R.string.add_folder_or_account : R.string.add_account)
+                .setItems(labels.toArray(new String[0]), (dialog, which) -> actions.get(which).run())
+                .create());
+    }
+
+    @Override
+    public void onEntrySwiped(VaultEntry entry, boolean toRight) {
+        if (toRight) {
+            // Swipe right: pin or unpin
+            _vaultManager.getVault().editEntry(entry, newEntry -> newEntry.setIsFavorite(!newEntry.isFavorite()));
+            saveAndBackupVault();
+            _entryListView.setEntries(_vaultManager.getVault().getEntries());
+            return;
+        }
+
+        // Swipe left: edit or move to another folder
+        String[] actions = new String[]{getString(R.string.edit), getString(R.string.move_to_folder)};
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                .setTitle(entry.getIssuer().isEmpty() ? entry.getName() : entry.getIssuer())
+                .setItems(actions, (dialog, which) -> {
+                    if (which == 0) {
+                        startEditEntryActivity(entry);
+                    } else {
+                        showMoveToFolderDialog(entry);
+                    }
+                })
+                .create());
+    }
+
+    /**
+     * Moves the entry into exactly one folder (or into no folder at all).
+     */
+    private void showMoveToFolderDialog(VaultEntry entry) {
+        List<VaultGroup> groups = new ArrayList<>(_vaultManager.getVault().getGroups());
+        String[] names = new String[groups.size() + 1];
+        names[0] = getString(R.string.folder_no_folder);
+        int checked = entry.getGroups().isEmpty() ? 0 : -1;
+        for (int i = 0; i < groups.size(); i++) {
+            names[i + 1] = groups.get(i).getName();
+            if (checked == -1 && entry.getGroups().contains(groups.get(i).getUUID())) {
+                checked = i + 1;
+            }
+        }
+
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.move_to_folder)
+                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                    Set<UUID> newGroups = new HashSet<>();
+                    if (which > 0) {
+                        newGroups.add(groups.get(which - 1).getUUID());
+                    }
+
+                    _vaultManager.getVault().editEntry(entry, newEntry -> newEntry.setGroups(newGroups));
+                    saveAndBackupVault();
+                    refreshGroups();
+                    _entryListView.setEntries(_vaultManager.getVault().getEntries());
+                    dialog.dismiss();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .create());
+    }
+
+    private void showNewFolderDialog() {
+        Dialogs.showTextInputDialog(this, R.string.new_folder, R.string.group_name_hint, text -> {
+            String name = new String(text).trim();
+            if (name.isEmpty() || _vaultManager.getVault().findGroupByName(name) != null) {
+                return;
+            }
+
+            _vaultManager.getVault().addGroup(new VaultGroup(name));
+            saveAndBackupVault();
+            refreshGroups();
+        });
+    }
+
+    private void refreshGroups() {
+        setGroups(_vaultManager.getVault().getUsedGroups());
     }
 
     public void setGroups(Collection<VaultGroup> groups) {
         _groups = groups;
-        _groupChip.setVisibility(_groups.isEmpty() ? View.GONE : View.VISIBLE);
+        updateGroupChipVisibility();
+        _entryListView.setOverviewGroups(_vaultManager.getVault().getGroups());
 
-        if (_prefGroupFilter != null) {
+        if (_folderNavigation) {
+            // The opened folder sets the filter (empty folders included), see openFolder()
+            _prefGroupFilter = null;
+        } else if (_prefGroupFilter != null) {
             Set<UUID> groupFilter = cleanGroupFilter(_prefGroupFilter);
             _prefGroupFilter = null;
             if (!groupFilter.isEmpty()) {
@@ -286,6 +572,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
         _entryListView.setGroups(groups);
         initializeGroups();
+        restoreOpenFolder();
     }
 
     private void initializeGroups() {
@@ -422,6 +709,9 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         instance.putString("submittedSearchQuery", _submittedSearchQuery);
         instance.putBoolean("isDoingIntro", _isDoingIntro);
         instance.putBoolean("isAuthenticating", _isAuthenticating);
+        if (_openFolder != null) {
+            instance.putString("openFolderKey", _openFolder.getKey());
+        }
 
         if (_groupFilter != null) {
             instance.putSerializable("prefGroupFilter", new HashSet<>(_groupFilter));
@@ -1018,6 +1308,19 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         updateLockIcon();
         updateSortCategoryMenu();
 
+        updateEditFoldersMenuItem();
+
+        // OTP Valid: put the toolbar buttons into one rounded pill
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.post(() -> {
+            for (int i = 0; i < toolbar.getChildCount(); i++) {
+                View child = toolbar.getChildAt(i);
+                if (child instanceof ActionMenuView) {
+                    child.setBackgroundResource(R.drawable.bg_header_pill);
+                }
+            }
+        });
+
         MenuItem searchViewMenuItem = menu.findItem(R.id.mi_search);
         _searchView = (SearchView) searchViewMenuItem.getActionView();
         _searchView.setMaxWidth(Integer.MAX_VALUE);
@@ -1028,7 +1331,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _searchView.setOnCloseListener(() -> {
             boolean enabled = _submittedSearchQuery != null;
             _searchViewBackPressHandler.setEnabled(enabled);
-            _groupChip.setVisibility(_groups.isEmpty() ? View.GONE : View.VISIBLE);
+            updateGroupChipVisibility();
             return false;
         });
 
@@ -1088,7 +1391,12 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
-        if (itemId == R.id.action_settings) {
+        if (itemId == android.R.id.home && _openFolder != null) {
+            closeFolder();
+        } else if (itemId == R.id.action_edit_folders) {
+            // Rename, delete and sort folders
+            manageFoldersResultLauncher.launch(new Intent(this, GroupManagerActivity.class));
+        } else if (itemId == R.id.action_settings) {
             startPreferencesActivity();
         } else if (itemId == R.id.action_about) {
             Intent intent = new Intent(this, AboutActivity.class);
@@ -1128,7 +1436,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     }
 
     private void collapseSearchView() {
-        _groupChip.setVisibility(_groups.isEmpty() ? View.GONE : View.VISIBLE);
+        updateGroupChipVisibility();
         _searchView.setQuery(null, false);
         _searchView.setIconified(true);
     }
@@ -1416,9 +1724,20 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                 _entryListView.setSearchFilter(null);
 
                 collapseSearchView();
-                setTitle(R.string.app_name);
+                updateFolderTitle();
                 getSupportActionBar().setSubtitle(null);
             }
+        }
+    }
+
+    private class FolderBackPressHandler extends OnBackPressedCallback {
+        public FolderBackPressHandler() {
+            super(false);
+        }
+
+        @Override
+        public void handleOnBackPressed() {
+            closeFolder();
         }
     }
 

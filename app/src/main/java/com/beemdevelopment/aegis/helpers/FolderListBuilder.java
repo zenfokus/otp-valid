@@ -27,6 +27,9 @@ import java.util.UUID;
 public final class FolderListBuilder {
     public static final String KEY_FAVORITES = "favorites";
     public static final String KEY_UNGROUPED = "ungrouped";
+    public static final String KEY_SYSTEM = "system";
+    public static final String KEY_FOLDERS = "folders";
+    public static final String KEY_FOLDER = "folder";
 
     private FolderListBuilder() {
 
@@ -92,6 +95,95 @@ public final class FolderListBuilder {
         return rows;
     }
 
+    /**
+     * Builds the folder overview (the start screen): the pinned (favorite) entries with
+     * their codes, links to "All accounts" and "No folder", a link per group (empty
+     * groups included) and a row to add something new at the end.
+     *
+     * @param entries  all entries of the vault, in display order
+     * @param groups   all groups of the vault, in display order
+     */
+    @NonNull
+    public static List<Row> buildOverview(@NonNull List<VaultEntry> entries,
+                                          @Nullable Collection<VaultGroup> groups) {
+        List<Row> rows = new ArrayList<>();
+
+        List<VaultEntry> pinned = new ArrayList<>();
+        for (VaultEntry entry : entries) {
+            if (entry.isFavorite()) {
+                pinned.add(entry);
+            }
+        }
+        if (!pinned.isEmpty()) {
+            Section section = new Section(Section.Type.FAVORITES, KEY_FAVORITES, null, pinned.size(), false, false);
+            rows.add(new Row(section, null));
+            for (VaultEntry entry : pinned) {
+                rows.add(new Row(section, entry));
+            }
+        }
+
+        Set<UUID> knownGroups = new HashSet<>();
+        if (groups != null) {
+            for (VaultGroup group : groups) {
+                knownGroups.add(group.getUUID());
+            }
+        }
+
+        int ungroupedCount = 0;
+        for (VaultEntry entry : entries) {
+            boolean inKnownGroup = false;
+            for (UUID uuid : entry.getGroups()) {
+                if (knownGroups.contains(uuid)) {
+                    inKnownGroup = true;
+                    break;
+                }
+            }
+            if (!inKnownGroup) {
+                ungroupedCount++;
+            }
+        }
+
+        Section system = new Section(Section.Type.SYSTEM, KEY_SYSTEM, null, entries.size(), false, false);
+        rows.add(new Row(system, null));
+        rows.add(Row.link(system, new FolderLink(FolderLink.Type.ALL, null, null, entries.size())));
+        if (ungroupedCount > 0 && !knownGroups.isEmpty()) {
+            rows.add(Row.link(system, new FolderLink(FolderLink.Type.UNGROUPED, null, null, ungroupedCount)));
+        }
+
+        if (groups != null && !groups.isEmpty()) {
+            Section folders = new Section(Section.Type.FOLDERS, KEY_FOLDERS, null, groups.size(), false, false);
+            rows.add(new Row(folders, null));
+            for (VaultGroup group : groups) {
+                int count = 0;
+                for (VaultEntry entry : entries) {
+                    if (entry.getGroups().contains(group.getUUID())) {
+                        count++;
+                    }
+                }
+                rows.add(Row.link(folders, new FolderLink(FolderLink.Type.GROUP, group.getUUID(), group.getName(), count)));
+            }
+        }
+
+        rows.add(Row.add(system));
+        return rows;
+    }
+
+    /**
+     * Builds the content of one opened folder: a header with the number of entries,
+     * the entries and a row to add an entry at the end.
+     */
+    @NonNull
+    public static List<Row> buildFolder(@NonNull List<VaultEntry> shownEntries) {
+        List<Row> rows = new ArrayList<>();
+        Section section = new Section(Section.Type.FOLDER, KEY_FOLDER, null, shownEntries.size(), false, false);
+        rows.add(new Row(section, null));
+        for (VaultEntry entry : shownEntries) {
+            rows.add(new Row(section, entry));
+        }
+        rows.add(Row.add(section));
+        return rows;
+    }
+
     private static void addSection(List<Row> rows, Section.Type type, String key, String name,
                                    List<VaultEntry> members, Set<String> collapsedKeys, boolean expandAll) {
         // Empty folders are not shown in the main list
@@ -113,7 +205,11 @@ public final class FolderListBuilder {
         public enum Type {
             FAVORITES,
             GROUP,
-            UNGROUPED
+            UNGROUPED,
+            // Folder overview and opened folders
+            SYSTEM,
+            FOLDERS,
+            FOLDER
         }
 
         private final Type _type;
@@ -121,13 +217,23 @@ public final class FolderListBuilder {
         private final String _name;
         private final int _count;
         private final boolean _collapsed;
+        private final boolean _collapsible;
 
         public Section(@NonNull Type type, @NonNull String key, @Nullable String name, int count, boolean collapsed) {
+            this(type, key, name, count, collapsed, true);
+        }
+
+        public Section(@NonNull Type type, @NonNull String key, @Nullable String name, int count, boolean collapsed, boolean collapsible) {
             _type = type;
             _key = key;
             _name = name;
             _count = count;
             _collapsed = collapsed;
+            _collapsible = collapsible;
+        }
+
+        public boolean isCollapsible() {
+            return _collapsible;
         }
 
         @NonNull
@@ -167,22 +273,150 @@ public final class FolderListBuilder {
                     && _key.equals(other._key)
                     && Objects.equals(_name, other._name)
                     && _count == other._count
-                    && _collapsed == other._collapsed;
+                    && _collapsed == other._collapsed
+                    && _collapsible == other._collapsible;
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(_type, _key, _name, _count, _collapsed);
+            return Objects.hash(_type, _key, _name, _count, _collapsed, _collapsible);
+        }
+    }
+
+    /**
+     * A link to a folder in the folder overview.
+     */
+    public static final class FolderLink {
+        public enum Type {
+            ALL,
+            UNGROUPED,
+            GROUP
+        }
+
+        private final Type _type;
+        private final UUID _groupUuid;
+        private final String _name;
+        private final int _count;
+
+        public FolderLink(@NonNull Type type, @Nullable UUID groupUuid, @Nullable String name, int count) {
+            _type = type;
+            _groupUuid = groupUuid;
+            _name = name;
+            _count = count;
+        }
+
+        @NonNull
+        public Type getType() {
+            return _type;
+        }
+
+        /**
+         * Returns the UUID of the group, or null for the "all" and "ungrouped" links.
+         */
+        @Nullable
+        public UUID getGroupUuid() {
+            return _groupUuid;
+        }
+
+        /**
+         * Returns the name of the group, or null for the "all" and "ungrouped" links.
+         */
+        @Nullable
+        public String getName() {
+            return _name;
+        }
+
+        public int getCount() {
+            return _count;
+        }
+
+        @NonNull
+        public String getKey() {
+            return _type == Type.GROUP ? String.valueOf(_groupUuid) : _type.name().toLowerCase();
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (!(o instanceof FolderLink)) {
+                return false;
+            }
+
+            FolderLink other = (FolderLink) o;
+            return _type == other._type
+                    && Objects.equals(_groupUuid, other._groupUuid)
+                    && Objects.equals(_name, other._name)
+                    && _count == other._count;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(_type, _groupUuid, _name, _count);
         }
     }
 
     public static final class Row {
+        public enum Kind {
+            HEADER,
+            ENTRY,
+            LINK,
+            ADD
+        }
+
+        private final Kind _kind;
         private final Section _section;
         private final VaultEntry _entry;
+        private final FolderLink _link;
 
         public Row(@NonNull Section section, @Nullable VaultEntry entry) {
+            this(entry == null ? Kind.HEADER : Kind.ENTRY, section, entry, null);
+        }
+
+        private Row(@NonNull Kind kind, @NonNull Section section, @Nullable VaultEntry entry, @Nullable FolderLink link) {
+            _kind = kind;
             _section = section;
             _entry = entry;
+            _link = link;
+        }
+
+        @NonNull
+        public static Row link(@NonNull Section section, @NonNull FolderLink link) {
+            return new Row(Kind.LINK, section, null, link);
+        }
+
+        @NonNull
+        public static Row add(@NonNull Section section) {
+            return new Row(Kind.ADD, section, null, null);
+        }
+
+        @NonNull
+        public Kind getKind() {
+            return _kind;
+        }
+
+        /**
+         * Returns the folder link of this row, or null if this row is not a link.
+         */
+        @Nullable
+        public FolderLink getLink() {
+            return _link;
+        }
+
+        public boolean isLink() {
+            return _kind == Kind.LINK;
+        }
+
+        public boolean isAdd() {
+            return _kind == Kind.ADD;
+        }
+
+        /**
+         * Reports whether this row shows the same thing as the given row (for DiffUtil).
+         */
+        public boolean hasSameContents(@NonNull Row other) {
+            return _kind == other._kind
+                    && _section.equals(other._section)
+                    && Objects.equals(_entry, other._entry)
+                    && Objects.equals(_link, other._link);
         }
 
         @NonNull
@@ -191,7 +425,7 @@ public final class FolderListBuilder {
         }
 
         /**
-         * Returns the entry of this row, or null if this row is a folder header.
+         * Returns the entry of this row, or null if this row is not an entry.
          */
         @Nullable
         public VaultEntry getEntry() {
@@ -199,7 +433,7 @@ public final class FolderListBuilder {
         }
 
         public boolean isHeader() {
-            return _entry == null;
+            return _kind == Kind.HEADER;
         }
 
         /**
@@ -207,10 +441,16 @@ public final class FolderListBuilder {
          */
         @NonNull
         public String getId() {
-            if (_entry == null) {
-                return "header:" + _section.getKey();
+            switch (_kind) {
+                case HEADER:
+                    return "header:" + _section.getKey();
+                case LINK:
+                    return "link:" + _link.getKey();
+                case ADD:
+                    return "add:" + _section.getKey();
+                default:
+                    return "entry:" + _section.getKey() + ":" + _entry.getUUID();
             }
-            return "entry:" + _section.getKey() + ":" + _entry.getUUID();
         }
     }
 }

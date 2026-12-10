@@ -29,14 +29,34 @@ public class FolderHeaderHolder extends RecyclerView.ViewHolder {
         Context context = itemView.getContext();
 
         String name;
+        boolean showIcon = true;
+        boolean showCount = true;
         switch (section.getType()) {
             case FAVORITES:
                 name = context.getString(R.string.folder_favorites);
-                _icon.setImageResource(R.drawable.ic_filled_star_24);
+                _icon.setImageResource(R.drawable.ic_otp_pin);
+                showCount = section.isCollapsible();
                 break;
             case UNGROUPED:
-                name = context.getString(R.string.no_group);
+                name = context.getString(R.string.folder_no_folder);
                 _icon.setImageResource(R.drawable.ic_outline_folder_24);
+                break;
+            case SYSTEM:
+                name = context.getString(R.string.folder_section_system);
+                showIcon = false;
+                showCount = false;
+                break;
+            case FOLDERS:
+                name = context.getString(R.string.folder_section_own);
+                showIcon = false;
+                showCount = false;
+                break;
+            case FOLDER:
+                name = section.getCount() == 0
+                        ? context.getString(R.string.folder_empty)
+                        : context.getResources().getQuantityString(R.plurals.folder_account_count, section.getCount(), section.getCount());
+                showIcon = false;
+                showCount = false;
                 break;
             default:
                 name = section.getName();
@@ -45,10 +65,17 @@ public class FolderHeaderHolder extends RecyclerView.ViewHolder {
         }
 
         _name.setText(name);
+        _icon.setVisibility(showIcon ? View.VISIBLE : View.GONE);
+        _count.setVisibility(showCount ? View.VISIBLE : View.GONE);
         _count.setText(String.valueOf(section.getCount()));
+        _chevron.setVisibility(section.isCollapsible() ? View.VISIBLE : View.GONE);
         _chevron.setRotation(section.isCollapsed() ? -90f : 0f);
 
-        String state = context.getString(section.isCollapsed() ? R.string.folder_collapsed : R.string.folder_expanded);
-        itemView.setContentDescription(context.getString(R.string.folder_header_description, name, section.getCount(), state));
+        if (section.isCollapsible()) {
+            String state = context.getString(section.isCollapsed() ? R.string.folder_collapsed : R.string.folder_expanded);
+            itemView.setContentDescription(context.getString(R.string.folder_header_description, name, section.getCount(), state));
+        } else {
+            itemView.setContentDescription(null);
+        }
     }
 }
