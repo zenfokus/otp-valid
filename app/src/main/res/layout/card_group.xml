@@ -1,71 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: a folder in the folder manager (icon, name, number of accounts, drag handle) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?android:attr/colorBackground"
-    android:orientation="horizontal">
+    android:background="?attr/colorSurfaceContainer"
+    android:orientation="vertical">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:id="@+id/group_row"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:baselineAligned="false"
+        android:minHeight="64dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:clickable="true"
         android:focusable="true"
-        android:orientation="horizontal"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:paddingTop="12.5dp"
-        android:paddingBottom="12.5dp"
         android:background="?android:attr/selectableItemBackground">
 
-        <TextView
-            android:id="@+id/text_group_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/group_name_hint"
-            android:textAppearance="?android:attr/textAppearanceMedium"
-            android:textColor="?android:attr/textColorPrimary" />
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_outline_folder_24"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:paddingVertical="10dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_group_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="16sp"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="Arbeit" />
+
+            <TextView
+                android:id="@+id/text_group_count"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textSize="13sp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="3 Konten" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/button_drag"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:contentDescription="@string/reorder_folder"
+            android:src="@drawable/ic_otp_drag"
+            app:tint="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 
-    <ImageView
-        android:id="@+id/button_edit"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:clickable="true"
-        android:contentDescription="@string/rename_group"
-        android:focusable="true"
-        android:background="?android:attr/selectableItemBackground"
-        android:paddingStart="15dp"
-        android:paddingTop="12.5dp"
-        android:paddingEnd="15dp"
-        android:paddingBottom="12.5dp"
-        android:src="@drawable/ic_outline_edit_24" />
-
     <View
-        android:layout_width="1dp"
-        android:layout_height="match_parent"
-        android:background="@android:color/darker_gray"
-        android:paddingStart="15dp"
-        android:paddingEnd="15dp"
-        android:layout_marginTop="12.5dp"
-        android:layout_marginBottom="12.5dp" />
-
-    <ImageView
-        android:id="@+id/button_delete"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:clickable="true"
-        android:contentDescription="@string/remove_group"
-        android:focusable="true"
-        android:background="?android:attr/selectableItemBackground"
-        android:paddingStart="15dp"
-        android:paddingTop="12.5dp"
-        android:paddingEnd="15dp"
-        android:paddingBottom="12.5dp"
-        android:src="@drawable/ic_outline_delete_24"
-        app:tint="?attr/colorError" />
-
+        android:id="@+id/group_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="54dp"
+        android:background="?attr/colorOutlineVariant" />
 </LinearLayout>

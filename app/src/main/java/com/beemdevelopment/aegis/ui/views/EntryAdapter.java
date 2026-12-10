@@ -612,169 +612,190 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     @Override
     public void onBindViewHolder(final RecyclerView.ViewHolder holder, int position) {
         if (holder instanceof EntryHolder) {
-            EntryHolder entryHolder = (EntryHolder) holder;
-            VaultEntry entry = Objects.requireNonNull(_entryList.getEntryAtPosition(position));
-
-            boolean hidden = _tapToReveal && !entry.equals(_focusedEntry);
-            boolean paused = _pauseFocused && entry.equals(_focusedEntry);
-            boolean dimmed = (_highlightEntry || _tempHighlightEntry) && _focusedEntry != null && !_focusedEntry.equals(entry);
-            boolean showProgress = entry.getInfo() instanceof TotpInfo && shouldShowEntryProgress((TotpInfo) entry.getInfo(), getMostFrequentPeriod());
-            boolean showAccountName = true;
-            if (_onlyShowNecessaryAccountNames) {
-                // Only show account name when there's multiple entries found with the same issuer.
-                showAccountName = _entryList.getEntries().stream()
-                        .filter(x -> x.getIssuer().equals(entry.getIssuer()))
-                        .count() > 1;
-            }
-
-            AccountNamePosition accountNamePosition = showAccountName ? _accountNamePosition : AccountNamePosition.HIDDEN;
-            entryHolder.setData(entry, _codeGroupSize, _viewMode, accountNamePosition, _showIcon, showProgress, hidden, paused, dimmed, _showExpirationState, _showNextCode);
-            entryHolder.setFocused(_selectedEntries.contains(entry));
-            entryHolder.setShowDragHandle(isEntryDraggable(entry));
-
-            if (_showIcon) {
-                entryHolder.loadIcon(_view);
-            }
-
-            entryHolder.itemView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    boolean handled = false;
-
-                    if (_selectedEntries.isEmpty()) {
-                        if (_highlightEntry || _tempHighlightEntry || _tapToReveal) {
-                            if (_focusedEntry != null && _focusedEntry.equals(entry)) {
-                                resetFocus();
-                            } else {
-                                focusEntry(entry, _tapToRevealTime);
-
-                                // Prevent copying when singletap is set and the entry is being revealed
-                                handled = _copyBehavior == CopyBehavior.SINGLETAP && _tapToReveal;
-                            }
-                        }
-
-                        switch (_copyBehavior) {
-                            case SINGLETAP:
-                                if (!handled) {
-                                    _view.onEntryCopy(entry);
-                                    entryHolder.animateCopyText();
-                                    performCopyHaptic(entryHolder.itemView);
-                                    _clickedEntry = null;
-                                }
-                                break;
-                            case DOUBLETAP:
-                                _doubleTapHandler.postDelayed(() -> _clickedEntry = null, ViewConfiguration.getDoubleTapTimeout());
-
-                                if(entry == _clickedEntry) {
-                                    _view.onEntryCopy(entry);
-                                    entryHolder.animateCopyText();
-                                    performCopyHaptic(entryHolder.itemView);
-                                    _clickedEntry = null;
-                                } else {
-                                    _clickedEntry = entry;
-                                }
-                                break;
-                        }
-
-                        incrementUsageCount(entry);
-                    } else {
-                        if (_selectedEntries.contains(entry)) {
-                            _view.onDeselect(entry);
-                            removeSelectedEntry(entry);
-                            entryHolder.setFocusedAndAnimate(false);
-                        } else {
-                            entryHolder.setFocusedAndAnimate(true);
-                            addSelectedEntry(entry);
-                            _view.onSelect(entry);
-                        }
-                    }
-
-                    if (!handled) {
-                        _view.onEntryClick(entry);
-                    }
-                }
-            });
-            entryHolder.itemView.setOnLongClickListener(new View.OnLongClickListener() {
-                @Override
-                public boolean onLongClick(View v) {
-                    int position = holder.getBindingAdapterPosition();
-                    if (_selectedEntries.isEmpty()) {
-                        entryHolder.setFocusedAndAnimate(true);
-                    }
-
-                    VaultEntry longClickedEntry = _entryList.getEntryAtPosition(position);
-                    if (longClickedEntry == null) {
-                        return false;
-                    }
-
-                    boolean returnVal = _view.onLongEntryClick(longClickedEntry);
-                    if (_selectedEntries.size() == 0 || isEntryDraggable(entry)) {
-                        _view.startDrag(entryHolder);
-                    }
-
-                    return returnVal;
-                }
-            });
-            entryHolder.itemView.setOnTouchListener(new View.OnTouchListener() {
-                @Override
-                public boolean onTouch(View v, MotionEvent event) {
-                    // Start drag if this is the only item selected
-                    if (event.getActionMasked() == MotionEvent.ACTION_MOVE
-                            && isEntryDraggable(entryHolder.getEntry())) {
-                        _view.startDrag(entryHolder);
-                        return true;
-                    }
-                    return false;
-                }
-            });
-            entryHolder.setOnRefreshClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    // this will only be called if the entry is of type HotpInfo
-                    try {
-                        ((HotpInfo) entry.getInfo()).incrementCounter();
-                        focusEntry(entry, _tapToRevealTime);
-                    } catch (OtpInfoException e) {
-                        throw new RuntimeException(e);
-                    }
-
-                    // notify the listener that the counter has been incremented
-                    // this gives it a chance to save the vault
-                    _view.onEntryChange(entry);
-
-                    // finally, refresh the code in the UI
-                    entryHolder.refreshCode();
-                }
-            });
-
-            _holders.add(entryHolder);
+            bindEntry((EntryHolder) holder, Objects.requireNonNull(_entryList.getEntryAtPosition(position)));
         } else if (holder instanceof FolderHeaderHolder) {
-            FolderListBuilder.Section section = _entryList.getRow(position).getSection();
-            ((FolderHeaderHolder) holder).setData(section);
-            if (section.isCollapsible()) {
-                holder.itemView.setOnClickListener(v -> toggleFolder(section.getKey()));
-            } else {
-                holder.itemView.setOnClickListener(null);
-                holder.itemView.setClickable(false);
-            }
+            bindFolderHeader((FolderHeaderHolder) holder, _entryList.getRow(position).getSection());
         } else if (holder instanceof FolderLinkHolder) {
-            FolderListBuilder.FolderLink link = Objects.requireNonNull(_entryList.getRow(position).getLink());
-            ((FolderLinkHolder) holder).setData(link);
-            holder.itemView.setOnClickListener(v -> _view.onFolderOpen(link));
-            holder.itemView.setOnLongClickListener(v -> {
-                if (link.getType() != FolderListBuilder.FolderLink.Type.GROUP) {
-                    return false;
-                }
-                _view.onFolderLongClick(link);
-                return true;
-            });
+            bindFolderLink((FolderLinkHolder) holder, Objects.requireNonNull(_entryList.getRow(position).getLink()));
         } else if (holder instanceof AddRowHolder) {
-            boolean inOverview = _entryList.getRow(position).getSection().getType() == FolderListBuilder.Section.Type.SYSTEM;
-            ((AddRowHolder) holder).setData(inOverview);
-            holder.itemView.setOnClickListener(v -> _view.onAddClick(inOverview));
+            bindAddRow((AddRowHolder) holder, _entryList.getRow(position).getSection().getType() == FolderListBuilder.Section.Type.SYSTEM);
         } else if (holder instanceof FooterView) {
             ((FooterView) holder).refresh();
         }
+    }
+
+    private void bindEntry(EntryHolder entryHolder, VaultEntry entry) {
+        boolean hidden = _tapToReveal && !entry.equals(_focusedEntry);
+        boolean paused = _pauseFocused && entry.equals(_focusedEntry);
+        boolean dimmed = (_highlightEntry || _tempHighlightEntry) && _focusedEntry != null && !_focusedEntry.equals(entry);
+        boolean showProgress = entry.getInfo() instanceof TotpInfo && shouldShowEntryProgress((TotpInfo) entry.getInfo(), getMostFrequentPeriod());
+        boolean showAccountName = true;
+        if (_onlyShowNecessaryAccountNames) {
+            // Only show account name when there's multiple entries found with the same issuer.
+            showAccountName = _entryList.getEntries().stream()
+                    .filter(x -> x.getIssuer().equals(entry.getIssuer()))
+                    .count() > 1;
+        }
+
+        AccountNamePosition accountNamePosition = showAccountName ? _accountNamePosition : AccountNamePosition.HIDDEN;
+        entryHolder.setData(entry, _codeGroupSize, _viewMode, accountNamePosition, _showIcon, showProgress, hidden, paused, dimmed, _showExpirationState, _showNextCode);
+        entryHolder.setFocused(_selectedEntries.contains(entry));
+        entryHolder.setShowDragHandle(isEntryDraggable(entry));
+
+        if (_showIcon) {
+            entryHolder.loadIcon(_view);
+        }
+
+        entryHolder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boolean handled = false;
+
+                if (_selectedEntries.isEmpty()) {
+                    if (_highlightEntry || _tempHighlightEntry || _tapToReveal) {
+                        if (_focusedEntry != null && _focusedEntry.equals(entry)) {
+                            resetFocus();
+                        } else {
+                            focusEntry(entry, _tapToRevealTime);
+
+                            // Prevent copying when singletap is set and the entry is being revealed
+                            handled = _copyBehavior == CopyBehavior.SINGLETAP && _tapToReveal;
+                        }
+                    }
+
+                    switch (_copyBehavior) {
+                        case SINGLETAP:
+                            if (!handled) {
+                                _view.onEntryCopy(entry);
+                                entryHolder.animateCopyText();
+                                performCopyHaptic(entryHolder.itemView);
+                                _clickedEntry = null;
+                            }
+                            break;
+                        case DOUBLETAP:
+                            _doubleTapHandler.postDelayed(() -> _clickedEntry = null, ViewConfiguration.getDoubleTapTimeout());
+
+                            if(entry == _clickedEntry) {
+                                _view.onEntryCopy(entry);
+                                entryHolder.animateCopyText();
+                                performCopyHaptic(entryHolder.itemView);
+                                _clickedEntry = null;
+                            } else {
+                                _clickedEntry = entry;
+                            }
+                            break;
+                    }
+
+                    incrementUsageCount(entry);
+                } else {
+                    if (_selectedEntries.contains(entry)) {
+                        _view.onDeselect(entry);
+                        removeSelectedEntry(entry);
+                        entryHolder.setFocusedAndAnimate(false);
+                    } else {
+                        entryHolder.setFocusedAndAnimate(true);
+                        addSelectedEntry(entry);
+                        _view.onSelect(entry);
+                    }
+                }
+
+                if (!handled) {
+                    _view.onEntryClick(entry);
+                }
+            }
+        });
+        entryHolder.itemView.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                int adapterPosition = entryHolder.getBindingAdapterPosition();
+                // OTP Valid: in list and grid mode a long press opens the account sheet. The
+                // Aegis selection mode stays reachable from there, and keeps its long press.
+                if (_viewMode.isListStyle() && _selectedEntries.isEmpty()) {
+                    VaultEntry sheetEntry = _entryList.getEntryAtPosition(adapterPosition);
+                    if (sheetEntry == null) {
+                        return false;
+                    }
+                    _view.onEntrySheet(sheetEntry);
+                    return true;
+                }
+
+                if (_selectedEntries.isEmpty()) {
+                    entryHolder.setFocusedAndAnimate(true);
+                }
+
+                VaultEntry longClickedEntry = _entryList.getEntryAtPosition(adapterPosition);
+                if (longClickedEntry == null) {
+                    return false;
+                }
+
+                boolean returnVal = _view.onLongEntryClick(longClickedEntry);
+                if (_selectedEntries.size() == 0 || isEntryDraggable(entry)) {
+                    _view.startDrag(entryHolder);
+                }
+
+                return returnVal;
+            }
+        });
+        entryHolder.itemView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                // Start drag if this is the only item selected
+                if (event.getActionMasked() == MotionEvent.ACTION_MOVE
+                        && isEntryDraggable(entryHolder.getEntry())) {
+                    _view.startDrag(entryHolder);
+                    return true;
+                }
+                return false;
+            }
+        });
+        entryHolder.setOnRefreshClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // this will only be called if the entry is of type HotpInfo
+                try {
+                    ((HotpInfo) entry.getInfo()).incrementCounter();
+                    focusEntry(entry, _tapToRevealTime);
+                } catch (OtpInfoException e) {
+                    throw new RuntimeException(e);
+                }
+
+                // notify the listener that the counter has been incremented
+                // this gives it a chance to save the vault
+                _view.onEntryChange(entry);
+
+                // finally, refresh the code in the UI
+                entryHolder.refreshCode();
+            }
+        });
+
+        _holders.add(entryHolder);
+    }
+
+    private void bindFolderHeader(FolderHeaderHolder holder, FolderListBuilder.Section section) {
+        holder.setData(section);
+        if (section.isCollapsible()) {
+            holder.itemView.setOnClickListener(v -> toggleFolder(section.getKey()));
+        } else {
+            holder.itemView.setOnClickListener(null);
+            holder.itemView.setClickable(false);
+        }
+    }
+
+    private void bindFolderLink(FolderLinkHolder holder, FolderListBuilder.FolderLink link) {
+        holder.setData(link);
+        holder.itemView.setOnClickListener(v -> _view.onFolderOpen(link));
+        holder.itemView.setOnLongClickListener(v -> {
+            if (link.getType() != FolderListBuilder.FolderLink.Type.GROUP) {
+                return false;
+            }
+            _view.onFolderLongClick(link);
+            return true;
+        });
+    }
+
+    private void bindAddRow(AddRowHolder holder, boolean inOverview) {
+        holder.setData(inOverview);
+        holder.itemView.setOnClickListener(v -> _view.onAddClick(inOverview));
     }
 
     private void updatePeriodUniformity() {
@@ -797,11 +818,11 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     }
 
     /**
-     * Reports whether an entry gets its own countdown. In list mode every TOTP entry shows
+     * Reports whether an entry gets its own countdown. In list and grid mode every TOTP entry shows
      * its own small ring, otherwise only entries whose period differs from the rest.
      */
     private boolean shouldShowEntryProgress(TotpInfo info, int mostFrequentPeriod) {
-        return _viewMode == ViewMode.LIST || info.getPeriod() != mostFrequentPeriod;
+        return _viewMode.isListStyle() || info.getPeriod() != mostFrequentPeriod;
     }
 
     public int getMostFrequentPeriod() {

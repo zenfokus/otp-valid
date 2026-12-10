@@ -4,18 +4,23 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.ActionMenuView;
+import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.ui.views.GroupAdapter;
 import com.beemdevelopment.aegis.util.Cloner;
 import com.beemdevelopment.aegis.helpers.ViewHelper;
+import com.beemdevelopment.aegis.vault.VaultEntry;
 import com.beemdevelopment.aegis.vault.VaultGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -30,6 +35,9 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
     private HashSet<UUID> _removedGroups;
     private RecyclerView _groupsView;
     private View _emptyStateView;
+    private View _groupsCard;
+    private TextView _sectionLabel;
+    private ItemTouchHelper _touchHelper;
     private BackPressHandler _backPressHandler;
     private boolean _hasChanges;
 
@@ -40,7 +48,8 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
             return;
         }
         setContentView(R.layout.activity_groups);
-        setSupportActionBar(findViewById(R.id.toolbar));
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
         ViewHelper.setupAppBarInsets(findViewById(R.id.app_bar_layout));
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -59,13 +68,13 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
             }
         }
 
-        ItemTouchHelper touchHelper = new ItemTouchHelper(new ItemTouchHelper.Callback() {
+        _touchHelper = new ItemTouchHelper(new ItemTouchHelper.Callback() {
             @Override
             public int getMovementFlags(
                     @NonNull RecyclerView recyclerView,
                     @NonNull RecyclerView.ViewHolder viewHolder) {
 
-                return makeMovementFlags(ItemTouchHelper.UP | ItemTouchHelper.DOWN, 0);
+                return makeMovementFlags(ItemTouchHelper.UP | ItemTouchHelper.DOWN, ItemTouchHelper.LEFT);
             }
 
             @Override
@@ -81,7 +90,21 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
             }
 
             @Override
-            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) { }
+            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
+                // Swipe left: ask before removing, put the row back in the meantime
+                int position = viewHolder.getBindingAdapterPosition();
+                if (position == RecyclerView.NO_POSITION) {
+                    return;
+                }
+                _adapter.notifyItemChanged(position);
+                onRemoveGroup(_adapter.getGroups().get(position));
+            }
+
+            @Override
+            public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
+                super.clearView(recyclerView, viewHolder);
+                recyclerView.post(() -> _adapter.refreshDividers());
+            }
         });
 
         _adapter = new GroupAdapter(this);
@@ -90,7 +113,7 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
         _groupsView.setLayoutManager(layoutManager);
         _groupsView.setAdapter(_adapter);
         _groupsView.setNestedScrollingEnabled(false);
-        touchHelper.attachToRecyclerView(_groupsView);
+        _touchHelper.attachToRecyclerView(_groupsView);
 
         for (VaultGroup group : _vaultManager.getVault().getGroups()) {
             if (!_removedGroups.contains(group.getUUID())) {
@@ -99,6 +122,9 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
         }
 
         _emptyStateView = findViewById(R.id.vEmptyList);
+        _groupsCard = findViewById(R.id.groups_card);
+        _sectionLabel = findViewById(R.id.groups_section_label);
+        findViewById(R.id.add_group_row).setOnClickListener(v -> onAddGroup());
         updateEmptyState();
     }
 
@@ -114,6 +140,43 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
     }
 
     @Override
+    public void onGroupClick(VaultGroup group) {
+        new OptionsBottomSheet(this)
+                .setTitle(group.getName())
+                .addOption(R.drawable.ic_outline_edit_24, R.string.rename_group, () -> onEditGroup(group))
+                .addDestructiveOption(R.drawable.ic_outline_delete_24, R.string.remove_group, () -> onRemoveGroup(group))
+                .show();
+    }
+
+    @Override
+    public void onStartDrag(RecyclerView.ViewHolder holder) {
+        _touchHelper.startDrag(holder);
+    }
+
+    @Override
+    public int getEntryCount(VaultGroup group) {
+        int count = 0;
+        for (VaultEntry entry : _vaultManager.getVault().getEntries()) {
+            if (entry.getGroups().contains(group.getUUID())) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private void onAddGroup() {
+        Dialogs.showTextInputDialog(this, R.string.new_folder, R.string.group_name_hint, text -> {
+            String name = new String(text).trim();
+            if (name.isEmpty() || _adapter.hasGroupNamed(name)) {
+                return;
+            }
+
+            _adapter.addGroup(new VaultGroup(name));
+            setHasChanges();
+            updateEmptyState();
+        });
+    }
+
     public void onEditGroup(VaultGroup group) {
         Dialogs.TextInputListener onEditGroup = text -> {
             String newGroupName = new String(text).trim();
@@ -128,7 +191,6 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
         Dialogs.showTextInputDialog(GroupManagerActivity.this, R.string.rename_group, R.string.group_name_hint, onEditGroup, group.getName());
     }
 
-    @Override
     public void onRemoveGroup(VaultGroup group) {
         Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_Aegis_AlertDialog_Warning)
                 .setTitle(R.string.remove_group)
@@ -191,6 +253,17 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_groups, menu);
+
+        // OTP Valid: put the toolbar buttons into one rounded pill, like on the main screen
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.post(() -> {
+            for (int i = 0; i < toolbar.getChildCount(); i++) {
+                View child = toolbar.getChildAt(i);
+                if (child instanceof ActionMenuView) {
+                    child.setBackgroundResource(R.drawable.bg_header_pill);
+                }
+            }
+        });
         return true;
     }
 
@@ -216,13 +289,12 @@ public class GroupManagerActivity extends AegisActivity implements GroupAdapter.
     }
 
     private void updateEmptyState() {
-        if (_adapter.getItemCount() > 0) {
-            _groupsView.setVisibility(View.VISIBLE);
-            _emptyStateView.setVisibility(View.GONE);
-        } else {
-            _groupsView.setVisibility(View.GONE);
-            _emptyStateView.setVisibility(View.VISIBLE);
-        }
+        int count = _adapter.getItemCount();
+        _sectionLabel.setText(getResources().getQuantityString(R.plurals.folder_count, count, count));
+        boolean empty = count == 0;
+        _groupsCard.setVisibility(empty ? View.GONE : View.VISIBLE);
+        _sectionLabel.setVisibility(empty ? View.GONE : View.VISIBLE);
+        _emptyStateView.setVisibility(empty ? View.VISIBLE : View.GONE);
     }
 
     private class BackPressHandler extends OnBackPressedCallback {

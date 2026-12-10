@@ -197,9 +197,7 @@
     <string name="share">Partager</string>
     <string name="yes">Oui</string>
     <string name="no">Non</string>
-    <string name="undo">Annuler</string>
     <string name="unlock">Déverrouiller</string>
-    <string name="advanced">Avancé</string>
     <string name="counter">Compteur</string>
     <string name="digits">Chiffres</string>
     <string name="secret">Code secret</string>
@@ -404,7 +402,6 @@
     <string name="small_mode_title">Petit</string>
     <string name="tiles_mode_title">Tuiles</string>
     <string name="unknown_issuer">Émetteur inconnu</string>
-    <string name="unknown_account_name">Nom de compte inconnu</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid n\'a pas pu importer %d jeton. Ce jeton sera ignoré. Appuyez sur « détails » pour voir plus d\'informations sur l\'erreur.</item>
         <item quantity="other">OTP Valid n\'a pas pu importer %d jetons. Ces jetons seront ignorés. Appuyez sur « détails » pour voir plus d\'informations sur l\'erreur.</item>
@@ -418,7 +415,6 @@
     <string name="select_icon">Sélectionner une icône</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Ouvrir le coffre-fort</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Ouvrir le scanner</string>
-    <string name="toggle_checkboxes">Basculer les cases</string>
     <string name="search">Recherche</string>
     <string name="channel_name_lock_status">Statut du verrouillage</string>
     <string name="channel_description_lock_status">OTP Valid peut créer une notification persistante pour vous notifier quand le coffre-fort est verrouillé</string>
@@ -474,7 +470,6 @@
     <string name="switch_camera">Permuter l\'appareil photo</string>
     <string name="empty_list">Il n\'y a pas de code à afficher. Commencez à ajouter des entrées en appuyant sur le signe plus dans le coin inférieur droit</string>
     <string name="empty_list_title">Aucune entrée trouvée</string>
-    <string name="empty_group_list">Il n\'y a aucun groupe à afficher. Ajouter des groupes dans l\'écran de modification d\'une entrée</string>
     <string name="empty_group_list_title">Aucun groupe trouvé</string>
     <string name="no_icon_packs">Aucun pack d\'icônes n\'a encore été importé. Appuyez sur le signe plus pour en importer un. Astuce : essayez <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Aucun pack d\'icônes</string>
@@ -510,9 +505,6 @@
     <string name="title_activity_import_entries">Importer des entrées</string>
     <string name="title_activity_assign_icons">Association des icônes</string>
     <string name="title_activity_licenses">Licences tierces</string>
-    <string name="dialog_wipe_entries_title">Effacer les entrées</string>
-    <string name="dialog_wipe_entries_message">Votre coffre-fort contient déjà des entrées. Voulez-vous supprimer ces entrées avant d\'importer ce fichier ?\n\n<b>En faisant cela, vous perdrez définitivement l\'accès aux entrées existantes dans le coffre-fort.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Effacer le contenu du coffre-fort</string>
     <string name="import_from_clipboard_title">Importer depuis le presse-papier</string>
     <string name="import_from_clipboard_message">Nous avons trouvé une uri otpauth valide dans votre presse-papier.\n\n<b>Nom</b> : %1$s\n<b>Émetteur</b> : %2$s\n\nVoulez-vous l\'utiliser pour pré-remplir cette entrée ?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid a reçu le déclenchement d\'une alerte mais le paramètre est désactivé, il sera ignoré</string>
@@ -520,10 +512,6 @@
     <string name="pref_panic_trigger_summary">Supprimer le coffre-fort quand le déclenchement d\'une alerte est reçu de Ripple</string>
     <string name="import_vault">Importer un coffre-fort Aegis</string>
     <string name="import_vault_hint">Vous voulez importer depuis une autre application 2FA ? Complétez d\'abord l\'installation, puis rendez-vous dans le menu des paramètres.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">%d potentiel doublon décoché. Veuillez vérifier la liste des entrées.</item>
-        <item quantity="other">%d potentiels doublons décochés. Veuillez vérifier la liste des entrées.</item>
-    </plurals>
     <string name="importer_help_2fas">Fournir une sauvegarde 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Fournir un export/sauvegarde Aegis.</string>
     <string name="importer_help_authenticator_plus">Fournir un export Authenticator Plus obtenu via <b>Paramètres -&gt; Sauvegarde &amp; Restauration -&gt; Exporter en tant que texte et HTML</b>.</string>

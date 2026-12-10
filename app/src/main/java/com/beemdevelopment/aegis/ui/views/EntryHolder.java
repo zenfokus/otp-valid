@@ -48,7 +48,6 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     private static final float DIMMED_ALPHA = 0.2f;
     private static final char HIDDEN_CHAR = '●';
     // OTP Valid: how long before the code changes the next code is shown (list mode)
-    private static final int NEXT_CODE_WINDOW_MILLIS = 7000;
     private static final int COPY_DONE_MILLIS = 1400;
 
     private View _favoriteIndicator;
@@ -84,9 +83,8 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     private Animation _scaleIn;
     private Animation _scaleOut;
 
-    // OTP Valid: list mode (ViewMode.LIST)
+    // OTP Valid: list and grid mode (ViewMode.LIST, ViewMode.GRID)
     private boolean _listMode;
-    private boolean _alwaysShowNextCode;
     private final ImageView _copyDone;
     private final ColorStateList _cardColor;
     private ValueAnimator _copyFlashAnim;
@@ -145,7 +143,7 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _codeGrouping = groupSize;
         _viewMode = viewMode;
 
-        _listMode = viewMode == ViewMode.LIST;
+        _listMode = viewMode.isListStyle();
         _accountNamePosition = accountNamePosition;
         if ((viewMode.equals(ViewMode.TILES) || _listMode) && _accountNamePosition == AccountNamePosition.END) {
             _accountNamePosition = AccountNamePosition.BELOW;
@@ -156,10 +154,8 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _copyAnimationHandler.removeCallbacksAndMessages(null);
         _expirationHandler.removeCallbacksAndMessages(null);
         resetCopyState();
-        // In list mode the next code is always prepared, but only shown shortly before
-        // the current one expires (unless the user wants to see it all the time)
-        _alwaysShowNextCode = showNextCode;
-        _showNextCode = entry.getInfo() instanceof TotpInfo && (showNextCode || _listMode);
+        // OTP Valid: list and grid mode show the next code only in the account sheet
+        _showNextCode = entry.getInfo() instanceof TotpInfo && showNextCode && !_listMode;
         _showExpirationState = _entry.getInfo() instanceof TotpInfo && showExpirationState;
 
         _favoriteIndicator.setVisibility(_entry.isFavorite() ? View.VISIBLE : View.INVISIBLE);
@@ -314,8 +310,15 @@ public class EntryHolder extends RecyclerView.ViewHolder {
 
     public void refreshCode() {
         if (!_hidden && !_paused) {
+            CharSequence oldCode = _profileCode.getText();
             updateCodes();
             startExpirationAnimation();
+
+            // OTP Valid: a short crossfade when a new period begins
+            if (_listMode && oldCode.length() > 0 && !oldCode.toString().contentEquals(_profileCode.getText())) {
+                _profileCode.setAlpha(0.3f);
+                _profileCode.animate().alpha(1f).setDuration(220).start();
+            }
         }
     }
 
@@ -324,10 +327,8 @@ public class EntryHolder extends RecyclerView.ViewHolder {
 
         if (_showNextCode) {
             String nextCode = getOtp(1);
-            if (_listMode) {
-                nextCode = itemView.getContext().getString(R.string.next_code_label, nextCode);
-            }
             _nextProfileCode.setText(nextCode);
+            _nextProfileCode.setContentDescription(itemView.getContext().getString(R.string.next_code_label, nextCode));
         }
     }
 
@@ -351,7 +352,7 @@ public class EntryHolder extends RecyclerView.ViewHolder {
             }
 
             if (!(info instanceof SteamInfo || info instanceof YandexInfo)) {
-                otp = formatCode(otp);
+                otp = formatCode(otp, _codeGrouping);
             }
         } catch (OtpInfoException e) {
             otp = _view.getResources().getString(R.string.error_all_caps);
@@ -360,11 +361,14 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         return otp;
     }
 
-    private String formatCode(String code) {
+    /**
+     * Splits the code into groups, as set in the preferences.
+     */
+    public static String formatCode(String code, Preferences.CodeGrouping codeGrouping) {
         int groupSize;
         StringBuilder sb = new StringBuilder();
 
-        switch (_codeGrouping) {
+        switch (codeGrouping) {
             case NO_GROUPING:
                 groupSize = code.length();
                 break;
@@ -372,7 +376,7 @@ public class EntryHolder extends RecyclerView.ViewHolder {
                 groupSize = (code.length() / 2) + (code.length() % 2);
                 break;
             default:
-                groupSize = _codeGrouping.getValue();
+                groupSize = codeGrouping.getValue();
                 if (groupSize <= 0) {
                     throw new IllegalArgumentException("Code group size cannot be zero or negative");
                 }
@@ -449,7 +453,6 @@ public class EntryHolder extends RecyclerView.ViewHolder {
 
     public void startExpirationAnimation() {
         stopExpirationAnimation();
-        scheduleNextCodeReveal();
         if (!_showExpirationState) {
             return;
         }
@@ -523,36 +526,6 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _profileCode.setAlpha(1f);
         setRingColor(MaterialColors.getColor(_progressBar, R.attr.colorProgressbar));
 
-        if (_listMode && !_alwaysShowNextCode) {
-            _nextProfileCode.animate().cancel();
-            _nextProfileCode.setAlpha(0f);
-        }
-    }
-
-    /**
-     * In list mode, shows the next code only during the last seconds of the current one.
-     */
-    private void scheduleNextCodeReveal() {
-        if (!_listMode || !_showNextCode) {
-            return;
-        }
-
-        _nextProfileCode.animate().cancel();
-        if (_alwaysShowNextCode) {
-            _nextProfileCode.setAlpha(1f);
-            return;
-        }
-
-        TotpInfo info = (TotpInfo) _entry.getInfo();
-        long window = Math.min(NEXT_CODE_WINDOW_MILLIS, info.getPeriod() * 1000L / 2);
-        long millisTillRotation = info.getMillisTillNextRotation();
-        if (millisTillRotation <= window) {
-            _nextProfileCode.setAlpha(1f);
-        } else {
-            _nextProfileCode.setAlpha(0f);
-            _expirationHandler.postDelayed(() -> _nextProfileCode.animate().alpha(1f).setDuration(300).start(),
-                    millisTillRotation - window);
-        }
     }
 
     private void setRingColor(int color) {

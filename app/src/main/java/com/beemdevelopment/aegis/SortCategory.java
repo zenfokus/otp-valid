@@ -53,25 +53,4 @@ public enum SortCategory {
 
         return comparator;
     }
-
-    public int getMenuItem() {
-        switch (this) {
-            case CUSTOM:
-                return R.id.menu_sort_custom;
-            case ACCOUNT:
-                return R.id.menu_sort_alphabetically_name;
-            case ACCOUNT_REVERSED:
-                return R.id.menu_sort_alphabetically_name_reverse;
-            case ISSUER:
-                return R.id.menu_sort_alphabetically;
-            case ISSUER_REVERSED:
-                return R.id.menu_sort_alphabetically_reverse;
-            case USAGE_COUNT:
-                return R.id.menu_sort_usage_count;
-            case LAST_USED:
-                return R.id.menu_sort_last_used;
-            default:
-                return R.id.menu_sort_custom;
-        }
-    }
 }

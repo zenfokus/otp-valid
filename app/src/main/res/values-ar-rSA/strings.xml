@@ -209,9 +209,7 @@
     <string name="share">شارك</string>
     <string name="yes">نعم</string>
     <string name="no">لا</string>
-    <string name="undo">تراجع</string>
     <string name="unlock">افتح القفل</string>
-    <string name="advanced">متقدم</string>
     <string name="counter">العداد</string>
     <string name="digits">الأرقام</string>
     <string name="secret">السر</string>
@@ -444,7 +442,6 @@
     <string name="small_mode_title">صغير</string>
     <string name="tiles_mode_title">مربعات</string>
     <string name="unknown_issuer">مُصدِّر غير معروف</string>
-    <string name="unknown_account_name">اسم الحساب غير معروف</string>
     <plurals name="import_error_dialog">
         <item quantity="zero">تعذر OTP Valid استيراد %d رمز. سيتم تخطي هذا الرمز. اضغط \'التفاصيل\' للاطلاع على مزيد من المعلومات حول الخطأ.</item>
         <item quantity="one">تعذر OTP Valid استيراد %d رمز. سيتم تخطي هذا الرمز. اضغط \'التفاصيل\' للاطلاع على مزيد من المعلومات حول الخطأ.</item>
@@ -462,7 +459,6 @@
     <string name="select_icon">حدّد أيقونة</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">افتح المخزن</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">افتح الماسح</string>
-    <string name="toggle_checkboxes">تبديل خانات التأشير</string>
     <string name="search">بحث</string>
     <string name="channel_name_lock_status">إشعار القفل</string>
     <string name="channel_description_lock_status">يمكن لـ OTP Valid عرض إشعار مستمر لتنبيهك عند قفل المخزن</string>
@@ -521,7 +517,6 @@
     <string name="switch_camera">بدّل الكاميرا</string>
     <string name="empty_list">لا توجد رموز لعرضها. ابدأ بإضافة مدخلات بالنقر على علامة الزائد في أسفل الركن الأيسر</string>
     <string name="empty_list_title">لم يُعثر على مدخلات</string>
-    <string name="empty_group_list">لا توجد مجموعات لعرضها. أضف مجموعات من خلال شاشة التعديل لأحد المدخلات</string>
     <string name="empty_group_list_title">لم يُعثر على مجموعات</string>
     <string name="no_icon_packs">لم يتم استيراد أي حزم أيقونات بعد. انقر فوق علامة الزائد لاستيراد حزمة. نصيحة: جرب <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">لا توجد حزم أيقونات</string>
@@ -561,9 +556,6 @@
     <string name="title_activity_import_entries">استورد مدخلات</string>
     <string name="title_activity_assign_icons">عيّن أيقونات</string>
     <string name="title_activity_licenses">تراخيص الطرف الثالث</string>
-    <string name="dialog_wipe_entries_title">احذف المدخلات</string>
-    <string name="dialog_wipe_entries_message">يحتوي مخزنك بالفعل على إدخالات. هل تريد إزالة هذه الإدخالات قبل استيراد هذا الملف؟\n\n<b>عند القيام بذلك، ستفقد الوصول بشكل دائم إلى الإدخالات الموجودة في الخزنة.</b></string>
-    <string name="dialog_wipe_entries_checkbox">حذف محتويات المخزن</string>
     <string name="import_from_clipboard_title">استورد من الحافظة</string>
     <string name="import_from_clipboard_message">وجدنا عنوان uri صالح على حافظتك.\n\n<b>الاسم</b>: %1$s\n<b>المُصدِّر</b>: %2$s\n\nأتريد استخدامه لملء هذا الإدخال؟</string>
     <string name="panic_trigger_ignore_toast">تلقى OTP Valid حالة من الذعر ولكن الإعداد مُعطّل، يتجاهل</string>
@@ -571,14 +563,6 @@
     <string name="pref_panic_trigger_summary">احذف المخزن عند تلقي مصدر ذعر من Ripple</string>
     <string name="import_vault">استورد مخزن Aegis</string>
     <string name="import_vault_hint">هل تريد الاستيراد من تطبيق 2FA مختلف؟ أكمل الإعداد أولاً ثم انتقل إلى قائمة الإعدادات.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="zero">لم يُؤشَّر %d من التكرار المحتمل. الرجاء مراجعة قائمة الإدخالات.</item>
-        <item quantity="one">لم يُؤشَّر %d من التكرار المحتمل. الرجاء مراجعة قائمة الإدخالات.</item>
-        <item quantity="two">لم يُؤشَّر %d من التكرار المحتمل. الرجاء مراجعة قائمة الإدخالات.</item>
-        <item quantity="few">لم يُؤشَّر %d من التكرارات المحتملة. الرجاء مراجعة قائمة الإدخالات.</item>
-        <item quantity="many">لم يُؤشَّر %d من التكرارات المحتملة. الرجاء مراجعة قائمة الإدخالات.</item>
-        <item quantity="other">لم يُؤشَّر %d من التكرارات المحتملة. الرجاء مراجعة قائمة الإدخالات.</item>
-    </plurals>
     <string name="importer_help_2fas">وفّر ملف النسخ الاحتياطي 2FAS Authenticator.</string>
     <string name="importer_help_aegis">وفّر ملف Aegis للتصدير / النسخ الاحتياطي.</string>
     <string name="importer_help_authenticator_plus">وفّر ملف تصدير Authenticator Plus الذي حُصل عليه من خلال <b>الإعدادات -&gt; النسخ الاحتياطي &amp; استعادة -&gt; تصدير كنص و HTML</b>.</string>

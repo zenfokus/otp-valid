@@ -203,9 +203,7 @@
     <string name="share">Поділитися</string>
     <string name="yes">Так</string>
     <string name="no">Ні</string>
-    <string name="undo">Скасувати</string>
     <string name="unlock">Розблокувати</string>
-    <string name="advanced">Розширені</string>
     <string name="counter">Лічильник</string>
     <string name="digits">К-сть цифр</string>
     <string name="secret">Таємний код</string>
@@ -424,7 +422,6 @@
     <string name="small_mode_title">Зменшений</string>
     <string name="tiles_mode_title">Плитки</string>
     <string name="unknown_issuer">Невідомий емітент</string>
-    <string name="unknown_account_name">Невідома назва облікового запису</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid не зміг імпортувати %d токен. Цей токен буде пропущено. Натисніть «деталі», щоб переглянути додаткову інформацію про помилку.</item>
         <item quantity="few">OTP Valid не зміг імпортувати %d токени. Ці токени буде пропущено. Натисніть «деталі», щоб переглянути додаткову інформацію про помилку.</item>
@@ -440,7 +437,6 @@
     <string name="select_icon">Виберіть іконку</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Відкрити сховище</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Відкрити сканер</string>
-    <string name="toggle_checkboxes">Перемкнути прапорці</string>
     <string name="search">Пошук</string>
     <string name="channel_name_lock_status">Статус блокування</string>
     <string name="channel_description_lock_status">OTP Valid може створити постійне сповіщення, щоб повідомляти вас, коли сховище заблоковано</string>
@@ -495,7 +491,6 @@
     <string name="switch_camera">Змінити камеру</string>
     <string name="empty_list">Немає кодів для показу. Почніть додавати записи, натискаючи на знак плюса в нижньому правому куті</string>
     <string name="empty_list_title">Записів не знайдено</string>
-    <string name="empty_group_list">Немає груп для показу. Додайте групи на екрані редагування запису</string>
     <string name="empty_group_list_title">Групи не знайдено</string>
     <string name="no_icon_packs">Пакети піктограм ще не імпортовано. Натисніть \"+\" для імпорту. Порада: спробуйте <a href="https://aegis-icons.github.io">aegis-icon</a>.</string>
     <string name="no_icon_packs_title">Немає пакетів піктограм</string>
@@ -533,9 +528,6 @@
     <string name="title_activity_import_entries">Імпортування записів</string>
     <string name="title_activity_assign_icons">Призначити піктограми</string>
     <string name="title_activity_licenses">Ліцензії сторонніх виробників</string>
-    <string name="dialog_wipe_entries_title">Очистити записи</string>
-    <string name="dialog_wipe_entries_message">Ваше сховище вже містить записи. Видалити ці записи перед імпортом цього файлу?\n\n<b>При цьому ви назавжди втратите доступ до наявних записів у сховищі.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Очистити вміст сховища</string>
     <string name="import_from_clipboard_title">Імпортувати з буфера обміну</string>
     <string name="import_from_clipboard_message">Ми знайшли дійсний otpauth uri у вашому буфері обміну.\n\n<b>Ім\'я</b>: %1$s\n<b>Видавець</b>: %2$s\n\nЧи хочете ви використати його для попереднього заповнення цього запису?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid отримав панічний тригер, але налаштування вимкнено, тому сигнал ігнорується</string>
@@ -543,12 +535,6 @@
     <string name="pref_panic_trigger_summary">Видалити сховище після отримання панічного тригера Ripple</string>
     <string name="import_vault">Імпорт сховища Aegis</string>
     <string name="import_vault_hint">Хочете імпортувати дані з іншої програми 2FA? Спочатку завершіть налаштування, а потім перейдіть в налаштування.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Неперевірений %d потенційний дублікат. Будь ласка, перегляньте список записів.</item>
-        <item quantity="few">Неперевірені %d потенційних дублікатів. Будь ласка, перегляньте список записів.</item>
-        <item quantity="many">Неперевірені %d потенційних дублікатів. Будь ласка, перегляньте список записів.</item>
-        <item quantity="other">Неперевірені %d потенційних дублікатів. Будь ласка, перегляньте список записів.</item>
-    </plurals>
     <string name="importer_help_2fas">Надайте файл резервної копії 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Надайте файл експорту/резервної копії Aegis.</string>
     <string name="importer_help_authenticator_plus">Надайте файл експорту Authenticator Plus, отриманий через <b>Settings -&gt; Backup &amp; Restore -&gt; Export as Text and HTML</b>.</string>

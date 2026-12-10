@@ -197,9 +197,7 @@
     <string name="share">Comparteix</string>
     <string name="yes">Si</string>
     <string name="no">No</string>
-    <string name="undo">Desfés</string>
     <string name="unlock">Desbloqueja</string>
-    <string name="advanced">Avançat</string>
     <string name="counter">Comptador</string>
     <string name="digits">Dígits</string>
     <string name="secret">Secret</string>
@@ -404,7 +402,6 @@
     <string name="small_mode_title">Petit</string>
     <string name="tiles_mode_title">Mosaic</string>
     <string name="unknown_issuer">Emissor desconegut</string>
-    <string name="unknown_account_name">Nom de compte desconegut</string>
     <plurals name="import_error_dialog">
         <item quantity="one">L\'OTP Valid no pot importar %d fitxa. Aquesta fitxa es descartarà. Prem \"detalls\" per a veure més informació d\'aquest error.</item>
         <item quantity="other">L\'OTP Valid no pot importar %d fitxes. Aquestes fitxes es descartaran. Prem \"detalls\" per a veure més informació d\'aquest error.</item>
@@ -418,7 +415,6 @@
     <string name="select_icon">Tria icona</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Obrir caixa forta</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Obrir escàner</string>
-    <string name="toggle_checkboxes">Alternar selecció</string>
     <string name="search">Cerca</string>
     <string name="channel_name_lock_status">Estat del bloqueig</string>
     <string name="channel_description_lock_status">OTP Valid pot crear una notificació persistent per a avisar-te de que la caixa forta està desbloquejada</string>
@@ -472,7 +468,6 @@ No s\'han desat els canvis    </string>
     <string name="switch_camera">Canvia la càmera</string>
     <string name="empty_list">No hi ha codis a mostrar. Afegeix entrades tocant el signe més de la cantonada inferior dreta</string>
     <string name="empty_list_title">No s\'ha trobat cap entrada</string>
-    <string name="empty_group_list">No hi ha grups a mostrar. Afegeix grups a la pantalla d\'edició d\'una entrada</string>
     <string name="empty_group_list_title">No s\'ha trobat cap grup</string>
     <string name="no_icon_packs">No s\'ha importat cap pack d\'icones. Toca el signe més per a importar-ne un. Truc: Prova <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">No hi ha cap pack d\'icones</string>
@@ -508,9 +503,6 @@ No s\'han desat els canvis    </string>
     <string name="title_activity_import_entries">Importa entrades</string>
     <string name="title_activity_assign_icons">Assignar icones</string>
     <string name="title_activity_licenses">Llicències de tercers</string>
-    <string name="dialog_wipe_entries_title">Elimina entrades</string>
-    <string name="dialog_wipe_entries_message">La teva caixa forta ja té entrades. Vols eliminar les entrades abans d\'importar aquest fitxer?\n\n<b>Si ho fas, perdràs l\'accés a les entrades que tens actualment.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Eliminar contingut de la caixa forta</string>
     <string name="import_from_clipboard_title">Importa des del porta-retalls</string>
     <string name="import_from_clipboard_message">Hem trobat un URI otpauth vàlid al porta-retalls.\n\n<b>Nom</b>: %1$s\n<b>Emissor</b>: %2$s\n\nVols usar-lo per omplir aquesta entrada?</string>
     <string name="panic_trigger_ignore_toast">S\'ha rebut el botó del pànic, però està deshabilitat a la configuració, ho hem ignorat</string>
@@ -518,10 +510,6 @@ No s\'han desat els canvis    </string>
     <string name="pref_panic_trigger_summary">Eliminar la caixa forta amb el botó del pànic si es rep des de Ripple</string>
     <string name="import_vault">Importar la caixa forta d\'Aegis</string>
     <string name="import_vault_hint">Vols importar des d\'una app 2FA diferent? Completa primer la configuració i llavors ves al menú de configuració.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">%d possible duplicat desmarcat. Revisa la llista d\'entrades.</item>
-        <item quantity="other">%d possibles duplicats desmarcats. Revisa la llista d\'entrades.</item>
-    </plurals>
     <string name="importer_help_2fas">Subministra un fitxer exportat del 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Subministra un fitxer exportat del Aegis.</string>
     <string name="importer_help_authenticator_plus">Subministra un fitxer exportat del Authenticator Plus, obtingut amb <b>Settings -&gt; Backup &amp; Restore -&gt; Export as Text and HTML</b>.</string>

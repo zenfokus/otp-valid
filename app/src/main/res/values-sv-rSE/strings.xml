@@ -197,9 +197,7 @@
     <string name="share">Dela</string>
     <string name="yes">Ja</string>
     <string name="no">Nej</string>
-    <string name="undo">Ångra</string>
     <string name="unlock">Lås upp</string>
-    <string name="advanced">Avancerat</string>
     <string name="counter">Räknare</string>
     <string name="digits">Siffror</string>
     <string name="secret">Hemlig nyckel</string>
@@ -404,7 +402,6 @@
     <string name="small_mode_title">Litet</string>
     <string name="tiles_mode_title">Paneler</string>
     <string name="unknown_issuer">Okänd utfärdare</string>
-    <string name="unknown_account_name">Okänt kontonamn</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid kunde inte importera %d pollett. Denna pollett kommer att ignoreras. Tryck på \'detaljer\' för att se mer information om felet.</item>
         <item quantity="other">OTP Valid kunde inte importera %d polletter. Dessa polletter kommer att ignoreras. Tryck på \'detaljer\' för att se mer information om felen.</item>
@@ -418,7 +415,6 @@
     <string name="select_icon">Välj ikon</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Öppna valv</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Öppna skanner</string>
-    <string name="toggle_checkboxes">Växla kryssrutor</string>
     <string name="search">Sök</string>
     <string name="channel_name_lock_status">Låsstatus</string>
     <string name="channel_description_lock_status">OTP Valid kan skapa en beständig avisering för att meddela dig när valvet är låst</string>
@@ -474,7 +470,6 @@
     <string name="switch_camera">Byt kamera</string>
     <string name="empty_list">Det finns inga koder att visa. Börja lägga till poster genom att trycka på plustecknet i det nedre högra hörnet.</string>
     <string name="empty_list_title">Inga poster hittades</string>
-    <string name="empty_group_list">Det finns inga grupper att visa. Lägg till grupper i redigeringsläget för en post.</string>
     <string name="empty_group_list_title">Inga grupper hittades</string>
     <string name="no_icon_packs">Inga ikonpaket har importerats ännu. Tryck på plustecknet för att importera ett. Tips: testa <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Inga ikonpaket</string>
@@ -510,9 +505,6 @@
     <string name="title_activity_import_entries">Importera poster</string>
     <string name="title_activity_assign_icons">Tilldela ikoner</string>
     <string name="title_activity_licenses">Tredjepartslicenser</string>
-    <string name="dialog_wipe_entries_title">Rensa poster</string>
-    <string name="dialog_wipe_entries_message">Ditt valv innehåller redan poster. Vill du ta bort dessa poster innan du importerar den här filen?\n\n<b>Genom att göra det så förlorar du åtkomst till de befintliga posterna i valvet för alltid.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Rensa valvets innehåll</string>
     <string name="import_from_clipboard_title">Importera från urklipp</string>
     <string name="import_from_clipboard_message">Vi hittade en giltig otpauth-uri i ditt urklipp.\n\n<b>Namn</b>: %1$s\n<b>Utgivare</b>: %2$s\n\nVill du använda den för att förifylla denna post?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid tog emot en panikutlösare, men inställningen är inaktiverad – ignorerar</string>
@@ -520,10 +512,6 @@
     <string name="pref_panic_trigger_summary">Radera valvet när en panikutlösare tas emot från Ripple</string>
     <string name="import_vault">Importera Aegis-valv</string>
     <string name="import_vault_hint">Vill du importera från en annan 2FA-app? Slutför installationen först och gå sedan till inställningarna.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Avmarkerade %d möjlig dubblett. Vänligen granska listan över poster.</item>
-        <item quantity="other">Avmarkerade %d möjliga dubbletter. Vänligen granska listan över poster.</item>
-    </plurals>
     <string name="importer_help_2fas">Tillhandahåll en säkerhetskopieringsfil från 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Tillhandahåll en export-/säkerhetskopieringsfil från Aegis.</string>
     <string name="importer_help_authenticator_plus">Tillhandahåll en exportfil från Authenticator Plus som har erhållits genom <b>Settings -&gt; Backup &amp; Restore -&gt; Export as Text and HTML</b>.</string>

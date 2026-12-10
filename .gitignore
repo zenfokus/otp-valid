@@ -41,3 +41,7 @@ captures/
 *.jks
 crowdin.properties
 .crowdin/config.yml
+
+# Release signing secrets (kept outside the repo)
+keystore.properties
+*.keystore

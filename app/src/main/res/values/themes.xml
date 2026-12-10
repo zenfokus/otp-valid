@@ -77,6 +77,20 @@
         <item name="preferenceTheme">@style/ThemeOverlay.Aegis.Preference</item>
         <item name="actionModeTheme">@style/ThemeOverlay.Aegis.ActionMode</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Aegis.AlertDialog</item>
+        <item name="snackbarStyle">@style/Widget.Aegis.Snackbar</item>
+        <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.NavigationButton</item>
+        <item name="sheetSurfaceColor">?attr/colorSurfaceContainerLow</item>
+        <item name="sheetCardColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
+        <item name="sheetHandleColor">?attr/colorOutline</item>
+        <item name="sheetAccentColor">?attr/colorPrimary</item>
+        <item name="editorCardColor">?attr/colorSurfaceContainer</item>
+        <item name="editorRowFocusedColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="sheetDestructiveColor">?attr/colorError</item>
+        <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
+        <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="dialogPrimaryButtonColor">?attr/colorPrimary</item>
+        <item name="dialogOnPrimaryButtonColor">?attr/colorOnPrimary</item>
         <!-- Settings -->
         <item name="windowActionModeOverlay">true</item>
         <item name="windowActionBar">false</item>
@@ -154,6 +168,20 @@
         <item name="preferenceTheme">@style/ThemeOverlay.Aegis.Preference</item>
         <item name="actionModeTheme">@style/ThemeOverlay.Aegis.ActionMode</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Aegis.AlertDialog</item>
+        <item name="snackbarStyle">@style/Widget.Aegis.Snackbar</item>
+        <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.NavigationButton</item>
+        <item name="sheetSurfaceColor">?attr/colorSurfaceContainerLow</item>
+        <item name="sheetCardColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
+        <item name="sheetHandleColor">?attr/colorOutline</item>
+        <item name="sheetAccentColor">?attr/colorPrimary</item>
+        <item name="editorCardColor">?attr/colorSurfaceContainer</item>
+        <item name="editorRowFocusedColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="sheetDestructiveColor">?attr/colorError</item>
+        <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
+        <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="dialogPrimaryButtonColor">?attr/colorPrimary</item>
+        <item name="dialogOnPrimaryButtonColor">?attr/colorOnPrimary</item>
         <!-- Settings -->
         <item name="windowActionModeOverlay">true</item>
         <item name="windowActionBar">false</item>
@@ -193,6 +221,19 @@
         <item name="colorProgressbar">@color/otp_amoled_accent</item>
         <item name="colorMonogram">@color/otp_amoled_divider</item>
         <item name="colorOnMonogram">@color/otp_amoled_icon</item>
+        <!-- OTP Valid: near black dialogs with a light main button -->
+        <item name="dialogSurfaceColor">@color/otp_amoled_dialog</item>
+        <item name="dialogPrimaryButtonColor">@color/otp_amoled_text</item>
+        <item name="dialogOnPrimaryButtonColor">@color/otp_amoled_background</item>
+        <!-- OTP Valid: bottom sheets with lighter cards -->
+        <item name="sheetSurfaceColor">@color/otp_amoled_card</item>
+        <item name="sheetCardColor">@color/otp_amoled_button</item>
+        <item name="sheetDividerColor">@color/otp_amoled_sheet_divider</item>
+        <item name="sheetHandleColor">@color/otp_amoled_sheet_handle</item>
+        <item name="sheetAccentColor">@color/otp_amoled_accent</item>
+        <item name="editorCardColor">@color/otp_amoled_card</item>
+        <item name="editorRowFocusedColor">@color/otp_amoled_button</item>
+        <item name="sheetDestructiveColor">@color/otp_amoled_destructive</item>
     </style>
 
     <style name="ThemeOverlay.Aegis.Dynamic.Dark" parent="ThemeOverlay.Material3.DynamicColors.Dark">
@@ -237,6 +278,169 @@
     <style name="ThemeOverlay.Aegis.Preference" parent="@style/PreferenceThemeOverlay">
         <item name="android:tint">?attr/colorOnSurface</item>
         <item name="switchPreferenceCompatStyle">@style/Preference.Aegis.SwitchPreference</item>
+        <item name="preferenceCategoryStyle">@style/Preference.Aegis.Category</item>
+    </style>
+
+    <!-- OTP Valid: entry editor in grouped cards -->
+    <style name="Widget.Aegis.EditorSection" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorCard" parent="Widget.Material3.CardView.Filled">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="cardBackgroundColor">?attr/editorCardColor</item>
+        <item name="cardCornerRadius">14dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- A row with a small label above the input field -->
+    <style name="Widget.Aegis.EditorRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:addStatesFromChildren">true</item>
+        <item name="android:background">@drawable/bg_editor_row</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorInput" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:background">@null</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:minHeight">24dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Borderless field with the eye button for the secret and the PIN -->
+    <style name="Widget.Aegis.EditorSecretLayout" parent="Widget.Design.TextInputLayout">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="boxBackgroundMode">none</item>
+        <item name="hintEnabled">false</item>
+        <item name="endIconMode">password_toggle</item>
+        <item name="endIconTint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- A row with a title on the left and a value with a chevron on the right -->
+    <style name="Widget.Aegis.EditorValueRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">@drawable/bg_editor_row</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorNumberRow" parent="Widget.Aegis.EditorValueRow">
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:addStatesFromChildren">true</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorStatRow" parent="Widget.Aegis.EditorNumberRow">
+        <item name="android:minHeight">46dp</item>
+        <item name="android:background">@null</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorRowTitle" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorRowValue" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:background">@null</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">end</item>
+        <item name="android:focusable">false</item>
+        <item name="android:clickable">false</item>
+        <item name="android:cursorVisible">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorChevron" parent="">
+        <item name="android:layout_width">18dp</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:src">@drawable/ic_otp_chevron_right</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">?attr/colorOutline</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorNumberInput" parent="Widget.Aegis.EditorInput">
+        <item name="android:layout_width">96dp</item>
+        <item name="android:layout_marginTop">0dp</item>
+        <item name="android:gravity">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:inputType">number</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorDivider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1px</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:background">?attr/sheetDividerColor</item>
+    </style>
+
+    <!-- OTP Valid: the next code as a small chip with an arrow -->
+    <!-- OTP Valid: current and next code in the account sheet -->
+    <style name="Widget.Aegis.SheetCode" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layoutDirection">ltr</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textColor">?attr/colorCode</item>
+    </style>
+
+    <!-- OTP Valid: section titles like the overview headings, without a divider line -->
+    <style name="Preference.Aegis.Category" parent="@style/Preference.Category.Material">
+        <item name="android:layout">@layout/preference_category_otp</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
     </style>
 
     <style name="Preference.Aegis.SwitchPreference" parent="@style/Preference.SwitchPreferenceCompat.Material">
@@ -257,6 +461,24 @@
 
     <style name="ThemeOverlay.Aegis.CompactEntryCardView" parent="">
         <item name="colorSurfaceContainerLow">?attr/colorSurface</item>
+    </style>
+
+    <!-- OTP Valid: account sheet that opens on a long press in list and grid mode -->
+    <style name="ThemeOverlay.Aegis.EntrySheet" parent="ThemeOverlay.Aegis.Sheet" />
+
+    <!-- OTP Valid: one look for all bottom sheets: plain surface, cards on top, slim handle -->
+    <style name="ThemeOverlay.Aegis.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Aegis.Sheet</item>
+        <item name="bottomSheetDragHandleStyle">@style/Widget.Aegis.SheetHandle</item>
+    </style>
+
+    <style name="Widget.Aegis.Sheet" parent="Widget.Material3.BottomSheet">
+        <item name="backgroundTint">?attr/sheetSurfaceColor</item>
+    </style>
+
+    <style name="Widget.Aegis.SheetHandle" parent="Widget.Material3.BottomSheet.DragHandle">
+        <item name="srcCompat">@drawable/bg_sheet_handle</item>
+        <item name="tint">?attr/sheetHandleColor</item>
     </style>
 
     <!-- OTP Valid: entry row inside a grouped list (ViewMode.LIST) -->
@@ -281,26 +503,116 @@
         <item name="actionBarPopupTheme">@style/Widget.Material3.PopupMenu.ContextMenu</item>
     </style>
 
-    <style name="ThemeOverlay.Aegis.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog.Centered">
-
+    <!-- OTP Valid: modern look for all dialogs: left aligned title, pill buttons, filled text fields -->
+    <style name="ThemeOverlay.Aegis.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.Aegis</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.Aegis.Title.Text</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.Aegis.Body.Text</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Aegis.Button.Dialog.Filled</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Aegis.Button.Dialog.Text</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Aegis.Button.Dialog.Text</item>
+        <item name="textInputStyle">@style/Widget.Aegis.TextInputLayout.Filled</item>
     </style>
 
+    <style name="MaterialAlertDialog.Aegis" parent="MaterialAlertDialog.Material3">
+        <item name="backgroundTint">?attr/dialogSurfaceColor</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Aegis.Dialog</item>
+        <item name="shapeAppearanceOverlay">@null</item>
+    </style>
+
+    <style name="ShapeAppearance.Aegis.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="MaterialAlertDialog.Aegis.Title.Text" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/TextAppearance.Aegis.DialogTitle</item>
+        <item name="android:gravity">start</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <style name="TextAppearance.Aegis.DialogTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="MaterialAlertDialog.Aegis.Body.Text" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+
+    <style name="Widget.Aegis.Button.Dialog.Filled" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/otp_dialog_button_background</item>
+        <item name="android:textColor">@color/otp_dialog_button_text</item>
+        <item name="android:minWidth">72dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+
+    <style name="Widget.Aegis.Button.Dialog.Filled.Destructive">
+        <item name="backgroundTint">@color/otp_dialog_button_destructive_background</item>
+        <item name="android:textColor">@color/otp_dialog_button_destructive_text</item>
+    </style>
+
+    <style name="Widget.Aegis.Button.Dialog.Text" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.Aegis.TextInputLayout.Filled" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+    </style>
+
+    <!-- OTP Valid: dialogs that delete or warn: icon on top, red main button -->
     <style name="ThemeOverlay.Aegis.AlertDialog.Error">
         <item name="android:alertDialogIcon">@drawable/ic_outline_error_24</item>
         <item name="materialAlertDialogTitleIconStyle">@style/Widget.Aegis.AlertDialog.Icon.Error</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Aegis.Button.Dialog.Filled.Destructive</item>
     </style>
 
     <style name="ThemeOverlay.Aegis.AlertDialog.Warning">
         <item name="android:alertDialogIcon">@drawable/ic_outline_warning_24</item>
         <item name="materialAlertDialogTitleIconStyle">@style/Widget.Aegis.AlertDialog.Icon.Warning</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Aegis.Button.Dialog.Filled.Destructive</item>
     </style>
 
-    <style name="Widget.Aegis.AlertDialog.Icon.Error" parent="@style/MaterialAlertDialog.Material3.Title.Icon.CenterStacked">
+    <style name="Widget.Aegis.AlertDialog.Icon.Error" parent="@style/MaterialAlertDialog.Material3.Title.Icon">
         <item name="android:tint">?attr/colorError</item>
     </style>
 
-    <style name="Widget.Aegis.AlertDialog.Icon.Warning" parent="@style/MaterialAlertDialog.Material3.Title.Icon.CenterStacked">
+    <style name="Widget.Aegis.AlertDialog.Icon.Warning" parent="@style/MaterialAlertDialog.Material3.Title.Icon">
         <item name="android:tint">?attr/colorError</item>
+    </style>
+
+    <!-- OTP Valid: sheet with a list of options (see OptionsBottomSheet) -->
+    <style name="ThemeOverlay.Aegis.OptionsSheet" parent="ThemeOverlay.Aegis.Sheet" />
+
+    <!-- OTP Valid: round grey back button in every toolbar -->
+    <style name="Widget.Aegis.Toolbar.NavigationButton" parent="Widget.AppCompat.Toolbar.Button.Navigation">
+        <item name="android:background">@drawable/bg_header_circle_button</item>
+    </style>
+
+    <!-- OTP Valid: rounded dark snackbar -->
+    <style name="Widget.Aegis.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">@color/otp_snackbar_background</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Aegis.Snackbar</item>
+        <item name="shapeAppearanceOverlay">@null</item>
+    </style>
+
+    <style name="ShapeAppearance.Aegis.Snackbar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <style name="Widget.Aegis.Snackbar.TextView" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textColor">@color/otp_amoled_text</item>
     </style>
 
     <style name="ShapeAppearanceOverlay.Aegis.ImageView.Rounded" parent="">

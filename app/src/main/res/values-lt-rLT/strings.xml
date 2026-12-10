@@ -154,9 +154,7 @@
     <string name="share">Bendrinti</string>
     <string name="yes">Taip</string>
     <string name="no">Ne</string>
-    <string name="undo">Atšaukti</string>
     <string name="unlock">Atrakinti</string>
-    <string name="advanced">Išplėstiniai</string>
     <string name="digits">Skaitmenys</string>
     <string name="secret">Paslaptis</string>
     <string name="scan">Skenuoti QR kodą</string>
@@ -303,7 +301,6 @@
     <string name="compact_mode_title">Kompaktiška</string>
     <string name="small_mode_title">Maža</string>
     <string name="unknown_issuer">Nežinomas leidėjas</string>
-    <string name="unknown_account_name">Nežinomas paskyros pavadinimas</string>
     <string name="unable_to_process_deeplink">Nepavyko apdoroti giliojo saito</string>
     <string name="unable_to_read_qrcode_file">Nepavyko perskaityti ir apdoroti QR kodo iš failo: %s.</string>
     <string name="unable_to_read_qrcode_files">Nepavyko perskaityti ir apdoroti kai kurių QR kodų. Bus importuoti tik %1$d/%2$d įrašai.</string>
@@ -337,7 +334,6 @@
     <string name="switch_camera">Perjungti kamerą</string>
     <string name="empty_list">Nėra kodų, kuriuos rodyti. Pridėkite įrašus, baksteldami apatinėje ekrano dešinėje esantį pliuso ženkliuką</string>
     <string name="empty_list_title">Nerasta jokių įrašų</string>
-    <string name="empty_group_list">Nėra jokių grupių, kurias galima būtų rodyti. Pridėkite grupių bet kurio įrašo taisymo lange</string>
     <string name="empty_group_list_title">Nerasta jokių grupių</string>
     <string name="no_icon_packs">Kol kas nėra importuoti jokie piktogramų paketai. Bakstelėkite pliuso ženkliuką norėdami importuoti. Patarimas: išbandykite <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nėra piktogramų paketų</string>
@@ -367,9 +363,6 @@
     <string name="title_activity_import_entries">Importuoti įrašus</string>
     <string name="title_activity_assign_icons">Priskirti piktogramas</string>
     <string name="title_activity_licenses">Trečiųjų šalių licencijos</string>
-    <string name="dialog_wipe_entries_title">Išvalyti įrašus</string>
-    <string name="dialog_wipe_entries_message">Jūsų slėptuvėje jau yra įrašai. Ar prieš importuodami šį failą, norite pašalinti šiuos įrašus?\n\n<b>Tai atlikę, visam laikui prarasite prieigą prie šiuo metu slėptuvėje esančių įrašų.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Išvalyti slėptuvės turinį</string>
     <string name="import_from_clipboard_title">Importuoti iš iškarpinės</string>
     <string name="import_vault">Importuoti Aegis slėptuvę</string>
     <string name="import_vault_hint">Norite importuoti iš kitos 2FA programėlės? Iš pradžių, užbaikite sąranką, o tada pereikite į nustatymų meniu.</string>

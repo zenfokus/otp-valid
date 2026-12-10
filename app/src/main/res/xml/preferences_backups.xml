@@ -23,6 +23,11 @@
             android:title="@string/pref_backups_reminder_title"
             android:summary="@string/pref_backups_reminder_summary" />
 
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="pref_backup_error_card"
+            android:title="@string/pref_backup_error_card_title" />
+
         <Preference
             android:key="pref_versioning_strategy"
             android:title="@string/pref_backups_versioning_strategy_title" />

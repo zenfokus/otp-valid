@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: entry card for ViewMode.GRID. The view ids match the other entry layouts,
+     because EntryHolder is shared between all view modes. -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:checkable="true"
+    app:checkedIcon="@null"
+    app:cardElevation="0dp"
+    app:cardCornerRadius="14dp"
+    app:strokeWidth="0dp"
+    style="@style/Widget.Aegis.RowCardView">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="19dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Kept for EntryHolder; grid cards don't need a marker -->
+        <View
+            android:id="@+id/favorite_indicator"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/grid_icon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivTextDrawable"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:importantForAccessibility="no"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Aegis.ImageView.Circle" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivSelected"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/item_selected"
+                android:visibility="gone"
+                android:importantForAccessibility="no"
+                android:background="?attr/colorPrimaryAlternative"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Aegis.ImageView.Circle" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/grid_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentTop="true">
+
+            <com.beemdevelopment.aegis.ui.views.TotpProgressBar
+                android:id="@+id/progressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:minWidth="22dp"
+                android:maxWidth="22dp"
+                android:minHeight="22dp"
+                android:maxHeight="22dp"
+                android:indeterminate="false"
+                android:max="5000"
+                android:importantForAccessibility="no"
+                android:progressDrawable="@drawable/progress_ring" />
+
+            <ImageView
+                android:id="@+id/copy_done"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_copy_done"
+                android:visibility="gone"
+                android:contentDescription="@string/copied"
+                app:tint="?attr/colorPrimary" />
+
+            <ImageView
+                android:id="@+id/buttonRefresh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="4dp"
+                android:visibility="gone"
+                android:clickable="true"
+                android:focusable="true"
+                android:src="@drawable/ic_outline_refresh_24"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+        </FrameLayout>
+
+        <RelativeLayout
+            android:id="@+id/description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/grid_icon"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:id="@+id/profile_issuer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:fontFamily="@font/inter_medium"
+                android:textSize="14sp"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="Issuer" />
+
+            <TextView
+                android:id="@+id/profile_account_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/profile_issuer"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:textSize="12sp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="user@example.com" />
+
+            <!-- Only used by the tiles layout, kept for EntryHolder -->
+            <TextView
+                android:id="@+id/profile_copied"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/profile_account_name"
+                android:text="@string/copied"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </RelativeLayout>
+
+        <!-- The next code is only shown in the account sheet -->
+        <FrameLayout
+            android:id="@+id/grid_codes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/description"
+            android:layout_alignParentStart="true"
+            android:layout_toStartOf="@id/drag_handle"
+            android:layout_marginTop="10dp"
+            android:clipChildren="false">
+
+            <TextView
+                android:id="@+id/profile_code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layoutDirection="ltr"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:fontFamily="@font/jetbrains_mono_medium"
+                android:textSize="22sp"
+                android:textColor="?attr/colorCode"
+                tools:text="012 345" />
+
+            <!-- Kept for EntryHolder -->
+            <TextView
+                android:id="@+id/next_profile_code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <ImageView
+            android:id="@+id/drag_handle"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignBottom="@id/grid_codes"
+            android:visibility="invisible"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/ic_outline_menu_24" />
+    </RelativeLayout>
+</com.google.android.material.card.MaterialCardView>

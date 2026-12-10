@@ -25,6 +25,13 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.util.TypedValue;
+import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
+import android.transition.AutoTransition;
+import android.transition.TransitionManager;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
@@ -48,6 +55,7 @@ import com.beemdevelopment.aegis.GroupPlaceholderType;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.SortCategory;
+import com.beemdevelopment.aegis.ViewMode;
 import com.beemdevelopment.aegis.helpers.BitmapHelper;
 import com.beemdevelopment.aegis.helpers.DropdownHelper;
 import com.beemdevelopment.aegis.helpers.FabMenuHelper;
@@ -59,6 +67,8 @@ import com.beemdevelopment.aegis.otp.GoogleAuthInfo;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfoException;
 import com.beemdevelopment.aegis.otp.OtpInfoException;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.EntrySheet;
+import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.ui.fragments.preferences.BackupsPreferencesFragment;
 import com.beemdevelopment.aegis.ui.fragments.preferences.PreferencesFragment;
 import com.beemdevelopment.aegis.ui.models.ErrorCardInfo;
@@ -80,7 +90,10 @@ import com.beemdevelopment.aegis.vault.VaultRepositoryException;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.color.MaterialColors;
+import androidx.core.content.ContextCompat;
+import com.beemdevelopment.aegis.helpers.MetricsHelper;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -90,6 +103,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
+import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -97,6 +111,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
@@ -138,6 +153,10 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     // OTP Valid: folder navigation (overview as start screen, one folder at a time)
     private boolean _folderNavigation;
     private FolderListBuilder.FolderLink _openFolder;
+
+    // OTP Valid: notices hidden until the next launch (kept as long as the app process lives)
+    private enum ErrorCardType { BACKUP_ERROR, BACKUP_REMINDER, PLAINTEXT_WARNING }
+    private static final Set<ErrorCardType> _hiddenErrorCards = EnumSet.noneOf(ErrorCardType.class);
     private String _pendingOpenFolderKey;
     private FolderBackPressHandler _folderBackPressHandler;
 
@@ -258,7 +277,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _entryListView.setSearchBehaviorMask(_prefs.getSearchBehaviorMask());
         _entryListView.setFolderView(_prefs.isFolderViewEnabled(), _prefs.getCollapsedFolders());
         _folderNavigation = _prefs.isFolderViewEnabled();
-        _entryListView.setShowOverview(_folderNavigation);
         // With folder navigation, the opened folder decides what is shown, not the saved chip filter
         _prefGroupFilter = _folderNavigation ? null : _prefs.getGroupFilter();
 
@@ -290,6 +308,9 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _fabScrollHelper = new FabScrollHelper(fab);
         _selectedEntries = new ArrayList<>();
 
+        // Refreshes the list, which calls back into onListChange, so the FAB helper must exist first
+        _entryListView.setShowOverview(_folderNavigation);
+
         if (_folderNavigation) {
             // The "add" row at the end of every list replaces the floating action button
             fabMenuLayout.setVisibility(View.GONE);
@@ -315,10 +336,17 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             setTitle(FolderLinkHolder.getName(this, _openFolder));
         }
 
+        // The large title only picks up the toolbar title on its next layout, so set it directly
+        CollapsingToolbarLayout collapsingToolbar = findViewById(R.id.collapsing_toolbar);
+        if (collapsingToolbar != null) {
+            collapsingToolbar.setTitle(getTitle());
+        }
+
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(_openFolder != null);
         }
         updateEditFoldersMenuItem();
+        updateViewModeMenuItem();
     }
 
     private void updateEditFoldersMenuItem() {
@@ -330,6 +358,39 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         if (item != null) {
             item.setVisible(_folderNavigation && _openFolder == null);
         }
+    }
+
+    /**
+     * Shows the button that switches between list and grid while the accounts of a folder
+     * are shown. Its icon shows the mode it switches to.
+     */
+    private void updateViewModeMenuItem() {
+        if (_menu == null) {
+            return;
+        }
+
+        MenuItem item = _menu.findItem(R.id.action_toggle_view_mode);
+        if (item == null) {
+            return;
+        }
+
+        ViewMode mode = _entryListView.getViewMode();
+        boolean showsAccounts = !_folderNavigation || _openFolder != null;
+        item.setVisible(showsAccounts && mode != null && mode.isListStyle());
+        if (mode == ViewMode.GRID) {
+            item.setIcon(R.drawable.ic_otp_list);
+            item.setTitle(R.string.list_view);
+        } else {
+            item.setIcon(R.drawable.ic_otp_grid);
+            item.setTitle(R.string.grid_view);
+        }
+    }
+
+    private void toggleViewMode() {
+        ViewMode mode = _entryListView.getViewMode() == ViewMode.GRID ? ViewMode.LIST : ViewMode.GRID;
+        _prefs.setCurrentViewMode(mode);
+        _entryListView.setViewMode(mode);
+        updateViewModeMenuItem();
     }
 
     @Override
@@ -405,17 +466,11 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             return;
         }
 
-        String[] actions = new String[]{getString(R.string.rename_folder), getString(R.string.delete_folder)};
-        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+        new OptionsBottomSheet(this)
                 .setTitle(group.getName())
-                .setItems(actions, (dialog, which) -> {
-                    if (which == 0) {
-                        showRenameFolderDialog(group);
-                    } else {
-                        showDeleteFolderDialog(group);
-                    }
-                })
-                .create());
+                .addOption(R.drawable.ic_outline_edit_24, R.string.rename_folder, () -> showRenameFolderDialog(group))
+                .addDestructiveOption(R.drawable.ic_outline_delete_24, R.string.delete_folder, () -> showDeleteFolderDialog(group))
+                .show();
     }
 
     private void showRenameFolderDialog(VaultGroup group) {
@@ -454,47 +509,109 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
     @Override
     public void onAddClick(boolean inOverview) {
-        List<String> labels = new ArrayList<>();
-        List<Runnable> actions = new ArrayList<>();
-        labels.add(getString(R.string.add_scan_qr));
-        actions.add(this::startScanActivity);
-        labels.add(getString(R.string.add_scan_image));
-        actions.add(this::startScanImageActivity);
-        labels.add(getString(R.string.add_enter_manually));
-        actions.add(this::startEditEntryActivity);
-        if (inOverview) {
-            labels.add(getString(R.string.new_folder));
-            actions.add(this::showNewFolderDialog);
-        }
-
-        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+        OptionsBottomSheet sheet = new OptionsBottomSheet(this)
                 .setTitle(inOverview ? R.string.add_folder_or_account : R.string.add_account)
-                .setItems(labels.toArray(new String[0]), (dialog, which) -> actions.get(which).run())
-                .create());
+                .setTiles(true)
+                .addOption(R.drawable.ic_qrcode_scan, R.string.add_scan_qr, this::startScanActivity)
+                .addOption(R.drawable.ic_otp_image, R.string.add_scan_image, this::startScanImageActivity)
+                .addOption(R.drawable.ic_otp_keyboard, R.string.add_enter_manually, this::startEditEntryActivity);
+        if (inOverview) {
+            sheet.addOption(R.drawable.ic_otp_folder_plus, R.string.new_folder, () -> showNewFolderDialog(null));
+        }
+        sheet.show();
     }
 
     @Override
     public void onEntrySwiped(VaultEntry entry, boolean toRight) {
         if (toRight) {
             // Swipe right: pin or unpin
-            _vaultManager.getVault().editEntry(entry, newEntry -> newEntry.setIsFavorite(!newEntry.isFavorite()));
-            saveAndBackupVault();
-            _entryListView.setEntries(_vaultManager.getVault().getEntries());
+            togglePin(entry);
             return;
         }
 
         // Swipe left: edit or move to another folder
-        String[] actions = new String[]{getString(R.string.edit), getString(R.string.move_to_folder)};
-        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+        new OptionsBottomSheet(this)
                 .setTitle(entry.getIssuer().isEmpty() ? entry.getName() : entry.getIssuer())
-                .setItems(actions, (dialog, which) -> {
-                    if (which == 0) {
-                        startEditEntryActivity(entry);
-                    } else {
-                        showMoveToFolderDialog(entry);
-                    }
-                })
-                .create());
+                .addOption(R.drawable.ic_outline_edit_24, R.string.edit, () -> startEditEntryActivity(entry))
+                .addOption(R.drawable.ic_outline_folder_24, R.string.move_to_folder, () -> showMoveToFolderDialog(entry))
+                .show();
+    }
+
+    private void togglePin(VaultEntry entry) {
+        _vaultManager.getVault().editEntry(entry, newEntry -> newEntry.setIsFavorite(!newEntry.isFavorite()));
+        saveAndBackupVault();
+        _entryListView.setEntries(_vaultManager.getVault().getEntries());
+    }
+
+    @Override
+    public void onEntrySheet(VaultEntry entry) {
+        EntrySheet.show(this, entry, getFolderName(entry), _prefs, new EntrySheet.Listener() {
+            @Override
+            public void onCopy(VaultEntry entry) {
+                copyEntryCode(entry);
+            }
+
+            @Override
+            public void onTogglePin(VaultEntry entry) {
+                togglePin(entry);
+            }
+
+            @Override
+            public void onEdit(VaultEntry entry) {
+                startEditEntryActivity(entry);
+            }
+
+            @Override
+            public void onMoveToFolder(VaultEntry entry) {
+                showMoveToFolderDialog(entry);
+            }
+
+            @Override
+            public void onShareQr(VaultEntry entry) {
+                shareEntriesAsQr(Collections.singletonList(entry));
+            }
+
+            @Override
+            public void onSelect(VaultEntry entry) {
+                // Starts the Aegis selection mode, with its bulk actions and drag to reorder
+                onLongEntryClick(entry);
+            }
+
+            @Override
+            public void onDelete(VaultEntry entry) {
+                List<VaultEntry> entries = Collections.singletonList(entry);
+                Dialogs.showDeleteEntriesDialog(MainActivity.this, entries, (d, which) -> deleteEntries(entries));
+            }
+
+            @Override
+            public void onCounterIncrement(VaultEntry entry) {
+                saveAndBackupVault();
+                _entryListView.refresh(true);
+            }
+        });
+    }
+
+    private void shareEntriesAsQr(List<VaultEntry> entries) {
+        Intent intent = new Intent(getBaseContext(), TransferEntriesActivity.class);
+        ArrayList<GoogleAuthInfo> authInfos = new ArrayList<>();
+        for (VaultEntry entry : entries) {
+            GoogleAuthInfo authInfo = new GoogleAuthInfo(entry.getInfo(), entry.getName(), entry.getIssuer());
+            authInfos.add(authInfo);
+
+            _auditLogRepository.addEntrySharedEvent(entry.getUUID().toString());
+        }
+
+        intent.putExtra("authInfos", authInfos);
+        startActivity(intent);
+    }
+
+    private void deleteEntries(List<VaultEntry> entries) {
+        for (VaultEntry entry : entries) {
+            _vaultManager.getVault().removeEntry(entry);
+        }
+        saveAndBackupVault();
+        _entryListView.setGroups(_vaultManager.getVault().getUsedGroups());
+        _entryListView.setEntries(_vaultManager.getVault().getEntries());
     }
 
     /**
@@ -502,45 +619,68 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
      */
     private void showMoveToFolderDialog(VaultEntry entry) {
         List<VaultGroup> groups = new ArrayList<>(_vaultManager.getVault().getGroups());
-        String[] names = new String[groups.size() + 1];
-        names[0] = getString(R.string.folder_no_folder);
+        OptionsBottomSheet sheet = new OptionsBottomSheet(this)
+                .setTitle(R.string.move_to_folder)
+                .addOption(R.drawable.ic_otp_tray, R.string.folder_no_folder, () -> moveEntryToFolder(entry, null))
+                .addExtraOption(R.drawable.ic_otp_folder_plus, R.string.new_folder,
+                        () -> showNewFolderDialog(group -> moveEntryToFolder(entry, group)));
         int checked = entry.getGroups().isEmpty() ? 0 : -1;
         for (int i = 0; i < groups.size(); i++) {
-            names[i + 1] = groups.get(i).getName();
-            if (checked == -1 && entry.getGroups().contains(groups.get(i).getUUID())) {
+            VaultGroup group = groups.get(i);
+            sheet.addOption(R.drawable.ic_outline_folder_24, group.getName(), () -> moveEntryToFolder(entry, group));
+            if (checked == -1 && entry.getGroups().contains(group.getUUID())) {
                 checked = i + 1;
             }
         }
-
-        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.move_to_folder)
-                .setSingleChoiceItems(names, checked, (dialog, which) -> {
-                    Set<UUID> newGroups = new HashSet<>();
-                    if (which > 0) {
-                        newGroups.add(groups.get(which - 1).getUUID());
-                    }
-
-                    _vaultManager.getVault().editEntry(entry, newEntry -> newEntry.setGroups(newGroups));
-                    saveAndBackupVault();
-                    refreshGroups();
-                    _entryListView.setEntries(_vaultManager.getVault().getEntries());
-                    dialog.dismiss();
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .create());
+        sheet.setSelectedIndex(checked).show();
     }
 
-    private void showNewFolderDialog() {
+    private void moveEntryToFolder(VaultEntry entry, @Nullable VaultGroup group) {
+        Set<UUID> newGroups = new HashSet<>();
+        if (group != null) {
+            newGroups.add(group.getUUID());
+        }
+
+        _vaultManager.getVault().editEntry(entry, newEntry -> newEntry.setGroups(newGroups));
+        saveAndBackupVault();
+        refreshGroups();
+        _entryListView.setEntries(_vaultManager.getVault().getEntries());
+    }
+
+    /**
+     * Asks for the name of a new folder and creates it. If onCreated is given, it is called with
+     * the new folder, or with the existing folder of that name.
+     */
+    private void showNewFolderDialog(@Nullable Consumer<VaultGroup> onCreated) {
         Dialogs.showTextInputDialog(this, R.string.new_folder, R.string.group_name_hint, text -> {
             String name = new String(text).trim();
-            if (name.isEmpty() || _vaultManager.getVault().findGroupByName(name) != null) {
+            if (name.isEmpty()) {
                 return;
             }
 
-            _vaultManager.getVault().addGroup(new VaultGroup(name));
-            saveAndBackupVault();
-            refreshGroups();
+            VaultGroup group = _vaultManager.getVault().findGroupByName(name);
+            if (group == null) {
+                group = new VaultGroup(name);
+                _vaultManager.getVault().addGroup(group);
+                saveAndBackupVault();
+                refreshGroups();
+            }
+            if (onCreated != null) {
+                onCreated.accept(group);
+            }
         });
+    }
+
+    /**
+     * Returns the name of the folder of the given entry, for the account sheet.
+     */
+    private String getFolderName(VaultEntry entry) {
+        for (VaultGroup group : _vaultManager.getVault().getGroups()) {
+            if (entry.getGroups().contains(group.getUUID())) {
+                return group.getName();
+            }
+        }
+        return getString(R.string.folder_no_folder);
     }
 
     private void refreshGroups() {
@@ -792,15 +932,27 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     }
 
     private void startEditEntryActivityForNew(VaultEntry entry) {
+        assignToOpenFolder(entry);
         Intent intent = new Intent(this, EditEntryActivity.class);
         intent.putExtra("newEntry", entry);
         intent.putExtra("isManual", false);
         addEntryResultLauncher.launch(intent);
     }
 
+    /**
+     * OTP Valid: a new entry lands in the folder that is open.
+     */
+    private void assignToOpenFolder(VaultEntry entry) {
+        if (_folderNavigation) {
+            FolderListBuilder.assignToOpenFolder(_openFolder, entry);
+        }
+    }
+
     private void startEditEntryActivityForManual() {
         Intent intent = new Intent(this, EditEntryActivity.class);
-        intent.putExtra("newEntry", VaultEntry.getDefault());
+        VaultEntry entry = VaultEntry.getDefault();
+        assignToOpenFolder(entry);
+        intent.putExtra("newEntry", entry);
         intent.putExtra("isManual", true);
         addEntryResultLauncher.launch(intent);
     }
@@ -1024,6 +1176,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             startEditEntryActivityForNew(entries.get(0));
         } else if (entries.size() > 1) {
             for (VaultEntry entry: entries) {
+                assignToOpenFolder(entry);
                 _vaultManager.getVault().addEntry(entry);
             }
 
@@ -1035,11 +1188,51 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         }
     }
 
-    private void updateSortCategoryMenu() {
-        if (_menu != null) {
-            SortCategory category = _prefs.getCurrentSortCategory();
-            _menu.findItem(category.getMenuItem()).setChecked(true);
+    /**
+     * OTP Valid: the sort order is picked in a sheet instead of a sub menu of the toolbar.
+     */
+    private void showSortSheet() {
+        SortCategory current = _prefs.getCurrentSortCategory();
+        SortCategory[] categories = new SortCategory[]{
+                SortCategory.CUSTOM,
+                SortCategory.ACCOUNT,
+                SortCategory.ACCOUNT_REVERSED,
+                SortCategory.ISSUER,
+                SortCategory.ISSUER_REVERSED,
+                SortCategory.USAGE_COUNT,
+                SortCategory.LAST_USED
+        };
+        int[] labels = new int[]{
+                R.string.sort_custom,
+                R.string.sort_alphabetically_name,
+                R.string.sort_alphabetically_name_reverse,
+                R.string.sort_alphabetically,
+                R.string.sort_alphabetically_reverse,
+                R.string.sort_usage_count,
+                R.string.sort_last_used
+        };
+        int[] icons = new int[]{
+                R.drawable.ic_outline_touch_app_24,
+                R.drawable.ic_otp_sort_az,
+                R.drawable.ic_otp_sort_za,
+                R.drawable.ic_otp_sort_az,
+                R.drawable.ic_otp_sort_za,
+                R.drawable.ic_timeline_24,
+                R.drawable.ic_outline_history_24
+        };
+
+        OptionsBottomSheet sheet = new OptionsBottomSheet(this).setTitle(R.string.sort);
+        for (int i = 0; i < categories.length; i++) {
+            SortCategory category = categories[i];
+            sheet.addOption(icons[i], labels[i], () -> {
+                _entryListView.setSortCategory(category, true);
+                _prefs.setCurrentSortCategory(category);
+            });
+            if (category == current) {
+                sheet.setSelectedIndex(i);
+            }
         }
+        sheet.show();
     }
 
     private void onIntroResult() {
@@ -1295,7 +1488,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
         handleIncomingIntent();
         updateLockIcon();
-        updateSortCategoryMenu();
         doShortcutActions();
         updateErrorCard();
     }
@@ -1306,9 +1498,9 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         getMenuInflater().inflate(R.menu.menu_main, menu);
 
         updateLockIcon();
-        updateSortCategoryMenu();
 
         updateEditFoldersMenuItem();
+        updateViewModeMenuItem();
 
         // OTP Valid: put the toolbar buttons into one rounded pill
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -1332,10 +1524,12 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             boolean enabled = _submittedSearchQuery != null;
             _searchViewBackPressHandler.setEnabled(enabled);
             updateGroupChipVisibility();
+            onSearchExpandedChanged(false);
             return false;
         });
 
         _searchView.setQueryHint(getString(R.string.search));
+        styleSearchView();
         _searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String s) {
@@ -1360,6 +1554,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                     _entryListView.setSearchFilter(_pendingSearchQuery);
                 }
 
+                updateSearchClearButton(s);
+
                 return false;
             }
         });
@@ -1367,11 +1563,13 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             String query = _submittedSearchQuery != null ? _submittedSearchQuery : _pendingSearchQuery;
             _groupChip.setVisibility(View.GONE);
             _searchView.setQuery(query, false);
+            onSearchExpandedChanged(true);
         });
 
         if (_pendingSearchQuery != null) {
             _searchView.setIconified(false);
             _searchView.setQuery(_pendingSearchQuery, false);
+            onSearchExpandedChanged(true);
             _searchViewBackPressHandler.setEnabled(true);
         } else if (_submittedSearchQuery != null) {
             setTitle(getString(R.string.search));
@@ -1380,6 +1578,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             _searchViewBackPressHandler.setEnabled(true);
         } else if (_prefs.getFocusSearchEnabled() && !_isRecreated) {
             _searchView.setIconified(false);
+            onSearchExpandedChanged(true);
             _searchView.setFocusable(true);
             _searchView.requestFocus();
             _searchView.requestFocusFromTouch();
@@ -1391,8 +1590,13 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
-        if (itemId == android.R.id.home && _openFolder != null) {
+        if (itemId == android.R.id.home && _searchView != null && !_searchView.isIconified()) {
+            // OTP Valid: the back button next to the search field closes the search
+            _searchViewBackPressHandler.handleOnBackPressed();
+        } else if (itemId == android.R.id.home && _openFolder != null) {
             closeFolder();
+        } else if (itemId == R.id.action_toggle_view_mode) {
+            toggleViewMode();
         } else if (itemId == R.id.action_edit_folders) {
             // Rename, delete and sort folders
             manageFoldersResultLauncher.launch(new Intent(this, GroupManagerActivity.class));
@@ -1403,32 +1607,9 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             startActivity(intent);
         } else if (itemId == R.id.action_lock) {
             _vaultManager.lock(true);
+        } else if (itemId == R.id.action_sort) {
+            showSortSheet();
         } else {
-            if (item.getGroupId() == R.id.action_sort_category) {
-                item.setChecked(true);
-
-                SortCategory sortCategory;
-                int subItemId = item.getItemId();
-                if (subItemId == R.id.menu_sort_alphabetically) {
-                    sortCategory = SortCategory.ISSUER;
-                } else if (subItemId == R.id.menu_sort_alphabetically_reverse) {
-                    sortCategory = SortCategory.ISSUER_REVERSED;
-                } else if (subItemId == R.id.menu_sort_alphabetically_name) {
-                    sortCategory = SortCategory.ACCOUNT;
-                } else if (subItemId == R.id.menu_sort_alphabetically_name_reverse) {
-                    sortCategory = SortCategory.ACCOUNT_REVERSED;
-                } else if (subItemId == R.id.menu_sort_usage_count) {
-                    sortCategory = SortCategory.USAGE_COUNT;
-                } else if (subItemId == R.id.menu_sort_last_used) {
-                    sortCategory = SortCategory.LAST_USED;
-                } else {
-                    sortCategory = SortCategory.CUSTOM;
-                }
-
-                _entryListView.setSortCategory(sortCategory, true);
-                _prefs.setCurrentSortCategory(sortCategory);
-            }
-
             return super.onOptionsItemSelected(item);
         }
 
@@ -1439,6 +1620,84 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         updateGroupChipVisibility();
         _searchView.setQuery(null, false);
         _searchView.setIconified(true);
+        onSearchExpandedChanged(false);
+    }
+
+    /**
+     * OTP Valid: gives the search field the look of the app: a pill without underline, a
+     * magnifier in front of the text and a small round button to clear the text.
+     */
+    private void styleSearchView() {
+        View plate = _searchView.findViewById(androidx.appcompat.R.id.search_plate);
+        if (plate != null) {
+            plate.setBackground(null);
+        }
+        View submitArea = _searchView.findViewById(androidx.appcompat.R.id.submit_area);
+        if (submitArea != null) {
+            submitArea.setBackground(null);
+        }
+
+        int muted = MaterialColors.getColor(_searchView, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        TextView text = _searchView.findViewById(androidx.appcompat.R.id.search_src_text);
+        if (text != null) {
+            text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            text.setTextColor(MaterialColors.getColor(_searchView, com.google.android.material.R.attr.colorOnSurface));
+            text.setHintTextColor(muted);
+            // A plain hint: the magnifier stays in front of the text, also while typing
+            text.setHint(getString(R.string.search));
+
+            Drawable icon = ContextCompat.getDrawable(this, R.drawable.ic_otp_search);
+            if (icon != null) {
+                icon = icon.mutate();
+                icon.setTint(muted);
+                int size = MetricsHelper.convertDpToPixels(this, 20);
+                icon.setBounds(0, 0, size, size);
+                text.setCompoundDrawablesRelative(icon, null, null, null);
+                text.setCompoundDrawablePadding(MetricsHelper.convertDpToPixels(this, 10));
+            }
+        }
+
+        ImageView clear = _searchView.findViewById(androidx.appcompat.R.id.search_close_btn);
+        if (clear != null) {
+            int size = MetricsHelper.convertDpToPixels(this, 28);
+            ViewGroup.LayoutParams params = clear.getLayoutParams();
+            params.width = size;
+            params.height = size;
+            if (params instanceof ViewGroup.MarginLayoutParams) {
+                ((ViewGroup.MarginLayoutParams) params).setMarginEnd(MetricsHelper.convertDpToPixels(this, 6));
+            }
+            clear.setLayoutParams(params);
+            int padding = MetricsHelper.convertDpToPixels(this, 6);
+            clear.setPadding(padding, padding, padding, padding);
+            clear.setBackgroundResource(R.drawable.bg_search_clear);
+            clear.setImageResource(R.drawable.ic_outline_close_24);
+            clear.setImageTintList(ColorStateList.valueOf(MaterialColors.getColor(_searchView,
+                    com.google.android.material.R.attr.colorOnSurface)));
+        }
+    }
+
+    /**
+     * OTP Valid: the clear button is only shown while there is text to clear. Closing the
+     * search is done with the back button next to the field.
+     */
+    private void updateSearchClearButton(@Nullable CharSequence query) {
+        View clear = _searchView.findViewById(androidx.appcompat.R.id.search_close_btn);
+        if (clear != null) {
+            clear.setVisibility(Strings.isNullOrEmpty(query == null ? null : query.toString()) ? View.GONE : View.VISIBLE);
+        }
+    }
+
+    private void onSearchExpandedChanged(boolean expanded) {
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        if (toolbar != null) {
+            TransitionManager.beginDelayedTransition(toolbar, new AutoTransition().setDuration(180));
+        }
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(expanded || _openFolder != null);
+        }
+        if (expanded) {
+            updateSearchClearButton(_searchView.getQuery());
+        }
     }
 
     private void loadEntries() {
@@ -1475,13 +1734,13 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
        ErrorCardInfo info = null;
 
        Preferences.BackupResult backupRes = _prefs.getErroredBackupResult();
-       if (backupRes != null) {
+       if (backupRes != null && _prefs.isBackupErrorCardEnabled() && !_hiddenErrorCards.contains(ErrorCardType.BACKUP_ERROR)) {
            info = new ErrorCardInfo(getString(R.string.backup_error_bar_message), view -> {
                Dialogs.showBackupErrorDialog(this, backupRes, (dialog, which) -> {
                    startPreferencesActivity(BackupsPreferencesFragment.class, "pref_backups");
                });
-           });
-       } else if (_prefs.isBackupsReminderNeeded() && _prefs.isBackupReminderEnabled()) {
+           }, view -> showHideErrorCardDialog(ErrorCardType.BACKUP_ERROR));
+       } else if (_prefs.isBackupsReminderNeeded() && _prefs.isBackupReminderEnabled() && !_hiddenErrorCards.contains(ErrorCardType.BACKUP_REMINDER)) {
            String text;
            Date date = _prefs.getLatestBackupOrExportTime();
            if (date != null) {
@@ -1499,13 +1758,42 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                        })
                        .setNegativeButton(android.R.string.cancel, null)
                        .create());
-           });
-       } else if (_prefs.isPlaintextBackupWarningNeeded()) {
-           info = new ErrorCardInfo(getString(R.string.backup_plaintext_export_warning), view -> showPlaintextExportWarningOptions());
+           }, view -> showHideErrorCardDialog(ErrorCardType.BACKUP_REMINDER));
+       } else if (_prefs.isPlaintextBackupWarningNeeded() && !_hiddenErrorCards.contains(ErrorCardType.PLAINTEXT_WARNING)) {
+           info = new ErrorCardInfo(getString(R.string.backup_plaintext_export_warning), view -> showPlaintextExportWarningOptions(),
+                   view -> showHideErrorCardDialog(ErrorCardType.PLAINTEXT_WARNING));
        }
 
        _entryListView.setErrorCardInfo(info);
    }
+
+    /**
+     * OTP Valid: hides a notice above the list, either until the next launch of the app or
+     * permanently. A permanently hidden notice is turned on again in the backup settings.
+     */
+    private void showHideErrorCardDialog(ErrorCardType type) {
+        new OptionsBottomSheet(this)
+                .setTitle(R.string.hide_notice)
+                .addOption(R.drawable.ic_otp_clock, R.string.hide_until_next_launch, () -> {
+                    _hiddenErrorCards.add(type);
+                    updateErrorCard();
+                })
+                .addOption(R.drawable.ic_otp_eye_off, R.string.hide_permanently, () -> {
+                    switch (type) {
+                        case BACKUP_ERROR:
+                            _prefs.setIsBackupErrorCardEnabled(false);
+                            break;
+                        case BACKUP_REMINDER:
+                            _prefs.setIsBackupReminderEnabled(false);
+                            break;
+                        case PLAINTEXT_WARNING:
+                            _prefs.setIsPlaintextBackupWarningDisabled(true);
+                            break;
+                    }
+                    updateErrorCard();
+                })
+                .show();
+    }
 
     private void showPlaintextExportWarningOptions() {
         View view = LayoutInflater.from(this).inflate(R.layout.dialog_plaintext_warning, null);
@@ -1818,27 +2106,11 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                 _entryListView.setEntries(_vaultManager.getVault().getEntries());
                 mode.finish();
             } else if (itemId == R.id.action_share_qr) {
-                Intent intent = new Intent(getBaseContext(), TransferEntriesActivity.class);
-                ArrayList<GoogleAuthInfo> authInfos = new ArrayList<>();
-                for (VaultEntry entry : _selectedEntries) {
-                    GoogleAuthInfo authInfo = new GoogleAuthInfo(entry.getInfo(), entry.getName(), entry.getIssuer());
-                    authInfos.add(authInfo);
-
-                    _auditLogRepository.addEntrySharedEvent(entry.getUUID().toString());
-                }
-
-                intent.putExtra("authInfos", authInfos);
-                startActivity(intent);
-
+                shareEntriesAsQr(_selectedEntries);
                 mode.finish();
             } else if (itemId == R.id.action_delete) {
                 Dialogs.showDeleteEntriesDialog(MainActivity.this, _selectedEntries, (d, which) -> {
-                    for (VaultEntry entry : _selectedEntries) {
-                        _vaultManager.getVault().removeEntry(entry);
-                    }
-                    saveAndBackupVault();
-                    _entryListView.setGroups(_vaultManager.getVault().getUsedGroups());
-                    _entryListView.setEntries(_vaultManager.getVault().getEntries());
+                    deleteEntries(_selectedEntries);
                     mode.finish();
                 });
             } else if (itemId == R.id.action_select_all) {

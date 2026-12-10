@@ -9,7 +9,9 @@ public enum ViewMode {
     TILES,
     // OTP Valid: slim rows in a grouped list (default). Appended at the end, because the
     // ordinal is stored in the preferences.
-    LIST;
+    LIST,
+    // OTP Valid: cards in a grid, with the same behaviour as LIST
+    GRID;
 
     private static ViewMode[] _values;
 
@@ -34,9 +36,20 @@ public enum ViewMode {
                 return R.layout.card_entry_tile;
             case LIST:
                 return R.layout.card_entry_row;
+            case GRID:
+                return R.layout.card_entry_grid;
             default:
                 return R.layout.card_entry;
         }
+    }
+
+    /**
+     * Reports whether this is one of the OTP Valid modes (LIST and GRID): every entry has
+     * its own countdown ring, the account name is shown below the issuer and the next code
+     * fades in shortly before the current one expires.
+     */
+    public boolean isListStyle() {
+        return this == LIST || this == GRID;
     }
 
     /**
@@ -55,7 +68,7 @@ public enum ViewMode {
     }
 
     public int getSpanCount() {
-        if (this == ViewMode.TILES) {
+        if (this == ViewMode.TILES || this == ViewMode.GRID) {
             return 2;
         }
 
@@ -63,7 +76,7 @@ public enum ViewMode {
     }
 
     public String getFormattedAccountName(String accountName) {
-        if (this == ViewMode.TILES) {
+        if (this == ViewMode.TILES || this == ViewMode.GRID) {
             return accountName;
         }
 

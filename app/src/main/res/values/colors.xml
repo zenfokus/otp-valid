@@ -118,6 +118,11 @@
     <color name="otp_amoled_on_accent_container">#D6E4F2</color>
     <color name="otp_amoled_expiring">#E0A86B</color>
     <color name="otp_amoled_code_hidden">#3A3F44</color>
+    <color name="otp_amoled_dialog">#16181B</color>
+    <color name="otp_amoled_sheet_divider">#2A2E33</color>
+    <color name="otp_amoled_sheet_handle">#3A3F45</color>
+    <color name="otp_amoled_destructive">#F2867D</color>
+    <color name="otp_snackbar_background">#2A2E33</color>
     <color name="otp_light_expiring">#9A5300</color>
     <!-- Hacks to force the status bar to the correct color during action mode.
          These colors are used by AppCompatDelegateImpl.updateStatusGuardColor -->

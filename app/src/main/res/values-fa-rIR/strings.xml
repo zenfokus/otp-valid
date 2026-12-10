@@ -127,7 +127,6 @@
     <string name="yes">بله</string>
     <string name="no">خیر</string>
     <string name="unlock">بازکردن</string>
-    <string name="advanced">پیشرفته</string>
     <string name="counter">شمارنده</string>
     <string name="digits">ارقام</string>
     <string name="secret">رمز</string>
@@ -240,11 +239,9 @@
     <string name="compact_mode_title">جمع و جور</string>
     <string name="small_mode_title">کوچک</string>
     <string name="unknown_issuer">صادر کننده نامشخص</string>
-    <string name="unknown_account_name">حساب کاربری نامشخص</string>
     <string name="unable_to_generate_qrcode">عدم توانایی در ساخت بارکد دوبعدی</string>
     <string name="select_picture">انتخاب تصویر</string>
     <string name="select_icon">انتخاب آیکون</string>
-    <string name="toggle_checkboxes">تغییر وضعیت چک باکس‌ها</string>
     <string name="search">جستجو</string>
     <string name="channel_name_lock_status">قفل نمودن وضعیت</string>
     <string name="channel_description_lock_status">OTP Valid می‌تواند یک اعلان برای اعلام قفل شدن برنامه به شما بسازد.</string>
@@ -268,7 +265,6 @@
     <string name="switch_camera">تغییر دوربین</string>
     <string name="empty_list">کدی برای نمایش موجود ندارد. لطفا برای اضافه کردن از دکمه به علاوه در پایین صفحه استفاده کنید.</string>
     <string name="empty_list_title">آیتمی پیدا نشد.</string>
-    <string name="empty_group_list">هیچ گروهی پیدا نشد. شما می‌توانید در صفحه ویرایش هر آیتم، گروه اضافه کنید.</string>
     <string name="empty_group_list_title">گروهی پیدا نشد</string>
     <string name="done">انجام شد</string>
     <string name="next">بعدی</string>
@@ -287,9 +283,6 @@
     <string name="title_activity_about">درباره‌ما</string>
     <string name="title_activity_edit_entry">ویرایش آیتم</string>
     <string name="title_activity_scan_qr">اسکن بارکد دوبعدی</string>
-    <string name="dialog_wipe_entries_title">پاک کردن موارد</string>
-    <string name="dialog_wipe_entries_message">مخزن شما در حال حاضر شامل آیتم می‌باشد. آیا مطمئن به حذف این آیتم‌ها قبل از وارد کردن می‌باشید؟\n\n<b>بعد از این کار شما به هیچ وجه دسترسی به آیتم های قبلی نخواهید داشت.</b></string>
-    <string name="dialog_wipe_entries_checkbox">پاک کردن اطلاعات مخزن</string>
     <string name="panic_trigger_ignore_toast">آگیس ماشه وحشت را دریافت کرده ولی تنظیمات مربوطه غیر فعال میباشد, نادیده گرفتن</string>
     <string name="pref_panic_trigger_title">حذف مخزن بر روی فرمان ماشه وحشت</string>
     <string name="pref_panic_trigger_summary">حذف مخزن زمانی که یک ماشه وحشت از طرف Ripple دریافت شده</string>

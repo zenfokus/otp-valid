@@ -286,6 +286,16 @@ public final class FolderListBuilder {
     /**
      * A link to a folder in the folder overview.
      */
+    /**
+     * Puts a new entry into the folder that is open, so that it shows up where it was added.
+     * Nothing changes when no folder, "all accounts" or "no folder" is open.
+     */
+    public static void assignToOpenFolder(@Nullable FolderLink openFolder, @NonNull VaultEntry entry) {
+        if (openFolder != null && openFolder.getType() == FolderLink.Type.GROUP && openFolder.getGroupUuid() != null) {
+            entry.addGroup(openFolder.getGroupUuid());
+        }
+    }
+
     public static final class FolderLink {
         public enum Type {
             ALL,

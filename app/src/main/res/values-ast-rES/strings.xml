@@ -176,9 +176,7 @@
     <string name="share">Compartir</string>
     <string name="yes">Sí</string>
     <string name="no">Non</string>
-    <string name="undo">Desfacer</string>
     <string name="unlock">Desbloquiar</string>
-    <string name="advanced">Configuración avanzada</string>
     <string name="counter">Contador</string>
     <string name="digits">Díxitos</string>
     <string name="secret">Secretu</string>
@@ -347,7 +345,6 @@
     <string name="compact_mode_title">Compautu</string>
     <string name="small_mode_title">Pequeñu</string>
     <string name="unknown_issuer">Emisor desconocíu</string>
-    <string name="unknown_account_name">Nome de cuenta desconocíu</string>
     <string name="unable_to_process_deeplink">Nun ye posible procesar l\'enllaz fondu</string>
     <string name="unable_to_read_qrcode_file">Nun se posible lleer ya procesar el códigu QR del ficheru: %s.</string>
     <string name="unable_to_process_shared_text">Nun ye posible procesar el testu compartíu como cadena d\'OTP</string>
@@ -357,7 +354,6 @@
     <string name="select_icon">Seleición d\'un iconu</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Abrir l\'arca</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Abrir l\'escaniador</string>
-    <string name="toggle_checkboxes">Alternar los caxellos</string>
     <string name="search">Buscar</string>
     <string name="channel_name_lock_status">Estáu del bloquéu</string>
     <string name="channel_description_lock_status">OTP Valid pue crear un avisu permanente p\'avisate de cuándo se bloquia l\'arca</string>
@@ -395,7 +391,6 @@
     <string name="switch_camera">Cambiar de cámara</string>
     <string name="empty_list">Nun hai nengún códigu p\'amosar. Comienza a amestar entraes pente\'l botón «+» de la esquina baxera derecha</string>
     <string name="empty_list_title">Nun s\'atopó nenguna entrada</string>
-    <string name="empty_group_list">Nun hai nengún grupu p\'amosar. Amiesta grupos na pantalla d\'edición de cualesquier entrada</string>
     <string name="empty_group_list_title">Nun s\'atopó nengún grupu</string>
     <string name="no_icon_packs">Entá nun s\'importó nengún paquete d\'iconos. Toca\'l botón «+» pa importar unu. Conseyu: prueba <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nun hai nengún paquete d\'iconos</string>
@@ -428,9 +423,6 @@
     <string name="title_activity_scan_qr">Escanéu d\'un códigu QR</string>
     <string name="title_activity_import_entries">Importación d\'entraes</string>
     <string name="title_activity_licenses">Llicencies de terceros</string>
-    <string name="dialog_wipe_entries_title">Borráu d\'entraes</string>
-    <string name="dialog_wipe_entries_message">L\'arca xá contién entraes. ¿Quies quitales enantes d\'importar esti ficheru?\n\n<b>Al facelo, vas perder permanentemente l\'accesu a les entraes esistentes de l\'arca.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Borrar el conteníu de l\'arca</string>
     <string name="panic_trigger_ignore_toast">OTP Valid recibió un eventu de pánicu mas la opción ta desactivada</string>
     <string name="pref_panic_trigger_title">Desaniciar l\'arca n\'eventos de pánicu</string>
     <string name="pref_panic_trigger_summary">Desaniciar l\'arca al recibir un eventu de pánicu de Ripple</string>

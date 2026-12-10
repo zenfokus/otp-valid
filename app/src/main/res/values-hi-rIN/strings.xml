@@ -145,7 +145,6 @@
     <string name="yes">हां</string>
     <string name="no">नहीं</string>
     <string name="unlock">अनलॉक</string>
-    <string name="advanced">उन्नत</string>
     <string name="counter">काउंटर</string>
     <string name="digits">अंक</string>
     <string name="secret">गुप्त</string>
@@ -307,7 +306,6 @@
     <string name="compact_mode_title">सघन</string>
     <string name="small_mode_title">छोटा</string>
     <string name="unknown_issuer">अज्ञात जारीकर्ता</string>
-    <string name="unknown_account_name">अज्ञात खाता नाम</string>
     <string name="unable_to_process_deeplink">डीप लिंक प्रक्रिया करने में असमर्थ</string>
     <string name="unable_to_read_qrcode_file">क्यूआर कोड को फाइल:%s से पढ़ने और प्रोसेस करने में असमर्थ.</string>
     <string name="unable_to_process_shared_text">शेयर्ड टेक्स्ट को ओटीपी के रूप में प्रोसेस करने में असफल</string>
@@ -316,7 +314,6 @@
     <string name="select_icon">आइकन चयन करें</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">वॉल्ट खोलें </string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">स्कैनर खोलें </string>
-    <string name="toggle_checkboxes">चेकबॉक्स टॉगल करें</string>
     <string name="search">खोजें</string>
     <string name="channel_name_lock_status">लॉक स्तिथि</string>
     <string name="channel_description_lock_status">वॉल्ट लॉक हो जाने पर OTP Valid आपको सूचित करने के लिए एक सतत अधिसूचना दिखा सकता है</string>
@@ -357,7 +354,6 @@
     <string name="switch_camera">कैमरा स्विच करें</string>
     <string name="empty_list">दिखाए जाने के लिए कोई कोड नहीं हैं। नीचे दाएं कोने में प्लस साइन टैप करके प्रविष्टियां जोड़ना प्रारंभ करें</string>
     <string name="empty_list_title">कोई प्रविष्टियाँ नहीं मिलीं</string>
-    <string name="empty_group_list">दिखाए जाने के लिये कोई समूह नहीं हैं। एक प्रविष्टि के संपादन स्क्रीन में समूह जोड़ें</string>
     <string name="empty_group_list_title">कोई समूह नहीं मिले</string>
     <string name="no_icon_packs">अभी तक कोई आइकन पैक आयात नहीं किया गया है। एक आयात करने के लिए प्लस चिह्न टैप करें। युक्ति: <a href="https://aegis-icons.github.io">एजिस-आइकन</a> आज़माएं।</string>
     <string name="no_icon_packs_title">कोई आइकन पैक नहीं</string>
@@ -389,9 +385,6 @@
     <string name="title_activity_edit_entry">प्रविष्टि संपादित करें</string>
     <string name="title_activity_scan_qr">क्यूआर कोड स्कैन करें</string>
     <string name="title_activity_import_entries">प्रविष्टियाँ आयात करें</string>
-    <string name="dialog_wipe_entries_title">प्रविष्टियों को साफ करें</string>
-    <string name="dialog_wipe_entries_message">आपके वॉल्ट में पहले से ही प्रविष्टियाँ हैं। क्या आप इस फ़ाइल को आयात करने से पहले इन प्रविष्टियों को निकालना चाहते हैं?\n\n<b> ऐसा करने पर, आप स्थायी रूप से वॉल्ट में मौजूदा प्रविष्टियों तक पहुंच खो देंगे। </b></string>
-    <string name="dialog_wipe_entries_checkbox">वॉल्ट सामग्री साफ करें</string>
     <string name="panic_trigger_ignore_toast">एजिस को पैनिक ट्रिगर मिला लेकिन सेटिंग अक्षम है, अनदेखा कर रहा है</string>
     <string name="pref_panic_trigger_title">पैनिक ट्रिगर पर तिजोरी हटाएं</string>
     <string name="pref_panic_trigger_summary">रिपल से पैनिक ट्रिगर मिलने पर वॉल्ट को डिलीट करें</string>

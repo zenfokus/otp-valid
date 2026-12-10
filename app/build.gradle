@@ -23,6 +23,25 @@ def appId = "com.zenfokus.otpvalid"
 def fileProviderAuthority = "${appId}.fileprovider"
 def fileProviderAuthorityDebug = "${appId}.debug.fileprovider"
 
+// Release signing (optional). Point the Gradle property otpValidKeystoreProperties
+// (e.g. in ~/.gradle/gradle.properties) or the environment variable
+// OTP_VALID_KEYSTORE_PROPERTIES at a properties file with storeFile, storePassword,
+// keyAlias and keyPassword. Without it the release APK stays unsigned, so anyone
+// can build the code without the key. Never commit the key or its passwords.
+def releaseKeystoreProperties = { ->
+    def path = project.findProperty("otpValidKeystoreProperties") ?: System.getenv("OTP_VALID_KEYSTORE_PROPERTIES")
+    if (!path) {
+        return null
+    }
+    def file = new File(path.toString())
+    if (!file.isFile()) {
+        throw new GradleException("Keystore properties file not found: ${file}")
+    }
+    def props = new Properties()
+    file.withInputStream { props.load(it) }
+    return props
+}()
+
 android {
     compileSdk 36
 
@@ -33,7 +52,7 @@ android {
         minSdkVersion 23
         targetSdkVersion 36
         versionCode 82
-        versionName "3.4.3"
+        versionName "0.1.0"
         multiDexEnabled true
         buildConfigField "String", "GIT_HASH", "\"${getGitHash()}\""
         buildConfigField "String", "GIT_BRANCH", "\"${getGitBranch()}\""
@@ -71,6 +90,17 @@ android {
         }
     }
 
+    signingConfigs {
+        if (releaseKeystoreProperties != null) {
+            release {
+                storeFile file(releaseKeystoreProperties["storeFile"])
+                storePassword releaseKeystoreProperties["storePassword"]
+                keyAlias releaseKeystoreProperties["keyAlias"]
+                keyPassword releaseKeystoreProperties["keyPassword"]
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix ".debug"
@@ -94,6 +124,10 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            if (releaseKeystoreProperties != null) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 

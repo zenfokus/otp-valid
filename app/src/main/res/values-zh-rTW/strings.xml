@@ -194,9 +194,7 @@
     <string name="share">分享</string>
     <string name="yes">確定</string>
     <string name="no">取消</string>
-    <string name="undo">復原</string>
     <string name="unlock">解鎖</string>
-    <string name="advanced">進階設定</string>
     <string name="counter">計數器</string>
     <string name="digits">位數</string>
     <string name="secret">密鑰</string>
@@ -394,7 +392,6 @@
     <string name="small_mode_title">小巧</string>
     <string name="tiles_mode_title">平鋪</string>
     <string name="unknown_issuer">未知的服務商</string>
-    <string name="unknown_account_name">未知帳戶</string>
     <plurals name="import_error_dialog">
         <item quantity="other">OTP Valid 無法匯入 %d 組 token，已經忽略。若欲了解更詳細錯誤資訊，請按「詳細內容」。</item>
     </plurals>
@@ -407,7 +404,6 @@
     <string name="select_icon">選擇圖示</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">打開保險箱</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">開啟掃描器</string>
-    <string name="toggle_checkboxes">切換核取方塊</string>
     <string name="search">搜尋</string>
     <string name="channel_name_lock_status">鎖定狀態</string>
     <string name="channel_description_lock_status">OTP Valid 可以常駐通知顯示保險箱鎖定中</string>
@@ -461,7 +457,6 @@
     <string name="switch_camera">切換鏡頭</string>
     <string name="empty_list">尚無驗證碼。輕觸右下角的加號開始新增條目</string>
     <string name="empty_list_title">找不到條目</string>
-    <string name="empty_group_list">沒有可以顯示的群組，請先在條目編輯頁面增加一個群組</string>
     <string name="empty_group_list_title">找不到任何群組</string>
     <string name="no_icon_packs">尚未匯入任何圖示主題集。點選「+」號以匯入。提示：試試看<a href="https://aegis-icons.github.io">aegis-icons</a>。</string>
     <string name="no_icon_packs_title">沒有圖示合輯</string>
@@ -496,9 +491,6 @@
     <string name="title_activity_import_entries">匯入條目</string>
     <string name="title_activity_assign_icons">分配圖示</string>
     <string name="title_activity_licenses">第三方許可證</string>
-    <string name="dialog_wipe_entries_title">清除條目</string>
-    <string name="dialog_wipe_entries_message">您的保險箱中已包含某些條目，您是否想在匯入這個檔案前，先移除這些重複的條目？\n\n<b>如此將永久刪除保險箱中原本存在的重複條目。</b></string>
-    <string name="dialog_wipe_entries_checkbox">清除保險箱中的所有內容</string>
     <string name="import_from_clipboard_title">從剪貼簿匯入</string>
     <string name="import_from_clipboard_message">我們在您的剪貼簿上找到了一個有效的 otpauth uri。\n\n<b>名稱</b>：%1$s\n<b>服務商</b>：%2$s\n\n你想要用他預先填充此條目嗎？</string>
     <string name="panic_trigger_ignore_toast">OTP Valid 收到了危急指令，但此設定被停用，忽略中</string>
@@ -506,9 +498,6 @@
     <string name="pref_panic_trigger_summary">從 Ripple 收到危急指令時刪除保險箱</string>
     <string name="import_vault">匯入 Aegis 金鑰庫</string>
     <string name="import_vault_hint">想從其他 2FA 驗證器應用程式匯入？先完成首次設定，就可在設定功能表中匯入。</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="other">未選中 %d 個潛在重複項。請檢查條目列表。</item>
-    </plurals>
     <string name="importer_help_2fas">請提供 2FAS Authenticator 的備份檔。</string>
     <string name="importer_help_aegis">請提供 Aegis 的匯出/備份檔。</string>
     <string name="importer_help_authenticator_plus">請透過 Authenticator Plus 的 <b>選項 -> 備份與還原 -> 匯出為純文字與 HTML</b> 功能匯出，並提供匯出的檔案。</string>

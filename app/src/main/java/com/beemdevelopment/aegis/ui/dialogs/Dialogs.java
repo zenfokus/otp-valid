@@ -35,6 +35,7 @@ import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.helpers.EditTextHelper;
 import com.beemdevelopment.aegis.helpers.PasswordStrengthHelper;
 import com.beemdevelopment.aegis.helpers.SimpleTextWatcher;
+import com.beemdevelopment.aegis.importers.AegisImporter;
 import com.beemdevelopment.aegis.importers.DatabaseImporter;
 import com.beemdevelopment.aegis.ui.tasks.KeyDerivationTask;
 import com.beemdevelopment.aegis.vault.VaultEntry;
@@ -63,13 +64,21 @@ public class Dialogs {
         }
     }
 
+    /**
+     * OTP Valid: inflates the content of a dialog with the dialog theme, so that text fields
+     * and other views inside it get the dialog look.
+     */
+    private static LayoutInflater dialogInflater(Context context) {
+        return LayoutInflater.from(new MaterialAlertDialogBuilder(context).getContext());
+    }
+
     public static void showSecureDialog(Dialog dialog) {
         secureDialog(dialog);
         dialog.show();
     }
 
     public static void showDeleteEntriesDialog(Context context, List<VaultEntry> services, DialogInterface.OnClickListener onDelete) {
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_delete_entry, null);
+        View view = dialogInflater(context).inflate(R.layout.dialog_delete_entry, null);
         TextView textMessage = view.findViewById(R.id.text_message);
         TextView textExplanation = view.findViewById(R.id.text_explanation);
         String entries = services.stream()
@@ -119,7 +128,7 @@ public class Dialogs {
     }
 
     public static void showSetPasswordDialog(ComponentActivity activity, PasswordSlotListener listener) {
-        View view = activity.getLayoutInflater().inflate(R.layout.dialog_password, null);
+        View view = dialogInflater(activity).inflate(R.layout.dialog_password, null);
         EditText textPassword = view.findViewById(R.id.text_password);
         EditText textPasswordConfirm = view.findViewById(R.id.text_password_confirm);
         ProgressBar barPasswordStrength = view.findViewById(R.id.progressBar);
@@ -193,7 +202,7 @@ public class Dialogs {
 
     private static void showTextInputDialog(Context context, @StringRes int titleId, @StringRes int messageId, @StringRes int hintId, TextInputListener listener, DialogInterface.OnCancelListener cancelListener, boolean isSecret,@Nullable String hint) {
         final AtomicReference<Button> buttonOK = new AtomicReference<>();
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_text_input, null);
+        View view = dialogInflater(context).inflate(R.layout.dialog_text_input, null);
         TextInputEditText input = view.findViewById(R.id.text_input);
         if(hint != null) {
             input.setText(hint);
@@ -272,7 +281,7 @@ public class Dialogs {
     }
 
     public static void showCheckboxDialog(Context context, @StringRes int titleId, @StringRes int messageId, @StringRes int checkboxMessageId, CheckboxInputListener listener) {
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_checkbox, null);
+        View view = dialogInflater(context).inflate(R.layout.dialog_checkbox, null);
         CheckBox checkBox = view.findViewById(R.id.checkbox);
         checkBox.setText(checkboxMessageId);
 
@@ -303,7 +312,7 @@ public class Dialogs {
     }
 
     public static void showTapToRevealTimeoutPickerDialog(Context context, int currentValue, NumberInputListener listener) {
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_number_picker, null);
+        View view = dialogInflater(context).inflate(R.layout.dialog_number_picker, null);
         NumberPicker numberPicker = view.findViewById(R.id.numberPicker);
         numberPicker.setMinValue(1);
         numberPicker.setMaxValue(60);
@@ -331,7 +340,7 @@ public class Dialogs {
             selectedIndex = currentVersionCount / 5 - 1;
         }
 
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_number_picker, null);
+        View view = dialogInflater(context).inflate(R.layout.dialog_number_picker, null);
         NumberPicker numberPicker = view.findViewById(R.id.numberPicker);
         numberPicker.setDisplayedValues(values);
         numberPicker.setMaxValue(values.length - 1);
@@ -377,7 +386,7 @@ public class Dialogs {
     }
 
     public static void showErrorDialog(Context context, String message, CharSequence error, DialogInterface.OnClickListener listener) {
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_error, null);
+        View view = dialogInflater(context).inflate(R.layout.dialog_error, null);
         TextView textDetails = view.findViewById(R.id.error_details);
         textDetails.setText(error);
         TextView textMessage = view.findViewById(R.id.error_message);
@@ -488,7 +497,7 @@ public class Dialogs {
     
     public static void showTimeSyncWarningDialog(Context context, Dialog.OnClickListener listener) {
         Preferences prefs = new Preferences(context);
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_time_sync, null);
+        View view = dialogInflater(context).inflate(R.layout.dialog_time_sync, null);
         CheckBox checkBox = view.findViewById(R.id.check_warning_disable);
 
         showSecureDialog(new MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_Aegis_AlertDialog_Warning)
@@ -516,11 +525,18 @@ public class Dialogs {
         List<DatabaseImporter.Definition> importers = DatabaseImporter.getImporters(isDirect);
         List<String> names = importers.stream().map(DatabaseImporter.Definition::getName).collect(Collectors.toList());
 
+        // Preselect our own backup format. Look it up by importer class, as
+        // the app name no longer matches the importer's display name.
         int i = 0;
         if (!isDirect) {
-            i = names.indexOf(context.getString(R.string.app_name));
+            for (int j = 0; j < importers.size(); j++) {
+                if (importers.get(j).getType() == AegisImporter.class) {
+                    i = j;
+                    break;
+                }
+            }
         }
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_importers, null);
+        View view = dialogInflater(context).inflate(R.layout.dialog_importers, null);
         TextView helpText = view.findViewById(R.id.text_importer_help);
         setImporterHelpText(helpText, importers.get(i), isDirect);
         ListView listView = view.findViewById(R.id.list_importers);
@@ -544,7 +560,7 @@ public class Dialogs {
                 .map(index -> context.getString(R.string.missing_qr_code_descriptor, index + 1))
                 .collect(Collectors.joining("\n"));
 
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_error, null);
+        View view = dialogInflater(context).inflate(R.layout.dialog_error, null);
         TextView errorDetails = view.findViewById(R.id.error_details);
         for (CharSequence error: scanningErrors) {
             errorDetails.append(error);
@@ -581,7 +597,7 @@ public class Dialogs {
     }
 
     public static void showBackupsVersioningStrategy(Context context, BackupsVersioningStrategy currentStrategy, BackupsVersioningStrategyListener listener) {
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_backups_versioning_strategy, null);
+        View view = dialogInflater(context).inflate(R.layout.dialog_backups_versioning_strategy, null);
         RadioGroup radioGroup = view.findViewById(R.id.radio_group);
         RadioButton keepXVersionsButton = view.findViewById(R.id.keep_x_versions_button);
         RadioButton singleBackupButton = view.findViewById(R.id.single_backup_button);

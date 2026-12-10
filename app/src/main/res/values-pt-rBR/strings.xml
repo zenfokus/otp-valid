@@ -197,9 +197,7 @@
     <string name="share">Compartilhar</string>
     <string name="yes">Sim</string>
     <string name="no">Não</string>
-    <string name="undo">Desfazer</string>
     <string name="unlock">Desbloquear</string>
-    <string name="advanced">Avançado</string>
     <string name="counter">Contador</string>
     <string name="digits">Dígitos</string>
     <string name="secret">Segredo</string>
@@ -404,7 +402,6 @@
     <string name="small_mode_title">Pequeno</string>
     <string name="tiles_mode_title">Grade</string>
     <string name="unknown_issuer">Emissor desconhecido</string>
-    <string name="unknown_account_name">Nome da conta desconhecido</string>
     <plurals name="import_error_dialog">
         <item quantity="one">O OTP Valid não pôde importar %d token. Este token será ignorado. Pressione \'detalhes\' para ver mais informações sobre o erro.</item>
         <item quantity="other">O OTP Valid não pôde importar %d tokens. Esses tokens serão ignorados. Pressione \'detalhes\' para ver mais informações sobre os erros.</item>
@@ -418,7 +415,6 @@
     <string name="select_icon">Selecionar ícone</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Abrir cofre</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Abrir leitor</string>
-    <string name="toggle_checkboxes">Alternar caixas de seleção</string>
     <string name="search">Pesquisar</string>
     <string name="channel_name_lock_status">Estado de bloqueio</string>
     <string name="channel_description_lock_status">O OTP Valid pode criar uma notificação persistente para notificar você quando o cofre está bloqueado</string>
@@ -474,7 +470,6 @@
     <string name="switch_camera">Virar câmera</string>
     <string name="empty_list">Não há códigos para mostrar. Comece adicionando itens tocando no sinal de mais no canto inferior direito</string>
     <string name="empty_list_title">Nenhum item encontrado</string>
-    <string name="empty_group_list">Não há grupos para mostrar. Adicione grupos na tela de edição de um item</string>
     <string name="empty_group_list_title">Nenhum grupo encontrado</string>
     <string name="no_icon_packs">Nenhum pacote de ícones foi importado ainda. Toque no sinal de mais para importar um. Dica: experimente o <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nenhum pacote de ícones</string>
@@ -510,9 +505,6 @@
     <string name="title_activity_import_entries">Importar itens</string>
     <string name="title_activity_assign_icons">Atribuir ícones</string>
     <string name="title_activity_licenses">Licenças de terceiros</string>
-    <string name="dialog_wipe_entries_title">Limpar itens</string>
-    <string name="dialog_wipe_entries_message">O seu cofre já contém itens. Você quer remover esses itens antes de importar este arquivo?\n\n<b>Ao fazer isso, você perderá permanentemente o acesso às entradas existentes no cofre.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Limpar conteúdo do cofre</string>
     <string name="import_from_clipboard_title">Importar da área de transferência</string>
     <string name="import_from_clipboard_message">Encontramos um URI de otpauth válido na sua área de transferência.\n\n<b>Nome</b>: %1$s\n<b>Emissor</b>: %2$s\n\nQuer usá-lo para preencher esta entrada?</string>
     <string name="panic_trigger_ignore_toast">O OTP Valid recebeu um gatilho de pânico, mas a configuração está desativada, portanto será ignorado</string>
@@ -520,10 +512,6 @@
     <string name="pref_panic_trigger_summary">Apagar cofre ao receber um gatilho de pânico do Ripple</string>
     <string name="import_vault">Importar cofre do Aegis</string>
     <string name="import_vault_hint">Quer importar de um aplicativo de 2FA diferente? Termine a configuração primeiro e depois vá para o menu de configurações.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">%d possível duplicata foi desmarcada. Por favor, reveja a lista de itens.</item>
-        <item quantity="other">%d possíveis duplicatas foram desmarcadas. Por favor, reveja a lista de itens.</item>
-    </plurals>
     <string name="importer_help_2fas">Forneça um arquivo de backup do 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Forneça um arquivo de exportação/backup do Aegis.</string>
     <string name="importer_help_authenticator_plus">Forneça um arquivo de exportação do Authenticator Plus obtido através de <b>Configurações -&gt; Backup &amp; Restaurar -&gt; Exportar como Texto e HTML</b>.</string>

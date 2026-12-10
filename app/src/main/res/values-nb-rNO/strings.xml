@@ -192,9 +192,7 @@
     <string name="share">Del</string>
     <string name="yes">Ja</string>
     <string name="no">Nei</string>
-    <string name="undo">Angre</string>
     <string name="unlock">Lås opp</string>
-    <string name="advanced">Avansert</string>
     <string name="counter">Teller</string>
     <string name="digits">Sifre</string>
     <string name="secret">Nøkkel</string>
@@ -375,7 +373,6 @@
     <string name="small_mode_title">Liten</string>
     <string name="tiles_mode_title">Fliser</string>
     <string name="unknown_issuer">Ukjent utsteder</string>
-    <string name="unknown_account_name">Ukjent brukernavn</string>
     <string name="unable_to_generate_qrcode">Kunne ikke generere QR-kode</string>
     <string name="select_picture">Velg bilde</string>
     <string name="select_icon">Velg ikon</string>
@@ -419,7 +416,6 @@
     <string name="switch_camera">Bytt kamera</string>
     <string name="empty_list">Det er ingen koder å vise. Legg til oppføringer ved å trykke på pluss-ikonet nederst til høyre</string>
     <string name="empty_list_title">Ingen oppføringer funnet</string>
-    <string name="empty_group_list">Det er ingen grupper å vise. Legg til grupper når du redigerer oppføringer</string>
     <string name="empty_group_list_title">Ingen grupper funnet</string>
     <string name="no_icon_packs">Ingen importerte ikonpakker enda. Trykk på pluss-ikonet for å importere en. Tips: prøv <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Ingen ikonpakker</string>
@@ -453,8 +449,6 @@
     <string name="title_activity_import_entries">Importer oppføring</string>
     <string name="title_activity_assign_icons">Tildel ikoner</string>
     <string name="title_activity_licenses">Tredjepartslisenser</string>
-    <string name="dialog_wipe_entries_title">Tøm oppføringner</string>
-    <string name="dialog_wipe_entries_checkbox">Destruer hvelv</string>
     <string name="import_vault">Importer Aegis hvelv</string>
     <string name="importer_help_2fas">Legg ved en 2FAS Authenticator sikkerhetskopi.</string>
     <string name="importer_help_aegis">Legg ved en Aegis eksportfil eller sikkerhetskopi.</string>

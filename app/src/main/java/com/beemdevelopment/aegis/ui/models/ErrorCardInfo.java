@@ -9,10 +9,21 @@ import java.util.Objects;
 public class ErrorCardInfo {
     private final String _message;
     private final View.OnClickListener _listener;
+    // OTP Valid: the "X" at the end of the card, if the notice can be hidden
+    private final View.OnClickListener _closeListener;
 
     public ErrorCardInfo(String message, View.OnClickListener listener) {
+        this(message, listener, null);
+    }
+
+    public ErrorCardInfo(String message, View.OnClickListener listener, View.OnClickListener closeListener) {
         _message = message;
         _listener = listener;
+        _closeListener = closeListener;
+    }
+
+    public View.OnClickListener getCloseListener() {
+        return _closeListener;
     }
 
     public String getMessage() {

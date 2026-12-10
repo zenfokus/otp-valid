@@ -203,9 +203,7 @@
     <string name="share">Поделиться</string>
     <string name="yes">Да</string>
     <string name="no">Нет</string>
-    <string name="undo">Отмена</string>
     <string name="unlock">Разблокировать</string>
-    <string name="advanced">Расширенные</string>
     <string name="counter">Счётчик</string>
     <string name="digits">Цифры</string>
     <string name="secret">Секрет</string>
@@ -424,7 +422,6 @@
     <string name="small_mode_title">Уменьшенный</string>
     <string name="tiles_mode_title">Плитки</string>
     <string name="unknown_issuer">Неизвестный эмитент</string>
-    <string name="unknown_account_name">Неизвестное название учётной записи</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid не может импортировать %d ключ. Этот ключ будет пропущен. Нажмите «Подробнее», чтобы просмотреть дополнительную информацию об ошибке.</item>
         <item quantity="few">OTP Valid не может импортировать %d ключа. Эти ключи будут пропущены. Нажмите «Подробнее», чтобы просмотреть дополнительную информацию об ошибке.</item>
@@ -440,7 +437,6 @@
     <string name="select_icon">Выберите значок</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Открыть хранилище</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Открыть сканер</string>
-    <string name="toggle_checkboxes">Установите переключатели</string>
     <string name="search">Поиск</string>
     <string name="channel_name_lock_status">Статус блокировки</string>
     <string name="channel_description_lock_status">OTP Valid может создать постоянное уведомление для отображения статуса блокировки хранилища</string>
@@ -498,7 +494,6 @@
     <string name="switch_camera">Переключить камеру</string>
     <string name="empty_list">Коды для отображения отсутствуют. Начните добавление записей, нажав на знак плюса в правом нижнем углу.</string>
     <string name="empty_list_title">Не найдено записей</string>
-    <string name="empty_group_list">Нет групп для отображения. Добавьте группы на экране редактирования записи.</string>
     <string name="empty_group_list_title">Группы не найдены</string>
     <string name="no_icon_packs">Наборы значков ещё не импортированы. Нажмите кнопку «+» для импортирования. Совет: попробуйте набор <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Нет наборов значков</string>
@@ -536,9 +531,6 @@
     <string name="title_activity_import_entries">Импорт записей</string>
     <string name="title_activity_assign_icons">Назначить значки</string>
     <string name="title_activity_licenses">Сторонние лицензии</string>
-    <string name="dialog_wipe_entries_title">Очистить записи</string>
-    <string name="dialog_wipe_entries_message">В хранилище уже есть записи. Хотите удалить их перед импортом файла?\n\n<b>Если вы удалите существующие записи, то навсегда потеряете к ним доступ.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Очистить содержимое хранилища</string>
     <string name="import_from_clipboard_title">Импорт из буфера обмена</string>
     <string name="import_from_clipboard_message">В буфере обмена найден OTPauth URI.\n\n<b>Имя</b>: %1$s\n<b>Эмитент</b>: %2$s\n\nИспользовать эти данные для заполнения этой записи?</string>
     <string name="panic_trigger_ignore_toast">Получен сигнал паники, но настройка отключена — сигнал паники игнорируется</string>
@@ -546,12 +538,6 @@
     <string name="pref_panic_trigger_summary">Удалить хранилище при получении сигнала паники от Ripple</string>
     <string name="import_vault">Импорт хранилища Aegis</string>
     <string name="import_vault_hint">Хотите импортировать данные из другого приложения 2FA? Завершите настройку приложения, затем перейдите в меню настроек.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Не выбран %d потенциальный дубликат. Проверьте список записей.</item>
-        <item quantity="few">Не выбраны %d потенциальных дубликата. Проверьте список записей.</item>
-        <item quantity="many">Не выбрано %d потенциальных дубликатов. Проверьте список записей.</item>
-        <item quantity="other">Не выбрано %d потенциальных дубликатов. Проверьте список записей.</item>
-    </plurals>
     <string name="importer_help_2fas">Необходим файл резервной копии 2FAS.</string>
     <string name="importer_help_aegis">Необходим файл экспорта/резервной копии Aegis.</string>
     <string name="importer_help_authenticator_plus">Необходим файл экспорта Authenticator Plus, полученный через <b>«Настройки» → «Рез. копия и восстановление» → «Экспорт текста и HTML»</b>.</string>

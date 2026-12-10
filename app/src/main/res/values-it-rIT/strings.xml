@@ -197,9 +197,7 @@
     <string name="share">Condividi</string>
     <string name="yes">Si</string>
     <string name="no">No</string>
-    <string name="undo">Annulla</string>
     <string name="unlock">Sblocca</string>
-    <string name="advanced">Avanzate</string>
     <string name="counter">Contatore</string>
     <string name="digits">Cifre</string>
     <string name="secret">Chiave segreta</string>
@@ -404,7 +402,6 @@
     <string name="small_mode_title">Piccolo</string>
     <string name="tiles_mode_title">Schede</string>
     <string name="unknown_issuer">Emittente sconosciuto</string>
-    <string name="unknown_account_name">Nome account sconosciuto</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid non può importare %d token. Questo token verrà ignorato. Premi \'dettagli\' per vedere ulteriori informazioni sull\'errore.</item>
         <item quantity="other">OTP Valid non può importare %d token. Questi token verranno ignorati. Premi \'dettagli\' per vedere ulteriori informazioni sugli errori.</item>
@@ -418,7 +415,6 @@
     <string name="select_icon">Seleziona icona</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Apri cassaforte</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Apri scanner</string>
-    <string name="toggle_checkboxes">Spunta</string>
     <string name="search">Cerca</string>
     <string name="channel_name_lock_status">Stato blocco</string>
     <string name="channel_description_lock_status">OTP Valid può mostrare una notifica permanente quando la cassaforte è sbloccata</string>
@@ -473,7 +469,6 @@
     <string name="switch_camera">Cambia fotocamera</string>
     <string name="empty_list">Non ci sono codici. Aggiungine uno premendo il tasto \'+\' in basso a destra</string>
     <string name="empty_list_title">Nessun elemento trovato</string>
-    <string name="empty_group_list">Non ci sono gruppi da mostrare. Aggiungi gruppi nella schermata di modifica di una voce</string>
     <string name="empty_group_list_title">Nessun gruppo trovato</string>
     <string name="no_icon_packs">Nessun pacchetto di icone è stato ancora importato. Suggerimento: prova <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nessun pacchetto di icone</string>
@@ -509,9 +504,6 @@
     <string name="title_activity_import_entries">Importa voci</string>
     <string name="title_activity_assign_icons">Assegna icone</string>
     <string name="title_activity_licenses">Licenze di terze parti</string>
-    <string name="dialog_wipe_entries_title">Cancella voci</string>
-    <string name="dialog_wipe_entries_message">La tua cassaforte contiene già delle voci. Rimuovere queste voci prima di importare questo file?\n\n<b>In questo modo, perderai definitivamente l\'accesso alle voci esistenti nella cassaforte.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Cancella contenuto della cassaforte</string>
     <string name="import_from_clipboard_title">Importa dagli appunti</string>
     <string name="import_from_clipboard_message">Abbiamo trovato un uri otpauth valido nei tuoi appunti.\n\n<b>Nome</b>: %1$s\n<b>Emittente</b>: %2$s\n\nVuoi usarlo per precompilare questa voce?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid ha ignorato il segnale di emergenza perché l\'opzione corrispondente è disabilitata</string>
@@ -519,10 +511,6 @@
     <string name="pref_panic_trigger_summary">Elimina la cassaforte quando Ripple invia un segnale di emergenza</string>
     <string name="import_vault">Importa cassaforte di Aegis</string>
     <string name="import_vault_hint">Vuoi importare da un\'app 2FA differente? Completa prima la configurazione e poi vai al menu delle impostazioni.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Deselezionato %d potenziale duplicato. Si prega di rivedere l\'elenco delle voci.</item>
-        <item quantity="other">Deselezionati %d potenziali duplicati. Si prega di rivedere l\'elenco delle voci.</item>
-    </plurals>
     <string name="importer_help_2fas">Seleziona un backup di 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Seleziona un file di backup di Aegis.</string>
     <string name="importer_help_authenticator_plus">Seleziona un file di esportazione di Authenticator Plus ottenuto da <b>Impostazioni -&gt; Backup &amp; Ripristino -&gt; Esporta come testo e HTML</b>.</string>

@@ -426,6 +426,17 @@ public class Preferences {
         _prefs.edit().putBoolean("pref_backup_reminder", enabled).apply();
     }
 
+    /**
+     * OTP Valid: whether failed backups are shown as a notice above the list.
+     */
+    public boolean isBackupErrorCardEnabled() {
+        return _prefs.getBoolean("pref_backup_error_card", true);
+    }
+
+    public void setIsBackupErrorCardEnabled(boolean enabled) {
+        _prefs.edit().putBoolean("pref_backup_error_card", enabled).apply();
+    }
+
     public Uri getBackupsLocation() {
         String str = _prefs.getString("pref_backups_location", null);
         if (str != null) {

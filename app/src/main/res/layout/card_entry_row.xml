@@ -19,11 +19,13 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="56dp"
+        android:minHeight="64dp"
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -100,11 +102,11 @@
                 android:visibility="gone" />
         </RelativeLayout>
 
-        <LinearLayout
+        <!-- The next code is only shown in the account sheet -->
+        <FrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="end"
-            android:orientation="vertical">
+            android:clipChildren="false">
 
             <TextView
                 android:id="@+id/profile_code"
@@ -114,23 +116,17 @@
                 android:includeFontPadding="false"
                 android:fontFamily="@font/jetbrains_mono_medium"
                 android:textSize="21sp"
+                android:layout_gravity="end"
                 android:textColor="?attr/colorCode"
                 tools:text="012 345" />
 
+            <!-- Kept for EntryHolder -->
             <TextView
                 android:id="@+id/next_profile_code"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:layoutDirection="ltr"
-                android:includeFontPadding="false"
-                android:fontFamily="@font/jetbrains_mono_medium"
-                android:textSize="11sp"
-                android:textColor="?attr/colorOnSurfaceVariant"
-                android:alpha="0"
-                tools:alpha="1"
-                tools:text="next 412 643" />
-        </LinearLayout>
+                android:visibility="gone" />
+        </FrameLayout>
 
         <FrameLayout
             android:layout_width="wrap_content"

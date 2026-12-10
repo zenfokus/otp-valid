@@ -197,9 +197,7 @@
     <string name="share">Delen</string>
     <string name="yes">Ja</string>
     <string name="no">Nee</string>
-    <string name="undo">Ongedaan maken</string>
     <string name="unlock">Ontgrendel</string>
-    <string name="advanced">Geavanceerd</string>
     <string name="counter">Teller</string>
     <string name="digits">Cijfers</string>
     <string name="secret">Sleutel</string>
@@ -404,7 +402,6 @@
     <string name="small_mode_title">Klein</string>
     <string name="tiles_mode_title">Tegels</string>
     <string name="unknown_issuer">Onbekende uitgever</string>
-    <string name="unknown_account_name">Onbekende accountnaam</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid kan %d token niet importeren. Dit token zal worden overgeslagen. Druk op ‘details’ voor meer informatie over de fouten.</item>
         <item quantity="other">OTP Valid kan %d tokens niet importeren. Deze tokens zullen worden overgeslagen. Druk op ‘details’ voor meer informatie over de fouten.</item>
@@ -418,7 +415,6 @@
     <string name="select_icon">Icoon selecteren</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Kluis openen</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Scanner openen</string>
-    <string name="toggle_checkboxes">Selectie omdraaien</string>
     <string name="search">Zoeken</string>
     <string name="channel_name_lock_status">Vergrendelstatus</string>
     <string name="channel_description_lock_status">OTP Valid kan een permanente melding tonen wanneer de kluis is vergrendeld</string>
@@ -474,7 +470,6 @@
     <string name="switch_camera">Camera wisselen</string>
     <string name="empty_list">Er zijn geen codes om te tonen. Begin met het toevoegen van items door op het plusteken in de rechteronderhoek te tikken</string>
     <string name="empty_list_title">Geen items gevonden</string>
-    <string name="empty_group_list">Er zijn geen groepen om te tonen. Voeg groepen toe in het bewerkingsscherm van een item</string>
     <string name="empty_group_list_title">Geen groepen gevonden</string>
     <string name="no_icon_packs">Er zijn nog geen pictogrampakketten geïmporteerd. Tik op het plusteken om er een te importeren. Tip: probeer <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Geen pictogrampakketten</string>
@@ -510,9 +505,6 @@
     <string name="title_activity_import_entries">Items importeren</string>
     <string name="title_activity_assign_icons">Pictogrammen toewijzen</string>
     <string name="title_activity_licenses">Licenties van derden</string>
-    <string name="dialog_wipe_entries_title">Items wissen</string>
-    <string name="dialog_wipe_entries_message">Je kluis bevat al items. Wil je deze items verwijderen voordat je dit bestand importeert?\n\n<b>Hiermee verlies je permanent toegang tot de bestaande items in de kluis.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Inhoud van kluis wissen</string>
     <string name="import_from_clipboard_title">Van klembord importeren</string>
     <string name="import_from_clipboard_message">We vonden een geldige otpauth-uri op je klembord.\n\n<b>Naam</b>: %1$s\n<b>Uitgever</b>: %2$s\n\nWil je dit gebruiken om dit item te vullen?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid heeft paniektrigger ontvangen, maar instelling is uitgeschakeld, wordt genegeerd</string>
@@ -520,10 +512,6 @@
     <string name="pref_panic_trigger_summary">Kluis bij ontvangen van Ripple-paniektrigger verwijderen</string>
     <string name="import_vault">Aegis-kluis importeren</string>
     <string name="import_vault_hint">Wil je uit een andere 2FA-app importeren? Voltooi eerst de configuratie en ga dan naar het instellingenmenu.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">%d potentiële dubbeling niet aangevinkt. Controleer de lijst met items.</item>
-        <item quantity="other">%d potentiële dubbelingen niet aangevinkt. Controleer de lijst met items.</item>
-    </plurals>
     <string name="importer_help_2fas">Lever een 2FAS Authenticator-back-upbestand aan.</string>
     <string name="importer_help_aegis">Lever een Aegis-export/-back-upbestand aan.</string>
     <string name="importer_help_authenticator_plus">Lever een Authenticator Plus-exportbestand aan verkregen via <b>Instellingen -&gt; Back-up &amp; Herstellen -&gt; Exporteren als Tekst en HTML</b>.</string>

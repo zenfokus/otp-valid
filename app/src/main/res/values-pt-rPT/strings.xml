@@ -196,9 +196,7 @@
     <string name="share">Compartilhar</string>
     <string name="yes">Sim</string>
     <string name="no">Não</string>
-    <string name="undo">Desfazer</string>
     <string name="unlock">Desbloquear</string>
-    <string name="advanced">Avançado</string>
     <string name="counter">Contador</string>
     <string name="digits">Dígitos</string>
     <string name="secret">Segredo</string>
@@ -403,7 +401,6 @@
     <string name="small_mode_title">Pequeno</string>
     <string name="tiles_mode_title">Blocos</string>
     <string name="unknown_issuer">Emissor desconhecido</string>
-    <string name="unknown_account_name">Nome de conta desconhecido</string>
     <plurals name="import_error_dialog">
         <item quantity="one">O OTP Valid não conseguiu importar %d token. Este token será ignorado. Prima \"detalhes\" para obter mais informações sobre o erro.</item>
         <item quantity="other">O OTP Valid não conseguiu importar %d tokens. Estes tokens serão ignorados. Prima \"detalhes\" para obter mais informações sobre os erros.</item>
@@ -417,7 +414,6 @@
     <string name="select_icon">Selecionar ícone</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Abrir cofre</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Abrir digitalizador</string>
-    <string name="toggle_checkboxes">Alternar caixas de seleção</string>
     <string name="search">Pesquisar</string>
     <string name="channel_name_lock_status">Estado de bloqueio</string>
     <string name="channel_description_lock_status">O OTP Valid pode criar uma notificação persistente para informá-lo quando o cofre estiver bloqueado</string>
@@ -465,7 +461,6 @@
     <string name="switch_camera">Trocar câmara</string>
     <string name="empty_list">Não há códigos a mostrar. Comece a adicionar entradas através do botão + no canto inferior direito</string>
     <string name="empty_list_title">Nenhuma entrada encontrada</string>
-    <string name="empty_group_list">Não existem grupos a mostrar. Adicione grupos no ecrã de edição de uma entrada</string>
     <string name="empty_group_list_title">Nenhum grupo encontrado</string>
     <string name="no_icon_packs">Ainda não foram importados quaisquer pacotes de ícones. Toque no botão + para importar um. Dica: experimente os <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Sem pacotes de ícones</string>
@@ -501,18 +496,11 @@
     <string name="title_activity_import_entries">Importar entradas</string>
     <string name="title_activity_assign_icons">Atribuir ícones</string>
     <string name="title_activity_licenses">Licenças de terceiros</string>
-    <string name="dialog_wipe_entries_title">Limpar entradas</string>
-    <string name="dialog_wipe_entries_message">O seu cofre já contém entradas. Você quer remover essas entradas antes de importar este arquivo?\n\n<b>Ao fazer isso, você perderá permanentemente o acesso às entradas existentes no cofre.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Limpar conteúdo do cofre</string>
     <string name="panic_trigger_ignore_toast">OTP Valid recebeu um gatilho de pânico, mas essa configuração está desativada, portanto será ignorado</string>
     <string name="pref_panic_trigger_title">Excluir cofre após gatilho de pânico</string>
     <string name="pref_panic_trigger_summary">Excluir cofre quando um gatilho de pânico é recebido do Ripple</string>
     <string name="import_vault">Importar cofre do Aegis</string>
     <string name="import_vault_hint">Quer importar de uma aplicação 2FA diferente? Conclua a configuração inicial e aceda às definições.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Desmarcado %d potencial duplo. Reveja a lista de entradas.</item>
-        <item quantity="other">Desmarcados %d potencial duplos. Reveja a lista de entradas.</item>
-    </plurals>
     <string name="importer_help_2fas">Fornecer um arquivo de backup de 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Fornecer um arquivo de exportação/backup do Aegis.</string>
     <string name="importer_help_authenticator_plus">Fornecer um arquivo de exportação do Autenticador Plus obtido através de <b>Configurações -&gt; Backup &amp; Restaurar -&gt; Exportar como Texto e HTML</b>.</string>

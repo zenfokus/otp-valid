@@ -200,9 +200,7 @@
     <string name="share">Дели</string>
     <string name="yes">Да</string>
     <string name="no">Не</string>
-    <string name="undo">Поништи</string>
     <string name="unlock">Откључај</string>
-    <string name="advanced">Напредно</string>
     <string name="counter">Бројач</string>
     <string name="digits">Цифре</string>
     <string name="secret">Тајна</string>
@@ -414,7 +412,6 @@
     <string name="small_mode_title">Мало</string>
     <string name="tiles_mode_title">Плочице</string>
     <string name="unknown_issuer">Непознати издавач</string>
-    <string name="unknown_account_name">Непознати назив налога</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid није могао да увезе %d токен. Овај токен ће бити прескочен. Притисните „детаљи” да бисте видели више информација о грешци.</item>
         <item quantity="few">OTP Valid није могао да увезе %d токена. Ови токени ће бити прескочени. Притисните „детаљи” да бисте видели више информација о грешкама.</item>
@@ -429,7 +426,6 @@
     <string name="select_icon">Изаберите иконицу</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Отвори трезор</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Отвори скенер</string>
-    <string name="toggle_checkboxes">Укључи поља за потврду</string>
     <string name="search">Претрага</string>
     <string name="channel_name_lock_status">Статус закључавања</string>
     <string name="channel_description_lock_status">OTP Valid може да направи трајно обавештење да вас обавести када је трезор закључан</string>
@@ -485,7 +481,6 @@
     <string name="switch_camera">Промени камеру</string>
     <string name="empty_list">Нема кодова за приказ. Почните да додајете уносе додиром на знак плус у доњем десном углу</string>
     <string name="empty_list_title">Нема пронађених уноса</string>
-    <string name="empty_group_list">Нема група за приказ. Додајте групе на екран за уређивање уноса</string>
     <string name="empty_group_list_title">Нема пронађених група</string>
     <string name="no_icon_packs">Још увек није увезен ниједан пакет иконица. Додирните знак плус да бисте га увезли. Савет: испробајте <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Нема пакета иконица</string>
@@ -522,9 +517,6 @@
     <string name="title_activity_import_entries">Увоз уноса</string>
     <string name="title_activity_assign_icons">Додела иконица</string>
     <string name="title_activity_licenses">Лиценце треће стране</string>
-    <string name="dialog_wipe_entries_title">Чишћење уноса</string>
-    <string name="dialog_wipe_entries_message">Ваш трезор већ садржи уносе. Желите ли да уклоните ове уносе пре увоза овог фајла?\n\n<b>На тај начин ћете трајно изгубити приступ постојећим уносима у трезору.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Очисти садржаје трезора</string>
     <string name="import_from_clipboard_title">Увези из привремене меморије</string>
     <string name="import_from_clipboard_message">Пронашли смо важећи otpauth Uri у привременој меморији.\n\n<b>Име</b>:%1$s\n<b>Издавалац</b>:%2$s\n\nЖелите ли да искористите ове податке за попуњавање овог уноса?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid је примио сигнал панике, али је подешавање онемогућено, сигнал панике се занемарује</string>
@@ -532,11 +524,6 @@
     <string name="pref_panic_trigger_summary">Избришите трезор када се од Ripple прими сигнал панике</string>
     <string name="import_vault">Увоз Aegis трезора</string>
     <string name="import_vault_hint">Желите да увезете из друге 2FA апликације? Прво довршите подешавање, а затим пређите на мени подешавања.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Опозван је %d потенцијални дупликат. Прегледајте листу уноса.</item>
-        <item quantity="few">Опозвана су %d потенцијална дупликата. Прегледајте листу уноса.</item>
-        <item quantity="other">Опозвано је %d потенцијалних дупликата. Прегледајте листу уноса.</item>
-    </plurals>
     <string name="importer_help_2fas">Доставите фајл резервне копије 2FAS Authenticator-а.</string>
     <string name="importer_help_aegis">Доставите фајл извоза/резервне копије Aegis-а.</string>
     <string name="importer_help_authenticator_plus">Доставите фајл извоза Authenticator Plus добијен преко <b>Подешавања -&gt; Резервна копија и враћање -&gt; Извоз као текст и HTML</b>.</string>

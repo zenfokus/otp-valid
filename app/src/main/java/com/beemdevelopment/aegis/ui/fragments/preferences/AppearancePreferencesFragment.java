@@ -14,6 +14,7 @@ import com.beemdevelopment.aegis.Theme;
 import com.beemdevelopment.aegis.ViewMode;
 import com.beemdevelopment.aegis.ui.GroupManagerActivity;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -53,18 +54,11 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
         darkModePreference.setOnPreferenceClickListener(preference -> {
             int currentTheme1 = _prefs.getCurrentTheme().ordinal();
 
-            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.choose_theme)
-                    .setSingleChoiceItems(R.array.theme_titles, currentTheme1, (dialog, which) -> {
-                        int i = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
-                        _prefs.setCurrentTheme(Theme.fromInteger(i));
+            OptionsBottomSheet.showSingleChoice(requireContext(), R.string.choose_theme, R.array.theme_titles, currentTheme1, i -> {
+                _prefs.setCurrentTheme(Theme.fromInteger(i));
 
-                        dialog.dismiss();
-
-                        requireActivity().recreate();
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .create());
+                requireActivity().recreate();
+            });
 
             return true;
         });
@@ -84,19 +78,12 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
             int curLangIndex = langList.contains(_prefs.getLanguage()) ? langList.indexOf(_prefs.getLanguage()) : 0;
             langPreference.setSummary(langNames[curLangIndex]);
             langPreference.setOnPreferenceClickListener(preference -> {
-                Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
-                        .setTitle(R.string.pref_lang_title)
-                        .setSingleChoiceItems(langNames, curLangIndex, (dialog, which) -> {
-                            int newLangIndex = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
-                            _prefs.setLanguage(langs[newLangIndex]);
-                            langPreference.setSummary(langNames[newLangIndex]);
+                OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_lang_title, langNames, curLangIndex, newLangIndex -> {
+                    _prefs.setLanguage(langs[newLangIndex]);
+                    langPreference.setSummary(langNames[newLangIndex]);
 
-                            dialog.dismiss();
-
-                            requireActivity().recreate();
-                        })
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .create());
+                    requireActivity().recreate();
+                });
                 return true;
             });
         } else {
@@ -110,17 +97,11 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
         viewModePreference.setOnPreferenceClickListener(preference -> {
             int currentViewMode1 = _prefs.getCurrentViewMode().ordinal();
 
-            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.choose_view_mode)
-                    .setSingleChoiceItems(R.array.view_mode_titles, currentViewMode1, (dialog, which) -> {
-                        int i = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
-                        _prefs.setCurrentViewMode(ViewMode.fromInteger(i));
-                        viewModePreference.setSummary(String.format("%s: %s", getString(R.string.selected), getResources().getStringArray(R.array.view_mode_titles)[i]));
-                        refreshAccountNamePositionText();
-                        dialog.dismiss();
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .create());
+            OptionsBottomSheet.showSingleChoice(requireContext(), R.string.choose_view_mode, R.array.view_mode_titles, currentViewMode1, i -> {
+                _prefs.setCurrentViewMode(ViewMode.fromInteger(i));
+                viewModePreference.setSummary(String.format("%s: %s", getString(R.string.selected), getResources().getStringArray(R.array.view_mode_titles)[i]));
+                refreshAccountNamePositionText();
+            });
 
             return true;
         });
@@ -136,16 +117,9 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
         codeDigitGroupingPreference.setOnPreferenceClickListener(preference -> {
             int currentCodeGroupingIndex = Arrays.asList(codeGroupings).indexOf(_prefs.getCodeGroupSize().name());
 
-            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.pref_code_group_size_title)
-                    .setSingleChoiceItems(codeGroupingNames, currentCodeGroupingIndex, (dialog, which) -> {
-                        int newCodeGroupingIndex = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
-                        _prefs.setCodeGroupSize(Preferences.CodeGrouping.valueOf(codeGroupings[newCodeGroupingIndex]));
-
-                        dialog.dismiss();
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .create());
+            OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_code_group_size_title, codeGroupingNames, currentCodeGroupingIndex, newCodeGroupingIndex -> {
+                _prefs.setCodeGroupSize(Preferences.CodeGrouping.valueOf(codeGroupings[newCodeGroupingIndex]));
+            });
             return true;
         });
 
@@ -155,17 +129,11 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
         _currentAccountNamePositionPreference.setOnPreferenceClickListener(preference -> {
             int currentAccountNamePosition1 = _prefs.getAccountNamePosition().ordinal();
 
-            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(getString(R.string.choose_account_name_position))
-                    .setSingleChoiceItems(R.array.account_name_position_titles, currentAccountNamePosition1, (dialog, which) -> {
-                        int i = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
-                        _prefs.setAccountNamePosition(AccountNamePosition.fromInteger(i));
-                        _currentAccountNamePositionPreference.setSummary(String.format("%s: %s", getString(R.string.selected), getResources().getStringArray(R.array.account_name_position_titles)[i]));
-                        refreshAccountNamePositionText();
-                        dialog.dismiss();
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .create());
+            OptionsBottomSheet.showSingleChoice(requireContext(), R.string.choose_account_name_position, R.array.account_name_position_titles, currentAccountNamePosition1, i -> {
+                _prefs.setAccountNamePosition(AccountNamePosition.fromInteger(i));
+                _currentAccountNamePositionPreference.setSummary(String.format("%s: %s", getString(R.string.selected), getResources().getStringArray(R.array.account_name_position_titles)[i]));
+                refreshAccountNamePositionText();
+            });
 
             return true;
         });
@@ -175,7 +143,7 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
 
     private void refreshAccountNamePositionText() {
         ViewMode viewMode = _prefs.getCurrentViewMode();
-        boolean override = ((viewMode == ViewMode.TILES || viewMode == ViewMode.LIST) && _prefs.getAccountNamePosition() == AccountNamePosition.END);
+        boolean override = ((viewMode == ViewMode.TILES || viewMode.isListStyle()) && _prefs.getAccountNamePosition() == AccountNamePosition.END);
 
         if (override) {
             _currentAccountNamePositionPreference.setSummary(String.format("%s: %s. %s", getString(R.string.selected), getResources().getStringArray(R.array.account_name_position_titles)[_prefs.getAccountNamePosition().ordinal()], getString(R.string.pref_account_name_position_summary_override)));

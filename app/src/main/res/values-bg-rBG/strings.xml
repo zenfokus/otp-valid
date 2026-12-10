@@ -197,9 +197,7 @@
     <string name="share">Споделяне</string>
     <string name="yes">Да</string>
     <string name="no">Не</string>
-    <string name="undo">Отменяне</string>
     <string name="unlock">Отключване</string>
-    <string name="advanced">Разширени</string>
     <string name="counter">Брояч</string>
     <string name="digits">Цифри</string>
     <string name="secret">Тайна</string>
@@ -404,7 +402,6 @@
     <string name="small_mode_title">Дребен</string>
     <string name="tiles_mode_title">Плочки</string>
     <string name="unknown_issuer">Непознат издател</string>
-    <string name="unknown_account_name">Неизвестно име на профил</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid не може да внесе %d код за защита. Той ще бъде пропуснат. Докоснете „подробности“, за да видите повече за грешката.</item>
         <item quantity="other">OTP Valid не може да внесе %d кода за защита. Те ще бъдат пропуснати. Докоснете „подробности“, за да видите повече за грешките.</item>
@@ -418,7 +415,6 @@
     <string name="select_icon">Изберете икона</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Отваряне на хранилище</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Отваряне на скенера</string>
-    <string name="toggle_checkboxes">Превключване на отметките</string>
     <string name="search">Търсене</string>
     <string name="channel_name_lock_status">Състояние на хранилището</string>
     <string name="channel_description_lock_status">OTP Valid може да създаде постоянно известие, когато хранилището е заключено</string>
@@ -474,7 +470,6 @@
     <string name="switch_camera">Смяна на камера</string>
     <string name="empty_list">Няма кодове, които да бъдат показани. Добавете записи от бутона със знак плюс в долния десен ъгъл</string>
     <string name="empty_list_title">Не са открити записи</string>
-    <string name="empty_group_list">Няма групи, които да бъдат показани. Добавете групи в екрана за промяна на запис</string>
     <string name="empty_group_list_title">Не са намерени групи</string>
     <string name="no_icon_packs">Не са внесени пакети с икони. Докоснете бутона със знак плюс. Съвет: пробвайте <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Липсват икони</string>
@@ -510,9 +505,6 @@
     <string name="title_activity_import_entries">Внасяне на записи</string>
     <string name="title_activity_assign_icons">Задаване на икони</string>
     <string name="title_activity_licenses">Лицензи на трети страни</string>
-    <string name="dialog_wipe_entries_title">Премахване на записи</string>
-    <string name="dialog_wipe_entries_message">Хранилището вече съдържа записи. Искате ли да бъдат премахнати, преди внасяне на файла?\n\n<b> По този начин безвъзвратно ще загубите достъп до съществуващите записи в хранилището.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Изпразване на хранилището</string>
     <string name="import_from_clipboard_title">Внасяне на копираното</string>
     <string name="import_from_clipboard_message">Установен е копиран otpauth адрес.\n\n<b>Име</b>: %1$s\n<b>Издател</b>: %2$s\n\nДа бъде ли използван за предварително попълване на формуляра?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid получи сигнал за тревога, но настройката е изключена, пренебрегване на сигнала</string>
@@ -520,10 +512,6 @@
     <string name="pref_panic_trigger_summary">Изтрива хранилището, когато от Ripple е получен сигнал за тревога</string>
     <string name="import_vault">Внасяне на хранилище на Aegis</string>
     <string name="import_vault_hint">Искате да внесете от друго приложение за 2FA? Завършете помощника и посетете меню Настройки.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Махната е отметката на %d вероятно дублиран запис. Прегледайте списъка.</item>
-        <item quantity="other">Махната е отметката на %d вероятно дублирани записа. Прегледайте списъка.</item>
-    </plurals>
     <string name="importer_help_2fas">Изберете файл с резервно копие на 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Изберете изнесен файл или резервно копие на Aegis.</string>
     <string name="importer_help_authenticator_plus">Изберете файл с резервно копие на Authenticator Plus, получен от <b>Настройки → Резервни копия и възстановяване → Изнасяне като текст и HTML</b>.</string>

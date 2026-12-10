@@ -3,38 +3,41 @@ package com.beemdevelopment.aegis.ui;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.CheckBox;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.helpers.BitmapHelper;
-import com.beemdevelopment.aegis.helpers.FabScrollHelper;
 import com.beemdevelopment.aegis.helpers.ViewHelper;
 import com.beemdevelopment.aegis.icons.IconType;
 import com.beemdevelopment.aegis.importers.DatabaseImporter;
 import com.beemdevelopment.aegis.importers.DatabaseImporterEntryException;
 import com.beemdevelopment.aegis.importers.DatabaseImporterException;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.fragments.preferences.BackupsPreferencesFragment;
 import com.beemdevelopment.aegis.ui.models.ImportEntry;
+import com.beemdevelopment.aegis.ui.models.ImportSelection;
 import com.beemdevelopment.aegis.ui.tasks.IconOptimizationTask;
 import com.beemdevelopment.aegis.ui.tasks.RootShellTask;
 import com.beemdevelopment.aegis.ui.views.ImportEntriesAdapter;
-import com.beemdevelopment.aegis.util.UUIDMap;
 import com.beemdevelopment.aegis.vault.VaultEntry;
 import com.beemdevelopment.aegis.vault.VaultEntryIcon;
-import com.beemdevelopment.aegis.vault.VaultGroup;
+import com.beemdevelopment.aegis.vault.VaultImport;
 import com.beemdevelopment.aegis.vault.VaultRepository;
+import com.beemdevelopment.aegis.vault.VaultRepositoryException;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.snackbar.Snackbar;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -45,18 +48,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-public class ImportEntriesActivity extends AegisActivity {
-    private View _view;
-    private Menu _menu;
+public class ImportEntriesActivity extends AegisActivity implements ImportEntriesAdapter.Listener {
     private RecyclerView _entriesView;
     private ImportEntriesAdapter _adapter;
-    private FabScrollHelper _fabScrollHelper;
+    private MaterialButton _importButton;
 
-    private UUIDMap<VaultGroup> _importedGroups;
+    private ImportSelection _selection;
+    private boolean _replaceContents;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,37 +69,31 @@ public class ImportEntriesActivity extends AegisActivity {
         setSupportActionBar(findViewById(R.id.toolbar));
         ViewHelper.setupAppBarInsets(findViewById(R.id.app_bar_layout));
 
-        _view = findViewById(R.id.importEntriesRootView);
-
         ActionBar bar = getSupportActionBar();
         bar.setHomeAsUpIndicator(R.drawable.ic_outline_close_24);
         bar.setDisplayHomeAsUpEnabled(true);
 
-        _adapter = new ImportEntriesAdapter();
+        _adapter = new ImportEntriesAdapter(this);
         _entriesView = findViewById(R.id.list_entries);
-        _entriesView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-            @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                super.onScrolled(recyclerView, dx, dy);
-                _fabScrollHelper.onScroll(dx, dy);
-            }
-        });
-
-        LinearLayoutManager layoutManager = new LinearLayoutManager(this);
-        _entriesView.setLayoutManager(layoutManager);
+        _entriesView.setLayoutManager(new LinearLayoutManager(this));
         _entriesView.setAdapter(_adapter);
-        _entriesView.setNestedScrollingEnabled(false);
 
-        FloatingActionButton fab = findViewById(R.id.fab);
-        fab.setOnClickListener(v -> {
-            if (_vaultManager.getVault().getEntries().size() > 0
-                    && _menu.findItem(R.id.toggle_wipe_vault).isChecked()) {
-                showWipeEntriesDialog();
+        View importBar = findViewById(R.id.import_bar);
+        int importBarPaddingBottom = importBar.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(importBar, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), importBarPaddingBottom + bars.bottom);
+            return insets;
+        });
+
+        _importButton = findViewById(R.id.button_import);
+        _importButton.setOnClickListener(v -> {
+            if (_replaceContents && !_vaultManager.getVault().getEntries().isEmpty()) {
+                showReplaceDialog();
             } else {
-                saveAndFinish(false);
+                saveAndFinish();
             }
         });
-        _fabScrollHelper = new FabScrollHelper(fab);
 
         DatabaseImporter.Definition importerDef = (DatabaseImporter.Definition) getIntent().getSerializableExtra("importerDef");
         startImport(importerDef, (File) getIntent().getSerializableExtra("file"));
@@ -236,92 +231,123 @@ public class ImportEntriesActivity extends AegisActivity {
         List<ImportEntry> importEntries = new ArrayList<>();
         for (VaultEntry entry : result.getEntries().getValues()) {
             ImportEntry importEntry = new ImportEntry(entry);
-            _adapter.addEntry(importEntry);
+            // Entries that are already in the vault are left out by default
+            if (isAlreadyInVault(entry)) {
+                importEntry.setIsDuplicate(true);
+                importEntry.setIsChecked(false);
+            }
             importEntries.add(importEntry);
         }
 
-        _importedGroups = result.getGroups();
+        _selection = new ImportSelection(importEntries, result.getGroups().getValues());
+        _adapter.setSelection(_selection);
+        updateImportButton();
 
         List<DatabaseImporterEntryException> errors = result.getErrors();
         if (errors.size() > 0) {
             String message = getResources().getQuantityString(R.plurals.import_error_dialog, errors.size(), errors.size());
             Dialogs.showMultiExceptionDialog(this, R.string.import_error_title, message, errors, null);
         }
-
-        findDuplicates(importEntries);
     }
 
-    private void showWipeEntriesDialog() {
-        Dialogs.showCheckboxDialog(this, R.string.dialog_wipe_entries_title,
-                R.string.dialog_wipe_entries_message,
-                R.string.dialog_wipe_entries_checkbox,
-                this::saveAndFinish
-        );
+    private boolean isAlreadyInVault(VaultEntry importEntry) {
+        return _vaultManager.getVault().getEntries().stream().anyMatch(item ->
+                item.getIssuer().equals(importEntry.getIssuer()) &&
+                Arrays.equals(item.getInfo().getSecret(), importEntry.getInfo().getSecret()));
     }
 
-    private void saveAndFinish(boolean wipeEntries) {
-        VaultRepository vault = _vaultManager.getVault();
-        if (wipeEntries) {
-            vault.wipeContents();
-        }
+    @Override
+    public void onSelectionChanged() {
+        _adapter.refreshSelectionState();
+        updateImportButton();
+    }
 
-        // Given the list of selected entries, collect the UUID's of all groups
-        // that we're actually going to import
-        List<ImportEntry> selectedEntries = _adapter.getCheckedEntries();
-        List<UUID> selectedGroupUuids = new ArrayList<>();
-        for (ImportEntry entry : selectedEntries) {
-            selectedGroupUuids.addAll(entry.getEntry().getGroups());
-        }
+    @Override
+    public void onReplaceContentsChanged(boolean replace) {
+        _replaceContents = replace;
+        _adapter.setReplaceContents(replace);
+        // When everything is replaced, the accounts that already exist would otherwise be lost
+        _selection.setDuplicatesChecked(replace);
+        _adapter.notifyItemRangeChanged(0, _adapter.getItemCount(), Boolean.TRUE);
+        updateImportButton();
+    }
 
-        // Add all of the new groups to the vault. If a group with the same name already
-        // exists in the vault, rewrite all entries in that group to reference the existing group.
-        for (VaultGroup importedGroup : _importedGroups) {
-            if (!selectedGroupUuids.contains(importedGroup.getUUID())) {
-                continue;
-            }
+    private void updateImportButton() {
+        int count = _selection == null ? 0 : _selection.getCheckedCount();
+        _importButton.setText(getResources().getQuantityString(R.plurals.import_button, count, count));
+        _importButton.setEnabled(count > 0);
+    }
 
-            VaultGroup existingGroup = vault.findGroupByUUID(importedGroup.getUUID());
-            if (existingGroup != null) {
-                continue;
-            }
+    private boolean canBackupBeforeReplace() {
+        return _vaultManager.getVault().isEncryptionEnabled() && _prefs.isBackupsEnabled();
+    }
 
-            existingGroup = vault.findGroupByName(importedGroup.getName());
-            if (existingGroup == null) {
-                vault.addGroup(importedGroup);
-            } else {
-                for (ImportEntry entry : selectedEntries) {
-                    Set<UUID> entryGroups = entry.getEntry().getGroups();
-                    if (entryGroups.contains(importedGroup.getUUID())) {
-                        entryGroups.remove(importedGroup.getUUID());
-                        entryGroups.add(existingGroup.getUUID());
-                    }
+    private void showReplaceDialog() {
+        int existing = _vaultManager.getVault().getEntries().size();
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_Aegis_AlertDialog_Warning)
+                .setTitle(R.string.import_replace_title)
+                .setMessage(getResources().getQuantityString(R.plurals.import_replace_message, existing, existing))
+                .setIconAttribute(android.R.attr.alertDialogIcon)
+                .setNegativeButton(android.R.string.cancel, null);
+
+        if (canBackupBeforeReplace()) {
+            View view = getLayoutInflater().inflate(R.layout.dialog_checkbox, null);
+            // the message above already has enough space below it
+            view.setPadding(view.getPaddingLeft(), 0, view.getPaddingRight(), view.getPaddingBottom());
+            CheckBox backupBox = view.findViewById(R.id.checkbox);
+            backupBox.setText(R.string.import_replace_backup);
+            backupBox.setChecked(true);
+            builder.setView(view);
+            builder.setPositiveButton(R.string.import_replace_confirm, (dialog, which) -> {
+                if (backupBox.isChecked() && !backupBeforeReplace()) {
+                    return;
                 }
-            }
+                saveAndFinish();
+            });
+        } else {
+            builder.setPositiveButton(R.string.import_replace_confirm, (dialog, which) -> saveAndFinish());
+            builder.setNeutralButton(R.string.import_replace_backup, (dialog, which) -> {
+                Intent intent = new Intent(this, PreferencesActivity.class);
+                intent.putExtra("fragment", BackupsPreferencesFragment.class);
+                intent.putExtra("pref", "pref_backups");
+                startActivity(intent);
+            });
         }
 
-        for (ImportEntry selectedEntry : selectedEntries) {
-            VaultEntry entry = selectedEntry.getEntry();
+        Dialogs.showSecureDialog(builder.create());
+    }
 
-            // temporary: randomize the UUID of duplicate entries and add them anyway
-            if (vault.isEntryDuplicate(entry)) {
-                entry.resetUUID();
-            }
-
-            vault.addEntry(entry);
+    /**
+     * Writes a backup of the vault as it is now, before its contents are replaced.
+     */
+    private boolean backupBeforeReplace() {
+        try {
+            _vaultManager.scheduleBackup();
+            return true;
+        } catch (VaultRepositoryException e) {
+            e.printStackTrace();
+            Dialogs.showErrorDialog(this, R.string.backup_error, e);
+            return false;
         }
+    }
+
+    private void saveAndFinish() {
+        VaultRepository vault = _vaultManager.getVault();
+        List<ImportEntry> selectedEntries = _selection.getCheckedEntries();
+        List<VaultEntry> entries = selectedEntries.stream().map(ImportEntry::getEntry).collect(Collectors.toList());
+        VaultImport.apply(vault, entries, _selection.getSelectedGroups(), _replaceContents);
 
         if (saveAndBackupVault()) {
             String toastMessage = getResources().getQuantityString(R.plurals.imported_entries_count, selectedEntries.size(), selectedEntries.size());
             Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show();
-
 
             setResult(RESULT_OK, null);
 
             if (_iconPackManager.hasIconPack()) {
                 ArrayList<UUID> assignIconEntriesIds = new ArrayList<>();
                 Intent assignIconIntent = new Intent(getBaseContext(), AssignIconsActivity.class);
-                for (ImportEntry entry : selectedEntries) {
-                    assignIconEntriesIds.add(entry.getEntry().getUUID());
+                for (VaultEntry entry : entries) {
+                    assignIconEntriesIds.add(entry.getUUID());
                 }
 
                 assignIconIntent.putExtra("entries", assignIconEntriesIds);
@@ -341,78 +367,13 @@ public class ImportEntriesActivity extends AegisActivity {
         }
     }
 
-    private void findDuplicates(List<ImportEntry> importEntries) {
-        List<UUID> duplicateEntries = new ArrayList<>();
-        for (ImportEntry importEntry: importEntries) {
-            boolean exists = _vaultManager.getVault().getEntries().stream().anyMatch(item ->
-                    item.getIssuer().equals(importEntry.getEntry().getIssuer()) &&
-                    Arrays.equals(item.getInfo().getSecret(), importEntry.getEntry().getInfo().getSecret()));
-
-            if (exists) {
-                duplicateEntries.add(importEntry.getEntry().getUUID());
-            }
-        }
-
-        if (duplicateEntries.size() == 0) {
-            return;
-        }
-
-        _adapter.setCheckboxStates(duplicateEntries, false);
-        Snackbar snackbar = Snackbar.make(_view, getResources().getQuantityString(R.plurals.import_duplicate_toast, duplicateEntries.size(), duplicateEntries.size()), Snackbar.LENGTH_INDEFINITE);
-        snackbar.addCallback(new Snackbar.Callback() {
-            @Override
-            public void onShown(Snackbar sb) {
-                int snackbarHeight = sb.getView().getHeight();
-
-                _entriesView.setPadding(
-                        _entriesView.getPaddingLeft(),
-                        _entriesView.getPaddingTop(),
-                        _entriesView.getPaddingRight(),
-                        _entriesView.getPaddingBottom() + snackbarHeight * 2
-                );
-            }
-
-            @Override
-            public void onDismissed(Snackbar sb, int event) {
-                int snackbarHeight = sb.getView().getHeight();
-
-                _entriesView.setPadding(
-                        _entriesView.getPaddingLeft(),
-                        _entriesView.getPaddingTop(),
-                        _entriesView.getPaddingRight(),
-                        _entriesView.getPaddingBottom() - snackbarHeight * 2
-                );
-            }
-        });
-        snackbar.setAction(R.string.undo, new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                _adapter.setCheckboxStates(duplicateEntries, true);
-            }
-        });
-        snackbar.show();
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        _menu = menu;
-        getMenuInflater().inflate(R.menu.menu_import_entries, _menu);
-        return true;
-    }
-
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == android.R.id.home) {
+        if (item.getItemId() == android.R.id.home) {
             finish();
-        } else if (itemId == R.id.toggle_checkboxes) {
-            _adapter.toggleCheckboxes();
-        } else if (itemId == R.id.toggle_wipe_vault) {
-            item.setChecked(!item.isChecked());
-        } else {
-            return super.onOptionsItemSelected(item);
+            return true;
         }
-
-        return true;
+        return super.onOptionsItemSelected(item);
     }
+
 }
