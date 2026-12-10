@@ -50,7 +50,7 @@
             android:layout_weight="1"
             android:paddingStart="6dp"
             android:paddingEnd="6dp"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:fontFeatureSettings="tnum"
             android:textColor="?attr/colorOnSurfaceVariant"
             tools:text="4 of 5 selected" />

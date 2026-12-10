@@ -78,7 +78,7 @@
             android:text="@string/copied"
             android:layout_alignStart="@+id/description"
             android:layout_below="@id/description"
-            android:textSize="13sp"
+            android:textSize="16sp"
             android:visibility="invisible" />
 
         <RelativeLayout
@@ -94,7 +94,7 @@
                 android:text="@string/issuer"
                 android:textStyle="bold"
                 android:includeFontPadding="false"
-                android:textSize="13sp"
+                android:textSize="14sp"
                 android:ellipsize="end"
                 android:maxLines="1"/>
 
@@ -106,7 +106,7 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:textSize="13sp"
+                android:textSize="14sp"
                 tools:text=" - AccountName" />
         </RelativeLayout>
 

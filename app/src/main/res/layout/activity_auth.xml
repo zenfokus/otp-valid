@@ -130,7 +130,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|center"
             android:text="@string/app_name_full"
-            android:textSize="12sp"
+            android:textSize="13sp"
             android:letterSpacing="0.08"
             android:textAllCaps="true"
             android:fontFamily="@font/inter_semibold"

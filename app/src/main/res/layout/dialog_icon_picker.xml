@@ -27,7 +27,7 @@
                 android:id="@+id/text_icon_pack"
                 android:paddingTop="2dp"
                 android:paddingBottom="16dp"
-                android:textSize="13sp"
+                android:textSize="14sp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"

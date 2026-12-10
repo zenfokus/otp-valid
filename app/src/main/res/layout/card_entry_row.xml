@@ -74,7 +74,7 @@
                 android:maxLines="1"
                 android:includeFontPadding="false"
                 android:fontFamily="@font/inter_medium"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textColor="?attr/colorOnSurface"
                 tools:text="Issuer" />
 
@@ -87,7 +87,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:includeFontPadding="false"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 tools:text="user@example.com" />
 
@@ -98,7 +98,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/profile_account_name"
                 android:text="@string/copied"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 android:visibility="gone" />
         </RelativeLayout>
 
