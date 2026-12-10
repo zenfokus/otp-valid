@@ -41,7 +41,7 @@
     <string name="pref_import_file_title">وارد کردن از فایل</string>
     <string name="pref_import_file_summary">وارد کردن توکن ها از فایل</string>
     <string name="pref_android_backups_title">پشتیبان‌گیری ابری Android</string>
-    <string name="pref_android_backups_summary">به سیستم پشتیبان‌گیری ابری Android اجازه دهید تا خزانهٔ Aegis را در فایل‌های پشتیبان خود شامل کند. این کنش تنها برای خزانه‌های رمزنگاری شده پشتیبانی می‌شود.</string>
+    <string name="pref_android_backups_summary">به سیستم پشتیبان‌گیری ابری Android اجازه دهید تا خزانهٔ OTP Valid را در فایل‌های پشتیبان خود شامل کند. این کنش تنها برای خزانه‌های رمزنگاری شده پشتیبانی می‌شود.</string>
     <string name="pref_android_backups_hint"><i>پشتیبان‌گیریِ دستگاه به دستگاه (D2D) بدون در نظر گرفتن تنظیمات بالا، همواره مجاز است</i></string>
     <string name="pref_backups_title">بصورت خودکار از مخزن پشتیبانگیری شود</string>
     <string name="pref_backups_summary">به صورت خودکار از مخزن ها در کارت حافظه پیشتیبان گیری شود. این ویژگی فقط مخصوص مخزن های رمزگذاری شده است.</string>
@@ -96,7 +96,7 @@
     <string name="export_format_google_auth_uri">فایل متنی (.txt)</string>
     <string name="export_format_hint">فرمت خروجی</string>
     <string name="choose_authentication_method">امنیت</string>
-    <string name="authentication_method_explanation">Aegis یک برنامه ورود دو مرحله ای با تمرکز روی امنیت می‌باشد. توکن ها در یک مخزن می‌باشد که شما می‌توانید آن را با کلمه عبور رمزگذاری کنید. اگر هکر ها به فایل شما دسترسی پیدا کنند، بدون دانستن کلمه عبور نمی‌توانند از محتویات آن اطلاع یابند.\n\nما به صورت پیش فرض گزینه ای انتخاب کرده ایم که فکر می‌کنیم بهتری برای دستگاه شما می‌باشد.</string>
+    <string name="authentication_method_explanation">OTP Valid یک برنامه ورود دو مرحله ای با تمرکز روی امنیت می‌باشد. توکن ها در یک مخزن می‌باشد که شما می‌توانید آن را با کلمه عبور رمزگذاری کنید. اگر هکر ها به فایل شما دسترسی پیدا کنند، بدون دانستن کلمه عبور نمی‌توانند از محتویات آن اطلاع یابند.\n\nما به صورت پیش فرض گزینه ای انتخاب کرده ایم که فکر می‌کنیم بهتری برای دستگاه شما می‌باشد.</string>
     <string name="authentication_method_none">هیچ کدام</string>
     <string name="authentication_method_none_description">عدم رمزگذاری مخزن<b>این روش پیشنهاد نمی‌شود</b>.</string>
     <string name="authentication_method_password">کلمه عبور</string>
@@ -118,7 +118,7 @@
     <string name="password_reminder_freq_monthly">ماهانه</string>
     <string name="password_reminder_freq_quarterly">هر سه ماه یکبار</string>
     <string name="enter_password_2fas_message">به‌نظر می‌رسد این نسخهٔ پشتیبان 2FAS رمزگذاری شده‌است. لطفاً گذرواژه خود را در زیر وارد نمایید.</string>
-    <string name="enter_password_authy_message">به نظر میرسد توکن های Authy توسط کلمه عبور رمزگذاری شده است. برانمه Aegis را ببندید و در برنامه Authy توکن ها را با پسورد رمزگشایی کنید. همچنین می‌توانید با وارد کردن کلمه عبور در قسمت زیر این کار را انجام دهید.</string>
+    <string name="enter_password_authy_message">به نظر میرسد توکن های Authy توسط کلمه عبور رمزگذاری شده است. برانمه OTP Valid را ببندید و در برنامه Authy توکن ها را با پسورد رمزگشایی کنید. همچنین می‌توانید با وارد کردن کلمه عبور در قسمت زیر این کار را انجام دهید.</string>
     <string name="enter_password_aegis_title">لطفاً گذرواژهٔ واردات را یادداشت نمایید</string>
     <string name="period_hint">زمان (ثانیه)</string>
     <string name="algorithm_hint">عملکرد Hash</string>
@@ -161,7 +161,7 @@
     <string name="discard_changes_description">تغییرات اعمال شده ذخیره نشد</string>
     <string name="saving_profile_error">خطا در ذخیره حساب کاربری</string>
     <string name="welcome">خوش آمدید</string>
-    <string name="app_description">Aegis یک نرم افزار امن، رایگان و متن باز برای ورود دو مرحله ای می‌باشد</string>
+    <string name="app_description">OTP Valid یک نرم افزار امن، رایگان و متن باز برای ورود دو مرحله ای می‌باشد</string>
     <string name="setup_completed">آماده سازی تکمیل شد</string>
     <string name="setup_completed_description">آماده سازی تکمیل و برنامه آماده استفاده می‌باشد!</string>
     <string name="vault_not_found">مخزن یافت نشد. در حال ساخت…</string>
@@ -247,7 +247,7 @@
     <string name="toggle_checkboxes">تغییر وضعیت چک باکس‌ها</string>
     <string name="search">جستجو</string>
     <string name="channel_name_lock_status">قفل نمودن وضعیت</string>
-    <string name="channel_description_lock_status">Aegis می‌تواند یک اعلان برای اعلام قفل شدن برنامه به شما بسازد.</string>
+    <string name="channel_description_lock_status">OTP Valid می‌تواند یک اعلان برای اعلام قفل شدن برنامه به شما بسازد.</string>
     <string name="vault_unlocked_state">مخزن رمزگشایی شد. برای قفل شدن لمس کنید.</string>
     <string name="version">نسخه</string>
     <string name="changelog">گزارش تغییرات</string>

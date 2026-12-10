@@ -1,5 +1,14 @@
 name: build
-on: [pull_request, push]
+# Kept lean to save GitHub Actions minutes: build only on pull requests and on
+# pushes to main; the emulator tests only run on main or when started by hand.
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,6 +29,7 @@ jobs:
           name: apk
           path: app/build/outputs/apk/debug/app-debug.apk
   test:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

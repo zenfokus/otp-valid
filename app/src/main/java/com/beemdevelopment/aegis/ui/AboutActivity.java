@@ -26,13 +26,10 @@ import com.google.android.material.color.MaterialColors;
 
 public class AboutActivity extends AegisActivity {
 
-    private static String GITHUB = "https://github.com/beemdevelopment/Aegis";
+    private static String GITHUB = "https://github.com/zenfokus/otp-auth";
     private static String WEBSITE_ALEXANDER = "https://alexbakker.me";
     private static String GITHUB_MICHAEL = "https://github.com/michaelschattgen";
 
-    private static String MAIL_BEEMDEVELOPMENT = "beemdevelopment@gmail.com";
-    private static String WEBSITE_BEEMDEVELOPMENT = "https://beem.dev/";
-    private static String PLAYSTORE_BEEMDEVELOPMENT = "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -80,14 +77,11 @@ public class AboutActivity extends AegisActivity {
         View btnMichael = findViewById(R.id.btn_michael);
         btnMichael.setOnClickListener(v -> openUrl(GITHUB_MICHAEL));
 
-        View btnMail = findViewById(R.id.btn_email);
-        btnMail.setOnClickListener(v -> openMail(MAIL_BEEMDEVELOPMENT));
-
-        View btnWebsite = findViewById(R.id.btn_website);
-        btnWebsite.setOnClickListener(v -> openUrl(WEBSITE_BEEMDEVELOPMENT));
-
-        View btnRate = findViewById(R.id.btn_rate);
-        btnRate.setOnClickListener(v -> openUrl(PLAYSTORE_BEEMDEVELOPMENT ));
+        // This fork is not supported by Beem Development: don't route support
+        // mail, website visits or store ratings to the upstream Aegis project.
+        findViewById(R.id.btn_email).setVisibility(View.GONE);
+        findViewById(R.id.btn_website).setVisibility(View.GONE);
+        findViewById(R.id.card_support).setVisibility(View.GONE);
 
         View btnChangelog = findViewById(R.id.btn_changelog);
         btnChangelog.setOnClickListener(v -> {

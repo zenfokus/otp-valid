@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Seguridade</string>
     <string name="pref_section_security_summary">Configura o cifrado, o desbloqueo por biometría, o bloqueo automático e outros axustes de seguridade.</string>
     <string name="pref_section_import_export_title">Importar e exportar</string>
-    <string name="pref_section_import_export_summary">Importa copias de seguridade de Aegis ou de outras aplicacións de autenticación. Exporta manualmente o teu almacén de Aegis.</string>
+    <string name="pref_section_import_export_summary">Importa copias de seguridade de OTP Valid ou de outras aplicacións de autenticación. Exporta manualmente o teu almacén de OTP Valid.</string>
     <string name="pref_section_audit_log_title">Rexistro de auditoría</string>
     <string name="pref_section_audit_log_summary">Atopa unha lista de tódolos eventos importantes que ocorreron na app.</string>
     <string name="pref_section_backups_title">Copias de seguridade</string>
@@ -56,14 +56,14 @@
     <string name="pref_import_file_title">Importar desde un ficheiro</string>
     <string name="pref_import_file_summary">Importar tokens desde un ficheiro</string>
     <string name="pref_android_backups_title">Copias de seguridade na nube de Android</string>
-    <string name="pref_android_backups_summary">Permitir que o sistema de copias de seguridade na nube de Android inclúa nelas o almacén de Aegis. Isto só se admite nos almacéns cifrados.</string>
+    <string name="pref_android_backups_summary">Permitir que o sistema de copias de seguridade na nube de Android inclúa nelas o almacén de OTP Valid. Isto só se admite nos almacéns cifrados.</string>
     <string name="pref_android_backups_hint"><i>As copias de seguridade de dispositivo a dispositivo (D2D) sempre están permitidas, independentemente da configuración anterior</i></string>
     <string name="pref_backups_title">Facer copia do almacén automaticamente</string>
     <string name="pref_backups_summary">Crear copias de seguridade de xeito automático no almacenamento externo cada vez que se fai algún cambio. Isto só se admite nos almacéns cifrados.</string>
     <string name="pref_backups_reminder_title">Recordatorio da copia de seguridade</string>
     <string name="pref_backups_reminder_summary">Mostra un recordatorio para facer a copia de seguridade do almacén, no caso de que non fixeras ningunha copia dos teus últimos cambios.</string>
     <string name="pref_backups_reminder_dialog_title">Desactivar recordatorio da copia de seguridade</string>
-    <string name="pref_backups_reminder_dialog_summary">Se desactivas este recordatorio, Aegis non che dirá se hai cambios sen gardar ou non nas copias de seguridade, polo que estarás no risco de perder o acceso aos teus tokens. Tes a certeza de que queres desactivar o recordatorio?</string>
+    <string name="pref_backups_reminder_dialog_summary">Se desactivas este recordatorio, OTP Valid non che dirá se hai cambios sen gardar ou non nas copias de seguridade, polo que estarás no risco de perder o acceso aos teus tokens. Tes a certeza de que queres desactivar o recordatorio?</string>
     <string name="pref_backups_versioning_strategy_title">Estratexia da copia de seguridade</string>
     <string name="pref_backups_versioning_strategy_keep_x_versions">Manter certo número de versións</string>
     <string name="pref_backups_versioning_strategy_single_backup">Copia de seguridade única</string>
@@ -103,7 +103,7 @@
     <string name="pref_auto_lock_title">Bloqueo automático</string>
     <string name="pref_auto_lock_summary">Cando %s</string>
     <string name="pref_auto_lock_summary_disabled">Desactivado</string>
-    <string name="pref_auto_lock_prompt">Bloquear Aegis automaticamente cando</string>
+    <string name="pref_auto_lock_prompt">Bloquear OTP Valid automaticamente cando</string>
     <string name="pref_auto_lock_type_back_button">Se prema o botón Atrás</string>
     <string name="pref_auto_lock_type_minimize">A aplicación se minimice</string>
     <string name="pref_auto_lock_type_device_lock">O dispositivo se bloquee</string>
@@ -145,8 +145,8 @@
     <string name="today_at_time">Hoxe ás %1$s</string>
     <string name="day_of_week_at_time">%1$s ás %2$s</string>
     <string name="export_encrypted">Cifrar o almacén</string>
-    <string name="export_help">Esta acción exportará o almacén fóra do almacenamento interno de Aegis. Escolle o formato no que o queiras exportar:</string>
-    <string name="export_warning_unencrypted">Estás a piques de exportar unha copia non cifrada do teu almacén de Aegis. <b>Isto non está recomendado</b>.</string>
+    <string name="export_help">Esta acción exportará o almacén fóra do almacenamento interno de OTP Valid. Escolle o formato no que o queiras exportar:</string>
+    <string name="export_warning_unencrypted">Estás a piques de exportar unha copia non cifrada do teu almacén de OTP Valid. <b>Isto non está recomendado</b>.</string>
     <string name="export_warning_password">As exportacións cífranse mediante un contrasinal distinto, definido nos axustes de seguridade.</string>
     <string name="understand_risk_accept">Comprendo o risco</string>
     <string name="export_format_aegis">Aegis (.JSON)</string>
@@ -160,9 +160,9 @@
         <item quantity="other">%d grupos seleccionados</item>
     </plurals>
     <string name="export_no_groups_selected">Non se seleccionou ningún grupo para exportar</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Exportación de Aegis Authenticator</string>
+    <string name="export_html_title" comment="The title of an HTML export document">Exportación de OTP Valid</string>
     <string name="choose_authentication_method">Seguridade</string>
-    <string name="authentication_method_explanation">Aegis é unha aplicación 2FA centrada na seguridade. Os tokens gárdanse nun almacén, o cal se pode cifrar cun contrasinal da túa elección. Se un atacante obtén o ficheiro do teu almacén cifrado, non será capaz de acceder á información se non sabe o contrasinal.\n\nPreseleccionouse a opción que cremos que encaixa mellor co teu dispositivo.</string>
+    <string name="authentication_method_explanation">OTP Valid é unha aplicación 2FA centrada na seguridade. Os tokens gárdanse nun almacén, o cal se pode cifrar cun contrasinal da túa elección. Se un atacante obtén o ficheiro do teu almacén cifrado, non será capaz de acceder á información se non sabe o contrasinal.\n\nPreseleccionouse a opción que cremos que encaixa mellor co teu dispositivo.</string>
     <string name="authentication_method_none">Ningunha</string>
     <string name="authentication_method_none_description">Non é necesario ningún contrasinal para desbloquear o almacén e non se cifrará. <b>Esta opción non se recomenda</b>.</string>
     <string name="authentication_method_password">Contrasinal</string>
@@ -178,17 +178,17 @@
     <string name="set_number">Introduce un número</string>
     <string name="set_password_confirm">Confirma o contrasinal</string>
     <string name="invalid_password">O contrasinal é incorrecto</string>
-    <string name="invalidated_biometrics">Detectouse un cambio nos axustes de seguridade do teu dispositivo. Vai a \"Aegis -&gt; Axustes -&gt; Seguridade -&gt; Desbloqueo biométrico\" para desactivar e volver a activar o desbloqueo biométrico.</string>
+    <string name="invalidated_biometrics">Detectouse un cambio nos axustes de seguridade do teu dispositivo. Vai a \"OTP Valid -&gt; Axustes -&gt; Seguridade -&gt; Desbloqueo biométrico\" para desactivar e volver a activar o desbloqueo biométrico.</string>
     <string name="password_reminder">Introduce o teu contrasinal. Preguntámosche de vez en cando por el para que non o esquezas.</string>
     <string name="password_reminder_dialog_title">Desbloqueo biométrico predeterminado</string>
-    <string name="password_reminder_dialog_message">De vez en cando, pedímosche que introduzas o contrasinal para que non te esquezas del e así non te quedes sen acceso ao teu almacén. En canto introduzas o contrasinal unha vez, Aegis volverá a usar o desbloqueo biométrico de xeito predeterminado ata que sexa hora de outro recordatorio do contrasinal.</string>
+    <string name="password_reminder_dialog_message">De vez en cando, pedímosche que introduzas o contrasinal para que non te esquezas del e así non te quedes sen acceso ao teu almacén. En canto introduzas o contrasinal unha vez, OTP Valid volverá a usar o desbloqueo biométrico de xeito predeterminado ata que sexa hora de outro recordatorio do contrasinal.</string>
     <string name="password_reminder_freq_never">Nunca</string>
     <string name="password_reminder_freq_weekly">Semanalmente</string>
     <string name="password_reminder_freq_biweekly">Cada dúas semanas</string>
     <string name="password_reminder_freq_monthly">Mensualmente</string>
     <string name="password_reminder_freq_quarterly">Trimestralmente</string>
     <string name="enter_password_2fas_message">Semella que esta copia de seguridade 2FAS está cifrada. Introduce o contrasinal a continuación.</string>
-    <string name="enter_password_authy_message">Semella que os teus tokens de Authy están cifrados. Pecha Aegis, abre Authy e desbloquea os tokens co teu contrasinal. Tamén podes deixar que Aegis intente descifrar os tokens de Authy por ti se introduces o teu contrasinal a continuación.</string>
+    <string name="enter_password_authy_message">Semella que os teus tokens de Authy están cifrados. Pecha OTP Valid, abre Authy e desbloquea os tokens co teu contrasinal. Tamén podes deixar que OTP Valid intente descifrar os tokens de Authy por ti se introduces o teu contrasinal a continuación.</string>
     <string name="enter_password_aegis_title">Introduce o contrasinal de importación</string>
     <string name="period_hint">Período (segundos)</string>
     <string name="algorithm_hint">Función hash</string>
@@ -251,9 +251,9 @@
     <string name="saving_profile_error">Erro ao gardar o perfil</string>
     <string name="saving_assign_icons_error">Erro asignando iconas</string>
     <string name="welcome">Dámosche a benvida</string>
-    <string name="app_description">Aegis é unha aplicación 2FA gratuíta, segura e de código aberto</string>
+    <string name="app_description">OTP Valid é unha aplicación 2FA gratuíta, segura e de código aberto</string>
     <string name="setup_completed">Configuración completada</string>
-    <string name="setup_completed_description">Aegis está configurado e listo para usarse.</string>
+    <string name="setup_completed_description">OTP Valid está configurado e listo para usarse.</string>
     <string name="vault_not_found">Non se atopou o almacén, iniciando a configuración…</string>
     <string name="copied">Copiado</string>
     <string name="errors_copied">Copiáronse os erros no portapapeis</string>
@@ -265,8 +265,8 @@
     <string name="saving_error">Ocorreu un erro ao intentar gardar o almacén</string>
     <string name="vault_init_error">Ocorreu un erro ao intentar inicializar o almacén</string>
     <string name="vault_load_error">Ocorreu un erro ao intentar cargar o almacén desde o almacenamento</string>
-    <string name="biometric_decrypt_error">Ocorreu un erro ao intentar descifrar o almacén mediante a autenticación biométrica. Normalmente, isto só sucede cando se cambian os axustes de seguridade do dispositivo. Desbloquea o almacén co teu contrasinal e volve a configurar a autenticación biométrica nos axustes de Aegis.</string>
-    <string name="biometric_init_error">Ocorreu un erro ao intentar preparar a autenticación biométrica. Normalmente, isto só sucede cando se cambian os axustes de seguridade do dispositivo. Desbloquea o almacén co teu contrasinal e volve a configurar a autenticación biométrica nos axustes de Aegis.</string>
+    <string name="biometric_decrypt_error">Ocorreu un erro ao intentar descifrar o almacén mediante a autenticación biométrica. Normalmente, isto só sucede cando se cambian os axustes de seguridade do dispositivo. Desbloquea o almacén co teu contrasinal e volve a configurar a autenticación biométrica nos axustes de OTP Valid.</string>
+    <string name="biometric_init_error">Ocorreu un erro ao intentar preparar a autenticación biométrica. Normalmente, isto só sucede cando se cambian os axustes de seguridade do dispositivo. Desbloquea o almacén co teu contrasinal e volve a configurar a autenticación biométrica nos axustes de OTP Valid.</string>
     <string name="disable_encryption">Desactivar o cifrado</string>
     <string name="disable_encryption_description">Tes a certeza de que queres desactivar o cifrado? Isto provocará que o almacén quede gardado como texto plano. <b>As copias de seguridade automáticas tamén se desactivarán</b>.</string>
     <string name="enable_encryption_error">Ocorreu un erro ao activar o cifrado</string>
@@ -300,7 +300,7 @@
     <string name="file_not_found">Erro: Ficheiro non atopado</string>
     <string name="reading_file_error">Ocorreu un erro ao intentar ler o ficheiro</string>
     <string name="app_lookup_error">Erro: A aplicación non está instalada</string>
-    <string name="app_version_error">A versión instalada de %s non é compatible. As versións recentes comezaron a cifrar algúns ficheiros no almacenamento interno, causando que Aegis sexa incapaz de acceder á información que necesita para a importación. Intentar importar vai resultar probablemente nun erro. Queres continuar de tódolos xeitos?</string>
+    <string name="app_version_error">A versión instalada de %s non é compatible. As versións recentes comezaron a cifrar algúns ficheiros no almacenamento interno, causando que OTP Valid sexa incapaz de acceder á información que necesita para a importación. Intentar importar vai resultar probablemente nun erro. Queres continuar de tódolos xeitos?</string>
     <string name="root_error">Erro: Non se puido obter acceso root</string>
     <plurals name="imported_entries_count">
         <item quantity="one">Importouse %d entrada</item>
@@ -318,7 +318,7 @@
     <string name="encryption_enable_biometrics_error">Ocorreu un erro ao intentar activar o desbloqueo biométrico. Hai algúns dispositivos que teñen malas implementacións da autenticación biométrica e pode que o teu sexa un deles. Considera cambiar a unha configuración de só contrasinal no seu lugar.</string>
     <string name="no_cameras_available">Non hai ningunha cámara dispoñible</string>
     <string name="read_qr_error">Ocorreu un erro ao intentar ler o código QR</string>
-    <string name="read_qr_error_phonefactor">Aegis non é compatible co algoritmo de 2FA propietario de Microsoft. Asegúrate de escoller \"Configurar aplicación sen notificacións\" cando configures 2FA no Office 365.</string>
+    <string name="read_qr_error_phonefactor">OTP Valid non é compatible co algoritmo de 2FA propietario de Microsoft. Asegúrate de escoller \"Configurar aplicación sen notificacións\" cando configures 2FA no Office 365.</string>
     <string name="partial_google_auth_import">Detectouse una exportación de Google Authenticator incompleta</string>
     <string name="partial_google_auth_import_warning">Faltan algúns códigos QR na importación. Os seguintes códigos non se atoparon:\n\n<b>%s</b>\n\nPodes continuar importando esta exportación parcial, pero o recomendable é volvelo a intentar con tódolos códigos QR para que non te arrisques a perder o acceso a ningún token.</string>
     <string name="missing_qr_code_descriptor">• código QR %d</string>
@@ -405,8 +405,8 @@
     <string name="unknown_issuer">Provedor descoñecido</string>
     <string name="unknown_account_name">Nome de conta descoñecido</string>
     <plurals name="import_error_dialog">
-        <item quantity="one">Aegis non puido importar %d token. Este token omitirase. Preme en \"detalles\" para ver máis información sobre o erro.</item>
-        <item quantity="other">Aegis non puido importar %d tokens. Estes tokens omitiranse. Preme en \"detalles\" para ver máis información sobre os erros.</item>
+        <item quantity="one">OTP Valid non puido importar %d token. Este token omitirase. Preme en \"detalles\" para ver máis información sobre o erro.</item>
+        <item quantity="other">OTP Valid non puido importar %d tokens. Estes tokens omitiranse. Preme en \"detalles\" para ver máis información sobre os erros.</item>
     </plurals>
     <string name="unable_to_process_deeplink">Non se puido procesar o enlace profundo</string>
     <string name="unable_to_read_qrcode_file">Non se puido ler e procesar o código QR do ficheiro: %s.</string>
@@ -420,16 +420,16 @@
     <string name="toggle_checkboxes">Alternar caixas de verificación</string>
     <string name="search">Buscar</string>
     <string name="channel_name_lock_status">Estado do bloqueo</string>
-    <string name="channel_description_lock_status">Aegis pode crear unha notificación persistente para avisarche de se o almacén está bloqueado</string>
+    <string name="channel_description_lock_status">OTP Valid pode crear unha notificación persistente para avisarche de se o almacén está bloqueado</string>
     <string name="vault_unlocked_state">O almacén está desbloqueado. Preme aquí para bloquealo.</string>
     <string name="version">Versión</string>
     <string name="changelog">Rexistro de cambios</string>
     <string name="whats_new">Novidades</string>
     <string name="github_description">Código fonte, problemas e información</string>
     <string name="license">Licenza</string>
-    <string name="license_description">Aegis Authenticator está baixo unha licenza GPLv3</string>
+    <string name="license_description">OTP Valid está baixo unha licenza GPLv3</string>
     <string name="third_party_licenses">Licenzas de terceiros</string>
-    <string name="third_party_licenses_description">As licenzas das librerías de terceiros usadas por Aegis</string>
+    <string name="third_party_licenses_description">As licenzas das librerías de terceiros usadas por OTP Valid</string>
     <string name="country_netherlands">Países Baixos</string>
     <string name="email_us">Mándanos un correo</string>
     <string name="visit_website">Visita a nosa páxina web</string>
@@ -439,7 +439,7 @@
     <string name="webview_error">Este dispositivo non admite Web View, que é necesario para ver o rexistro de cambios e a licenza. É un compoñente do sistema que falta.</string>
     <string name="email">Correo electrónico</string>
     <string name="time_sync_warning_title">Sincronización automática da hora</string>
-    <string name="time_sync_warning_message">Aegis depende de que a hora do sistema estea sincronizada para poder xerar códigos correctos. Unha desviación de tan só uns poucos segundos pode resultar en que os códigos sexan incorrectos. Semella que o teu dispositivo non está configurado para sincronizar automaticamente a hora. Queres configuralo agora?</string>
+    <string name="time_sync_warning_message">OTP Valid depende de que a hora do sistema estea sincronizada para poder xerar códigos correctos. Unha desviación de tan só uns poucos segundos pode resultar en que os códigos sexan incorrectos. Semella que o teu dispositivo non está configurado para sincronizar automaticamente a hora. Queres configuralo agora?</string>
     <string name="time_sync_warning_disable">Non me avises máis. Sei o que fago.</string>
     <string name="google_qr_export_unrelated">Atopouse un código QR non relacionado. Proba a reiniciar o escáner.</string>
     <plurals name="google_qr_export_scanned">
@@ -452,9 +452,9 @@
         Un intento de facer unha copia de seguridade do almacén usando %1$s fallou debido a algún erro. A copia de seguridade intentouse %2$s. Comproba os axustes da copia de seguridade para asegurarte de que poidan completar correctamente.
     </string>
     <string name="backup_permission_error_dialog_details" comment="The first parameter is the type of backup (e.g. built-in or Android backup). The second parameter is an elapsed time in the style of 'x seconds/minutes/days ago'.">
-        Un recente intento de copia de seguridade utilizando %1$s fallou porque Aegis non tiña permiso de escritura no destino da copia de seguridade. A copia de seguridade intentouse %2$s. Este erro pode ocorrer se moviches ou renomeaches o destino ou se fai pouco que recuperaches Aegis desde unha copia de seguridade. Volve a configurar o destino da copia de seguridade.
+        Un recente intento de copia de seguridade utilizando %1$s fallou porque OTP Valid non tiña permiso de escritura no destino da copia de seguridade. A copia de seguridade intentouse %2$s. Este erro pode ocorrer se moviches ou renomeaches o destino ou se fai pouco que recuperaches OTP Valid desde unha copia de seguridade. Volve a configurar o destino da copia de seguridade.
     </string>
-    <string name="backup_system_builtin">Copias de seguridade automáticas de Aegis</string>
+    <string name="backup_system_builtin">Copias de seguridade automáticas de OTP Valid</string>
     <string name="backup_system_android">Copias de seguridade na nube de Android</string>
     <string name="backup_reminder_bar_message_with_latest" comment="The parameter is an elapsed time in the style of 'x seconds/minutes/days ago'">
         A última copia de seguridade está desactualizada (%s)
@@ -491,7 +491,7 @@
     <string name="uri_copied_to_clipboard">URI copiada no portapapeis</string>
     <string name="transfer_entry_description">Escanea este código QR coa aplicación de autenticación á que queiras transferirlle esta entrada</string>
     <string name="transfer_entry_brightness">Preme no código QR para poñer ou quitar o brillo da pantalla ao máximo</string>
-    <string name="google_auth_compatible_transfer_description">Escanea estes códigos QR con Aegis ou con Google Authenticator.\n\nDebido ás limitacións de Google Authenticator, só se inclúen os tokens TOTP e HOTP que usen SHA1 e produzan códigos de 6 cifras</string>
+    <string name="google_auth_compatible_transfer_description">Escanea estes códigos QR con OTP Valid ou con Google Authenticator.\n\nDebido ás limitacións de Google Authenticator, só se inclúen os tokens TOTP e HOTP que usen SHA1 e produzan códigos de 6 cifras</string>
     <string name="password_strength_very_weak">Moi feble</string>
     <string name="password_strength_weak">Feble</string>
     <string name="password_strength_fair">Aceptable</string>
@@ -512,7 +512,7 @@
     <string name="dialog_wipe_entries_title">Limpar entradas</string>
     <string name="dialog_wipe_entries_message">O teu almacén xa contén entradas. Queres eliminalas antes de importar o ficheiro?\n\n<b>Se o fas, perderás o acceso ás entradas existentes no almacén para sempre.</b></string>
     <string name="dialog_wipe_entries_checkbox">Limpar o contido do almacén</string>
-    <string name="panic_trigger_ignore_toast">Aegis recibiu unha alarma de pánico pero ignorarase porque o axuste está desactivado</string>
+    <string name="panic_trigger_ignore_toast">OTP Valid recibiu unha alarma de pánico pero ignorarase porque o axuste está desactivado</string>
     <string name="pref_panic_trigger_title">Eliminar o almacén cunha alarma de pánico</string>
     <string name="pref_panic_trigger_summary">Elimina o almacén cando se reciba unha alarma de pánico desde Ripple</string>
     <string name="import_vault">Importar almacén de Aegis</string>
@@ -533,7 +533,7 @@
     <string name="importer_help_freeotp">FreeOTP 2: Proporciona unha copia de seguridade.\nFreeOTP 1.x: Proporciona unha copia de <b>/data/data/org.fedorahosted.freeotp/shared_prefs/tokens.xml</b>, localizado no directorio do almacenamento interno de FreeOTP.</string>
     <string name="importer_help_freeotp_plus">Proporciona un ficheiro de exportación de FreeOTP+.</string>
     <string name="importer_warning_title_freeotp2">Compatibilidade con FreeOTP 2</string>
-    <string name="importer_warning_message_freeotp2">Hai varios problemas en FreeOTP 2 que poden provocar copias de seguridade corrompidas. Aegis intentará recuperar o máximo número de elementos posible, pero pode que haxa algúns, ou incluso todos, que non se poidan importar.</string>
+    <string name="importer_warning_message_freeotp2">Hai varios problemas en FreeOTP 2 que poden provocar copias de seguridade corrompidas. OTP Valid intentará recuperar o máximo número de elementos posible, pero pode que haxa algúns, ou incluso todos, que non se poidan importar.</string>
     <string name="importer_help_google_authenticator"><b>Só se admiten ficheiros de base de datos de Google Authenticator v5.10 e anteriores</b>.\n\nProporciona unha copia de <b>/data/data/com.google.android.apps.authenticator2/databases/databases</b>, localizado no directorio do almacenamento interno de Google Authenticator.</string>
     <string name="importer_help_microsoft_authenticator">Proporciona unha copia de <b>/data/data/com.azure.authenticator/databases/PhoneFactor</b>, localizado no directorio do almacenamento interno de Microsoft Authenticator.</string>
     <string name="importer_help_plain_text">Proporciona un ficheiro de texto plano cunha URI de Google Authenticator en cada liña.</string>
@@ -545,7 +545,7 @@
     <string name="import_assign_icons_dialog_title">Asignar iconas</string>
     <string name="import_assign_icons_dialog_text">Queres asignar iconas ás entradas importadas?</string>
     <string name="importer_encrypted_exception_google_authenticator">Omitiuse unha entrada cifrada: %s</string>
-    <string name="importer_help_direct">Importa entradas directamente desde %s. Isto require que a app estea instalada neste dispositivo e que se lle conceda acceso root a Aegis.</string>
+    <string name="importer_help_direct">Importa entradas directamente desde %s. Isto require que a app estea instalada neste dispositivo e que se lle conceda acceso root a OTP Valid.</string>
     <string name="groups">Grupos</string>
     <string name="pref_focus_search">Foco na busca ao abrir a app</string>
     <string name="pref_focus_search_summary">Poñer o foco na busca xusto tras abrir a aplicación.</string>
