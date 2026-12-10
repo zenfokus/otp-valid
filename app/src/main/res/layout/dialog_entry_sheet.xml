@@ -158,10 +158,20 @@
             </FrameLayout>
         </LinearLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sheet_share_qr"
+            style="@style/Widget.Material3.Button.TonalButton.Icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="-8dp"
+            android:text="@string/sheet_share_qr"
+            app:icon="@drawable/ic_outline_qr_code_2_24" />
+
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
             android:layout_marginBottom="6dp"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="24dp"

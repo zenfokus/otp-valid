@@ -123,12 +123,16 @@ public class EntrySheet {
             showCopyDone();
         });
 
+        view.findViewById(R.id.sheet_share_qr).setOnClickListener(v -> {
+            _dialog.dismiss();
+            _listener.onShareQr(_entry);
+        });
+
         ViewGroup actions = view.findViewById(R.id.sheet_actions);
         addAction(actions, R.drawable.ic_outline_content_copy_24, R.string.copy, false, () -> _listener.onCopy(_entry));
         addAction(actions, R.drawable.ic_otp_pin, _entry.isFavorite() ? R.string.sheet_unpin : R.string.sheet_pin, false, () -> _listener.onTogglePin(_entry));
         addAction(actions, R.drawable.ic_outline_edit_24, R.string.edit, false, () -> _listener.onEdit(_entry));
         addAction(actions, R.drawable.ic_outline_folder_24, R.string.move_to_folder, false, () -> _listener.onMoveToFolder(_entry));
-        addAction(actions, R.drawable.ic_outline_qr_code_2_24, R.string.sheet_share_qr, false, () -> _listener.onShareQr(_entry));
         addAction(actions, R.drawable.ic_outline_check_24, R.string.sheet_select, false, () -> _listener.onSelect(_entry));
         addAction(actions, R.drawable.ic_outline_delete_24, R.string.action_delete, true, () -> _listener.onDelete(_entry));
 
