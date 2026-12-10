@@ -932,15 +932,27 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     }
 
     private void startEditEntryActivityForNew(VaultEntry entry) {
+        assignToOpenFolder(entry);
         Intent intent = new Intent(this, EditEntryActivity.class);
         intent.putExtra("newEntry", entry);
         intent.putExtra("isManual", false);
         addEntryResultLauncher.launch(intent);
     }
 
+    /**
+     * OTP Valid: a new entry lands in the folder that is open.
+     */
+    private void assignToOpenFolder(VaultEntry entry) {
+        if (_folderNavigation) {
+            FolderListBuilder.assignToOpenFolder(_openFolder, entry);
+        }
+    }
+
     private void startEditEntryActivityForManual() {
         Intent intent = new Intent(this, EditEntryActivity.class);
-        intent.putExtra("newEntry", VaultEntry.getDefault());
+        VaultEntry entry = VaultEntry.getDefault();
+        assignToOpenFolder(entry);
+        intent.putExtra("newEntry", entry);
         intent.putExtra("isManual", true);
         addEntryResultLauncher.launch(intent);
     }
@@ -1164,6 +1176,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             startEditEntryActivityForNew(entries.get(0));
         } else if (entries.size() > 1) {
             for (VaultEntry entry: entries) {
+                assignToOpenFolder(entry);
                 _vaultManager.getVault().addEntry(entry);
             }
 

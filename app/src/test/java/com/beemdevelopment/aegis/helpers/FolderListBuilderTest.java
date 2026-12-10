@@ -203,6 +203,23 @@ public class FolderListBuilderTest {
         assertEquals(count, row.getSection().getCount());
     }
 
+    @Test
+    public void assignToOpenFolderAddsTheOpenGroup() throws EncodingException, OtpInfoException {
+        VaultEntry entry = createEntry("New");
+        FolderListBuilder.FolderLink link = new FolderListBuilder.FolderLink(FolderListBuilder.FolderLink.Type.GROUP, _work.getUUID(), _work.getName(), 0);
+        FolderListBuilder.assignToOpenFolder(link, entry);
+        assertEquals(Collections.singleton(_work.getUUID()), entry.getGroups());
+    }
+
+    @Test
+    public void assignToOpenFolderLeavesOtherViewsAlone() throws EncodingException, OtpInfoException {
+        VaultEntry entry = createEntry("New");
+        FolderListBuilder.assignToOpenFolder(null, entry);
+        FolderListBuilder.assignToOpenFolder(new FolderListBuilder.FolderLink(FolderListBuilder.FolderLink.Type.ALL, null, null, 0), entry);
+        FolderListBuilder.assignToOpenFolder(new FolderListBuilder.FolderLink(FolderListBuilder.FolderLink.Type.UNGROUPED, null, null, 0), entry);
+        assertTrue(entry.getGroups().isEmpty());
+    }
+
     private static VaultEntry createEntry(String issuer) throws EncodingException, OtpInfoException {
         return new VaultEntry(new TotpInfo(Base32.decode("4SJHB4GSD43FZBAI7C2HLRJGPQ")), "user", issuer);
     }
