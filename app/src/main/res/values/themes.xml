@@ -84,7 +84,6 @@
         <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
         <item name="sheetHandleColor">?attr/colorOutline</item>
         <item name="sheetAccentColor">?attr/colorPrimary</item>
-        <item name="nextCodeChipColor">?attr/colorSurfaceContainerHighest</item>
         <item name="editorCardColor">?attr/colorSurfaceContainer</item>
         <item name="editorRowFocusedColor">?attr/colorSurfaceContainerHighest</item>
         <item name="sheetDestructiveColor">?attr/colorError</item>
@@ -176,7 +175,6 @@
         <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
         <item name="sheetHandleColor">?attr/colorOutline</item>
         <item name="sheetAccentColor">?attr/colorPrimary</item>
-        <item name="nextCodeChipColor">?attr/colorSurfaceContainerHighest</item>
         <item name="editorCardColor">?attr/colorSurfaceContainer</item>
         <item name="editorRowFocusedColor">?attr/colorSurfaceContainerHighest</item>
         <item name="sheetDestructiveColor">?attr/colorError</item>
@@ -233,7 +231,6 @@
         <item name="sheetDividerColor">@color/otp_amoled_sheet_divider</item>
         <item name="sheetHandleColor">@color/otp_amoled_sheet_handle</item>
         <item name="sheetAccentColor">@color/otp_amoled_accent</item>
-        <item name="nextCodeChipColor">@color/otp_amoled_button</item>
         <item name="editorCardColor">@color/otp_amoled_card</item>
         <item name="editorRowFocusedColor">@color/otp_amoled_button</item>
         <item name="sheetDestructiveColor">@color/otp_amoled_destructive</item>
@@ -427,24 +424,16 @@
     </style>
 
     <!-- OTP Valid: the next code as a small chip with an arrow -->
-    <style name="Widget.Aegis.NextCodeChip" parent="">
+    <!-- OTP Valid: current and next code in the account sheet -->
+    <style name="Widget.Aegis.SheetCode" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:background">@drawable/bg_next_code_chip</item>
-        <item name="android:paddingStart">8dp</item>
-        <item name="android:paddingEnd">8dp</item>
-        <item name="android:paddingTop">4dp</item>
-        <item name="android:paddingBottom">4dp</item>
-        <item name="android:gravity">center_vertical</item>
         <item name="android:layoutDirection">ltr</item>
         <item name="android:maxLines">1</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
-        <item name="android:textSize">13sp</item>
-        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
-        <item name="android:drawableStart">@drawable/ic_otp_next_arrow</item>
-        <item name="android:drawablePadding">4dp</item>
-        <item name="android:drawableTint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textColor">?attr/colorCode</item>
     </style>
 
     <!-- OTP Valid: section titles like the overview headings, without a divider line -->

@@ -10,6 +10,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.Interpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -17,6 +18,7 @@ import android.widget.TextView;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
@@ -41,6 +43,11 @@ import com.google.android.material.color.MaterialColors;
  */
 public class EntrySheet {
     private static final int COPY_DONE_MILLIS = 1400;
+    private static final float NEXT_CODE_ALPHA = 0.35f;
+    private static final int NEXT_CODE_WINDOW_MILLIS = 5000;
+    private static final int ROTATE_MILLIS = 350;
+    private static final int EXPIRING_MILLIS = 7000;
+    private static final Interpolator ROTATE_INTERPOLATOR = new FastOutSlowInInterpolator();
     private static final int UPDATE_INTERVAL_MILLIS = 500;
 
     private final Activity _activity;
@@ -52,10 +59,14 @@ public class EntrySheet {
 
     private BottomSheetDialog _dialog;
     private TextView _code;
+    private TextView _oldCode;
     private TextView _nextCode;
+    private TextView _nextLabel;
+    private View _nextFrame;
+    private boolean _nextVisible;
+    private View _codeFrame;
     private View _codes;
     private float _codeTextSize;
-    private float _nextTextSize;
     private TotpProgressBar _progress;
     private ImageView _copyDone;
     private ImageView _refresh;
@@ -93,10 +104,17 @@ public class EntrySheet {
         }
 
         _code = view.findViewById(R.id.sheet_code);
+        _oldCode = view.findViewById(R.id.sheet_code_old);
         _nextCode = view.findViewById(R.id.sheet_next_code);
+        _nextLabel = view.findViewById(R.id.sheet_next_label);
+        _nextFrame = view.findViewById(R.id.sheet_next_frame);
+        _nextFrame.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        // the label hangs just below the next code
+        _nextCode.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
+                _nextLabel.setTranslationY(b - t + 6 * _activity.getResources().getDisplayMetrics().density));
+        _codeFrame = view.findViewById(R.id.sheet_code_frame);
         _codes = view.findViewById(R.id.sheet_codes);
         _codeTextSize = _code.getTextSize();
-        _nextTextSize = _nextCode.getTextSize();
         _codes.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             if (r - l != or - ol) {
                 v.post(this::fitCodes);
@@ -113,7 +131,7 @@ public class EntrySheet {
             _progress.start();
         } else {
             _progress.setVisibility(View.GONE);
-            _nextCode.setVisibility(View.GONE);
+            _nextFrame.setVisibility(View.GONE);
         }
 
         if (info instanceof HotpInfo) {
@@ -194,35 +212,120 @@ public class EntrySheet {
     private void updateCodes() {
         _handler.removeCallbacksAndMessages(null);
 
+        OtpInfo info = _entry.getInfo();
+        boolean timeBased = info instanceof TotpInfo;
+
         String code = getOtp(0);
-        if (!code.contentEquals(_code.getText())) {
-            boolean rotated = _code.getText().length() > 0;
+        CharSequence oldCode = _code.getText();
+        int oldColor = _code.getCurrentTextColor();
+        boolean rotated = oldCode.length() > 0 && !code.contentEquals(oldCode);
+        if (!code.contentEquals(oldCode)) {
             _code.setText(code);
-            if (rotated) {
-                // A short crossfade when a new period begins
-                _code.setAlpha(0.3f);
-                _code.animate().alpha(1f).setDuration(220).start();
-            }
+            _codes.post(this::fitCodes);
+        }
+        if (rotated) {
+            animateRotation(oldCode, oldColor);
         }
 
-        OtpInfo info = _entry.getInfo();
-        if (info instanceof TotpInfo) {
+        if (timeBased) {
             TotpInfo totp = (TotpInfo) info;
-            // OTP Valid: the next code is always shown to the right of the current one
+            // OTP Valid: the next code appears in the same size to the right of the current one,
+            // in the last seconds of a period
             String nextCode = getOtp(1);
             if (!nextCode.contentEquals(_nextCode.getText())) {
-                boolean rotated = _nextCode.getText().length() > 0;
                 _nextCode.setText(nextCode);
                 _nextCode.setContentDescription(_activity.getString(R.string.next_code_label, nextCode));
-                if (rotated) {
-                    _nextCode.setAlpha(0.3f);
-                    _nextCode.animate().alpha(1f).setDuration(220).start();
-                }
-                _codes.post(this::fitCodes);
             }
+            updateExpiringColor(totp);
 
-            _handler.postDelayed(this::updateCodes, UPDATE_INTERVAL_MILLIS);
+            long tillRotation = totp.getMillisTillNextRotation();
+            long tillNext = tillRotation - getNextCodeWindow(totp);
+            setNextVisible(tillNext <= 0);
+
+            // the next update lands right when the next code appears or a new period begins
+            long delay = Math.min(UPDATE_INTERVAL_MILLIS, tillRotation + 15);
+            if (tillNext > 0) {
+                delay = Math.min(delay, tillNext + 15);
+            }
+            _handler.postDelayed(this::updateCodes, delay);
         }
+    }
+
+    private static long getNextCodeWindow(TotpInfo info) {
+        return Math.min(NEXT_CODE_WINDOW_MILLIS, info.getPeriod() * 1000L / 2);
+    }
+
+    /**
+     * OTP Valid: the current code turns orange in its last seconds, like in the list.
+     */
+    private void updateExpiringColor(TotpInfo info) {
+        boolean expiring = _prefs.getShowExpirationState()
+                && info.getMillisTillNextRotation() <= EXPIRING_MILLIS
+                && info.getPeriod() * 1000L > EXPIRING_MILLIS;
+        int color = MaterialColors.getColor(_code, expiring ? R.attr.colorCodeExpiring : R.attr.colorCode);
+        _code.setTextColor(color);
+    }
+
+    /**
+     * OTP Valid: lets the next code and its label fade in with a small slide from the right.
+     */
+    private void setNextVisible(boolean visible) {
+        if (visible == _nextVisible) {
+            return;
+        }
+        _nextVisible = visible;
+        _nextFrame.setImportantForAccessibility(visible
+                ? View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
+                : View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+
+        _nextFrame.animate().cancel();
+        _nextCode.animate().cancel();
+        _nextLabel.animate().cancel();
+        if (visible) {
+            _nextFrame.setTranslationX(16 * _activity.getResources().getDisplayMetrics().density);
+            _nextFrame.animate().translationX(0f).setDuration(ROTATE_MILLIS).setInterpolator(ROTATE_INTERPOLATOR).start();
+        }
+        float alpha = visible ? NEXT_CODE_ALPHA : 0f;
+        _nextCode.animate().alpha(alpha).setDuration(ROTATE_MILLIS).setInterpolator(ROTATE_INTERPOLATOR).start();
+        _nextLabel.animate().alpha(alpha).setDuration(ROTATE_MILLIS).setInterpolator(ROTATE_INTERPOLATOR).start();
+    }
+
+    /**
+     * OTP Valid: when a new period begins, the old code slides out to the left and the next code
+     * slides into its place. The label stays where it is and fades out.
+     */
+    private void animateRotation(CharSequence oldCode, int oldColor) {
+        _oldCode.animate().cancel();
+        _code.animate().cancel();
+        _nextFrame.animate().cancel();
+        _nextCode.animate().cancel();
+        _nextLabel.animate().cancel();
+
+        float shift = _nextFrame.getLeft() - _codeFrame.getLeft();
+        _oldCode.setText(oldCode);
+        _oldCode.setTextColor(oldColor);
+        _oldCode.setAlpha(1f);
+        _oldCode.setTranslationX(0f);
+        _oldCode.animate().alpha(0f).translationX(-shift).setDuration(ROTATE_MILLIS)
+                .setInterpolator(ROTATE_INTERPOLATOR).start();
+
+        if (_nextVisible && shift > 0) {
+            // the next code becomes the current code
+            _code.setTranslationX(shift);
+            _code.setAlpha(_nextCode.getAlpha());
+            _code.animate().translationX(0f).alpha(1f).setDuration(ROTATE_MILLIS)
+                    .setInterpolator(ROTATE_INTERPOLATOR).start();
+            _nextCode.setAlpha(0f);
+            _nextLabel.animate().alpha(0f).setDuration(ROTATE_MILLIS / 2).start();
+        } else {
+            _code.setAlpha(0f);
+            _code.animate().alpha(1f).setDuration(ROTATE_MILLIS).setInterpolator(ROTATE_INTERPOLATOR).start();
+            _nextCode.setAlpha(0f);
+            _nextLabel.setAlpha(0f);
+        }
+
+        _nextVisible = false;
+        _nextFrame.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
     }
 
     /**
@@ -235,27 +338,24 @@ public class EntrySheet {
             return;
         }
 
-        float codeSize = _codeTextSize;
-        float nextSize = _nextTextSize;
-        float minNextSize = _nextTextSize * 0.8f;
+        // Both codes always keep the same size
+        float size = _codeTextSize;
         for (int i = 0; i < 16; i++) {
-            _code.setTextSize(TypedValue.COMPLEX_UNIT_PX, codeSize);
-            _nextCode.setTextSize(TypedValue.COMPLEX_UNIT_PX, nextSize);
+            _code.setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
+            _oldCode.setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
+            _nextCode.setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
             if (getCodesWidth() <= available) {
                 return;
             }
-            codeSize *= 0.94f;
-            nextSize = Math.max(minNextSize, nextSize * 0.97f);
+            size *= 0.95f;
         }
     }
 
     private float getCodesWidth() {
         float width = _code.getPaint().measureText(_code.getText().toString());
-        if (_nextCode.getVisibility() == View.VISIBLE) {
-            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) _nextCode.getLayoutParams();
+        if (_nextFrame.getVisibility() == View.VISIBLE) {
+            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) _nextFrame.getLayoutParams();
             width += params.getMarginStart()
-                    + _nextCode.getCompoundPaddingLeft()
-                    + _nextCode.getCompoundPaddingRight()
                     + _nextCode.getPaint().measureText(_nextCode.getText().toString());
         }
         return width;

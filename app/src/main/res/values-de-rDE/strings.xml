@@ -416,6 +416,7 @@
     <string name="hide_permanently">Dauerhaft</string>
     <string name="pref_backup_error_card_title">Backup-Fehler anzeigen</string>
     <string name="next_code_label">nächster %1$s</string>
+    <string name="next_code_title">nächster</string>
     <string name="unknown_issuer">Unbekannter Herausgeber</string>
     <string name="unknown_account_name">Unbekannter Kontoname</string>
     <plurals name="import_error_dialog">
