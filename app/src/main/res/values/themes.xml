@@ -61,8 +61,14 @@
         <item name="colorOnDark">@android:color/white</item>
         <item name="colorSuccess">@color/aegis_theme_light_success</item>
         <item name="colorOnSurfaceDim">@color/aegis_theme_light_onSurfaceDim</item>
-        <item name="colorCode">?attr/colorPrimary</item>
+        <item name="colorCode">?attr/colorOnSurface</item>
         <item name="colorCodeHidden">?attr/colorOutlineVariant</item>
+        <item name="colorCodeExpiring">@color/otp_light_expiring</item>
+        <item name="colorMonogram">?attr/colorSurfaceContainerHighest</item>
+        <item name="colorOnMonogram">?attr/colorOnSurfaceVariant</item>
+        <!-- Fonts -->
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
         <!-- Intro colors -->
         <item name="dot_color">?attr/colorSurfaceVariant</item>
         <item name="dot_color_selected">?attr/colorOnSurfaceVariant</item>
@@ -134,6 +140,12 @@
         <item name="colorOnSurfaceDim">@color/aegis_theme_dark_onSurfaceDim</item>
         <item name="colorCode">?attr/colorPrimary</item>
         <item name="colorCodeHidden">?attr/colorOutlineVariant</item>
+        <item name="colorCodeExpiring">?attr/colorError</item>
+        <item name="colorMonogram">?attr/colorSurfaceContainerHighest</item>
+        <item name="colorOnMonogram">?attr/colorOnSurfaceVariant</item>
+        <!-- Fonts -->
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
         <!-- Intro colors -->
         <item name="dot_color">?attr/colorSurfaceVariant</item>
         <item name="dot_color_selected">?attr/colorOnSurfaceVariant</item>
@@ -148,42 +160,43 @@
         <item name="windowNoTitle">true</item>
     </style>
 
+    <!-- OTP Valid: neutral black theme without dynamic colors (see ThemeHelper) -->
     <style name="Base.Theme.Aegis.Amoled" parent="Base.Theme.Aegis.Dark">
         <!-- Setting android:colorBackground to #000000 on API 28 and below causes smearing -->
         <item name="android:colorBackground">@android:color/black</item>
-        <item name="colorSurface">#000000</item>
-        <item name="colorSurfaceVariant">#000000</item>
-        <item name="colorSurfaceContainerHighest">#000000</item>
-        <item name="colorSurfaceContainerHigh">#000000</item>
-        <item name="colorSurfaceContainer">#000000</item>
-        <item name="colorSurfaceContainerLow">#000000</item>
-        <item name="colorSurfaceContainerLowest">#000000</item>
-        <item name="colorSurfaceDim">#000000</item>
-        <item name="colorSurfaceBright">#000000</item>
-        <item name="colorCode">@android:color/white</item>
-        <item name="colorCodeHidden">#2F2F2F</item>
-        <item name="colorProgressbar">@android:color/white</item>
+        <item name="colorPrimary">@color/otp_amoled_accent</item>
+        <item name="colorOnPrimary">@color/otp_amoled_background</item>
+        <item name="colorPrimaryContainer">@color/otp_amoled_accent_container</item>
+        <item name="colorOnPrimaryContainer">@color/otp_amoled_on_accent_container</item>
+        <item name="colorSecondary">@color/otp_amoled_icon</item>
+        <item name="colorOnSecondary">@color/otp_amoled_background</item>
+        <item name="colorSecondaryContainer">@color/otp_amoled_button</item>
+        <item name="colorOnSecondaryContainer">@color/otp_amoled_text</item>
+        <item name="colorOnBackground">@color/otp_amoled_text</item>
+        <item name="colorOnSurface">@color/otp_amoled_text</item>
+        <item name="colorOnSurfaceVariant">@color/otp_amoled_muted</item>
+        <item name="colorOutline">@color/otp_amoled_outline</item>
+        <item name="colorOutlineVariant">@color/otp_amoled_divider</item>
+        <item name="colorSurface">@color/otp_amoled_background</item>
+        <item name="colorSurfaceVariant">@color/otp_amoled_button</item>
+        <item name="colorSurfaceContainerHighest">@color/otp_amoled_divider</item>
+        <item name="colorSurfaceContainerHigh">@color/otp_amoled_button</item>
+        <item name="colorSurfaceContainer">@color/otp_amoled_card</item>
+        <item name="colorSurfaceContainerLow">@color/otp_amoled_card_low</item>
+        <item name="colorSurfaceContainerLowest">@color/otp_amoled_background</item>
+        <item name="colorSurfaceDim">@color/otp_amoled_background</item>
+        <item name="colorSurfaceBright">@color/otp_amoled_divider</item>
+        <item name="colorPrimaryAlternative">@color/otp_amoled_accent</item>
+        <item name="colorCode">@color/otp_amoled_text</item>
+        <item name="colorCodeHidden">@color/otp_amoled_code_hidden</item>
+        <item name="colorCodeExpiring">@color/otp_amoled_expiring</item>
+        <item name="colorProgressbar">@color/otp_amoled_accent</item>
+        <item name="colorMonogram">@color/otp_amoled_divider</item>
+        <item name="colorOnMonogram">@color/otp_amoled_icon</item>
     </style>
 
     <style name="ThemeOverlay.Aegis.Dynamic.Dark" parent="ThemeOverlay.Material3.DynamicColors.Dark">
         <item name="colorProgressbar">?attr/colorCode</item>
-    </style>
-
-    <style name="ThemeOverlay.Aegis.Dynamic.Amoled" parent="ThemeOverlay.Material3.DynamicColors.Dark">
-        <!-- Setting android:colorBackground to #000000 on API 28 and below causes smearing -->
-        <item name="android:colorBackground">@android:color/black</item>
-        <item name="colorSurface">#000000</item>
-        <item name="colorSurfaceVariant">#000000</item>
-        <item name="colorSurfaceContainerHighest">#000000</item>
-        <item name="colorSurfaceContainerHigh">#000000</item>
-        <item name="colorSurfaceContainer">#000000</item>
-        <item name="colorSurfaceContainerLow">#000000</item>
-        <item name="colorSurfaceContainerLowest">#000000</item>
-        <item name="colorSurfaceDim">#000000</item>
-        <item name="colorSurfaceBright">#000000</item>
-        <item name="colorCode">@android:color/white</item>
-        <item name="colorCodeHidden">#2F2F2F</item>
-        <item name="colorProgressbar">@android:color/white</item>
     </style>
 
     <style name="Theme.Aegis.Light" parent="Base.Theme.Aegis.Light">
@@ -228,6 +241,13 @@
 
     <style name="ThemeOverlay.Aegis.CompactEntryCardView" parent="">
         <item name="colorSurfaceContainerLow">?attr/colorSurface</item>
+    </style>
+
+    <!-- OTP Valid: entry row inside a grouped list (ViewMode.LIST) -->
+    <style name="Widget.Aegis.RowCardView" parent="Widget.Material3.CardView.Elevated">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Aegis.EntryCardView</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">0dp</item>
     </style>
 
     <style name="Widget.Aegis.ErrorCardView" parent="Widget.Material3.CardView.Filled">

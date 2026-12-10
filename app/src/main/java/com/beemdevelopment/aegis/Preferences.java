@@ -159,6 +159,18 @@ public class Preferences {
 
     public boolean onlyShowNecessaryAccountNames() { return _prefs.getBoolean("pref_shared_issuer_account_name", false); }
 
+    public boolean isFolderViewEnabled() {
+        return _prefs.getBoolean("pref_folder_view", true);
+    }
+
+    public Set<String> getCollapsedFolders() {
+        return new HashSet<>(_prefs.getStringSet("pref_collapsed_folders", Collections.emptySet()));
+    }
+
+    public void setCollapsedFolders(Set<String> keys) {
+        _prefs.edit().putStringSet("pref_collapsed_folders", new HashSet<>(keys)).apply();
+    }
+
     public boolean isIconVisible() {
         return _prefs.getBoolean("pref_show_icons", true);
     }
@@ -241,7 +253,7 @@ public class Preferences {
     }
 
     public Theme getCurrentTheme() {
-        return Theme.fromInteger(_prefs.getInt("pref_current_theme", Theme.SYSTEM.ordinal()));
+        return Theme.fromInteger(_prefs.getInt("pref_current_theme", Theme.AMOLED.ordinal()));
     }
 
     public void setCurrentTheme(Theme theme) {
@@ -249,11 +261,11 @@ public class Preferences {
     }
 
     public boolean isDynamicColorsEnabled() {
-        return _prefs.getBoolean("pref_dynamic_colors", false);
+        return _prefs.getBoolean("pref_dynamic_colors", true);
     }
 
     public ViewMode getCurrentViewMode() {
-        return ViewMode.fromInteger(_prefs.getInt("pref_current_view_mode", 0));
+        return ViewMode.fromInteger(_prefs.getInt("pref_current_view_mode", ViewMode.LIST.ordinal()));
     }
 
     public void setCurrentViewMode(ViewMode viewMode) {
@@ -261,7 +273,7 @@ public class Preferences {
     }
 
     public AccountNamePosition getAccountNamePosition() {
-        return AccountNamePosition.fromInteger(_prefs.getInt("pref_account_name_position", AccountNamePosition.END.ordinal()));
+        return AccountNamePosition.fromInteger(_prefs.getInt("pref_account_name_position", AccountNamePosition.BELOW.ordinal()));
     }
 
     public void setAccountNamePosition(AccountNamePosition accountNamePosition) {
@@ -573,7 +585,7 @@ public class Preferences {
     }
 
     public CopyBehavior getCopyBehavior() {
-        return CopyBehavior.fromInteger(_prefs.getInt("pref_current_copy_behavior", 0));
+        return CopyBehavior.fromInteger(_prefs.getInt("pref_current_copy_behavior", CopyBehavior.SINGLETAP.ordinal()));
     }
 
     public void setCopyBehavior(CopyBehavior copyBehavior) {

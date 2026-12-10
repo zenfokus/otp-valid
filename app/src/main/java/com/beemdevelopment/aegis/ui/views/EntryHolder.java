@@ -4,6 +4,7 @@ import android.animation.AnimatorSet;
 import android.animation.ArgbEvaluator;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
+import android.content.res.ColorStateList;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.os.Build;
@@ -46,6 +47,9 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     private static final float DEFAULT_ALPHA = 1.0f;
     private static final float DIMMED_ALPHA = 0.2f;
     private static final char HIDDEN_CHAR = '●';
+    // OTP Valid: how long before the code changes the next code is shown (list mode)
+    private static final int NEXT_CODE_WINDOW_MILLIS = 7000;
+    private static final int COPY_DONE_MILLIS = 1400;
 
     private View _favoriteIndicator;
     private TextView _profileName;
@@ -80,6 +84,13 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     private Animation _scaleIn;
     private Animation _scaleOut;
 
+    // OTP Valid: list mode (ViewMode.LIST)
+    private boolean _listMode;
+    private boolean _alwaysShowNextCode;
+    private final ImageView _copyDone;
+    private final ColorStateList _cardColor;
+    private ValueAnimator _copyFlashAnim;
+
     public EntryHolder(final View view) {
         super(view);
 
@@ -95,6 +106,8 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _selected = view.findViewById(R.id.ivSelected);
         _dragHandle = view.findViewById(R.id.drag_handle);
         _favoriteIndicator = view.findViewById(R.id.favorite_indicator);
+        _copyDone = view.findViewById(R.id.copy_done);
+        _cardColor = _view.getCardBackgroundColor();
 
         _copyAnimationHandler = new Handler();
         _expirationHandler = new Handler();
@@ -132,8 +145,9 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _codeGrouping = groupSize;
         _viewMode = viewMode;
 
+        _listMode = viewMode == ViewMode.LIST;
         _accountNamePosition = accountNamePosition;
-        if (viewMode.equals(ViewMode.TILES) && _accountNamePosition == AccountNamePosition.END) {
+        if ((viewMode.equals(ViewMode.TILES) || _listMode) && _accountNamePosition == AccountNamePosition.END) {
             _accountNamePosition = AccountNamePosition.BELOW;
         }
 
@@ -141,7 +155,11 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _selected.setVisibility(View.GONE);
         _copyAnimationHandler.removeCallbacksAndMessages(null);
         _expirationHandler.removeCallbacksAndMessages(null);
-        _showNextCode = entry.getInfo() instanceof TotpInfo && showNextCode;
+        resetCopyState();
+        // In list mode the next code is always prepared, but only shown shortly before
+        // the current one expires (unless the user wants to see it all the time)
+        _alwaysShowNextCode = showNextCode;
+        _showNextCode = entry.getInfo() instanceof TotpInfo && (showNextCode || _listMode);
         _showExpirationState = _entry.getInfo() instanceof TotpInfo && showExpirationState;
 
         _favoriteIndicator.setVisibility(_entry.isFavorite() ? View.VISIBLE : View.INVISIBLE);
@@ -305,7 +323,11 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _profileCode.setText(getOtp());
 
         if (_showNextCode) {
-            _nextProfileCode.setText(getOtp(1));
+            String nextCode = getOtp(1);
+            if (_listMode) {
+                nextCode = itemView.getContext().getString(R.string.next_code_label, nextCode);
+            }
+            _nextProfileCode.setText(nextCode);
         }
     }
 
@@ -427,6 +449,7 @@ public class EntryHolder extends RecyclerView.ViewHolder {
 
     public void startExpirationAnimation() {
         stopExpirationAnimation();
+        scheduleNextCodeReveal();
         if (!_showExpirationState) {
             return;
         }
@@ -434,19 +457,23 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         final int totalStateDuration = 7000;
         TotpInfo info = (TotpInfo) _entry.getInfo();
         if (info.getPeriod() * 1000 <= totalStateDuration) {
-            _profileCode.setTextColor(MaterialColors.getColor(_profileCode, androidx.appcompat.R.attr.colorError));
+            int color = MaterialColors.getColor(_profileCode, R.attr.colorCodeExpiring);
+            _profileCode.setTextColor(color);
+            setRingColor(color);
             return;
         }
 
         // Workaround for when animations are disabled or Android version being too old
         float durationScale = AnimationsHelper.Scale.ANIMATOR.getValue(itemView.getContext());
         if (durationScale == 0.0 || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            int color = MaterialColors.getColor(_profileCode, androidx.appcompat.R.attr.colorError);
+            int color = MaterialColors.getColor(_profileCode, R.attr.colorCodeExpiring);
             if (info.getMillisTillNextRotation() < totalStateDuration) {
                 _profileCode.setTextColor(color);
+                setRingColor(color);
             } else {
                 _expirationHandler.postDelayed(() -> {
                     _profileCode.setTextColor(color);
+                    setRingColor(color);
                 }, info.getMillisTillNextRotation() - totalStateDuration);
             }
 
@@ -459,10 +486,14 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         delayAnim.setDuration((long) (delayAnimDuration / durationScale));
 
         int colorFrom = _profileCode.getCurrentTextColor();
-        int colorTo = MaterialColors.getColor(_profileCode, androidx.appcompat.R.attr.colorError);
+        int colorTo = MaterialColors.getColor(_profileCode, R.attr.colorCodeExpiring);
+        int ringFrom = MaterialColors.getColor(_progressBar, R.attr.colorProgressbar);
         ValueAnimator colorAnim = ValueAnimator.ofObject(new ArgbEvaluator(), colorFrom, colorTo);
         colorAnim.setDuration((long) (colorShiftDuration / durationScale));
-        colorAnim.addUpdateListener(a -> _profileCode.setTextColor((int) a.getAnimatedValue()));
+        colorAnim.addUpdateListener(a -> {
+            _profileCode.setTextColor((int) a.getAnimatedValue());
+            setRingColor((int) new ArgbEvaluator().evaluate(a.getAnimatedFraction(), ringFrom, colorTo));
+        });
 
         final int blinkDuration = 3000;
         ValueAnimator delayAnim2 = ValueAnimator.ofFloat(0f, 0f);
@@ -490,6 +521,44 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         int colorTo = MaterialColors.getColor(_profileCode, R.attr.colorCode);
         _profileCode.setTextColor(colorTo);
         _profileCode.setAlpha(1f);
+        setRingColor(MaterialColors.getColor(_progressBar, R.attr.colorProgressbar));
+
+        if (_listMode && !_alwaysShowNextCode) {
+            _nextProfileCode.animate().cancel();
+            _nextProfileCode.setAlpha(0f);
+        }
+    }
+
+    /**
+     * In list mode, shows the next code only during the last seconds of the current one.
+     */
+    private void scheduleNextCodeReveal() {
+        if (!_listMode || !_showNextCode) {
+            return;
+        }
+
+        _nextProfileCode.animate().cancel();
+        if (_alwaysShowNextCode) {
+            _nextProfileCode.setAlpha(1f);
+            return;
+        }
+
+        TotpInfo info = (TotpInfo) _entry.getInfo();
+        long window = Math.min(NEXT_CODE_WINDOW_MILLIS, info.getPeriod() * 1000L / 2);
+        long millisTillRotation = info.getMillisTillNextRotation();
+        if (millisTillRotation <= window) {
+            _nextProfileCode.setAlpha(1f);
+        } else {
+            _nextProfileCode.setAlpha(0f);
+            _expirationHandler.postDelayed(() -> _nextProfileCode.animate().alpha(1f).setDuration(300).start(),
+                    millisTillRotation - window);
+        }
+    }
+
+    private void setRingColor(int color) {
+        if (_listMode) {
+            _progressBar.setProgressTintList(ColorStateList.valueOf(color));
+        }
     }
 
     public void showIcon(boolean show) {
@@ -524,6 +593,11 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     }
 
     public void animateCopyText() {
+        if (_listMode && _copyDone != null) {
+            animateCopyDone();
+            return;
+        }
+
         _copyAnimationHandler.removeCallbacksAndMessages(null);
 
         Animation slideDownFadeIn = AnimationsHelper.loadScaledAnimation(itemView.getContext(), R.anim.slide_down_fade_in);
@@ -552,6 +626,48 @@ public class EntryHolder extends RecyclerView.ViewHolder {
                 visibleProfileText.startAnimation(fadeIn);
             }, 3000);
         }
+    }
+
+    /**
+     * List mode: the row lights up briefly and a check mark replaces the countdown ring.
+     */
+    private void animateCopyDone() {
+        _copyAnimationHandler.removeCallbacksAndMessages(null);
+        resetCopyState();
+
+        int flashColor = MaterialColors.getColor(_view, com.google.android.material.R.attr.colorPrimaryContainer);
+        int baseColor = _cardColor.getDefaultColor();
+        _view.setCardBackgroundColor(flashColor);
+
+        float durationScale = AnimationsHelper.Scale.ANIMATOR.getValue(itemView.getContext());
+        _copyFlashAnim = ValueAnimator.ofObject(new ArgbEvaluator(), flashColor, baseColor);
+        _copyFlashAnim.setStartDelay((long) (500 * durationScale));
+        _copyFlashAnim.setDuration((long) (600 * durationScale));
+        _copyFlashAnim.addUpdateListener(a -> _view.setCardBackgroundColor((int) a.getAnimatedValue()));
+        _copyFlashAnim.start();
+
+        _copyDone.setVisibility(View.VISIBLE);
+        _progressBar.setAlpha(0f);
+        _buttonRefresh.setAlpha(0f);
+        _copyAnimationHandler.postDelayed(this::resetCopyState, COPY_DONE_MILLIS);
+    }
+
+    private void resetCopyState() {
+        if (!_listMode && _copyFlashAnim == null) {
+            return;
+        }
+
+        if (_copyFlashAnim != null) {
+            _copyFlashAnim.cancel();
+            _copyFlashAnim = null;
+        }
+
+        _view.setCardBackgroundColor(_cardColor);
+        if (_copyDone != null) {
+            _copyDone.setVisibility(View.GONE);
+        }
+        _progressBar.setAlpha(1f);
+        _buttonRefresh.setAlpha(1f);
     }
 
     private void animateAlphaTo(float alpha) {

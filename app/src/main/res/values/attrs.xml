@@ -9,6 +9,9 @@
     <attr name="colorOnSurfaceDim" />
     <attr name="colorCode" />
     <attr name="colorCodeHidden" />
+    <attr name="colorCodeExpiring" format="color" />
+    <attr name="colorMonogram" format="color" />
+    <attr name="colorOnMonogram" format="color" />
 
     <declare-styleable name="SlideIndicator">
         <attr name="dot_radius" format="dimension" />

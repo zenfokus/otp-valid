@@ -12,7 +12,7 @@
             app:iconSpaceReserved="false"/>
 
         <androidx.preference.SwitchPreferenceCompat
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:key="pref_dynamic_colors"
             android:title="@string/pref_dynamic_colors_title"
             android:summary="@string/pref_dynamic_colors_summary"
@@ -32,6 +32,13 @@
             android:defaultValue="false"
             android:key="pref_view_mode"
             android:title="@string/pref_view_mode_title"
+            app:iconSpaceReserved="false"/>
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="pref_folder_view"
+            android:title="@string/pref_folder_view_title"
+            android:summary="@string/pref_folder_view_summary"
             app:iconSpaceReserved="false"/>
 
         <androidx.preference.SwitchPreferenceCompat

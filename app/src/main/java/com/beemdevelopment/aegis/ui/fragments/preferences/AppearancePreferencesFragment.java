@@ -174,7 +174,8 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
     }
 
     private void refreshAccountNamePositionText() {
-        boolean override = (_prefs.getCurrentViewMode() == ViewMode.TILES && _prefs.getAccountNamePosition() == AccountNamePosition.END);
+        ViewMode viewMode = _prefs.getCurrentViewMode();
+        boolean override = ((viewMode == ViewMode.TILES || viewMode == ViewMode.LIST) && _prefs.getAccountNamePosition() == AccountNamePosition.END);
 
         if (override) {
             _currentAccountNamePositionPreference.setSummary(String.format("%s: %s. %s", getString(R.string.selected), getResources().getStringArray(R.array.account_name_position_titles)[_prefs.getAccountNamePosition().ordinal()], getString(R.string.pref_account_name_position_summary_override)));

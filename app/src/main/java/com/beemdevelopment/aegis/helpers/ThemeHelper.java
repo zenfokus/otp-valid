@@ -29,11 +29,11 @@ public class ThemeHelper {
         int theme = themeMap.get(getConfiguredTheme());
         _activity.setTheme(theme);
 
-        if (_prefs.isDynamicColorsEnabled()) {
+        // OTP Valid: the black (AMOLED) theme always keeps its own neutral palette,
+        // Material You colors are only used by the light and dark themes
+        if (_prefs.isDynamicColorsEnabled() && !getConfiguredTheme().equals(Theme.AMOLED)) {
             DynamicColorsOptions.Builder optsBuilder = new DynamicColorsOptions.Builder();
-            if (getConfiguredTheme().equals(Theme.AMOLED)) {
-                optsBuilder.setThemeOverlay(R.style.ThemeOverlay_Aegis_Dynamic_Amoled);
-            } else if (getConfiguredTheme().equals(Theme.DARK)) {
+            if (getConfiguredTheme().equals(Theme.DARK)) {
                 optsBuilder.setThemeOverlay(R.style.ThemeOverlay_Aegis_Dynamic_Dark);
             }
 

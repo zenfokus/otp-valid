@@ -1,0 +1,216 @@
+package com.beemdevelopment.aegis.helpers;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.beemdevelopment.aegis.vault.VaultEntry;
+import com.beemdevelopment.aegis.vault.VaultGroup;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Turns a flat, already filtered and sorted list of entries into a list of rows that
+ * is grouped into folders. Every folder starts with a header row, followed by its
+ * entries (unless the folder is collapsed).
+ *
+ * Folders are based on vault groups. The order of the folders is the order of the
+ * groups in the vault. Favorites get their own folder at the top, and entries that
+ * are not in any group end up in a folder at the bottom. An entry that is in
+ * multiple groups is shown in each of them.
+ */
+public final class FolderListBuilder {
+    public static final String KEY_FAVORITES = "favorites";
+    public static final String KEY_UNGROUPED = "ungrouped";
+
+    private FolderListBuilder() {
+
+    }
+
+    /**
+     * @param shownEntries   the entries to show, in the order they should be displayed
+     * @param groups         the groups to create folders for, in display order
+     * @param collapsedKeys  the keys of the folders that are collapsed
+     * @param expandAll      whether to ignore the collapsed state (e.g. while searching)
+     */
+    @NonNull
+    public static List<Row> build(@NonNull List<VaultEntry> shownEntries,
+                                  @Nullable Collection<VaultGroup> groups,
+                                  @NonNull Set<String> collapsedKeys,
+                                  boolean expandAll) {
+        List<Row> rows = new ArrayList<>();
+
+        List<VaultEntry> favorites = new ArrayList<>();
+        List<VaultEntry> others = new ArrayList<>();
+        for (VaultEntry entry : shownEntries) {
+            if (entry.isFavorite()) {
+                favorites.add(entry);
+            } else {
+                others.add(entry);
+            }
+        }
+
+        addSection(rows, Section.Type.FAVORITES, KEY_FAVORITES, null, favorites, collapsedKeys, expandAll);
+
+        Set<UUID> knownGroups = new HashSet<>();
+        if (groups != null) {
+            for (VaultGroup group : groups) {
+                knownGroups.add(group.getUUID());
+
+                List<VaultEntry> members = new ArrayList<>();
+                for (VaultEntry entry : others) {
+                    if (entry.getGroups().contains(group.getUUID())) {
+                        members.add(entry);
+                    }
+                }
+
+                addSection(rows, Section.Type.GROUP, group.getUUID().toString(), group.getName(), members, collapsedKeys, expandAll);
+            }
+        }
+
+        List<VaultEntry> ungrouped = new ArrayList<>();
+        for (VaultEntry entry : others) {
+            boolean inKnownGroup = false;
+            for (UUID uuid : entry.getGroups()) {
+                if (knownGroups.contains(uuid)) {
+                    inKnownGroup = true;
+                    break;
+                }
+            }
+
+            if (!inKnownGroup) {
+                ungrouped.add(entry);
+            }
+        }
+
+        addSection(rows, Section.Type.UNGROUPED, KEY_UNGROUPED, null, ungrouped, collapsedKeys, expandAll);
+        return rows;
+    }
+
+    private static void addSection(List<Row> rows, Section.Type type, String key, String name,
+                                   List<VaultEntry> members, Set<String> collapsedKeys, boolean expandAll) {
+        // Empty folders are not shown in the main list
+        if (members.isEmpty()) {
+            return;
+        }
+
+        boolean collapsed = !expandAll && collapsedKeys.contains(key);
+        Section section = new Section(type, key, name, members.size(), collapsed);
+        rows.add(new Row(section, null));
+        if (!collapsed) {
+            for (VaultEntry entry : members) {
+                rows.add(new Row(section, entry));
+            }
+        }
+    }
+
+    public static final class Section {
+        public enum Type {
+            FAVORITES,
+            GROUP,
+            UNGROUPED
+        }
+
+        private final Type _type;
+        private final String _key;
+        private final String _name;
+        private final int _count;
+        private final boolean _collapsed;
+
+        public Section(@NonNull Type type, @NonNull String key, @Nullable String name, int count, boolean collapsed) {
+            _type = type;
+            _key = key;
+            _name = name;
+            _count = count;
+            _collapsed = collapsed;
+        }
+
+        @NonNull
+        public Type getType() {
+            return _type;
+        }
+
+        @NonNull
+        public String getKey() {
+            return _key;
+        }
+
+        /**
+         * Returns the name of the group, or null for the favorites and ungrouped folders.
+         */
+        @Nullable
+        public String getName() {
+            return _name;
+        }
+
+        public int getCount() {
+            return _count;
+        }
+
+        public boolean isCollapsed() {
+            return _collapsed;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (!(o instanceof Section)) {
+                return false;
+            }
+
+            Section other = (Section) o;
+            return _type == other._type
+                    && _key.equals(other._key)
+                    && Objects.equals(_name, other._name)
+                    && _count == other._count
+                    && _collapsed == other._collapsed;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(_type, _key, _name, _count, _collapsed);
+        }
+    }
+
+    public static final class Row {
+        private final Section _section;
+        private final VaultEntry _entry;
+
+        public Row(@NonNull Section section, @Nullable VaultEntry entry) {
+            _section = section;
+            _entry = entry;
+        }
+
+        @NonNull
+        public Section getSection() {
+            return _section;
+        }
+
+        /**
+         * Returns the entry of this row, or null if this row is a folder header.
+         */
+        @Nullable
+        public VaultEntry getEntry() {
+            return _entry;
+        }
+
+        public boolean isHeader() {
+            return _entry == null;
+        }
+
+        /**
+         * Returns a key that uniquely identifies this row in the list.
+         */
+        @NonNull
+        public String getId() {
+            if (_entry == null) {
+                return "header:" + _section.getKey();
+            }
+            return "entry:" + _section.getKey() + ":" + _entry.getUUID();
+        }
+    }
+}

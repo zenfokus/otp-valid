@@ -55,7 +55,7 @@
     <string name="pref_expiration_state_fallback">Change the color of the codes when they are about to expire</string>
     <string name="pref_shared_issuer_account_name_title">Only show account name when necessary</string>
     <string name="pref_shared_issuer_account_name_summary">Only show account names whenever they share the same issuer. Other account names will be hidden.</string>
-    <string name="pref_account_name_position_summary_override">This setting is overridden by the tiles view mode. Account name will be shown below the issuer.</string>
+    <string name="pref_account_name_position_summary_override">This setting is overridden by the selected view mode (tiles or list). Account name will be shown below the issuer.</string>
     <string name="pref_import_file_title">Import from file</string>
     <string name="pref_import_file_summary">Import tokens from a file</string>
     <string name="pref_android_backups_title">Android cloud backups</string>
@@ -389,7 +389,7 @@
 
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Confirm deletion</string>
 
-    <string name="pref_haptic_feedback_summary">Make your device vibrate when codes are refreshing</string>
+    <string name="pref_haptic_feedback_summary">Make your device vibrate when codes are refreshing or a code is copied</string>
     <string name="pref_haptic_feedback_title">Haptic feedback</string>
     <string name="pref_highlight_entry_title">Highlight tokens when tapped</string>
     <string name="pref_highlight_entry_summary">Make tokens easier to distinguish from each other by temporarily highlighting them when tapped</string>
@@ -416,6 +416,8 @@
     <string name="compact_mode_title">Compact</string>
     <string name="small_mode_title">Small</string>
     <string name="tiles_mode_title">Tiles</string>
+    <string name="list_mode_title">List</string>
+    <string name="next_code_label">next %1$s</string>
     <string name="unknown_issuer">Unknown issuer</string>
     <string name="unknown_account_name">Unknown account name</string>
     <plurals name="import_error_dialog">
@@ -624,4 +626,10 @@
         <item quantity="one">%d item selected</item>
         <item quantity="other">%d items selected</item>
     </plurals>
+    <string name="folder_favorites">Favorites</string>
+    <string name="folder_collapsed">collapsed</string>
+    <string name="folder_expanded">expanded</string>
+    <string name="folder_header_description">Folder %1$s, %2$d entries, %3$s</string>
+    <string name="pref_folder_view_title">Folder view</string>
+    <string name="pref_folder_view_summary">Show groups as collapsible folders in the entry list</string>
 </resources>

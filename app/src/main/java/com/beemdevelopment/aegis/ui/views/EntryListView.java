@@ -4,6 +4,9 @@ import static androidx.recyclerview.widget.RecyclerView.NO_POSITION;
 
 import android.annotation.SuppressLint;
 import android.content.res.TypedArray;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -51,6 +54,7 @@ import com.bumptech.glide.RequestBuilder;
 import com.bumptech.glide.integration.recyclerview.RecyclerViewPreloader;
 import com.bumptech.glide.util.ViewPreloadSizeProvider;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.shape.CornerFamily;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.common.base.Strings;
@@ -130,7 +134,8 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             public int getSpanSize(int position) {
                 if (_viewMode == ViewMode.TILES
                         && (_adapter.isPositionFooter(position)
-                        || _adapter.isPositionErrorCard(position))) {
+                        || _adapter.isPositionErrorCard(position)
+                        || _adapter.isPositionFolderHeader(position))) {
                     return 2;
                 }
 
@@ -220,6 +225,11 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         updateDividerDecoration();
     }
 
+    public void setFolderView(boolean folderView, Set<String> collapsedFolders) {
+        _adapter.setFolderView(folderView);
+        _adapter.setCollapsedFolders(collapsedFolders);
+    }
+
     public void setGroupFilter(Set<UUID> groups) {
         _adapter.setGroupFilter(groups);
         _touchCallback.setIsLongPressDragEnabled(_adapter.isDragAndDropAllowed());
@@ -233,6 +243,10 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
 
     public void setCopyBehavior(CopyBehavior copyBehavior) {
         _adapter.setCopyBehavior(copyBehavior);
+    }
+
+    public void setHapticOnCopy(boolean hapticOnCopy) {
+        _adapter.setHapticOnCopy(hapticOnCopy);
     }
 
     public void setSearchBehaviorMask(int searchBehaviorMask) {
@@ -376,7 +390,8 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     public void onPeriodUniformityChanged(boolean isUniform, int period) {
         setShowProgress(isUniform);
         if (_showProgress) {
-            _progressBar.setVisibility(View.VISIBLE);
+            // In list mode every entry has its own countdown ring, so the bar on top is hidden
+            _progressBar.setVisibility(_viewMode == ViewMode.LIST ? View.GONE : View.VISIBLE);
             _progressBar.setPeriod(period);
             _progressBar.start();
             onRefreshStart();
@@ -384,6 +399,13 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             _progressBar.setVisibility(View.GONE);
             _progressBar.stop();
             onRefreshStop();
+        }
+    }
+
+    @Override
+    public void onFolderCollapseChanged(Set<String> collapsedFolders) {
+        if (_listener != null) {
+            _listener.onSaveCollapsedFolders(collapsedFolders);
         }
     }
 
@@ -527,7 +549,9 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         }
 
         float offset = _viewMode.getItemOffset();
-        if (_viewMode == ViewMode.TILES) {
+        if (_viewMode == ViewMode.LIST) {
+            _itemDecoration = new GroupedListItemDecoration();
+        } else if (_viewMode == ViewMode.TILES) {
             _itemDecoration = new TileSpaceItemDecoration(offset);
         } else {
             _itemDecoration = new VerticalSpaceItemDecoration(offset);
@@ -560,6 +584,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         void onDeselect(VaultEntry entry);
         void onListChange();
         void onSaveGroupFilter(Set<UUID> groupFilter);
+        void onSaveCollapsedFolders(Set<String> collapsedFolders);
         void onEntryListTouch();
     }
 
@@ -596,6 +621,11 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
                 return;
             }
 
+            if (_adapter.isFolderView()) {
+                getFolderItemOffsets(outRect, view, adapterPosition);
+                return;
+            }
+
             int entryIndex = _adapter.translateEntryPosToIndex(adapterPosition);
             // The first entry should have a top margin, but only if the error card is not shown
             if (entryIndex == 0 && !_adapter.isErrorCardShown()) {
@@ -616,6 +646,24 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             }
 
             decorateFavoriteEntries((MaterialCardView) view, parent);
+        }
+
+        private void getFolderItemOffsets(@NonNull Rect outRect, @NonNull View view, int adapterPosition) {
+            if (_adapter.isPositionFolderHeader(adapterPosition)) {
+                // Give every folder except the first one some room above its header
+                boolean isFirst = adapterPosition == 0
+                        || (adapterPosition == 1 && _adapter.isErrorCardShown());
+                outRect.top = isFirst ? _offset : _offset * 3;
+                outRect.bottom = _offset;
+                return;
+            }
+
+            outRect.bottom = _offset;
+            if (view instanceof MaterialCardView) {
+                MaterialCardView card = (MaterialCardView) view;
+                card.setShapeAppearanceModel(_defaultShapeModel);
+                card.setClipToOutline(true);
+            }
         }
 
         private void decorateFavoriteEntries(@NonNull MaterialCardView view, @NonNull RecyclerView parent) {
@@ -654,6 +702,134 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         }
     }
 
+    /**
+     * OTP Valid: stacks the rows of ViewMode.LIST into rounded groups (one per folder, or
+     * favorites and the rest when the folder view is off) with thin dividers between rows.
+     */
+    private class GroupedListItemDecoration extends RecyclerView.ItemDecoration {
+        private final int _cornerRadius;
+        private final int _groupGap;
+        private final int _edgeGap;
+        private final int _headerGap;
+        private final int _sideInset;
+        private final int _dividerInset;
+        private final int _dividerHeight;
+        private final Paint _dividerPaint;
+
+        private GroupedListItemDecoration() {
+            _cornerRadius = MetricsHelper.convertDpToPixels(requireContext(), 14);
+            _groupGap = MetricsHelper.convertDpToPixels(requireContext(), 20);
+            _edgeGap = MetricsHelper.convertDpToPixels(requireContext(), 8);
+            _headerGap = MetricsHelper.convertDpToPixels(requireContext(), 2);
+            _sideInset = MetricsHelper.convertDpToPixels(requireContext(), 8);
+            // Divider starts below the text, next to the monogram (14 + 32 + 12 dp)
+            _dividerInset = MetricsHelper.convertDpToPixels(requireContext(), 58);
+            _dividerHeight = Math.max(1, Math.round(getResources().getDisplayMetrics().density * 0.75f));
+            _dividerPaint = new Paint();
+            _dividerPaint.setColor(MaterialColors.getColor(requireContext(),
+                    com.google.android.material.R.attr.colorOutlineVariant, Color.DKGRAY));
+        }
+
+        @Override
+        public void getItemOffsets(@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+            int position = parent.getChildAdapterPosition(view);
+            if (position == NO_POSITION) {
+                return;
+            }
+
+            outRect.left = _sideInset;
+            outRect.right = _sideInset;
+
+            if (_adapter.isPositionErrorCard(position)) {
+                outRect.top = _edgeGap;
+                outRect.bottom = _edgeGap;
+                return;
+            }
+            if (_adapter.isPositionFooter(position)) {
+                outRect.top = _groupGap;
+                return;
+            }
+            if (_adapter.isPositionFolderHeader(position)) {
+                outRect.top = isFirstItem(position) ? 0 : _groupGap - _edgeGap;
+                outRect.bottom = _headerGap;
+                return;
+            }
+
+            boolean first = isFirstInGroup(position);
+            boolean last = isLastInGroup(position);
+            if (first && !(position > 0 && _adapter.isPositionFolderHeader(position - 1))) {
+                outRect.top = isFirstItem(position) ? _edgeGap : _groupGap;
+            }
+
+            if (view instanceof MaterialCardView) {
+                ShapeAppearanceModel.Builder builder = ShapeAppearanceModel.builder()
+                        .setAllCorners(CornerFamily.ROUNDED, 0);
+                if (first) {
+                    builder.setTopLeftCorner(CornerFamily.ROUNDED, _cornerRadius);
+                    builder.setTopRightCorner(CornerFamily.ROUNDED, _cornerRadius);
+                }
+                if (last) {
+                    builder.setBottomLeftCorner(CornerFamily.ROUNDED, _cornerRadius);
+                    builder.setBottomRightCorner(CornerFamily.ROUNDED, _cornerRadius);
+                }
+
+                MaterialCardView card = (MaterialCardView) view;
+                card.setShapeAppearanceModel(builder.build());
+                card.setClipToOutline(true);
+            }
+        }
+
+        @Override
+        public void onDrawOver(@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+            boolean rtl = parent.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+            int baseAlpha = Color.alpha(_dividerPaint.getColor());
+
+            for (int i = 0; i < parent.getChildCount(); i++) {
+                View child = parent.getChildAt(i);
+                int position = parent.getChildAdapterPosition(child);
+                if (position == NO_POSITION || !isEntry(position) || isFirstInGroup(position)) {
+                    continue;
+                }
+
+                float top = child.getTop() + child.getTranslationY();
+                float left = child.getLeft() + child.getTranslationX() + (rtl ? 0 : _dividerInset);
+                float right = child.getRight() + child.getTranslationX() - (rtl ? _dividerInset : 0);
+                _dividerPaint.setAlpha((int) (baseAlpha * child.getAlpha()));
+                c.drawRect(left, top, right, top + _dividerHeight, _dividerPaint);
+            }
+            _dividerPaint.setAlpha(baseAlpha);
+        }
+
+        private boolean isEntry(int position) {
+            return position >= 0 && position < _adapter.getItemCount()
+                    && !_adapter.isPositionErrorCard(position)
+                    && !_adapter.isPositionFooter(position)
+                    && !_adapter.isPositionFolderHeader(position);
+        }
+
+        private boolean isFirstItem(int position) {
+            return position == 0 || (position == 1 && _adapter.isErrorCardShown());
+        }
+
+        private boolean isFirstInGroup(int position) {
+            return !isEntry(position - 1) || startsNewGroup(position - 1, position);
+        }
+
+        private boolean isLastInGroup(int position) {
+            return !isEntry(position + 1) || startsNewGroup(position, position + 1);
+        }
+
+        private boolean startsNewGroup(int previous, int next) {
+            if (_adapter.isFolderView()) {
+                return false;
+            }
+
+            VaultEntry a = _adapter.getEntryAtPosition(previous);
+            VaultEntry b = _adapter.getEntryAtPosition(next);
+            return a != null && b != null && a.isFavorite() != b.isFavorite();
+        }
+    }
+
     private class TileSpaceItemDecoration extends RecyclerView.ItemDecoration {
         private final int _offset;
 
@@ -674,7 +850,8 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             outRect.bottom = _offset;
 
             if (_adapter.isPositionErrorCard(adapterPosition)
-                    || (isInFirstEntryRow(adapterPosition) && !_adapter.isErrorCardShown())
+                    || (!_adapter.isFolderView() && isInFirstEntryRow(adapterPosition) && !_adapter.isErrorCardShown())
+                    || _adapter.isPositionFolderHeader(adapterPosition)
                     || _adapter.isPositionFooter(adapterPosition)) {
                 outRect.top *= 2;
             }
@@ -699,7 +876,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             }
 
             VaultEntry entry = _adapter.getEntryAtPosition(position);
-            if (!entry.hasIcon()) {
+            if (entry == null || !entry.hasIcon()) {
                 return Collections.emptyList();
             }
 

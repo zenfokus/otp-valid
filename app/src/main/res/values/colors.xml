@@ -103,6 +103,22 @@
     <color name="aegis_theme_dark_success">#d9e7cb</color>
     <color name="aegis_theme_light_onSurfaceDim">#9D9EA2</color>
     <color name="aegis_theme_dark_onSurfaceDim">#616371</color>
+    <!-- OTP Valid: neutral AMOLED palette -->
+    <color name="otp_amoled_background">#000000</color>
+    <color name="otp_amoled_card">#111315</color>
+    <color name="otp_amoled_card_low">#0A0B0C</color>
+    <color name="otp_amoled_button">#1C1F22</color>
+    <color name="otp_amoled_divider">#22262A</color>
+    <color name="otp_amoled_text">#ECEEF0</color>
+    <color name="otp_amoled_muted">#9BA1A8</color>
+    <color name="otp_amoled_icon">#C8CDD2</color>
+    <color name="otp_amoled_outline">#5A6067</color>
+    <color name="otp_amoled_accent">#93B4D6</color>
+    <color name="otp_amoled_accent_container">#1E2A36</color>
+    <color name="otp_amoled_on_accent_container">#D6E4F2</color>
+    <color name="otp_amoled_expiring">#E0A86B</color>
+    <color name="otp_amoled_code_hidden">#3A3F44</color>
+    <color name="otp_light_expiring">#9A5300</color>
     <!-- Hacks to force the status bar to the correct color during action mode.
          These colors are used by AppCompatDelegateImpl.updateStatusGuardColor -->
     <color name="abc_decor_view_status_guard_light" tools:override="true">@android:color/transparent</color>

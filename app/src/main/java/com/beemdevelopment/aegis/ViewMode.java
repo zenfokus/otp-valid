@@ -6,7 +6,10 @@ public enum ViewMode {
     NORMAL,
     COMPACT,
     SMALL,
-    TILES;
+    TILES,
+    // OTP Valid: slim rows in a grouped list (default). Appended at the end, because the
+    // ordinal is stored in the preferences.
+    LIST;
 
     private static ViewMode[] _values;
 
@@ -29,6 +32,8 @@ public enum ViewMode {
                 return R.layout.card_entry_small;
             case TILES:
                 return R.layout.card_entry_tile;
+            case LIST:
+                return R.layout.card_entry_row;
             default:
                 return R.layout.card_entry;
         }
@@ -38,7 +43,9 @@ public enum ViewMode {
      * Retrieves the offset (in dp) that should exist between entries in this view mode.
      */
     public float getItemOffset() {
-        if (this == ViewMode.COMPACT) {
+        if (this == ViewMode.LIST) {
+            return 0;
+        } else if (this == ViewMode.COMPACT) {
             return 1;
         } else if (this == ViewMode.TILES) {
             return 4;
