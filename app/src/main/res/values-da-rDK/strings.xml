@@ -197,7 +197,6 @@
     <string name="share">Del</string>
     <string name="yes">Ja</string>
     <string name="no">Nej</string>
-    <string name="undo">Fortryd</string>
     <string name="unlock">Lås op</string>
     <string name="counter">Tæller</string>
     <string name="digits">Cifre</string>
@@ -403,7 +402,6 @@
     <string name="small_mode_title">Lille</string>
     <string name="tiles_mode_title">Fliser</string>
     <string name="unknown_issuer">Ukendt udsteder</string>
-    <string name="unknown_account_name">Ukendt kontonavn</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid kunne ikke importere %d token. Denne token vil blive sprunget over. Tryk på \'detaljer\' for at se flere oplysninger om fejlen.</item>
         <item quantity="other">OTP Valid kunne ikke importere %d tokens. Disse tokens vil blive sprunget over. Tryk på \'detaljer\' for at se flere oplysninger om fejlen.</item>
@@ -417,7 +415,6 @@
     <string name="select_icon">Vælg ikon</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Åbn boks</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Åbn skanner</string>
-    <string name="toggle_checkboxes">Skift afkrydsningsfelter</string>
     <string name="search">Søg</string>
     <string name="channel_name_lock_status">Låsestatus</string>
     <string name="channel_description_lock_status">OTP Valid kan oprette en vedvarende notifikation for at give dig besked, når boksen er låst</string>
@@ -508,9 +505,6 @@
     <string name="title_activity_import_entries">Importer poster</string>
     <string name="title_activity_assign_icons">Tildel ikoner</string>
     <string name="title_activity_licenses">Tredjepartslicenser</string>
-    <string name="dialog_wipe_entries_title">Ryd poster</string>
-    <string name="dialog_wipe_entries_message">Din boks indeholder allerede poster. Vil du fjerne disse poster før import af denne fil?\n\n<b>Ved at gøre dette, vil du permanent miste adgang til de eksisterende poster i boksen.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Ryd boksens indhold</string>
     <string name="import_from_clipboard_title">Importér fra udklipsholder</string>
     <string name="import_from_clipboard_message">En gyldig otpauth URI er fundet i udklipsholderen.\n\n<b>Navn</b>: %1$s\n<b>Udsteder</b>: %2$s\n\nSkal den bruges til forudfyldelse af dette indlæg?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid modtog panikudløser, men indstilling er deaktiveret, ignorerer</string>
@@ -518,10 +512,6 @@
     <string name="pref_panic_trigger_summary">Slet boks, når en panikudløser modtages fra Ripple</string>
     <string name="import_vault">Importér Aegis-boks</string>
     <string name="import_vault_hint">Ønsker du at importere fra en anden 2FA-app? Færdiggør opsætningen først, og gå derefter til indstillingsmenuen.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Afmarkerede %d potentiel dublet. Revidér listen over poster.</item>
-        <item quantity="other">Afmarkererede %d potentielle dubletter. Revidér listen over poster.</item>
-    </plurals>
     <string name="importer_help_2fas">Stil en 2FAS-godkendelse sikkerhedskopifil til rådighed.</string>
     <string name="importer_help_aegis">Levér en Aegis eksport/backup fil.</string>
     <string name="importer_help_authenticator_plus">Levér en Authenticator Plus-eksportfil opnået gennem <b>Indstillinger -&gt; Sikkerhedskopi &amp; Gendan -&gt; Eksport som tekst og HTML</b>.</string>

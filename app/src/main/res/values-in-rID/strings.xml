@@ -193,7 +193,6 @@
     <string name="share">Bagikan</string>
     <string name="yes">Ya</string>
     <string name="no">Tidak</string>
-    <string name="undo">Urung</string>
     <string name="unlock">Buka</string>
     <string name="counter">Penghitung</string>
     <string name="digits">Digit</string>
@@ -392,7 +391,6 @@
     <string name="small_mode_title">Kecil</string>
     <string name="tiles_mode_title">Menu</string>
     <string name="unknown_issuer">Penerbit tidak diketahui</string>
-    <string name="unknown_account_name">Nama akun tidak diketahui</string>
     <plurals name="import_error_dialog">
         <item quantity="other">OTP Valid tidak dapat mengimpor token %d. Token ini akan dilewati. Tekan \'detail\' untuk melihat informasi lebih lanjut tentang kesalahan.</item>
     </plurals>
@@ -405,7 +403,6 @@
     <string name="select_icon">Pilih ikon</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Buka brankas</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Buka pemindai</string>
-    <string name="toggle_checkboxes">Alihkan kotak centang</string>
     <string name="search">Cari</string>
     <string name="channel_name_lock_status">Status kunci</string>
     <string name="channel_description_lock_status">OTP Valid dapat memberitahukan terus-menerus kepada Anda saat brankas terkunci</string>
@@ -490,17 +487,11 @@
     <string name="title_activity_import_entries">Impor entri</string>
     <string name="title_activity_assign_icons">Tetapkan ikon</string>
     <string name="title_activity_licenses">Lisensi pihak ketiga</string>
-    <string name="dialog_wipe_entries_title">Hapus catatan</string>
-    <string name="dialog_wipe_entries_message">Brankas Anda sudah memiliki catatan. Apakah Anda ingin menghapus catatan ini tanpa mengimpor berkas ini?\n\n<b>Jika ini dilakukan, Anda akan kehilangan akses secara permanen ke catatan yang ada di brankas.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Hapus konten brankas</string>
     <string name="panic_trigger_ignore_toast">OTP Valid menerima perintah darurat tetapi pengaturan dinonaktifkan, abaikan</string>
     <string name="pref_panic_trigger_title">Hapus brankas pada perintah darurat</string>
     <string name="pref_panic_trigger_summary">Hapus brankas saat menerima indikasi perintah darurat</string>
     <string name="import_vault">Mengimpor brankas Aegis</string>
     <string name="import_vault_hint">Ingin mengimpor dari aplikasi 2FA yang berbeda? Selesaikan penyiapan terlebih dahulu, lalu buka menu pengaturan.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="other">Tidak dicentang %d potensi duplikat. Silakan tinjau daftar entri.</item>
-    </plurals>
     <string name="importer_help_2fas">Sediakan sebuah berkas cadangan Autetikator 2FAS.</string>
     <string name="importer_help_aegis">Siapkan berkas ekspor/cadangan Aegis.</string>
     <string name="importer_help_authenticator_plus">Siapkan berkas ekspor Authenticator Plus yang didapat melalui<b>Pengaturan -&gt; Pemulihan &amp; Cadangan -&gt; Ekspor sebagai Teks dan HTML</b>.</string>

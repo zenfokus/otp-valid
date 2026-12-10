@@ -196,7 +196,6 @@
     <string name="share">Compartir</string>
     <string name="yes">Si</string>
     <string name="no">Non</string>
-    <string name="undo">Desfacer</string>
     <string name="unlock">Desbloquear</string>
     <string name="counter">Contador</string>
     <string name="digits">Díxitos</string>
@@ -402,7 +401,6 @@
     <string name="small_mode_title">Pequeno</string>
     <string name="tiles_mode_title">Mosaico</string>
     <string name="unknown_issuer">Provedor descoñecido</string>
-    <string name="unknown_account_name">Nome de conta descoñecido</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid non puido importar %d token. Este token omitirase. Preme en \"detalles\" para ver máis información sobre o erro.</item>
         <item quantity="other">OTP Valid non puido importar %d tokens. Estes tokens omitiranse. Preme en \"detalles\" para ver máis información sobre os erros.</item>
@@ -416,7 +414,6 @@
     <string name="select_icon">Seleccionar icona</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Abrir almacén</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Abrir escáner</string>
-    <string name="toggle_checkboxes">Alternar caixas de verificación</string>
     <string name="search">Buscar</string>
     <string name="channel_name_lock_status">Estado do bloqueo</string>
     <string name="channel_description_lock_status">OTP Valid pode crear unha notificación persistente para avisarche de se o almacén está bloqueado</string>
@@ -507,18 +504,11 @@
     <string name="title_activity_import_entries">Importar entradas</string>
     <string name="title_activity_assign_icons">Asignar iconas</string>
     <string name="title_activity_licenses">Licenzas de terceiros</string>
-    <string name="dialog_wipe_entries_title">Limpar entradas</string>
-    <string name="dialog_wipe_entries_message">O teu almacén xa contén entradas. Queres eliminalas antes de importar o ficheiro?\n\n<b>Se o fas, perderás o acceso ás entradas existentes no almacén para sempre.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Limpar o contido do almacén</string>
     <string name="panic_trigger_ignore_toast">OTP Valid recibiu unha alarma de pánico pero ignorarase porque o axuste está desactivado</string>
     <string name="pref_panic_trigger_title">Eliminar o almacén cunha alarma de pánico</string>
     <string name="pref_panic_trigger_summary">Elimina o almacén cando se reciba unha alarma de pánico desde Ripple</string>
     <string name="import_vault">Importar almacén de Aegis</string>
     <string name="import_vault_hint">Queres importar desde una aplicación 2FA distinta? Primeiro completa a configuración e despois vai ao menú de axustes.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Desmarcouse %d posible duplicado. Revisa a lista de entradas.</item>
-        <item quantity="other">Desmarcáronse %d posibles duplicados. Revisa a lista de entradas.</item>
-    </plurals>
     <string name="importer_help_2fas">Proporciona un ficheiro de copia de seguridade de 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Proporciona un ficheiro de copia de seguridade ou de exportación de Aegis.</string>
     <string name="importer_help_authenticator_plus">Proporciona un ficheiro de exportación de Authenticator Plus obtido mediante <b>Axustes -&gt; Copia de seguridade e restauración -&gt; Exportar como texto e HTML</b>.</string>

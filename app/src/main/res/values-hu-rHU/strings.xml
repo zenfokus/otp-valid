@@ -196,7 +196,6 @@
     <string name="share">Megosztás</string>
     <string name="yes">Igen</string>
     <string name="no">Nem</string>
-    <string name="undo">Visszavonás</string>
     <string name="unlock">Feloldás</string>
     <string name="counter">Számláló</string>
     <string name="digits">Számjegyek</string>
@@ -402,7 +401,6 @@
     <string name="small_mode_title">Apró</string>
     <string name="tiles_mode_title">Csempék</string>
     <string name="unknown_issuer">Ismeretlen kibocsátó</string>
-    <string name="unknown_account_name">Ismeretlen fióknév</string>
     <plurals name="import_error_dialog">
         <item quantity="one">Az OTP Valid nem tudott importálni %d tokent. Ez a token ki lesz hagyva. A hibával kapcsolatos további információkért nyomja meg a „részletek” feliratot.</item>
         <item quantity="other">Az OTP Valid nem tudott importálni %d tokent. Ezek a tokenek ki lesznek hagyva. A hibával kapcsolatos további információkért nyomja meg a „részletek” feliratot.</item>
@@ -416,7 +414,6 @@
     <string name="select_icon">Ikon kiválasztása</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Széf megnyitása</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Szkenner megnyitása</string>
-    <string name="toggle_checkboxes">Jelölőmezők be/ki</string>
     <string name="search">Keresés</string>
     <string name="channel_name_lock_status">Állapot zárolása</string>
     <string name="channel_description_lock_status">Az OTP Valid állandó értesítést tud megjeleníteni, ha a széf zárolva van</string>
@@ -507,9 +504,6 @@
     <string name="title_activity_import_entries">Bejegyzések importálása</string>
     <string name="title_activity_assign_icons">Ikonok hozzárendelése</string>
     <string name="title_activity_licenses">Harmadik felek licencei</string>
-    <string name="dialog_wipe_entries_title">Bejegyzések törlése</string>
-    <string name="dialog_wipe_entries_message">A széfe már tartalmaz bejegyzéseket. Törli ezeket, mielőtt importálja az újakat?\n\n<b>Ha így dönt, végleg elveszíti a széfben már meglevő bejegyzéseket.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Széf ürítése</string>
     <string name="import_from_clipboard_title">Importálás a vágólapról</string>
     <string name="import_from_clipboard_message">Egy érvényes otpauth URI-t találtunk a vágólapon.\n\n<b>Név</b>: %1$s\n<b>Kiállító</b>:%2$s\n\nHasználja ezt a bejegyzés kitöltéséhez?</string>
     <string name="panic_trigger_ignore_toast">Az OTP Valid pánikgombja meg lett nyomva, de a beállítás ki van kapcsolva, figyelmen kívül hagyás</string>
@@ -517,10 +511,6 @@
     <string name="pref_panic_trigger_summary">A széf törlése, ha a Ripple megnyomja a pánikgombot</string>
     <string name="import_vault">Aegis-széf importálása</string>
     <string name="import_vault_hint">Egy eltéről 2FA-alkalmazásból importálna? Előbb fejezze be a beállításokat, majd ugorjon a beállítások menübe.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">%d lehetséges ismétlődés kijelölése megszüntetve. Ellenőrizze a bejegyzéseket.</item>
-        <item quantity="other">%d lehetséges ismétlődés kijelölése megszüntetve. Ellenőrizze a bejegyzéseket.</item>
-    </plurals>
     <string name="importer_help_2fas">Adja meg a 2FAS Authenticator egy biztonsági mentési fájlját.</string>
     <string name="importer_help_aegis">Adja meg az Aegis egy exportját vagy biztonsági mentési fájlját.</string>
     <string name="importer_help_authenticator_plus">Adja meg az Authenticator Plus egy exportfájlját, melyet a <b>Beállítások -&gt; Mentés és visszaállítás -&gt; Exportálás szövegként vagy HTML-ként</b> résznél állíthat elő.</string>

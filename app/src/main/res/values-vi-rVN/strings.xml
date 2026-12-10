@@ -195,7 +195,6 @@
     <string name="share">Chia sẻ</string>
     <string name="yes">Có</string>
     <string name="no">Không</string>
-    <string name="undo">Hoàn tác</string>
     <string name="unlock">Mở khóa</string>
     <string name="counter">Đếm</string>
     <string name="digits">Chữ số</string>
@@ -394,7 +393,6 @@
     <string name="small_mode_title">Nhỏ</string>
     <string name="tiles_mode_title">Ô</string>
     <string name="unknown_issuer">Dịch vụ chưa rõ</string>
-    <string name="unknown_account_name">Tên tài khoản không xác định</string>
     <plurals name="import_error_dialog">
         <item quantity="other">OTP Valid không thể nhập %d mã. Các mã đó sẽ bị bỏ qua. Nhấn \'Chi tiết\' để xem thêm thông tin về lỗi.</item>
     </plurals>
@@ -407,7 +405,6 @@
     <string name="select_icon">Chọn biểu tượng</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Mở kho</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Mở trình quét</string>
-    <string name="toggle_checkboxes">Đánh dấu các hộp kiểm</string>
     <string name="search">Tìm kiếm</string>
     <string name="channel_name_lock_status">Trạng thái khóa</string>
     <string name="channel_description_lock_status">OTP Valid có thể tạo một thông báo liên tục để báo cho bạn khi kho được khóa</string>
@@ -496,9 +493,6 @@
     <string name="title_activity_import_entries">Nhập mục</string>
     <string name="title_activity_assign_icons">Gán biểu tượng</string>
     <string name="title_activity_licenses">Giấy phép bên thứ ba</string>
-    <string name="dialog_wipe_entries_title">Xóa toàn bộ mục</string>
-    <string name="dialog_wipe_entries_message">Kho của bạn đã chứa các mục. Bạn có muốn xóa các mục đó trước khi nhập từ tệp này không?\n\n<b>Nếu làm vậy, bạn sẽ vĩnh viễn mất quyền truy cập vào các mục hiện có trong kho.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Xóa toàn bộ nội dung kho</string>
     <string name="import_from_clipboard_title">Nhập từ clipboard</string>
     <string name="import_from_clipboard_message">Chúng tôi tìm thấy một uri otpauth hợp lệ trong clipboard của bạn.\n\n<b>Tên</b>: %1$s\n<b>Dịch vụ</b>: %2$s\n\nBạn có muốn sử dụng nó để điền trước mục này không?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid đã nhận kích hoạt khẩn nhưng cài đặt bị tắt, đang bỏ qua</string>
@@ -506,9 +500,6 @@
     <string name="pref_panic_trigger_summary">Khi nhận kích hoạt từ Ripple</string>
     <string name="import_vault">Nhập kho Aegis</string>
     <string name="import_vault_hint">Bạn muốn nhập từ một ứng dụng 2FA khác? Hoàn tất thiết lập trước và sau đó đi tới menu cài đặt.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="other">Bỏ đánh dấu %d mục khả năng trùng lặp. Vui lòng xem lại danh sách các mục.</item>
-    </plurals>
     <string name="importer_help_2fas">Cung cấp một tệp sao lưu 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Cung cấp một tệp xuất/sao lưu Aegis.</string>
     <string name="importer_help_authenticator_plus">Cung cấp một tệp xuất Authenticator Plus có từ <b>Cài đặt -&gt; Sao lưu &amp; Khôi phục -&gt; Xuất dưới dạng Văn bản và HTML</b>.</string>

@@ -95,7 +95,6 @@
     <string name="password_reminder_freq_quarterly">ತ್ರೈಮಾಸಿಕ</string>
     <string name="yes">ಹೌದು</string>
     <string name="no">ಇಲ್ಲ</string>
-    <string name="undo">ರದ್ದುಮಾಡು</string>
     <string name="unlock">ಬೀಗ ತೆಗೆದು ಹಾಕು</string>
     <string name="counter">ಎಣಿಕೆ ಮಾಡುವ ಯಂತ್ರ</string>
     <string name="digits">ಅಂಕೆಗಳು</string>
@@ -175,9 +174,7 @@
     <string name="small_mode_title">ಸಣ್ಣ</string>
     <string name="tiles_mode_title">ಟೈಲ್ಸ್ ಗಳು</string>
     <string name="unknown_issuer">ಗೊತ್ತಿಲ್ಲದಿರುವ ನೀಡುವವರು</string>
-    <string name="unknown_account_name">ಗೊತ್ತಿಲ್ಲದಿರುವ ಖಾತೆಯ ಹೆಸರು</string>
     <string name="select_picture">ಚಿತ್ರವನ್ನು ಆಯ್ಕೆ ಮಾಡು</string>
-    <string name="toggle_checkboxes">ಚೆಕ್ಬಾಕ್ಸ್ಗಳನ್ನು ಟಾಗಲ್ ಮಾಡು</string>
     <string name="search">ಹುಡುಕು</string>
     <string name="channel_name_lock_status">ಬೀಗ ಹಾಕಿರುವ ಸ್ಥಿತಿ</string>
     <string name="channel_description_lock_status">OTP Valid ವೌಲ್ಟಿನ ಬೀಗ ಹಾಕಿದೆ ಎಂದು ನಿನಗೆ ತಿಳಿಸಲು ಒಂದು ಶಾಶ್ವತ ಅಧಿಸೂಚನೆಯನ್ನು ರಚಿಸಬುಹುದು</string>

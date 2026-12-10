@@ -190,7 +190,6 @@
     <string name="share">Zdieľať</string>
     <string name="yes">Áno</string>
     <string name="no">Nie</string>
-    <string name="undo">Späť</string>
     <string name="unlock">Odomknúť</string>
     <string name="counter">Počítadlo</string>
     <string name="digits">Číslice</string>
@@ -365,7 +364,6 @@
     <string name="small_mode_title">Malý</string>
     <string name="tiles_mode_title">Dlaždice</string>
     <string name="unknown_issuer">Neznámy vydavateľ</string>
-    <string name="unknown_account_name">Neznámy názov účtu</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid nedokázal importovať %d token. Tento token bude preskočený. Pre zobrazenie informácii o chybe kliknite na \'podrobnosti\'.</item>
         <item quantity="few">OTP Valid nedokázal importovať %d tokeny. Tieto tokeny budú preskočené. Pre zobrazenie informácii o chybách kliknite na \'podrobnosti\'.</item>

@@ -203,7 +203,6 @@
     <string name="share">Sdílet</string>
     <string name="yes">Ano</string>
     <string name="no">Ne</string>
-    <string name="undo">Zpět</string>
     <string name="unlock">Odemknout</string>
     <string name="counter">Počítadlo</string>
     <string name="digits">Číslice</string>
@@ -423,7 +422,6 @@
     <string name="small_mode_title">Malý</string>
     <string name="tiles_mode_title">Dlaždice</string>
     <string name="unknown_issuer">Neznámý poskytovatel</string>
-    <string name="unknown_account_name">Neznámý název účtu</string>
     <plurals name="import_error_dialog">
         <item quantity="one">Nepodařilo se importovat %d token. Tento token bude přeskočen. Klepněte na „podrobnosti” pro více informací o chybě.</item>
         <item quantity="few">Nepodařilo se importovat %d tokeny. Tyto tokeny budou přeskočeny. Klepněte na „podrobnosti” pro více informací o chybách.</item>
@@ -439,7 +437,6 @@
     <string name="select_icon">Vybrat ikonu</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Otevřít trezor</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Otevřít skener</string>
-    <string name="toggle_checkboxes">Přepnout zaškrtávací políčka</string>
     <string name="search">Hledat</string>
     <string name="channel_name_lock_status">Stav zámku</string>
     <string name="channel_description_lock_status">OTP Valid může vytvořit trvalé oznámení, které vás upozorní, když je trezor uzamčen</string>
@@ -534,9 +531,6 @@
     <string name="title_activity_import_entries">Importovat položky</string>
     <string name="title_activity_assign_icons">Přiřadit ikony</string>
     <string name="title_activity_licenses">Licence třetích stran</string>
-    <string name="dialog_wipe_entries_title">Vyčistit položky</string>
-    <string name="dialog_wipe_entries_message">Váš trezor už obsahuje záznamy. Chcete tyto záznamy smazat před importem tohoto souboru?\n\n<b>Přístup ke všem stávajícím položkám v trezoru trvale ztratíte.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Vymazat obsah trezoru</string>
     <string name="import_from_clipboard_title">Importovat ze schránky</string>
     <string name="import_from_clipboard_message">Ve vaší schránce jsme nalezli platnou adresu OTPAuth URI.\n\n<b>Název</b>: %1$s\n<b>Vydavatel</b>: %2$s\n\nChcete předvyplnit tuto položku?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid zachytila signál paniky, ale ignoruje ho, protože nastavení reakce je vypnuto</string>
@@ -544,12 +538,6 @@
     <string name="pref_panic_trigger_summary">Smazat trezor při obdržení signálu paniky z aplikace Ripple</string>
     <string name="import_vault">Importovat trezor Aegisu</string>
     <string name="import_vault_hint">Chcete importovat data z jiné 2FA aplikace? Dokončete nastavení a poté přejděte do nabídky nastavení.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Zrušeno označení %d možné duplicity. Zkontrolujte prosím seznam položek.</item>
-        <item quantity="few">Zrušeno označení %d možných duplicit. Zkontrolujte prosím seznam položek.</item>
-        <item quantity="many">Zrušeno označení %d možných duplicit. Zkontrolujte prosím seznam položek.</item>
-        <item quantity="other">Zrušeno označení %d možných duplicit. Zkontrolujte prosím seznam položek.</item>
-    </plurals>
     <string name="importer_help_2fas">Dodejte záložní soubor 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Dodejte soubor exportu/zálohy Aegis.</string>
     <string name="importer_help_authenticator_plus">Dodejte exportovaný soubor Authenticator Plus získaný přes <b>Nastavení -&gt; Záloha a obnovení -&gt; Exportovat jako text a HTML</b>.</string>

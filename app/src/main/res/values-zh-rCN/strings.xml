@@ -194,7 +194,6 @@
     <string name="share">分享</string>
     <string name="yes">确定</string>
     <string name="no">取消</string>
-    <string name="undo">撤销</string>
     <string name="unlock">解锁</string>
     <string name="counter">计数器</string>
     <string name="digits">位数</string>
@@ -393,7 +392,6 @@
     <string name="small_mode_title">小巧</string>
     <string name="tiles_mode_title">瓷贴</string>
     <string name="unknown_issuer">未知的服务商</string>
-    <string name="unknown_account_name">未知的帐户名称</string>
     <plurals name="import_error_dialog">
         <item quantity="other">OTP Valid 无法导入 %d 个令牌。此类令牌将被忽略。点击 “详细信息” 查看关于错误的更多信息。</item>
     </plurals>
@@ -406,7 +404,6 @@
     <string name="select_icon">选择图标</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">打开数据库</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">打开扫码器</string>
-    <string name="toggle_checkboxes">切换复选框</string>
     <string name="search">搜索</string>
     <string name="channel_name_lock_status">锁定状态</string>
     <string name="channel_description_lock_status">当数据库处于锁定状态时，OTP Valid 可以创建一个持久的通知来提示您</string>
@@ -494,9 +491,6 @@
     <string name="title_activity_import_entries">导入条目</string>
     <string name="title_activity_assign_icons">分配图标</string>
     <string name="title_activity_licenses">第三方许可</string>
-    <string name="dialog_wipe_entries_title">擦除条目</string>
-    <string name="dialog_wipe_entries_message">您的数据库已经包含条目。 您想要在导入此文件之前删除这些条目吗？\n\n<b>这样做，您将永久失去对数据库中现有条目的访问权限。</b></string>
-    <string name="dialog_wipe_entries_checkbox">擦除数据库内容</string>
     <string name="import_from_clipboard_title">从剪贴板导入</string>
     <string name="import_from_clipboard_message">我们在您的剪贴板上找到了一个有效的 otpauth uri。\n\n<b>名称</b>: %1$s\n<b>发行者</b>: %2$s\n\n你想要使用它预填充此条目吗？</string>
     <string name="panic_trigger_ignore_toast">OTP Valid 收到紧急触发信号，但您未启用相关设置，忽略中</string>
@@ -504,9 +498,6 @@
     <string name="pref_panic_trigger_summary">从 Ripple 收到紧急触发信号时删除数据库</string>
     <string name="import_vault">导入 Aegis 数据库</string>
     <string name="import_vault_hint">想要从其他 2FA 应用程序导入吗？请先完成设置，然后转到设置菜单。</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="other">未选中 %d 个潜在重复项。请检视条目列表。</item>
-    </plurals>
     <string name="importer_help_2fas">提供一个 2FAS 身份验证器备份文件。</string>
     <string name="importer_help_aegis">提供一个 Aegis 导出/备份文件。</string>
     <string name="importer_help_authenticator_plus">提供一个通过 <b>设置 -&gt; 备份 &amp; 还原 -&gt; 导出为纯文本和 HTML</b> 获得的 Authenticator Plus 导出文件。</string>

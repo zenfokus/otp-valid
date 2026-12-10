@@ -196,7 +196,6 @@
     <string name="share">Paylaş</string>
     <string name="yes">Evet</string>
     <string name="no">Hayır</string>
-    <string name="undo">Geri al</string>
     <string name="unlock">Kilidi aç</string>
     <string name="counter">Sayaç</string>
     <string name="digits">Haneler</string>
@@ -402,7 +401,6 @@
     <string name="small_mode_title">Küçük</string>
     <string name="tiles_mode_title">Kutucuklar</string>
     <string name="unknown_issuer">Bilinmeyen sağlayıcı</string>
-    <string name="unknown_account_name">Bilinmeyen hesap adı</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid %d tokenı içe aktaramadı. Bu token atlanacak. Hata hakkında daha fazla bilgi görmek için \'ayrıntılar\'a basın.</item>
         <item quantity="other">OTP Valid %d tokenı içe aktaramadı. Bu tokenlar atlanacak. Hata hakkında daha fazla bilgi görmek için \'ayrıntılar\'a basın.</item>
@@ -416,7 +414,6 @@
     <string name="select_icon">Simge seç</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Kasayı aç</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Okuyucuyu Aç</string>
-    <string name="toggle_checkboxes">Kutucukları işaretleyin</string>
     <string name="search">Ara</string>
     <string name="channel_name_lock_status">Kilit durumu</string>
     <string name="channel_description_lock_status">OTP Valid kasa kilidinin açık olduğunu bildirmek üzere kalıcı bir bildirim gösterebilir.</string>
@@ -505,19 +502,12 @@
     <string name="title_activity_import_entries">Girdileri içe aktar</string>
     <string name="title_activity_assign_icons">Simgeleri ata</string>
     <string name="title_activity_licenses">Üçüncü taraf lisanslar</string>
-    <string name="dialog_wipe_entries_title">Girdileri sil</string>
-    <string name="dialog_wipe_entries_message">Kasanızda zaten girdiler bulunmaktadır. İçe aktarmadan önce bu girdileri silmek istediğinize emin misiniz?\n\n<b>Deponun içinde bulunan girdilere erişiminizi sonsuza dek kaybedeceksiniz.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Kasa içeriklerini temizle</string>
     <string name="import_from_clipboard_title">Panodan içe aktar</string>
     <string name="panic_trigger_ignore_toast">OTP Valid panik tetiği algıladı, ancak bu ayar devre dışı, göz ardı ediliyor</string>
     <string name="pref_panic_trigger_title">Panik tetiklendiğinde kasayı sil</string>
     <string name="pref_panic_trigger_summary">Ripple\'dan panik tetiklenmesi alınca kasayı sil</string>
     <string name="import_vault">Aegis kasasını içe aktar</string>
     <string name="import_vault_hint">Farklı bir 2FA uygulamasından içe aktarmak mı istiyorsunuz? Önce kurulumu tamamlayın ve ardından ayarlar menüsüne gidin.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">%d potansiyel kopyanın işareti kaldırıldı. Lütfen giriş listesini inceleyin.</item>
-        <item quantity="other">%d potansiyel kopyanın işareti kaldırıldı. Lütfen giriş listesini inceleyin.</item>
-    </plurals>
     <string name="importer_help_2fas">2FAS Authenticator dışa aktarım dosyasını sağlayın.</string>
     <string name="importer_help_aegis">Aegis dışarı aktarım/yedek dosyası sağlayın.</string>
     <string name="importer_help_authenticator_plus"><b>Ayarlar -&gt; Yedekleme &amp; Geri Yükleme -&gt; Metin ya da HTML olarak dışa aktar</b> yolunu izleyerek bir Authenticator Plus dışa aktarım dosyası sağlayın.</string>

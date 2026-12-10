@@ -26,6 +26,12 @@ Free, open source and offline. Built on Aegis Authenticator.
     <td><img src="docs/screenshots/light-vault.png" alt="Light theme"></td>
     <td><img src="docs/screenshots/lock.png" alt="Lock screen"></td>
   </tr>
+  <tr>
+    <td><img src="docs/screenshots/import.png" alt="Import with folders"></td>
+    <td><img src="docs/screenshots/import-selection.png" alt="Leave out accounts and folders"></td>
+    <td><img src="docs/screenshots/import-replace.png" alt="Replace all accounts"></td>
+    <td></td>
+  </tr>
 </table>
 
 ## Features
@@ -49,8 +55,11 @@ Free, open source and offline. Built on Aegis Authenticator.
   Android cloud backup.
 - **Import** from Aegis, 2FAS, andOTP, Authenticator Plus, Authy, Battle.net
   Authenticator, Bitwarden, Duo, Ente Auth, FreeOTP, FreeOTP+, Google
-  Authenticator, Microsoft Authenticator, Proton Authenticator, Steam, Stratum
-  (Authenticator Pro), TOTP Authenticator, WinAuth and plain-text otpauth URIs.
+  Authenticator, Microsoft Authenticator, OTP Auth (iOS), Proton Authenticator,
+  Steam, Stratum (Authenticator Pro), TOTP Authenticator, WinAuth and plain-text
+  otpauth URIs. Folders are imported too. Before importing, choose whether to
+  add to the vault or replace its contents, and leave out single accounts or
+  whole folders. Accounts that already exist are marked and left out by default.
 - **Export** as encrypted or plain Aegis JSON, otpauth text file, or an HTML
   page with QR codes.
 - **No internet permission.** Your secrets never leave the device unless you
@@ -137,6 +146,10 @@ Some parts use other licenses:
   `LICENSE` file)
 - [TrustedIntents](app/src/main/java/info/guardianproject/trustedintents)
   (LGPL-2.1, see its `LICENSE.txt` file)
+- The OTP Auth importer is an independent implementation of the file format as
+  described by [decrypt-otpauth-files](https://github.com/CooperRS/decrypt-otpauth-files)
+  (MIT, Copyright (c) 2017 Roland Moers). OTP Valid is not affiliated with
+  OTP Auth or its developer.
 
 The app icon is an original design. The screenshots show made-up example
 accounts only.

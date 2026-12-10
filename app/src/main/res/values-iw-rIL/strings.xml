@@ -194,7 +194,6 @@
     <string name="share">שיתוף</string>
     <string name="yes">כן</string>
     <string name="no">לא</string>
-    <string name="undo">ביטול</string>
     <string name="unlock">פתיחה</string>
     <string name="counter">מונה</string>
     <string name="digits">ספרות</string>
@@ -394,7 +393,6 @@
     <string name="small_mode_title">קטן</string>
     <string name="tiles_mode_title">אריחים</string>
     <string name="unknown_issuer">מנפיק לא ידוע</string>
-    <string name="unknown_account_name">שם חשבון לא ידוע</string>
     <string name="unable_to_process_deeplink">לא ניתן לעבד קישור עמוק</string>
     <string name="unable_to_read_qrcode_file">לא ניתן לקרוא ולעבד קוד QR מהקובץ: %s.</string>
     <string name="unable_to_process_shared_text">לא ניתן לעבד טקסט משותף כ-OTP</string>
@@ -403,7 +401,6 @@
     <string name="select_icon">בחר סמל</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">פתיחת הכספת</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">פתיחת הסורק</string>
-    <string name="toggle_checkboxes">החלף את תיבות הסימון</string>
     <string name="search">חיפוש</string>
     <string name="channel_name_lock_status">מצב נעילה</string>
     <string name="channel_description_lock_status">OTP Valid יכולה ליצור הודעה מתמשכת כדי להודיע לך כאשר הכספת נעולה</string>
@@ -483,9 +480,6 @@
     <string name="title_activity_import_entries">ייבוא רשומה</string>
     <string name="title_activity_assign_icons">שיוך סמלים</string>
     <string name="title_activity_licenses">רישיונות של צד שלישי</string>
-    <string name="dialog_wipe_entries_title">מחיקת רשומות</string>
-    <string name="dialog_wipe_entries_message">כבר יש רשומות בכספת שלך. האם ברצונך להסיר רשומות אלה לפני ייבוא הקובץ?\n\n<b>ההסרה תגרום לך לאבד לצמיתות את הגישה לרשומות שנמצאות בכספת.</b></string>
-    <string name="dialog_wipe_entries_checkbox">מחק את תוכן הכספת</string>
     <string name="import_from_clipboard_title">ייבוא מלוח הגזירים</string>
     <string name="panic_trigger_ignore_toast">OTP Valid קיבל הפעלת פאניקה אך ההגדרה מושבתת, מתעלמת</string>
     <string name="pref_panic_trigger_title">מחק את הכספת בהפעלת הפאניקה</string>

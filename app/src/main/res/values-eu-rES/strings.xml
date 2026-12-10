@@ -196,7 +196,6 @@
     <string name="share">Partekatu</string>
     <string name="yes">Bai</string>
     <string name="no">Ez</string>
-    <string name="undo">Desegin</string>
     <string name="unlock">Desblokeatu</string>
     <string name="counter">Kontagailua</string>
     <string name="digits">Digituak</string>
@@ -398,7 +397,6 @@
     <string name="small_mode_title">Txikia</string>
     <string name="tiles_mode_title">Lauzak</string>
     <string name="unknown_issuer">Igorle ezezaguna</string>
-    <string name="unknown_account_name">Kontu-izen ezezaguna</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Validek ezin izan du token %d inportatu. Token hau ez dugu inportatuko. Egin klik xehetasunetan erroreari buruzko informazio gehiago lortzeko.</item>
         <item quantity="other">OTP Validek ezin izan ditu %d token inportatu. Token hauek ez ditugu inportatuko. Egin klik xehetasunetan erroreari buruzko informazio gehiago lortzeko.</item>
@@ -412,7 +410,6 @@
     <string name="select_icon">Aukeratu ikonoa</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Ireki biltegia</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Ireki eskanerra</string>
-    <string name="toggle_checkboxes">Aukeraketa kutxak aldatu</string>
     <string name="search">Bilatu</string>
     <string name="channel_name_lock_status">Blokeo egoera</string>
     <string name="channel_description_lock_status">OTP Validek jakinarazpen iraunkorra ezar dezake biltegia blokeatuta dagoenean jakinarazteko</string>
@@ -500,9 +497,6 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
     <string name="title_activity_import_entries">Inportatu sarrerak</string>
     <string name="title_activity_assign_icons">Esleitu ikonoak</string>
     <string name="title_activity_licenses">Hirugarrenen lizentziak</string>
-    <string name="dialog_wipe_entries_title">Garbitu sarrerak</string>
-    <string name="dialog_wipe_entries_message">Zure biltegiak sarrerak ditu dagoeneko. Sarrera horiek ezabatu nahi dituzu fitxategi hau inportatu aurretik?\n\n<b>Hori egitean, biltegiko sarreretarako sarbidea galduko da betirako.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Garbitu biltegiaren sarrerak</string>
     <string name="import_from_clipboard_title">Inportatu arbeletik</string>
     <string name="import_from_clipboard_message">Zure arbelean otpauth uri zuzen bat aurkitu dugu: \n\n<b>Izena</b>: %1$s\n<b>Jaulkitzailea</b>:%2$s\n\nSarrera hau automatikoki betetzeko erabili nahi duzu?</string>
     <string name="panic_trigger_ignore_toast">OTP Validek arrisku mezua jaso du baina ezarpen hau desaktibatuta dago, ez da ezer egingo</string>
@@ -510,10 +504,6 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
     <string name="pref_panic_trigger_summary">Ezabatu biltegia Rippletik arrisku mezua jasotzean</string>
     <string name="import_vault">Inportatu Aegis biltegia</string>
     <string name="import_vault_hint">Beste 2FA aplikazio batetik inportatu nahi duzu? Amaitu konfigurazioa lehenengo eta joan ondoren ezarpenetara.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Bikoiztutako sarrera posible %d. Errebisatu zerrenda mesedez.</item>
-        <item quantity="other">Bikoiztutako %d sarrera posible. Errebisatu zerrenda mesedez.</item>
-    </plurals>
     <string name="importer_help_2fas">Aukeratu 2FAS Authenticator segurtasun-kopia fitxategia.</string>
     <string name="importer_help_aegis">Aegisen esportazio/segurtasun-kopia fitxategia aukeratu.</string>
     <string name="importer_help_authenticator_plus">Authenticator Plus esportazio fitxategia aukeratu. Lortzeko modua: <b>Settings -&gt; Backup &amp; Restore -&gt; Export as Text and HTML</b>.</string>

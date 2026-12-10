@@ -9,6 +9,7 @@ public class ImportEntry implements Serializable {
 
     private transient Listener _listener;
     private boolean _isChecked = true;
+    private boolean _isDuplicate;
 
     public ImportEntry(VaultEntry entry) {
         _entry = entry;
@@ -32,6 +33,17 @@ public class ImportEntry implements Serializable {
         if (_listener != null) {
             _listener.onCheckedChanged(_isChecked);
         }
+    }
+
+    /**
+     * Whether the vault already contains an entry with the same issuer and secret.
+     */
+    public boolean isDuplicate() {
+        return _isDuplicate;
+    }
+
+    public void setIsDuplicate(boolean isDuplicate) {
+        _isDuplicate = isDuplicate;
     }
 
     public interface Listener {

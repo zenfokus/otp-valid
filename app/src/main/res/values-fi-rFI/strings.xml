@@ -196,7 +196,6 @@
     <string name="share">Jaa</string>
     <string name="yes">Kyllä</string>
     <string name="no">Ei</string>
-    <string name="undo">Kumoa</string>
     <string name="unlock">Avaa lukitus</string>
     <string name="counter">Laskuri</string>
     <string name="digits">Numeroa</string>
@@ -394,7 +393,6 @@
     <string name="small_mode_title">Pieni</string>
     <string name="tiles_mode_title">Laatat</string>
     <string name="unknown_issuer">Tuntematon myöntäjä</string>
-    <string name="unknown_account_name">Tuntematon tilinimi</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid ei voinut tuoda %d todennuskoodia. Nämä todennuskoodi ohitetaan. Paina \'tiedot\' nähdäksesi lisätietoa virheestä.</item>
         <item quantity="other">OTP Valid ei voinut tuoda %d todennuskoodia. Nämä todennuskoodit ohitetaan. Paina \'tiedot\' nähdäksesi lisätietoa virheistä.</item>
@@ -408,7 +406,6 @@
     <string name="select_icon">Valitse kuvake</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Avaa holvi</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Avaa skanneri</string>
-    <string name="toggle_checkboxes">Kytke valintaruudut</string>
     <string name="search">Haku</string>
     <string name="channel_name_lock_status">Lukituksen tila</string>
     <string name="channel_description_lock_status">OTP Valid voi luoda pysyvän ilmoituksen, joka ilmoittaa sinulle, kun holvi on lukittu</string>
@@ -499,18 +496,11 @@
     <string name="title_activity_import_entries">Tuo kohteet</string>
     <string name="title_activity_assign_icons">Määritä kuvakkeet</string>
     <string name="title_activity_licenses">Kolmannen osapuolen lisenssit</string>
-    <string name="dialog_wipe_entries_title">Tyhjennä kohteet</string>
-    <string name="dialog_wipe_entries_message">Holvisi sisältää jo kohteita. Haluatko poistaa nämä kohteet ennen tämän tiedoston tuontia?\n\n<b>Tehdessäsi näin menetät pysyvästi pääsyn holvin olemassa oleviin kohteisiin.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Tyhjennä holvin sisältö</string>
     <string name="panic_trigger_ignore_toast">OTP Valid vastaanotti paniikkilaukaisimen, mutta asetus on poistettu käytöstä, ohitetaan</string>
     <string name="pref_panic_trigger_title">Poista holvi paniikkilaukaisimella</string>
     <string name="pref_panic_trigger_summary">Poista holvi kun paniikkilaukaisin saadaan Ripplestä</string>
     <string name="import_vault">Tuo Aegis-holvi</string>
     <string name="import_vault_hint">Haluatko tuoda toisesta 2FA-sovelluksesta? Suorita määritys ensin loppuun ja siirry sitten asetusvalikkoon.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">%d mahdollisen kaksoiskappaleen valinta poistettiin. Tarkista kohdelista.</item>
-        <item quantity="other">%d mahdollisen kaksoiskappaleen valinta poistettiin. Tarkista kohdelista.</item>
-    </plurals>
     <string name="importer_help_2fas">Anna 2FAS Authenticatorin varmuuskopiotiedosto.</string>
     <string name="importer_help_aegis">Anna Aegisisin vienti-/varmuuskopiotiedosto.</string>
     <string name="importer_help_authenticator_plus">Anna Authenticator Plus -varmuuskopiotiedosto, jonka saat menemällä <b>Asetukset -&gt;Varmuuskopiointi ja palautus -&gt; Vie teksti- tai HTML-tiedostona</b>.</string>

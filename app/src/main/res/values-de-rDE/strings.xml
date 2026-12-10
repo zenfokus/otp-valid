@@ -188,6 +188,7 @@
     <string name="password_reminder_freq_monthly">monatlich</string>
     <string name="password_reminder_freq_quarterly">vierteljährlich</string>
     <string name="enter_password_proton_message">Es sieht so aus, als wäre diese Proton-Authenticator-Sicherung verschlüsselt. Bitte gib unten das Passwort ein.</string>
+    <string name="enter_password_otpauth_message">Es sieht so aus, als wäre diese OTP-Auth-Sicherung verschlüsselt. Bitte gib unten das Passwort ein.</string>
     <string name="enter_password_2fas_message">Es sieht so aus, als ob diese 2FAS-Sicherung verschlüsselt ist. Bitte das Passwort unten eingeben.</string>
     <string name="enter_password_authy_message">Es sieht so aus, als ob deine Authy-Token verschlüsselt sind. Bitte schließe OTP Valid, öffne Authy und entsperre die Token mit deinem Passwort. OTP Valid kann ebenfalls versuchen, deine Authy-Token zu entschlüsseln, wenn du unten dein Passwort eingibst.</string>
     <string name="enter_password_aegis_title">Gib das Passwort des zu importierenden Vaults ein</string>
@@ -197,7 +198,6 @@
     <string name="share">Teilen</string>
     <string name="yes">Ja</string>
     <string name="no">Nein</string>
-    <string name="undo">Rückgängig machen</string>
     <string name="unlock">Entsperren</string>
     <string name="counter">Zähler</string>
     <string name="digits">Ziffern</string>
@@ -418,7 +418,6 @@
     <string name="next_code_label">nächster %1$s</string>
     <string name="next_code_title">nächster</string>
     <string name="unknown_issuer">Unbekannter Herausgeber</string>
-    <string name="unknown_account_name">Unbekannter Kontoname</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid konnte %d Token nicht importieren. Dieser Token wird übersprungen. Drücke auf »Details«, um weitere Informationen über diesen Fehler zu erhalten.</item>
         <item quantity="other">OTP Valid konnte %d Token nicht importieren. Diese Token werden übersprungen. Drücke auf »Details«, um weitere Informationen über diese Fehler zu erhalten.</item>
@@ -432,7 +431,6 @@
     <string name="select_icon">Symbol auswählen</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Vault öffnen</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Scanner öffnen</string>
-    <string name="toggle_checkboxes">Kontrollkästchen umschalten</string>
     <string name="search">Suchen</string>
     <string name="channel_name_lock_status">Sperrstatus</string>
     <string name="channel_description_lock_status">OTP Valid kann eine dauerhafte Benachrichtigung erstellen, um dich zu benachrichtigen, wenn der Vault gesperrt ist</string>
@@ -521,9 +519,6 @@
     <string name="title_activity_import_entries">Einträge importieren</string>
     <string name="title_activity_assign_icons">Symbole zuweisen</string>
     <string name="title_activity_licenses">Lizenzen von Dritten</string>
-    <string name="dialog_wipe_entries_title">Einträge löschen</string>
-    <string name="dialog_wipe_entries_message">Dein Vault enthält bereits Einträge. Möchtest du diese Einträge entfernen, bevor diese Datei importiert wird?\n\n<b>Wenn du dies tust, verlierst du dauerhaft den Zugriff auf die vorhandenen Einträge im Vault.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Vault-Inhalt löschen</string>
     <string name="import_from_clipboard_title">Aus Zwischenablage importieren</string>
     <string name="import_from_clipboard_message">Gültige otpauth-URI in der Zwischenablage erkannt.\n\n<b>Name</b>: %1$s\n<b>Herausgeber</b>: %2$s\n\nMöchtest du damit diesen Eintrag ausfüllen?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid hat ein Paniksignal empfangen, aber die Einstellung ist deaktiviert – Paniksignal wird ignoriert</string>
@@ -531,10 +526,6 @@
     <string name="pref_panic_trigger_summary">Vault löschen, wenn ein Paniksignal von Ripple empfangen wird</string>
     <string name="import_vault">Aegis-Vault importieren</string>
     <string name="import_vault_hint">Möchtest du Daten aus einer anderen 2FA-App importieren? Schließe zuerst die Einrichtung ab. Anschließend kannst du die Einstellungen aufrufen.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Auswahl für %d potenzielles Duplikat aufgehoben. Bitte überprüfe die Einträge.</item>
-        <item quantity="other">Auswahl für %d potenzielle Duplikate aufgehoben. Bitte überprüfe die Einträge.</item>
-    </plurals>
     <string name="importer_help_2fas">Gib eine 2FAS-Authenticator-Sicherungsdatei an.</string>
     <string name="importer_help_aegis">Gib eine Aegis-Export-/Sicherungsdatei an.</string>
     <string name="importer_help_authenticator_plus">Gib eine Authenticator-Plus-Exportdatei an, die du über <b>Einstellungen -&gt; Sicherung &amp; Rücksicherung -&gt; Exportieren als Text und HTML Format</b> erhältst.</string>
@@ -552,6 +543,7 @@
     <string name="importer_help_microsoft_authenticator">Gib eine Kopie von <b>/data/data/com.azure.authenticator/databases/PhoneFactor</b> an, die sich im internen Speicherverzeichnis von Microsoft Authenticator befindet.</string>
     <string name="importer_help_plain_text">Gib eine Klartextdatei an, die in jeder Zeile eine Google-Authenticator-URI enthält.</string>
     <string name="importer_help_proton_authenticator">Gib eine Proton-Authenticator-Exportdatei (.json) an, die du über <b>Einstellungen -&gt; Exportieren</b> erhältst.</string>
+    <string name="importer_help_otpauth">Gib eine OTP-Auth-Sicherung (.otpauthdb) oder ein exportiertes Konto (.otpauth) an.</string>
     <string name="importer_help_steam"><b>Steam v3.0 und neuer wird nicht unterstützt</b>. Gib eine Kopie von <b>/data/data/com.valvesoftware.android.steam.community/files/Steamguard-*.json</b> an, die sich im internen Speicherverzeichnis von Steam befindet.</string>
     <string name="importer_help_stratum">Gib eine Stratum-Exportdatei an, die du über <b>Einstellungen -&gt; Sicherung -&gt; Als verschlüsselte Datei sichern (empfohlen)</b> erhältst.</string>
     <string name="importer_help_totp_authenticator">Gib eine TOTP-Authenticator-Exportdatei an.</string>
@@ -636,4 +628,22 @@
     <string name="editor_section_key">Schlüssel</string>
     <string name="editor_section_advanced">Erweitert</string>
     <string name="editor_section_stats">Statistik</string>
+    <string name="import_mode_add">Hinzufügen</string>
+    <string name="import_mode_replace">Alle ersetzen</string>
+    <string name="import_select_all">Alle auswählen</string>
+    <string name="import_select_none">Keine</string>
+    <string name="import_selected_count">%1$d von %2$d ausgewählt</string>
+    <plurals name="import_button">
+        <item quantity="one">%d Konto importieren</item>
+        <item quantity="other">%d Konten importieren</item>
+    </plurals>
+    <string name="import_duplicate_label">Bereits vorhanden</string>
+    <string name="import_folder_checkbox_description">Ordner %1$s importieren</string>
+    <string name="import_replace_title">Alle Konten ersetzen?</string>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d bestehendes Konto wird gelöscht.</item>
+        <item quantity="other">%d bestehende Konten werden gelöscht.</item>
+    </plurals>
+    <string name="import_replace_backup">Vorher Backup erstellen</string>
+    <string name="import_replace_confirm">Ersetzen</string>
 </resources>

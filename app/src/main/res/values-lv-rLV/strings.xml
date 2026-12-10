@@ -199,7 +199,6 @@
     <string name="share">Kopīgot</string>
     <string name="yes">Jā</string>
     <string name="no">Nē</string>
-    <string name="undo">Atsaukt</string>
     <string name="unlock">Atslēgt</string>
     <string name="counter">Skaitītājs</string>
     <string name="digits">Cipari</string>
@@ -412,7 +411,6 @@
     <string name="small_mode_title">Mazs</string>
     <string name="tiles_mode_title">Mozaīka</string>
     <string name="unknown_issuer">Nezināms izsniedzējs</string>
-    <string name="unknown_account_name">Nezināms konta nosaukums</string>
     <plurals name="import_error_dialog">
         <item quantity="zero">OTP Valid nevarēja ievietot %d kodus. Tie tiks izlaisti. Spiest uz \"Izklāsts\", lai redzētu vairāk informācijas par kļūdām.</item>
         <item quantity="one">OTP Valid nevarēja ievietot %d kodu. Tas tiks izlaists. Spiest uz \"Izklāsts\", lai redzētu vairāk informācijas par kļūdām.</item>
@@ -427,7 +425,6 @@
     <string name="select_icon">Atlasīt ikonu</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Atvērt glabātavu</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Atvērt nolasītāju</string>
-    <string name="toggle_checkboxes">Pārslēgt izvēles rūtiņas</string>
     <string name="search">Meklēt</string>
     <string name="channel_name_lock_status">Aizslēga stāvoklis</string>
     <string name="channel_description_lock_status">OTP Valid var izveidot paliekošu paziņojumu, lai paziņotu, kad glabātava ir aizslēgta</string>
@@ -520,9 +517,6 @@
     <string name="title_activity_import_entries">Ievietot ierakstus</string>
     <string name="title_activity_assign_icons">Piešķirt ikonas</string>
     <string name="title_activity_licenses">Trešo pušu licences</string>
-    <string name="dialog_wipe_entries_title">Notīrīt ierakstus</string>
-    <string name="dialog_wipe_entries_message">Glabātava jau satur ierakstus. Vai tos noņemt, pirms tiek ievietota šī datne?\n\n<b>Šādi rīkojoties, tiks zaudēta piekļuve pašreizējiem glabātavas ierakstiem.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Notīrīt glabātavas saturu</string>
     <string name="import_from_clipboard_title">Ievietot no starpliktuves</string>
     <string name="import_from_clipboard_message">Starpliktuvē tika atrasts derīgs otpauth URI.\n\n<b>Nosaukums</b>:%1$s\n<b>Izdevējs</b>: %2$s\n\nVai izmantot to, lai aizpildītu šo ievadi?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid saņēma trauksmes izsaukumu, bet iestatījums ir atspējots, tādēļ tas netiek ņemts vērā</string>
@@ -530,11 +524,6 @@
     <string name="pref_panic_trigger_summary">Izdzēst glabātavu, kad trauksmes izsaukums ir saņemts no Ripple</string>
     <string name="import_vault">Ievietot Aegis glabātavu</string>
     <string name="import_vault_hint">Ir vēlēšanās ievietot no citas 2FA lietotnes? Vispirms jāpabeidz uzstādīšana un tad jādodas uz iestatījumu izvēlni.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="zero">Noņemta atzīme %d iespējamiem dublikātiem. Lūgums pārskatīt ierakstu sarakstu.</item>
-        <item quantity="one">Noņemta atzīme %d iespējamam dublikātam. Lūgums pārskatīt ierakstu sarakstu.</item>
-        <item quantity="other">Noņemta atzīme %d iespējamiem dublikātiem. Lūgums pārskatīt ierakstu sarakstu.</item>
-    </plurals>
     <string name="importer_help_2fas">Jāiesniedz 2FAS Authenticator izgūšanas datne.</string>
     <string name="importer_help_aegis">Jāiesniedz Aegis izgūšanas / rezerves kopijas datne.</string>
     <string name="importer_help_authenticator_plus">Jāiesniedz Authenticator Plus izgūšanas datne, kas ir iegūta ar <b>Iestatījumi -&gt; Rezerves kopēšana un atjaunošana -&gt; Izgūt kā tekstu un HTML</b>.</string>

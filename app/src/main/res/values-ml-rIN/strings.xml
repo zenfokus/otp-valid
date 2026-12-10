@@ -152,7 +152,6 @@
     <string name="share">പങ്കിടുക</string>
     <string name="yes">അതെ</string>
     <string name="no">ഇല്ല</string>
-    <string name="undo">പഴയപടിയാക്കുക</string>
     <string name="unlock">അൺലോക്ക്</string>
     <string name="counter">കൗണ്ടർ</string>
     <string name="digits">അക്കങ്ങൾ</string>
@@ -323,7 +322,6 @@
     <string name="small_mode_title">ചെറുത്</string>
     <string name="tiles_mode_title">ടൈലുകൾ</string>
     <string name="unknown_issuer">അജ്ഞാത പ്രസാധകൻ</string>
-    <string name="unknown_account_name">അജ്ഞാത അക്കൗണ്ട് പേര്</string>
     <plurals name="import_error_dialog">
         <item quantity="one">ഏജിസിന് %d ടോക്കൺ ഇറക്കുമതി ചെയ്യാൻ കഴിഞ്ഞില്ല. ഈ ടോക്കൺ ഒഴിവാക്കപ്പെടും. പിശകിനെക്കുറിച്ചുള്ള കൂടുതൽ വിവരങ്ങൾ കാണുന്നതിന് \'വിശദാംശങ്ങൾ\' അമർത്തുക.</item>
         <item quantity="other">ഏജിസിന് %d ടോക്കണുകൾ ഇറക്കുമതി ചെയ്യാൻ കഴിഞ്ഞില്ല. ഈ ടോക്കണുകൾ ഒഴിവാക്കപ്പെടും. പിശകുകളെക്കുറിച്ചുള്ള കൂടുതൽ വിവരങ്ങൾ കാണുന്നതിന് \'വിശദാംശങ്ങൾ\' അമർത്തുക.</item>
@@ -336,7 +334,6 @@
     <string name="select_icon">ഐക്കൺ തിരഞ്ഞെടുക്കുക</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">നിലവറ തുറക്കുക</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">സ്കാനർ തുറക്കുക</string>
-    <string name="toggle_checkboxes">ചെക്ക്ബോക്സുകൾ ടോഗിൾ ചെയ്യുക</string>
     <string name="search">തിരയുക</string>
     <string name="channel_name_lock_status">ലോക്ക് നില</string>
     <string name="channel_description_lock_status">നിലവറ പൂട്ടിയിരിക്കുമ്പോൾ നിങ്ങളെ അറിയിക്കാൻ ഏജിസിന് സ്ഥിരമായ ഒരു അറിയിപ്പ് സൃഷ്ടിക്കാൻ കഴിയും</string>
@@ -413,18 +410,11 @@
     <string name="title_activity_import_entries">എൻട്രികൾ ഇറക്കുമതി ചെയ്യുക</string>
     <string name="title_activity_assign_icons">ഐക്കണുകൾ അസൈൻ ചെയ്യുക</string>
     <string name="title_activity_licenses">മൂന്നാം കക്ഷി ലൈസൻസുകൾ</string>
-    <string name="dialog_wipe_entries_title">എൻട്രികൾ മായ്‌ക്കുക</string>
-    <string name="dialog_wipe_entries_message">നിങ്ങളുടെ നിലവറയിൽ ഇതിനകം എൻട്രികൾ അടങ്ങിയിരിക്കുന്നു. ഈ ഫയൽ ഇറക്കുമതി ചെയ്യുന്നതിന് മുമ്പ് നിങ്ങൾക്ക് ഈ എൻട്രികൾ നീക്കം ചെയ്യണോ?\n\n<b>അങ്ങനെ ചെയ്യുമ്പോൾ, നിലവറയിലെ നിലവിലുള്ള എൻട്രികളിലേക്കുള്ള ആക്സസ് നിങ്ങൾക്ക് ശാശ്വതമായി നഷ്‌ടമാകും.</b></string>
-    <string name="dialog_wipe_entries_checkbox">നിലവറയിലെ ഉള്ളടക്കങ്ങൾ മായ്‌ക്കുക</string>
     <string name="panic_trigger_ignore_toast">എജിസിന് പാനിക് ട്രിഗർ ലഭിച്ചു, പക്ഷേ അവഗണിച്ച് ക്രമീകരണം പ്രവർത്തനരഹിതമാക്കി</string>
     <string name="pref_panic_trigger_title">പാനിക് ട്രിഗറിൽ നിലവറ ഇല്ലാതാക്കുക</string>
     <string name="pref_panic_trigger_summary">റിപ്പിളിൽ നിന്ന് ഒരു പാനിക് ട്രിഗർ ലഭിക്കുമ്പോൾ നിലവറ ഇല്ലാതാക്കുക</string>
     <string name="import_vault">ഏജിസ് നിലവറ ഇറക്കുമതി ചെയ്യുക</string>
     <string name="import_vault_hint">മറ്റൊരു 2FA ആപ്പിൽ നിന്ന് ഇറക്കുമതി ചെയ്യണോ? ആദ്യം സജ്ജീകരണം പൂർത്തിയാക്കുക, തുടർന്ന് ക്രമീകരണ മെനുവിലേക്ക് പോകുക.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">%d സാധ്യതയുള്ള ഡ്യൂപ്ലിക്കേറ്റ് അൺചെക്ക് ചെയ്‌തു. എൻട്രികളുടെ ലിസ്റ്റ് അവലോകനം ചെയ്യുക.</item>
-        <item quantity="other">%d സാധ്യതയുള്ള ഡ്യൂപ്ലിക്കേറ്റുകൾ അൺചെക്ക് ചെയ്തു. എൻട്രികളുടെ ലിസ്റ്റ് അവലോകനം ചെയ്യുക.</item>
-    </plurals>
     <string name="importer_help_2fas">ഒരു 2FAS ഓതൻ്റിക്കേറ്റർ ബാക്കപ്പ് ഫയൽ നൽകുക.</string>
     <string name="importer_help_aegis">ഒരു എജിസ് കയറ്റുമതി/ബാക്കപ്പ് ഫയൽ നൽകുക.</string>
     <string name="importer_help_andotp">ഒരു andOTP കയറ്റുമതി/ബാക്കപ്പ് ഫയൽ നൽകുക.</string>

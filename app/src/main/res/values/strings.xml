@@ -196,6 +196,7 @@
     <string name="password_reminder_freq_monthly">Monthly</string>
     <string name="password_reminder_freq_quarterly">Quarterly</string>
     <string name="enter_password_proton_message">It looks like this Proton Authenticator backup is encrypted. Please enter the password below.</string>
+    <string name="enter_password_otpauth_message">It looks like this OTP Auth backup is encrypted. Please enter the password below.</string>
     <string name="enter_password_2fas_message">It looks like this 2FAS backup is encrypted. Please enter the password below.</string>
     <string name="enter_password_authy_message">It looks like your Authy tokens are encrypted. Please close OTP Valid, open Authy and unlock the tokens with your password. Instead, OTP Valid can also attempt to decrypt your Authy tokens for you, if you enter your password below.</string>
     <string name="enter_password_aegis_title">Please enter the import password</string>
@@ -206,7 +207,6 @@
     <string name="share">Share</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
-    <string name="undo">Undo</string>
     <string name="unlock">Unlock</string>
     <string name="counter">Counter</string>
     <string name="digits">Digits</string>
@@ -431,7 +431,6 @@
     <string name="next_code_label">next %1$s</string>
     <string name="next_code_title">next</string>
     <string name="unknown_issuer">Unknown issuer</string>
-    <string name="unknown_account_name">Unknown account name</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid could not import %d token. This token will be skipped. Press \'details\' to see more information about the error.</item>
         <item quantity="other">OTP Valid could not import %d tokens. These tokens will be skipped. Press \'details\' to see more information about the errors.</item>
@@ -446,7 +445,6 @@
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Open vault</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Open scanner</string>
 
-    <string name="toggle_checkboxes">Toggle checkboxes</string>
     <string name="search">Search</string>
     <string name="channel_name_lock_status">Lock status</string>
     <string name="channel_description_lock_status">OTP Valid can create a persistent notification to notify you when the vault is locked</string>
@@ -549,9 +547,6 @@
     <string name="title_activity_import_entries">Import entries</string>
     <string name="title_activity_assign_icons">Assign icons</string>
     <string name="title_activity_licenses">Third-party licenses</string>
-    <string name="dialog_wipe_entries_title">Wipe entries</string>
-    <string name="dialog_wipe_entries_message">Your vault already contains entries. Do you want to remove these entries before importing this file?\n\n<b>In doing so, you will permanently lose access to the existing entries in the vault.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Wipe vault contents</string>
 
     <string name="import_from_clipboard_title">Import from clipboard</string>
 
@@ -563,10 +558,6 @@
 
     <string name="import_vault">Import Aegis vault</string>
     <string name="import_vault_hint">Want to import from a different 2FA app? Complete the setup first and then head over to the settings menu.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Unchecked %d potential duplicate. Please review the list of entries.</item>
-        <item quantity="other">Unchecked %d potential duplicates. Please review the list of entries.</item>
-    </plurals>
     <string name="importer_help_2fas">Supply a 2FAS Authenticator backup file.</string>
     <string name="importer_help_aegis">Supply an Aegis export/backup file.</string>
     <string name="importer_help_authenticator_plus">Supply an Authenticator Plus export file obtained through <b>Settings -> Backup &amp; Restore -> Export as Text and HTML</b>.</string>
@@ -584,6 +575,7 @@
     <string name="importer_help_microsoft_authenticator">Supply a copy of <b>/data/data/com.azure.authenticator/databases/PhoneFactor</b>, located in the internal storage directory of Microsoft Authenticator.</string>
     <string name="importer_help_plain_text">Supply a plain text file with a Google Authenticator URI on each line.</string>
     <string name="importer_help_proton_authenticator">Supply a Proton Authenticator export file (.json) obtained through <b>Settings -> Export</b>.</string>
+    <string name="importer_help_otpauth">Supply an OTP Auth backup file (.otpauthdb) or an exported account (.otpauth).</string>
     <string name="importer_help_steam"><b>Steam v3.0 and newer are not supported</b>. Supply a copy of <b>/data/data/com.valvesoftware.android.steam.community/files/Steamguard-*.json</b>, located in the internal storage directory of Steam.</string>
     <string name="importer_help_stratum">Supply a Stratum export file obtained through <b>Settings -> Back up -> Back up to encrypted file (recommended)</b>.</string>
     <string name="importer_help_totp_authenticator">Supply a TOTP Authenticator export file.</string>
@@ -675,4 +667,22 @@
     <string name="editor_section_key">Key</string>
     <string name="editor_section_advanced">Advanced</string>
     <string name="editor_section_stats">Statistics</string>
+    <string name="import_mode_add">Add</string>
+    <string name="import_mode_replace">Replace all</string>
+    <string name="import_select_all">Select all</string>
+    <string name="import_select_none">Select none</string>
+    <string name="import_selected_count">%1$d of %2$d selected</string>
+    <plurals name="import_button">
+        <item quantity="one">Import %d account</item>
+        <item quantity="other">Import %d accounts</item>
+    </plurals>
+    <string name="import_duplicate_label">Already exists</string>
+    <string name="import_folder_checkbox_description">Import folder %1$s</string>
+    <string name="import_replace_title">Replace all accounts?</string>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d existing account will be deleted.</item>
+        <item quantity="other">%d existing accounts will be deleted.</item>
+    </plurals>
+    <string name="import_replace_backup">Create a backup first</string>
+    <string name="import_replace_confirm">Replace</string>
 </resources>

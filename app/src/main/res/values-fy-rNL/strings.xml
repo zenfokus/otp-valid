@@ -197,7 +197,6 @@
     <string name="share">Diele</string>
     <string name="yes">Ja</string>
     <string name="no">Nee</string>
-    <string name="undo">Ungedien meitsje</string>
     <string name="unlock">Untskoattelje</string>
     <string name="counter">Teller</string>
     <string name="digits">Sifers</string>
@@ -403,7 +402,6 @@
     <string name="small_mode_title">Lyts</string>
     <string name="tiles_mode_title">Tegels</string>
     <string name="unknown_issuer">Unbekende útjouwer</string>
-    <string name="unknown_account_name">Unbekende accountnamme</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid koe %d token net ymportearje. Dit token sil oerslaggen wurde. Druk op ‘details’ om mear ynformaasje oer de flaters te sjen.</item>
         <item quantity="other">OTP Valid koe %d tokens net ymportearje. Dizze tokens sille oerslaggen wurde. Druk op ‘details’ om mear ynformaasje oer de flaters te sjen.</item>
@@ -417,7 +415,6 @@
     <string name="select_icon">Piktogram selektearje</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Klûs iepenje</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Scanner iepenje</string>
-    <string name="toggle_checkboxes">Seleksje omdraaie</string>
     <string name="search">Sykje</string>
     <string name="channel_name_lock_status">Beskoattelsteat</string>
     <string name="channel_description_lock_status">OTP Valid kin in permaninte melding toane wannear’t de klûs beskoattele is</string>
@@ -508,9 +505,6 @@
     <string name="title_activity_import_entries">Items ymportearje</string>
     <string name="title_activity_assign_icons">Piktogrammen tawize</string>
     <string name="title_activity_licenses">Lisinsjes fan tredden</string>
-    <string name="dialog_wipe_entries_title">Items wiskje</string>
-    <string name="dialog_wipe_entries_message">Jo klûs befettet al items. Wollle jo dizze items fuortsmite eardat jo dit bestân ymportearje?\n\n<b>Hjirmei ferlieze jo permanint tagong ta de besteande items yn de klûs.</b></string>
-    <string name="dialog_wipe_entries_checkbox">Klûsynhâld wiskje</string>
     <string name="import_from_clipboard_title">Fan klamboerd ymportearje</string>
     <string name="import_from_clipboard_message">Wy hawwe in jildige otpauth-uri op jo klamboerd fûn.\n\n<b>Namme</b>: %1$s\n<b>Utjouwer</b>: %2$s\n\nWolle jo dit brûke om dit item te foljen?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid hat panyktrigger ûntfongen, mar ynstelling is útskeakele, wurdt negearre</string>
@@ -518,10 +512,6 @@
     <string name="pref_panic_trigger_summary">Klûs fuortsmite by ûntfangen fan Ripple-panyktrigger</string>
     <string name="import_vault">Aegis-klûs ymportearje</string>
     <string name="import_vault_hint">Wolle jo út in oare 2FA-app ymportearje? Foltôgje earst de konfiguraasje en gean dan nei it ynstellingenmenu.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">%d potinsjele dûbeling net oanfinkt. Kontrolearje de list mei items.</item>
-        <item quantity="other">%d potinsjele dûbelingen net oanfinkt. Kontrolearje de list mei items.</item>
-    </plurals>
     <string name="importer_help_2fas">Leverje in 2FAS-autentikator-eksportbestân oan.</string>
     <string name="importer_help_aegis">Leverje in Aegis-eksport-/reservekopybestân oan.</string>
     <string name="importer_help_authenticator_plus">Leverje in Authenticator Plus-eksportbestân oan krigen fia <b>Ynstellingen -&gt; Reservekopy &amp; Werstelle -&gt; Eksportearje as Tekst en HTML</b>.</string>

@@ -197,7 +197,6 @@
     <string name="share">Κοινοποίηση</string>
     <string name="yes">Ναι</string>
     <string name="no">Όχι</string>
-    <string name="undo">Αναίρεση</string>
     <string name="unlock">Ξεκλείδωμα</string>
     <string name="counter">Μετρητής</string>
     <string name="digits">Ψηφία</string>
@@ -403,7 +402,6 @@
     <string name="small_mode_title">Μικρή</string>
     <string name="tiles_mode_title">Πλακίδια</string>
     <string name="unknown_issuer">Άγνωστος εκδότης</string>
-    <string name="unknown_account_name">Άγνωστο όνομα λογαριασμού</string>
     <plurals name="import_error_dialog">
         <item quantity="one">Το OTP Valid δεν μπόρεσε να εισαγάγει %d αναγνωριστικό. Αυτό το αναγνωστικό θα παραληφθεί. Πατήστε \'Λεπτομέρειες\' για να δείτε περισσότερες πληροφορίες σχετικά με το σφάλμα.</item>
         <item quantity="other">Το OTP Valid δεν μπόρεσε να εισαγάγει %d αναγνωριστικά. Αυτά θα παραληφθούν. Πατήστε \'Λεπτομέρειες\' για να δείτε περισσότερες πληροφορίες σχετικά με τα σφάλματα.</item>
@@ -417,7 +415,6 @@
     <string name="select_icon">Επιλέξτε εικονίδιο</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Άνοιγμα κρύπτης</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Άνοιγμα σαρωτή</string>
-    <string name="toggle_checkboxes">Εναλλαγή πλαισίων ελέγχου</string>
     <string name="search">Αναζήτηση</string>
     <string name="channel_name_lock_status">Κατάσταση κλειδώματος</string>
     <string name="channel_description_lock_status">To OTP Valid μπορεί να δημιουργήσει μια επίμονη ειδοποίηση για να σας ειδοποιήσει όταν η λίστα είναι κλειδωμένη</string>
@@ -507,9 +504,6 @@
     <string name="title_activity_import_entries">Εισαγωγή καταχωρήσεων</string>
     <string name="title_activity_assign_icons">Αντιστοίχιση εικονιδίων</string>
     <string name="title_activity_licenses">Άδειες χρήσης τρίτων</string>
-    <string name="dialog_wipe_entries_title">Διαγραφή καταχωρήσεων</string>
-    <string name="dialog_wipe_entries_message">Η κρύπτη σας περιέχει ήδη καταχωρήσεις. Θέλετε να καταργήσετε αυτές τις καταχωρήσεις πριν από την εισαγωγή αυτού του αρχείου;\n\n <b> Με αυτόν τον τρόπο, θα χάσετε μόνιμα την πρόσβαση στις υπάρχουσες καταχωρήσεις στην κρύπτη. </b></string>
-    <string name="dialog_wipe_entries_checkbox">Διαγραφή περιεχομένων κρύπτης</string>
     <string name="import_from_clipboard_title">Εισαγωγή από πρόχειρο</string>
     <string name="import_from_clipboard_message">Βρήκαμε ένα έγκυρο otpauth uri στο πρόχειρο σας.\n\n<b>Όνομα</b>: %1$s\n<b>Εκδότης</b>: %2$s\n\nΘέλετε να το χρησιμοποιήσετε για να προσυμπληρώσετε αυτή την καταχώρηση;</string>
     <string name="panic_trigger_ignore_toast">Το OTP Valid έλαβε έναυσμα πανικού αλλά η ρύθμιση είναι απενεργοποιημένη, αγνόηση</string>
@@ -517,10 +511,6 @@
     <string name="pref_panic_trigger_summary">Διαγραφή κρύπτης όταν λαμβάνεται ένα έναυσμα πανικού από το Ripple</string>
     <string name="import_vault">Εισαγωγή κρύπτης Aegis</string>
     <string name="import_vault_hint">Θέλετε να κάνετε εισαγωγή από μια διαφορετική εφαρμογή 2FA; Ολοκληρώστε πρώτα τη ρύθμιση εγκατάστασης και μετά μεταβείτε στο μενού ρυθμίσεων.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">Μη επιλεγμένο %d πιθανό διπλότυπο. Παρακαλούμε εξετάστε τη λίστα καταχωρήσεων.</item>
-        <item quantity="other">Μη επιλεγμένα %d πιθανά διπλότυπα. Παρακαλούμε εξετάστε τη λίστα καταχωρήσεων.</item>
-    </plurals>
     <string name="importer_help_2fas">Παρέχετε ένα αντίγραφο ασφαλείας 2FAS Authenticator.</string>
     <string name="importer_help_aegis">Παρέχετε ένα αρχείο εξαγωγής/αντιγράφων ασφαλείας Aegis.</string>
     <string name="importer_help_authenticator_plus">Παρέχετε ένα αρχείο εξαγωγής Authenticator Plus που αποκτήθηκε μέσω των <b> Ρυθμίσεων - &gt; Αντιγράφων ασφαλείας &amp; Επαναφορά - &gt; Εξαγωγή ως Κείμενο και HTML </b>.</string>

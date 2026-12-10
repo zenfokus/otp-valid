@@ -197,7 +197,6 @@
     <string name="share">Jaga</string>
     <string name="yes">Jah</string>
     <string name="no">Ei</string>
-    <string name="undo">Võta toiming tagasi</string>
     <string name="unlock">Lukusta lahti</string>
     <string name="counter">Loendur</string>
     <string name="digits">Numbreid</string>
@@ -403,7 +402,6 @@
     <string name="small_mode_title">Väike</string>
     <string name="tiles_mode_title">Ruudustik</string>
     <string name="unknown_issuer">Tundmatu väljaandja</string>
-    <string name="unknown_account_name">Tundmatu kasutajakonto nimi</string>
     <plurals name="import_error_dialog">
         <item quantity="one">OTP Valid ei suutnud importida %d-t kirjet ja see kirje jääb vahele. Leiad täpsemat teavet vea kohta, kui klõpsid viidet „üksikasjad“.</item>
         <item quantity="other">OTP Valid ei suutnud importida %d-t kirjet ja need kirjed jäävad vahele. Leiad täpsemat teavet vea kohta, kui klõpsid viidet „üksikasjad“.</item>
@@ -417,7 +415,6 @@
     <string name="select_icon">Vali ikoon</string>
     <string name="tile_open_vault" comment="label for a quick settings tile that opens the app when tapped">Ava andmehoidla</string>
     <string name="tile_open_scanner" comment="label for a quick settings tile that opens the QR code scanner when tapped">Ava skanner</string>
-    <string name="toggle_checkboxes">Märgista märkeruudud või eemalda märgistus</string>
     <string name="search">Otsi</string>
     <string name="channel_name_lock_status">Lukustuse olek</string>
     <string name="channel_description_lock_status">OTP Valid võib luua püsiteavituse, mis kinnitab sulle, kui andmehoidla lukustub</string>
@@ -503,9 +500,6 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
     <string name="title_activity_import_entries">Impordi kirjeid</string>
     <string name="title_activity_assign_icons">Lisa ikoone</string>
     <string name="title_activity_licenses">Kolmandate osapoolte litsentsid</string>
-    <string name="dialog_wipe_entries_title">Kõikide kirjete kustutamine</string>
-    <string name="dialog_wipe_entries_message">Sinu andmehoidlas juba leidub kirjeid. Kas sa soovid enne importimist need kirjed eemaldada?\n\n<b>Seda tehes kaotad sa jäädavalt ligipääsu eemaldatud kirjetele ja vastavale autentimisteenusele</b>.</string>
-    <string name="dialog_wipe_entries_checkbox">Kustuta andmehoidla sisu</string>
     <string name="import_from_clipboard_title">Impordi lõikelaualt</string>
     <string name="import_from_clipboard_message">Me tuvastasime sinu lõikelaualt korrektse otpauth-tüüpi aadressi.\n\n<b>Nimi</b>: %1$s\n<b>Väljaandja</b>: %2$s\n\nKas sa tahaksid seda kasutada antud kirje esmaseks täitmiseks?</string>
     <string name="panic_trigger_ignore_toast">OTP Valid tuvastas paanikanupu vajutuse, kuid kuna vastav seadistus on keelatud, siis me ei tee midagi</string>
@@ -513,10 +507,6 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
     <string name="pref_panic_trigger_summary">Kui Guardian Projekti Ripple\'i rakenduses vajutatakse paanikanuppu, siis kustuta andmehoidla</string>
     <string name="import_vault">Impordi Aegise andmehoidla</string>
     <string name="import_vault_hint">Kas soovid andmeid importida mõnest teisest kaheastmelise autentimise haldusrakendusest? Esmalt lõpeta algseadistamine ja seejärel ava rakenduse seadistustest importimise valikud.</string>
-    <plurals name="import_duplicate_toast">
-        <item quantity="one">%d võimalik kontrollimata duplikaat. Palun vaata kirjete loend üle.</item>
-        <item quantity="other">%d võimalikku kontrollimata duplikaati. Palun vaata kirjete loend üle.</item>
-    </plurals>
     <string name="importer_help_2fas">Ava 2FAS Authenticatori varukoopia fail.</string>
     <string name="importer_help_aegis">Ava Aegise ekspordi- või varukoopia fail.</string>
     <string name="importer_help_authenticator_plus">Määratle Authenticator Plusi ekspordifail, mille saad rakendusest siit: <b>Seadistused -&gt; Varundus ja taastamine -&gt; Ekspordi teksti- või html-failina</b>.</string>
