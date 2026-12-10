@@ -155,6 +155,30 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         _touchHelper = new ItemTouchHelper(_touchCallback);
         _touchHelper.attachToRecyclerView(_recyclerView);
         _recyclerView.setAdapter(_adapter);
+        // OTP Valid: the rounded corners of a group depend on the neighbouring rows. When rows
+        // are added or removed, the rows next to them must get their shape recalculated too,
+        // otherwise e.g. the old last row keeps its rounded bottom after an import.
+        _adapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
+            @Override
+            public void onChanged() {
+                invalidateGroupShapes();
+            }
+
+            @Override
+            public void onItemRangeInserted(int positionStart, int itemCount) {
+                invalidateGroupShapes();
+            }
+
+            @Override
+            public void onItemRangeRemoved(int positionStart, int itemCount) {
+                invalidateGroupShapes();
+            }
+
+            @Override
+            public void onItemRangeMoved(int fromPosition, int toPosition, int itemCount) {
+                invalidateGroupShapes();
+            }
+        });
 
         _refresher = new UiRefresher(new UiRefresher.Listener() {
             @Override
@@ -635,6 +659,14 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     private void setShowProgress(boolean showProgress) {
         _showProgress = showProgress;
         updateDividerDecoration();
+    }
+
+    private void invalidateGroupShapes() {
+        _recyclerView.post(() -> {
+            if (!_recyclerView.isComputingLayout() && _recyclerView.getItemDecorationCount() > 0) {
+                _recyclerView.invalidateItemDecorations();
+            }
+        });
     }
 
     private void updateDividerDecoration() {
