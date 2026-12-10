@@ -35,6 +35,7 @@ import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.helpers.EditTextHelper;
 import com.beemdevelopment.aegis.helpers.PasswordStrengthHelper;
 import com.beemdevelopment.aegis.helpers.SimpleTextWatcher;
+import com.beemdevelopment.aegis.importers.AegisImporter;
 import com.beemdevelopment.aegis.importers.DatabaseImporter;
 import com.beemdevelopment.aegis.ui.tasks.KeyDerivationTask;
 import com.beemdevelopment.aegis.vault.VaultEntry;
@@ -524,9 +525,16 @@ public class Dialogs {
         List<DatabaseImporter.Definition> importers = DatabaseImporter.getImporters(isDirect);
         List<String> names = importers.stream().map(DatabaseImporter.Definition::getName).collect(Collectors.toList());
 
+        // Preselect our own backup format. Look it up by importer class, as
+        // the app name no longer matches the importer's display name.
         int i = 0;
         if (!isDirect) {
-            i = names.indexOf(context.getString(R.string.app_name));
+            for (int j = 0; j < importers.size(); j++) {
+                if (importers.get(j).getType() == AegisImporter.class) {
+                    i = j;
+                    break;
+                }
+            }
         }
         View view = dialogInflater(context).inflate(R.layout.dialog_importers, null);
         TextView helpText = view.findViewById(R.id.text_importer_help);
