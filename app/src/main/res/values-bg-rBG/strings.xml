@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Сигурност</string>
     <string name="pref_section_security_summary">Настройки на шифроване, отключване с биометрични данни, автоматично заключване и други настройки за сигурност.</string>
     <string name="pref_section_import_export_title">Внасяне и изнасяне</string>
-    <string name="pref_section_import_export_summary">Внасяне на резервни копия от Aegis или други приложения за удостоверяване. Ръчно изнасяне на хранилището на Aegis.</string>
+    <string name="pref_section_import_export_summary">Внасяне на резервни копия от AuthFolder или други приложения за удостоверяване. Ръчно изнасяне на хранилището на AuthFolder.</string>
     <string name="pref_section_audit_log_title">Одитен дневник</string>
     <string name="pref_section_audit_log_summary">Списък с всички важни събития, докладвани от приложението.</string>
     <string name="pref_section_backups_title">Резервни копия</string>
@@ -56,14 +56,14 @@
     <string name="pref_import_file_title">Внасяне от файл</string>
     <string name="pref_import_file_summary">Внасяне на кодове за защита от файл</string>
     <string name="pref_android_backups_title">Облачни резервни копия на Андроид</string>
-    <string name="pref_android_backups_summary">Позволете на системата на Android за резервни копия в облака да включи хранилището на Aegis в резервните копия. Поддържа само шифровани хранилища.</string>
+    <string name="pref_android_backups_summary">Позволете на системата на Android за резервни копия в облака да включи хранилището на AuthFolder в резервните копия. Поддържа само шифровани хранилища.</string>
     <string name="pref_android_backups_hint"><i>Резервни копия от едно устройство на друго се поддържат винаги, без значение от горната настройка.</i></string>
     <string name="pref_backups_title">Автоматично резервно копие на хранилището</string>
     <string name="pref_backups_summary">При промени, автоматично се създават резервни копия на хранилището във външната памет. Поддържа само шифровани хранилища.</string>
     <string name="pref_backups_reminder_title">Напомняне за резервни копия</string>
     <string name="pref_backups_reminder_summary">Покзва напомняне да направите резервно копие, в случай че нямате копие на последните промени.</string>
     <string name="pref_backups_reminder_dialog_title">Изключване на напомняне за резервно копие</string>
-    <string name="pref_backups_reminder_dialog_summary">Ако изключите напомнянето, Aegis няма да ви казва дали имате промени, за които няма резервно копие. Това ви излага на риск от загуба на достъп до съответните профили. Сигурни ли сте, че искате да изключите това напомняне?</string>
+    <string name="pref_backups_reminder_dialog_summary">Ако изключите напомнянето, AuthFolder няма да ви казва дали имате промени, за които няма резервно копие. Това ви излага на риск от загуба на достъп до съответните профили. Сигурни ли сте, че искате да изключите това напомняне?</string>
     <string name="pref_backups_versioning_strategy_title">Стратегия за резервни копия</string>
     <string name="pref_backups_versioning_strategy_keep_x_versions">Пазене на определен брой версии</string>
     <string name="pref_backups_versioning_strategy_single_backup">Едно резервно копие</string>
@@ -103,7 +103,7 @@
     <string name="pref_auto_lock_title">Авт. заключване</string>
     <string name="pref_auto_lock_summary">Когато %s</string>
     <string name="pref_auto_lock_summary_disabled">Изключен</string>
-    <string name="pref_auto_lock_prompt">Автоматично заключване на Aegis, когато</string>
+    <string name="pref_auto_lock_prompt">Автоматично заключване на AuthFolder, когато</string>
     <string name="pref_auto_lock_type_back_button">Бутонът за връщане назад е натиснат</string>
     <string name="pref_auto_lock_type_minimize">Приложението е минимизирано</string>
     <string name="pref_auto_lock_type_device_lock">Устройството е заключено</string>
@@ -145,8 +145,8 @@
     <string name="today_at_time">Днес в %1$s</string>
     <string name="day_of_week_at_time">%1$s в %2$s</string>
     <string name="export_encrypted">Шифроване на хранилището</string>
-    <string name="export_help">По този начин ще бъде изнесено хранилището на Aegis от вътрешната памет. Изберете формата на данните, в който искате да бъдат изнесени:</string>
-    <string name="export_warning_unencrypted">На път сте да изнесете нешифровано копие на хранилището на Aegis. <b>Това е силно непрепоръчително</b>.</string>
+    <string name="export_help">По този начин ще бъде изнесено хранилището на AuthFolder от вътрешната памет. Изберете формата на данните, в който искате да бъдат изнесени:</string>
+    <string name="export_warning_unencrypted">На път сте да изнесете нешифровано копие на хранилището на AuthFolder. <b>Това е силно непрепоръчително</b>.</string>
     <string name="export_warning_password">Изнасяните данни се шифроват с отделна парола, която се задава в раздел Сигурност.</string>
     <string name="understand_risk_accept">Разбирам риска</string>
     <string name="export_format_aegis">Aegis (.JSON)</string>
@@ -160,9 +160,9 @@
         <item quantity="other">%d избрани групи</item>
     </plurals>
     <string name="export_no_groups_selected">Не са избрани групи, които да бъдат изнесени</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Изнесени данни от Aegis Authenticator</string>
+    <string name="export_html_title" comment="The title of an HTML export document">Изнесени данни от AuthFolder</string>
     <string name="choose_authentication_method">Сигурност</string>
-    <string name="authentication_method_explanation">Aegis е 2FA приложение, фокусирано върху сигурността. Кодовете за защита се пазят в хранилище, което по желание може да бъде шифровано с избрана от вас парола. Ако нападател получи шифрования файл на хранилището, той няма да може да осъществи достъп до съдържанието му, без паролата. \n\nПодбрахме стойността, която според нас най-добре пасва на устройството.</string>
+    <string name="authentication_method_explanation">AuthFolder е 2FA приложение, фокусирано върху сигурността. Кодовете за защита се пазят в хранилище, което по желание може да бъде шифровано с избрана от вас парола. Ако нападател получи шифрования файл на хранилището, той няма да може да осъществи достъп до съдържанието му, без паролата. \n\nПодбрахме стойността, която според нас най-добре пасва на устройството.</string>
     <string name="authentication_method_none">Нищо</string>
     <string name="authentication_method_none_description">За отключване на хранилището не е необходима парола и то няма да бъде шифровано. <b>Това е силно непрепоръчително</b>.</string>
     <string name="authentication_method_password">Парола</string>
@@ -178,10 +178,10 @@
     <string name="set_number">Въведете число</string>
     <string name="set_password_confirm">Моля, потвърдете паролата</string>
     <string name="invalid_password">Паролата е неправилна</string>
-    <string name="invalidated_biometrics">Установена е промяна в настройките за защита на устройството. Посетете „Aegis -&gt; Настройки -&gt; Сигурност -&gt; Биометрично отключване“, изключете и отново включете биометричното отключване.</string>
+    <string name="invalidated_biometrics">Установена е промяна в настройките за защита на устройството. Посетете „AuthFolder -&gt; Настройки -&gt; Сигурност -&gt; Биометрично отключване“, изключете и отново включете биометричното отключване.</string>
     <string name="password_reminder">Въведете паролата си. Понякога искаме от вас да я въвеждате, за да не я забравите.</string>
     <string name="password_reminder_dialog_title">Отключване с биометрични данни по подразбиране</string>
-    <string name="password_reminder_dialog_message">Понякога искаме от вас да въвеждате паролата си, за да не я забравите и така да останете без достъп до хранилището. След като я въведете веднъж Aegis отново ще използва биометрични данни при отключване, докато не дойде време отново да си припомните паролата.</string>
+    <string name="password_reminder_dialog_message">Понякога искаме от вас да въвеждате паролата си, за да не я забравите и така да останете без достъп до хранилището. След като я въведете веднъж AuthFolder отново ще използва биометрични данни при отключване, докато не дойде време отново да си припомните паролата.</string>
     <string name="password_reminder_freq_never">Никога</string>
     <string name="password_reminder_freq_weekly">Веднъж седмично</string>
     <string name="password_reminder_freq_biweekly">Веднъж на две седмици</string>
@@ -189,7 +189,7 @@
     <string name="password_reminder_freq_quarterly">Веднъж на тримесечие</string>
     <string name="enter_password_proton_message">Изглежда това резервно копие на Proton Authenticator е шифровано. Въведете паролата.</string>
     <string name="enter_password_2fas_message">Изглежда това резервно копие на 2FAS е шифровано. Въведете паролата.</string>
-    <string name="enter_password_authy_message">Изглежда, че вашите Authy токени са шифровани. Моля, затворете Aegis, отворете Authy и отключете токените с паролата си. Вместо това Aegis може също да се опита да дешифрира вашите Authy токени вместо вас, ако въведете паролата си по-долу.</string>
+    <string name="enter_password_authy_message">Изглежда, че вашите Authy токени са шифровани. Моля, затворете AuthFolder, отворете Authy и отключете токените с паролата си. Вместо това AuthFolder може също да се опита да дешифрира вашите Authy токени вместо вас, ако въведете паролата си по-долу.</string>
     <string name="enter_password_aegis_title">Въведете паролата за внасяне</string>
     <string name="period_hint">Период (секунди)</string>
     <string name="algorithm_hint">Хешираща функция</string>
@@ -252,9 +252,9 @@
     <string name="saving_profile_error">Грешка при запазването на профила</string>
     <string name="saving_assign_icons_error">Грешка при задаване на икони</string>
     <string name="welcome">Добре дошли</string>
-    <string name="app_description">Aegis е безплатно, сигурно приложение за 2FA с отворен код</string>
+    <string name="app_description">AuthFolder е безплатно, сигурно приложение за 2FA с отворен код</string>
     <string name="setup_completed">Настройката е завършена</string>
-    <string name="setup_completed_description">Aegis е готов за работа.</string>
+    <string name="setup_completed_description">AuthFolder е готов за работа.</string>
     <string name="vault_not_found">Не е намерено хранилище, настройване…</string>
     <string name="copied">Копирано</string>
     <string name="errors_copied">Грешките са копирани</string>
@@ -266,8 +266,8 @@
     <string name="saving_error">Грешка при запазване на хранилището</string>
     <string name="vault_init_error">Грешка при начално установяване на хранилището</string>
     <string name="vault_load_error">Грешка при прочитане на хранилището от паметта</string>
-    <string name="biometric_decrypt_error">Грешка при отключване на хранилището с биометрично удостоверяване. Така обикновено се получава в резултат на промяна на настройките за защита на устройството. Отключете хранилището с парола и пренастройте биометричното удостоверяване в настройките на Aegis.</string>
-    <string name="biometric_init_error">Грешка при подготовка за биометрично удостоверяване. Така обикновено се получава в резултат на промяна на настройките за защита на устройството. Отключете хранилището с парола и пренастройте биометричното удостоверяване в настройките на Aegis.</string>
+    <string name="biometric_decrypt_error">Грешка при отключване на хранилището с биометрично удостоверяване. Така обикновено се получава в резултат на промяна на настройките за защита на устройството. Отключете хранилището с парола и пренастройте биометричното удостоверяване в настройките на AuthFolder.</string>
+    <string name="biometric_init_error">Грешка при подготовка за биометрично удостоверяване. Така обикновено се получава в резултат на промяна на настройките за защита на устройството. Отключете хранилището с парола и пренастройте биометричното удостоверяване в настройките на AuthFolder.</string>
     <string name="disable_encryption">Изключване на шифроването</string>
     <string name="disable_encryption_description">Наистина ли искате да изключите шифроването? Това ще доведе до съхраняване на хранилището в чист текст. <b>Автоматичните резервни копия също ще бъдат изключени.</b></string>
     <string name="enable_encryption_error">Грешка при включване на шифроването</string>
@@ -301,7 +301,7 @@
     <string name="file_not_found">Грешка: Файлът не е намерен</string>
     <string name="reading_file_error">Грешка при прочитане на файла</string>
     <string name="app_lookup_error">Грешка: Приложението не е инсталирано</string>
-    <string name="app_version_error">Инсталираното издание на %s не се поддържа. В последните издания някои от файловете, необходими при внасяне са шифровани и недостъпни за Aegis. Евентуален опит за внасяне би довел до грешка. Желаете ли въпреки това да продължите?</string>
+    <string name="app_version_error">Инсталираното издание на %s не се поддържа. В последните издания някои от файловете, необходими при внасяне са шифровани и недостъпни за AuthFolder. Евентуален опит за внасяне би довел до грешка. Желаете ли въпреки това да продължите?</string>
     <string name="root_error">Грешка: неуспешнополучаване на достъп до правата на суперпотребителя</string>
     <plurals name="imported_entries_count">
         <item quantity="one">%d запис е внесен</item>
@@ -319,7 +319,7 @@
     <string name="encryption_enable_biometrics_error">Грешка при включване на биометрично отключване. Някои устройства имат лоши реализации на биометрично удостоверяване и е вероятно вашето е едно от тях. Помислете дали да не използвате само парола.</string>
     <string name="no_cameras_available">Няма налични камери</string>
     <string name="read_qr_error">Грешка при разчитане на QR кода</string>
-    <string name="read_qr_error_phonefactor">Приложението Aegis е съвместимо със собственическия алгоритъм за 2FA на Microsoft. Не забравяйте да изберете „Настройка на приложение без известия“, когато настройвате 2FA в Office 365.</string>
+    <string name="read_qr_error_phonefactor">Приложението AuthFolder е съвместимо със собственическия алгоритъм за 2FA на Microsoft. Не забравяйте да изберете „Настройка на приложение без известия“, когато настройвате 2FA в Office 365.</string>
     <string name="partial_google_auth_import">Установени са частично изнасени данни за Google Authenticator</string>
     <string name="partial_google_auth_import_warning">Няколко QR кода не са внесени. Следните кодове липсват:\n\n<b>%s</b>\n\nМожете да продължите с частично внесените данни, но е препоръчително да направите нов опит с всички QR кодове без да рискувате загуба на кодове за защите.</string>
     <string name="missing_qr_code_descriptor">• QR код %d</string>
@@ -406,8 +406,8 @@
     <string name="unknown_issuer">Непознат издател</string>
     <string name="unknown_account_name">Неизвестно име на профил</string>
     <plurals name="import_error_dialog">
-        <item quantity="one">Aegis не може да внесе %d код за защита. Той ще бъде пропуснат. Докоснете „подробности“, за да видите повече за грешката.</item>
-        <item quantity="other">Aegis не може да внесе %d кода за защита. Те ще бъдат пропуснати. Докоснете „подробности“, за да видите повече за грешките.</item>
+        <item quantity="one">AuthFolder не може да внесе %d код за защита. Той ще бъде пропуснат. Докоснете „подробности“, за да видите повече за грешката.</item>
+        <item quantity="other">AuthFolder не може да внесе %d кода за защита. Те ще бъдат пропуснати. Докоснете „подробности“, за да видите повече за грешките.</item>
     </plurals>
     <string name="unable_to_process_deeplink">Грешка при обработка на препратка към секция в приложението</string>
     <string name="unable_to_read_qrcode_file">Грешка при прочитане и обработка на QR кода от файла: %s.</string>
@@ -421,14 +421,14 @@
     <string name="toggle_checkboxes">Превключване на отметките</string>
     <string name="search">Търсене</string>
     <string name="channel_name_lock_status">Състояние на хранилището</string>
-    <string name="channel_description_lock_status">Aegis може да създаде постоянно известие, когато хранилището е заключено</string>
+    <string name="channel_description_lock_status">AuthFolder може да създаде постоянно известие, когато хранилището е заключено</string>
     <string name="vault_unlocked_state">Хранилището е отключено. За да го заключите докоснете тук.</string>
     <string name="version">Издание</string>
     <string name="changelog">Дневник на промените</string>
     <string name="whats_new">Какво ново</string>
     <string name="github_description">Изходен код, дефекти и информация</string>
     <string name="license">Лиценз</string>
-    <string name="license_description">Aegis Authenticator е лицензиран под GPLv3</string>
+    <string name="license_description">AuthFolder е лицензиран под GPLv3</string>
     <string name="third_party_licenses">Лицензи на трети страни</string>
     <string name="third_party_licenses_description">Лицензи на използвани външни библиотеки</string>
     <string name="country_netherlands">Нидерландия </string>
@@ -440,7 +440,7 @@
     <string name="webview_error">Изглежда, че на устройството липсва WebView. Това е важен системен компонент, който е необходим за преглед на дневника с промени и лиценза. Ако сте използвали инструменти за &quot;почистване&quot; на устройство, може случайно да сте го изтрили и ще трябва да го инсталирате отново.</string>
     <string name="email">Имейл</string>
     <string name="time_sync_warning_title">Автоматична синхронизация на датата и часа</string>
-    <string name="time_sync_warning_message">Aegis разчита системният часовник да бъде верен, за да може да изчислява правилните кодове. Отклонение от само няколко секунди може да доведе до грешни изчисления. Изглежда устройството не е настроено да се сверява. Искате ли да го настроите сега?</string>
+    <string name="time_sync_warning_message">AuthFolder разчита системният часовник да бъде верен, за да може да изчислява правилните кодове. Отклонение от само няколко секунди може да доведе до грешни изчисления. Изглежда устройството не е настроено да се сверява. Искате ли да го настроите сега?</string>
     <string name="time_sync_warning_disable">Без предупреждения. Аз зная какво правя.</string>
     <string name="google_qr_export_unrelated">Намерен е несвързан QR код. Рестартирате скенера.</string>
     <plurals name="google_qr_export_scanned">
@@ -453,9 +453,9 @@
         Един от последните опити за резервно копие на хранилището чрез %1$s е неуспешен поради грешка. Това се е случило %2$s. Проверете настройките и се уверете, че резервни копия могат да бъдат създавани с тези настройки.
     </string>
     <string name="backup_permission_error_dialog_details" comment="The first parameter is the type of backup (e.g. built-in or Android backup). The second parameter is an elapsed time in the style of 'x seconds/minutes/days ago'.">
-        Скорошен опит за резервно копие на хранилището с използване на %1$s е неуспешен, защото Aegis няма права за запис в местоназначението. Опитът е направен %2$s. Такава грешка може да възникне, ако сте преместили или преименували местоназначението или ако наскоро сте възстановили Aegis от резервно копие. Настройте местоназначението за резервно копие.
+        Скорошен опит за резервно копие на хранилището с използване на %1$s е неуспешен, защото AuthFolder няма права за запис в местоназначението. Опитът е направен %2$s. Такава грешка може да възникне, ако сте преместили или преименували местоназначението или ако наскоро сте възстановили AuthFolder от резервно копие. Настройте местоназначението за резервно копие.
     </string>
-    <string name="backup_system_builtin">Вградените резервни копия на Aegis</string>
+    <string name="backup_system_builtin">Вградените резервни копия на AuthFolder</string>
     <string name="backup_system_android">Облачните резервни копия на Андроид</string>
     <string name="backup_reminder_bar_message_with_latest" comment="The parameter is an elapsed time in the style of 'x seconds/minutes/days ago'">
         Последното резервно копие е остаряло (%s)
@@ -492,7 +492,7 @@
     <string name="uri_copied_to_clipboard">Адресът е копиран</string>
     <string name="transfer_entry_description">Сканирайте QR кода с приложението за удостоверяване, в което искате да прехвърлите този запис</string>
     <string name="transfer_entry_brightness">Докоснете QR, за да превключите пълна яркост при цял екран</string>
-    <string name="google_auth_compatible_transfer_description">Сканирайте тези кодове в Aegis или Google Authenticator.\n\nПоради ограничения в приложението на Google Authenticator са включени само кодовете, които използват SHA1 и извеждат 6 цифри</string>
+    <string name="google_auth_compatible_transfer_description">Сканирайте тези кодове в AuthFolder или Google Authenticator.\n\nПоради ограничения в приложението на Google Authenticator са включени само кодовете, които използват SHA1 и извеждат 6 цифри</string>
     <string name="password_strength_very_weak">Много слаба</string>
     <string name="password_strength_weak">Слаба</string>
     <string name="password_strength_fair">Задоволителна</string>
@@ -515,7 +515,7 @@
     <string name="dialog_wipe_entries_checkbox">Изпразване на хранилището</string>
     <string name="import_from_clipboard_title">Внасяне на копираното</string>
     <string name="import_from_clipboard_message">Установен е копиран otpauth адрес.\n\n<b>Име</b>: %1$s\n<b>Издател</b>: %2$s\n\nДа бъде ли използван за предварително попълване на формуляра?</string>
-    <string name="panic_trigger_ignore_toast">Aegis получи сигнал за тревога, но настройката е изключена, пренебрегване на сигнала</string>
+    <string name="panic_trigger_ignore_toast">AuthFolder получи сигнал за тревога, но настройката е изключена, пренебрегване на сигнала</string>
     <string name="pref_panic_trigger_title">Изтриване на хранилището при сигнал за тревога</string>
     <string name="pref_panic_trigger_summary">Изтрива хранилището, когато от Ripple е получен сигнал за тревога</string>
     <string name="import_vault">Внасяне на хранилище на Aegis</string>
@@ -536,7 +536,7 @@
     <string name="importer_help_freeotp">FreeOTP 2: Изберете резервно копие на файла.\nFreeOTP 1.x: Изберете копие на файла <b>/data/data/org.fedorahosted.freeotp/shared_prefs/tokens.xml</b>, който се намира в папката с данни на FreeOTP.</string>
     <string name="importer_help_freeotp_plus">Изберете изнесен файл от FreeOTP+.</string>
     <string name="importer_warning_title_freeotp2">Съвместимост с FreeOTP 2</string>
-    <string name="importer_warning_message_freeotp2">Открити са редица дефекти във FreeOTP 2, които биха могли да доведат до повреждане на резервните копия. Aegis ще се опита да възстанови възможно най-много записи, но е възможно някои или дори всички от тях да не бъдат внесени.</string>
+    <string name="importer_warning_message_freeotp2">Открити са редица дефекти във FreeOTP 2, които биха могли да доведат до повреждане на резервните копия. AuthFolder ще се опита да възстанови възможно най-много записи, но е възможно някои или дори всички от тях да не бъдат внесени.</string>
     <string name="importer_help_google_authenticator"><b>Поддържат се файлове на Google Authenticator v5.10 и по-предишни издания.</b>\n\nИзберете копие на файла <b>/data/data/com.google.android.apps.authenticator2/databases/databases</b>, който се намира в папката с данни на Google Authenticator.</string>
     <string name="importer_help_microsoft_authenticator">Изберете копие на файла <b>/data/data/com.azure.authenticator/databases/PhoneFactor</b>, който се намира в папката с данни на Microsoft Authenticator.</string>
     <string name="importer_help_plain_text">Изберете чист текстов файл с Google Authenticator URI, по един на ред.</string>
@@ -548,7 +548,7 @@
     <string name="import_assign_icons_dialog_title">Задаване на икони</string>
     <string name="import_assign_icons_dialog_text">Задаване на икони на внесените записи?</string>
     <string name="importer_encrypted_exception_google_authenticator">Пропуснат е шифрован запис: %s</string>
-    <string name="importer_help_direct">Внасяне на записи директно от %s. Приложението трябва да бъде инсталирано на устройството и Aegis да има достъп до правата на суперпотребителя.</string>
+    <string name="importer_help_direct">Внасяне на записи директно от %s. Приложението трябва да бъде инсталирано на устройството и AuthFolder да има достъп до правата на суперпотребителя.</string>
     <string name="groups">Групи</string>
     <string name="pref_focus_search">Търсене при отваряне на приложението</string>
     <string name="pref_focus_search_summary">Каретката се поставя в полето за търсене при отваряне на приложението.</string>

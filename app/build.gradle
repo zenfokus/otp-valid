@@ -15,9 +15,14 @@ def getCmdOutput = { cmd ->
 def getGitHash = { -> return getCmdOutput(["git", "rev-parse", "--short", "HEAD"]) }
 def getGitBranch = { -> return getCmdOutput(["git", "rev-parse", "--abbrev-ref", "HEAD"]) }
 
+// The Java/Kotlin namespace stays "com.beemdevelopment.aegis" to keep merging
+// upstream Aegis changes easy. The applicationId (the package ID users and app
+// stores see) is our own, so this app can be installed next to Aegis.
+// PLACEHOLDER: "authfolder" is a working title until the final app name is chosen.
 def packageName = "com.beemdevelopment.aegis"
-def fileProviderAuthority = "${packageName}.fileprovider"
-def fileProviderAuthorityDebug = "${packageName}.debug.fileprovider"
+def appId = "com.zenfokus.authfolder"
+def fileProviderAuthority = "${appId}.fileprovider"
+def fileProviderAuthorityDebug = "${appId}.debug.fileprovider"
 
 android {
     compileSdk 36
@@ -25,7 +30,7 @@ android {
     namespace packageName
 
     defaultConfig {
-        applicationId "${packageName}"
+        applicationId "${appId}"
         minSdkVersion 23
         targetSdkVersion 36
         versionCode 82
@@ -71,7 +76,7 @@ android {
         debug {
             applicationIdSuffix ".debug"
             manifestPlaceholders = [
-                title: "AegisDev",
+                title: "AuthFolder Dev",
                 iconName: "ic_launcher_debug",
                 fileProviderAuthority: "${fileProviderAuthorityDebug}"
             ]
@@ -80,7 +85,7 @@ android {
         }
         release {
             manifestPlaceholders = [
-                title: "Aegis",
+                title: "AuthFolder",
                 iconName: "ic_launcher",
                 fileProviderAuthority: "${fileProviderAuthority}"
             ]

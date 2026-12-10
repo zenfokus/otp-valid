@@ -27,7 +27,7 @@
     <string name="pref_section_security_title">Saugumas</string>
     <string name="pref_section_security_summary">Konfigūruoti šifravimą, biometrinį atrakinimą, automatinį užrakinimą ir kitus saugumo nustatymus.</string>
     <string name="pref_section_import_export_title">Importavimas ir eksportavimas</string>
-    <string name="pref_section_import_export_summary">Importuoti Aegis ar kitų tapatybės nustatymo programėlių atsargines kopijas. Sukurti rankinius jūsų Aegis slėptuvės eksportavimus.</string>
+    <string name="pref_section_import_export_summary">Importuoti AuthFolder ar kitų tapatybės nustatymo programėlių atsargines kopijas. Sukurti rankinius jūsų AuthFolder slėptuvės eksportavimus.</string>
     <string name="pref_section_audit_log_title">Revizijos žurnalas</string>
     <string name="pref_section_audit_log_summary">Surasti visų svarbių įvykių, apie kuriuos buvo pranešta ir kurie įvyko programėlėje, sąrašą.</string>
     <string name="pref_section_backups_title">Atsarginės kopijos</string>
@@ -54,13 +54,13 @@
     <string name="pref_import_file_title">Importuoti iš failo</string>
     <string name="pref_import_file_summary">Importuoti prieigos raktus iš failo</string>
     <string name="pref_android_backups_title">„Android“ debesijos atsarginės kopijos</string>
-    <string name="pref_android_backups_summary">Leisti „Android“ debesijos atsarginių kopijų sistemai įtraukti Aegis slėptuves į „Android“ atsargines kopijas. Tai palaikoma tik šifruotoms slėptuvėms.</string>
+    <string name="pref_android_backups_summary">Leisti „Android“ debesijos atsarginių kopijų sistemai įtraukti AuthFolder slėptuves į „Android“ atsargines kopijas. Tai palaikoma tik šifruotoms slėptuvėms.</string>
     <string name="pref_backups_title">Automatiškai daryti slėptuvės atsargines kopijas</string>
     <string name="pref_backups_summary">Atlikus pakeitimus, automatiškai daryti slėptuvės atsarginę kopiją išorinėje saugykloje. Tai palaikoma tik šifruotoms slėptuvėms.</string>
     <string name="pref_backups_reminder_title">Priminimas apie atsarginę kopiją</string>
     <string name="pref_backups_reminder_summary">Rodyti priminimą apie tai, kad pasidarytumėte slėptuvės atsarginę kopiją tuo atveju, jei dar nesate padarę naujausių pakeitimų atsarginės kopijos.</string>
     <string name="pref_backups_reminder_dialog_title">Išjungti priminimą apie atsarginę kopiją</string>
-    <string name="pref_backups_reminder_dialog_summary">Jei išjungsite šį priminimą, Aegis nepraneš jums apie tai, ar turite pakeitimų, kurių atsarginė kopija dar nėra padaryta, ar ne. Tai sukelia jums riziką prarasti prieigą prie prieigos raktų. Ar tikrai norite išjungti priminimą?</string>
+    <string name="pref_backups_reminder_dialog_summary">Jei išjungsite šį priminimą, AuthFolder nepraneš jums apie tai, ar turite pakeitimų, kurių atsarginė kopija dar nėra padaryta, ar ne. Tai sukelia jums riziką prarasti prieigą prie prieigos raktų. Ar tikrai norite išjungti priminimą?</string>
     <string name="pref_backups_location_summary">Atsarginės kopijos bus saugomos ties</string>
     <string name="pref_backups_versions_infinite">\u221E</string>
     <plurals name="pref_backups_versions_summary">
@@ -83,7 +83,7 @@
     <string name="pref_auto_lock_title">Automatinis užraktas</string>
     <string name="pref_auto_lock_summary">Kai %s</string>
     <string name="pref_auto_lock_summary_disabled">Išjungtas</string>
-    <string name="pref_auto_lock_prompt">Automatiškai užrakinti Aegis, kai</string>
+    <string name="pref_auto_lock_prompt">Automatiškai užrakinti AuthFolder, kai</string>
     <string name="pref_auto_lock_type_back_button">Paspaudžiamas mygtukas „Atgal“</string>
     <string name="pref_auto_lock_type_minimize">Programėlė yra suskleidžiama</string>
     <string name="pref_auto_lock_type_device_lock">Įrenginys yra užrakinamas</string>
@@ -118,8 +118,8 @@
     <string name="today_at_time">Šiandien %1$s</string>
     <string name="day_of_week_at_time">%1$s %2$s</string>
     <string name="export_encrypted">Šifruoti slėptuvę</string>
-    <string name="export_help">Šis veiksmas eksportuos slėptuvę iš Aegis vidinės saugyklos. Pasirinkite formatą, kuriuo norėtumėte eksportuoti:</string>
-    <string name="export_warning_unencrypted">Jūs ketinate eksportuoti nešifruotą savo Aegis slėptuvės kopiją. <b>Tai nerekomenduojama</b>.</string>
+    <string name="export_help">Šis veiksmas eksportuos slėptuvę iš AuthFolder vidinės saugyklos. Pasirinkite formatą, kuriuo norėtumėte eksportuoti:</string>
+    <string name="export_warning_unencrypted">Jūs ketinate eksportuoti nešifruotą savo AuthFolder slėptuvės kopiją. <b>Tai nerekomenduojama</b>.</string>
     <string name="understand_risk_accept">Aš suprantu riziką</string>
     <string name="export_format_aegis">Aegis (.JSON)</string>
     <string name="export_format_google_auth_uri">Tekstinis failas (.TXT)</string>
@@ -128,7 +128,7 @@
     <string name="export_all_groups">Eksportuoti visas grupes</string>
     <string name="export_no_groups_selected">Nepasirinkta, kurias grupes eksportuoti</string>
     <string name="choose_authentication_method">Saugumas</string>
-    <string name="authentication_method_explanation">Aegis yra į saugumą orientuota 2FA programėlė. Prieigos raktai yra saugomi slėptuvėje, kuri gali būti pasirinktinai šifruojama naudojant pasirinktą slaptažodį. Jei užpuolikas gaus jūsų šifruotą slėptuvės failą, jis, nežinodamas slaptažodžio, negalės pasiekti slėptuvės turinio.\n\nMes iš anksto pažymėjome parinktį, kuri mūsų manymu labiausiai tinka jūsų įrenginiui.</string>
+    <string name="authentication_method_explanation">AuthFolder yra į saugumą orientuota 2FA programėlė. Prieigos raktai yra saugomi slėptuvėje, kuri gali būti pasirinktinai šifruojama naudojant pasirinktą slaptažodį. Jei užpuolikas gaus jūsų šifruotą slėptuvės failą, jis, nežinodamas slaptažodžio, negalės pasiekti slėptuvės turinio.\n\nMes iš anksto pažymėjome parinktį, kuri mūsų manymu labiausiai tinka jūsų įrenginiui.</string>
     <string name="authentication_method_none">Nėra</string>
     <string name="authentication_method_none_description">Slėptuvės atrakinimui nereikės jokio slaptažodžio ir ji nebus šifruota. <b>Ši parinktis yra nerekomenduojama</b>.</string>
     <string name="authentication_method_password">Slaptažodis</string>
@@ -146,7 +146,7 @@
     <string name="invalid_password">Slaptažodis yra neteisingas</string>
     <string name="password_reminder_freq_never">Niekada</string>
     <string name="enter_password_2fas_message">Atrodo, kad ši 2FAS atsarginė kopija yra šifruota. Žemiau įveskite slaptažodį.</string>
-    <string name="enter_password_authy_message">Atrodo, kad jūsų Authy prieigos raktai yra šifruoti. Užverkite Aegis, atverkite Authy ir atrakinkite prieigos raktus naudodami slaptažodį. Priešingu atveju, Aegis gali pamėginti už jus iššifruoti Authy prieigos raktus, jei žemiau įvesite slaptažodį.</string>
+    <string name="enter_password_authy_message">Atrodo, kad jūsų Authy prieigos raktai yra šifruoti. Užverkite AuthFolder, atverkite Authy ir atrakinkite prieigos raktus naudodami slaptažodį. Priešingu atveju, AuthFolder gali pamėginti už jus iššifruoti Authy prieigos raktus, jei žemiau įvesite slaptažodį.</string>
     <string name="enter_password_aegis_title">Įveskite importavimo slaptažodį</string>
     <string name="period_hint">Laikotarpis (sek.)</string>
     <string name="algorithm_hint">Maišos funkcija</string>
@@ -192,9 +192,9 @@
     <string name="saving_profile_error">Klaida įrašant profilį</string>
     <string name="saving_assign_icons_error">Klaida priskiriant piktogramas</string>
     <string name="welcome">Sveiki</string>
-    <string name="app_description">Aegis yra nemokama, saugi ir atvirojo kodo dviejų faktorių tapatybės nustatymo (2FA) programėlė</string>
+    <string name="app_description">AuthFolder yra nemokama, saugi ir atvirojo kodo dviejų faktorių tapatybės nustatymo (2FA) programėlė</string>
     <string name="setup_completed">Sąranka užbaigta</string>
-    <string name="setup_completed_description">Aegis nustatyta ir paruošta naudojimui.</string>
+    <string name="setup_completed_description">AuthFolder nustatyta ir paruošta naudojimui.</string>
     <string name="vault_not_found">Slėptuvė nerasta, pradedama sąranka…</string>
     <string name="copied">Nukopijuota</string>
     <string name="errors_copied">Klaidos nukopijuotos į iškarpinę</string>
@@ -315,9 +315,9 @@
     <string name="whats_new">Kas naujo</string>
     <string name="github_description">Pirminis kodas, klaidos ir informacija</string>
     <string name="license">Licencija</string>
-    <string name="license_description">Aegis Authenticator yra licencijuota pagal GPLv3</string>
+    <string name="license_description">AuthFolder yra licencijuota pagal GPLv3</string>
     <string name="third_party_licenses">Trečiųjų šalių licencijos</string>
-    <string name="third_party_licenses_description">Aegis naudojamų trečiųjų šalių bibliotekų licencijos</string>
+    <string name="third_party_licenses_description">AuthFolder naudojamų trečiųjų šalių bibliotekų licencijos</string>
     <string name="country_netherlands">Nyderlandai</string>
     <string name="email_us">Rašyti el. laišką</string>
     <string name="visit_website">Apsilankyti mūsų internetinėje svetainėje</string>
@@ -350,7 +350,7 @@
     <string name="uri_copied_to_clipboard">URI nukopijuotas į iškarpinę</string>
     <string name="transfer_entry_description">Nuskenuokite šį QR kodą naudodami tapatybės nustatymo programėlę, į kurią norite perkelti šį įrašą</string>
     <string name="transfer_entry_brightness">Bakstelėkite ant QR kodo norėdami perjungti didžiausią ekrano ryškumą</string>
-    <string name="google_auth_compatible_transfer_description">Nuskenuokite šiuos QR kodus naudodami Aegis ar „Google“ autentifikavimo programėlę.\n\nDėl „Google“ autentifikavimo programėlės apribojimų, yra įtraukti tik tie TOTP ir HOTP prieigos raktai, kurie naudoja SHA1 ir generuoja 6 skaitmenų kodus</string>
+    <string name="google_auth_compatible_transfer_description">Nuskenuokite šiuos QR kodus naudodami AuthFolder ar „Google“ autentifikavimo programėlę.\n\nDėl „Google“ autentifikavimo programėlės apribojimų, yra įtraukti tik tie TOTP ir HOTP prieigos raktai, kurie naudoja SHA1 ir generuoja 6 skaitmenų kodus</string>
     <string name="password_strength_very_weak">Labai silpnas</string>
     <string name="password_strength_weak">Silpnas</string>
     <string name="password_strength_fair">Neblogas</string>
