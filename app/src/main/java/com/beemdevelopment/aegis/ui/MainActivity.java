@@ -56,6 +56,7 @@ import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.SortCategory;
 import com.beemdevelopment.aegis.ViewMode;
+import com.beemdevelopment.aegis.helpers.SupportHint;
 import com.beemdevelopment.aegis.helpers.BitmapHelper;
 import com.beemdevelopment.aegis.helpers.DropdownHelper;
 import com.beemdevelopment.aegis.helpers.FabMenuHelper;
@@ -157,6 +158,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     // OTP Valid: notices hidden until the next launch (kept as long as the app process lives)
     private enum ErrorCardType { BACKUP_ERROR, BACKUP_REMINDER, PLAINTEXT_WARNING }
     private static final Set<ErrorCardType> _hiddenErrorCards = EnumSet.noneOf(ErrorCardType.class);
+    // OTP Valid: the support notice was hidden until the next launch of the app
+    private static boolean _supportHintHidden;
     private String _pendingOpenFolderKey;
     private FolderBackPressHandler _folderBackPressHandler;
 
@@ -243,6 +246,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             _isDoingIntro = savedInstanceState.getBoolean("isDoingIntro");
             _isAuthenticating = savedInstanceState.getBoolean("isAuthenticating");
             _pendingOpenFolderKey = savedInstanceState.getString("openFolderKey");
+        } else {
+            _prefs.recordLaunch(System.currentTimeMillis());
         }
 
         _lockBackPressHandler = new LockBackPressHandler();
@@ -505,6 +510,34 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .create());
+    }
+
+    @Override
+    public void onSupportClick() {
+        SupportHint.openSupportPage(this);
+        // Once opened, the notice has done its job; the row in the settings stays
+        _prefs.setIsSupportHintEnabled(false);
+        updateSupportHint();
+    }
+
+    @Override
+    public void onSupportClose() {
+        new OptionsBottomSheet(this)
+                .setTitle(R.string.hide_notice)
+                .addOption(R.drawable.ic_otp_clock, R.string.hide_until_next_launch, () -> {
+                    _supportHintHidden = true;
+                    updateSupportHint();
+                })
+                .addOption(R.drawable.ic_otp_eye_off, R.string.hide_permanently, () -> {
+                    _prefs.setIsSupportHintEnabled(false);
+                    updateSupportHint();
+                })
+                .show();
+    }
+
+    private void updateSupportHint() {
+        _entryListView.setShowSupportHint(SupportHint.shouldShow(_prefs.isSupportHintEnabled(), _supportHintHidden,
+                _prefs.getFirstLaunchTime(), _prefs.getLaunchCount(), System.currentTimeMillis()));
     }
 
     @Override
@@ -1490,6 +1523,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         updateLockIcon();
         doShortcutActions();
         updateErrorCard();
+        updateSupportHint();
     }
 
     @Override

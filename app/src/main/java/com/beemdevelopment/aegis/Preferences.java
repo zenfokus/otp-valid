@@ -418,6 +418,34 @@ public class Preferences {
         setBuiltInBackupResult(null);
     }
 
+    public boolean isSupportHintEnabled() {
+        return _prefs.getBoolean("pref_support_hint", true);
+    }
+
+    public void setIsSupportHintEnabled(boolean enabled) {
+        _prefs.edit().putBoolean("pref_support_hint", enabled).apply();
+    }
+
+    public long getFirstLaunchTime() {
+        return _prefs.getLong("pref_first_launch_time", 0);
+    }
+
+    public int getLaunchCount() {
+        return _prefs.getInt("pref_launch_count", 0);
+    }
+
+    /**
+     * Remembers the time of the first launch and counts the launches of the app.
+     */
+    public void recordLaunch(long now) {
+        SharedPreferences.Editor editor = _prefs.edit();
+        if (getFirstLaunchTime() == 0) {
+            editor.putLong("pref_first_launch_time", now);
+        }
+        editor.putInt("pref_launch_count", Math.min(getLaunchCount() + 1, Integer.MAX_VALUE - 1));
+        editor.apply();
+    }
+
     public boolean isBackupReminderEnabled() {
         return _prefs.getBoolean("pref_backup_reminder", true);
     }

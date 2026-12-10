@@ -90,6 +90,7 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     // OTP Valid: folder navigation. The overview (start screen) lists the folders,
     // an opened folder lists its entries. Both are only used with the folder view.
     private boolean _showOverview;
+    private boolean _showSupportHint;
     private Collection<VaultGroup> _overviewGroups = new ArrayList<>();
 
     // keeps track of the EntryHolders that are currently bound
@@ -430,6 +431,17 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         if (_folderView) {
             refreshEntryList();
         }
+    }
+
+    /**
+     * OTP Valid: whether to show the support notice at the end of the folder overview.
+     */
+    public void setShowSupportHint(boolean show) {
+        if (_showSupportHint == show) {
+            return;
+        }
+        _showSupportHint = show;
+        notifyItemChanged(getItemCount() - 1);
     }
 
     public boolean isOverviewShown() {
@@ -1036,6 +1048,11 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
             TextView textView = _footerView.findViewById(R.id.entries_shown_count);
             textView.setText(entriesShownSpannable);
+
+            View supportCard = _footerView.findViewById(R.id.card_support);
+            supportCard.setVisibility(_showSupportHint && isOverviewShown() ? View.VISIBLE : View.GONE);
+            supportCard.setOnClickListener(v -> _view.onSupportClick());
+            _footerView.findViewById(R.id.button_close_support).setOnClickListener(v -> _view.onSupportClose());
         }
     }
 
@@ -1284,6 +1301,8 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         void onFolderOpen(FolderListBuilder.FolderLink link);
         void onFolderLongClick(FolderListBuilder.FolderLink link);
         void onAddClick(boolean inOverview);
+        void onSupportClick();
+        void onSupportClose();
         void onEntrySwiped(VaultEntry entry, boolean toRight);
     }
 }
