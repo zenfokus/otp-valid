@@ -208,7 +208,6 @@
     <string name="no">No</string>
     <string name="undo">Undo</string>
     <string name="unlock">Unlock</string>
-    <string name="advanced">Advanced</string>
     <string name="counter">Counter</string>
     <string name="digits">Digits</string>
     <string name="secret">Secret</string>
@@ -671,4 +670,8 @@
         <item quantity="other">%d folders</item>
     </plurals>
     <string name="search_no_results">No results</string>
+    <string name="editor_section_account">Account</string>
+    <string name="editor_section_key">Key</string>
+    <string name="editor_section_advanced">Advanced</string>
+    <string name="editor_section_stats">Statistics</string>
 </resources>

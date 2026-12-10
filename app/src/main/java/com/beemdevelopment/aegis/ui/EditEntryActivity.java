@@ -21,6 +21,12 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import androidx.annotation.ArrayRes;
+import androidx.annotation.StringRes;
+import androidx.appcompat.widget.ActionMenuView;
+import androidx.appcompat.widget.Toolbar;
+import com.google.android.material.appbar.CollapsingToolbarLayout;
+import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
@@ -112,28 +118,29 @@ public class EditEntryActivity extends AegisActivity {
 
     private TextInputEditText _textName;
     private TextInputEditText _textIssuer;
-    private TextInputLayout _textGroupLayout;
-    private TextInputEditText _textGroup;
+    private View _textGroupLayout;
+    private TextView _textGroup;
     private TextInputEditText _textPeriodCounter;
-    private TextInputLayout _textPeriodCounterLayout;
+    private View _textPeriodCounterLayout;
+    private TextView _textPeriodCounterLabel;
     private TextInputEditText _textDigits;
-    private TextInputLayout _textDigitsLayout;
+    private View _textDigitsLayout;
     private TextInputEditText _textSecret;
     private TextInputEditText _textPin;
     private LinearLayout _textPinLayout;
-    private TextInputEditText _textUsageCount;
+    private TextView _textPinLabel;
+    private TextView _textUsageCount;
     private TextInputEditText _textNote;
     private TextView _textLastUsed;
 
     private AutoCompleteTextView _dropdownType;
     private AutoCompleteTextView _dropdownAlgo;
-    private TextInputLayout _dropdownAlgoLayout;
+    private View _dropdownAlgoLayout;
     private List<UUID> _selectedGroups = new ArrayList<>();
 
     private KropView _kropView;
 
-    private RelativeLayout _advancedSettingsHeader;
-    private LinearLayout _advancedSettingsLayout;
+    private View _iconFrame;
 
     private BackPressHandler _backPressHandler;
     private IconBackPressHandler _iconBackPressHandler;
@@ -169,6 +176,7 @@ public class EditEntryActivity extends AegisActivity {
         }
         setContentView(R.layout.activity_edit_entry);
         setSupportActionBar(findViewById(R.id.toolbar));
+        ((CollapsingToolbarLayout) findViewById(R.id.collapsing_toolbar)).setTitle(getTitle());
         ViewHelper.setupAppBarInsets(findViewById(R.id.app_bar_layout));
 
         _groups = _vaultManager.getVault().getGroups();
@@ -194,10 +202,12 @@ public class EditEntryActivity extends AegisActivity {
             _isManual = intent.getBooleanExtra("isManual", false);
             _isNew = true;
             setTitle(R.string.add_new_entry);
+            ((CollapsingToolbarLayout) findViewById(R.id.collapsing_toolbar)).setTitle(getTitle());
         }
 
         // set up fields
         _iconView = findViewById(R.id.profile_drawable);
+        _iconFrame = findViewById(R.id.icon_frame);
         _kropView = findViewById(R.id.krop_view);
         _saveImageButton = findViewById(R.id.iv_saveImage);
         _textName = findViewById(R.id.text_name);
@@ -206,48 +216,30 @@ public class EditEntryActivity extends AegisActivity {
         _textGroupLayout = findViewById(R.id.text_group_layout);
         _textPeriodCounter = findViewById(R.id.text_period_counter);
         _textPeriodCounterLayout = findViewById(R.id.text_period_counter_layout);
+        _textPeriodCounterLabel = findViewById(R.id.text_period_counter_label);
         _textDigits = findViewById(R.id.text_digits);
         _textDigitsLayout = findViewById(R.id.text_digits_layout);
         _textSecret = findViewById(R.id.text_secret);
         _textPin = findViewById(R.id.text_pin);
         _textPinLayout = findViewById(R.id.layout_pin);
+        _textPinLabel = findViewById(R.id.text_pin_label);
         _textUsageCount = findViewById(R.id.text_usage_count);
         _textNote = findViewById(R.id.text_note);
         _textLastUsed = findViewById(R.id.text_last_used);
         _dropdownType = findViewById(R.id.dropdown_type);
-        DropdownHelper.fillDropdown(this, _dropdownType, R.array.otp_types_array);
         _dropdownAlgoLayout = findViewById(R.id.dropdown_algo_layout);
         _dropdownAlgo = findViewById(R.id.dropdown_algo);
-        DropdownHelper.fillDropdown(this, _dropdownAlgo, R.array.otp_algo_array);
 
-        // if this is NOT a manually entered entry, move the "Secret" field from basic to advanced settings
-        if (!_isNew || !_isManual) {
-            int secretIndex = 0;
-            LinearLayout layoutSecret = findViewById(R.id.layout_secret);
-            LinearLayout layoutBasic = findViewById(R.id.layout_basic);
-            LinearLayout layoutAdvanced = findViewById(R.id.layout_advanced);
-            layoutBasic.removeView(layoutSecret);
-            if (!_isNew) {
-                secretIndex = 1;
-                layoutBasic.removeView(_textPinLayout);
-                layoutAdvanced.addView(_textPinLayout, 0);
-                ((LinearLayout.LayoutParams) _textPinLayout.getLayoutParams()).topMargin = 0;
-            } else {
-                ((LinearLayout.LayoutParams) layoutSecret.getLayoutParams()).topMargin = 0;
-            }
-            layoutAdvanced.addView(layoutSecret, secretIndex);
-
-            if (_isNew && !_isManual) {
-                setViewEnabled(layoutAdvanced, false);
-            }
-        } else {
-            LinearLayout layoutTypeAlgo = findViewById(R.id.layout_type_algo);
-            ((LinearLayout.LayoutParams) layoutTypeAlgo.getLayoutParams()).topMargin = 0;
+        // An entry from a QR code keeps its key and parameters as they were scanned
+        if (_isNew && !_isManual) {
+            setCardEnabled(findViewById(R.id.card_key), false);
+            setCardEnabled(findViewById(R.id.card_advanced), false);
         }
 
-        _advancedSettingsHeader = findViewById(R.id.accordian_header);
-        _advancedSettingsHeader.setOnClickListener(v -> openAdvancedSettings());
-        _advancedSettingsLayout = findViewById(R.id.layout_advanced);
+        // A new entry has no statistics yet
+        if (_isNew) {
+            findViewById(R.id.layout_stats).setVisibility(View.GONE);
+        }
 
         // fill the fields with values if possible
         GlideHelper.loadEntryIcon(Glide.with(this), _origEntry, _iconView);
@@ -262,10 +254,10 @@ public class EditEntryActivity extends AegisActivity {
         OtpInfo info = _origEntry.getInfo();
 
         if (info instanceof TotpInfo) {
-            _textPeriodCounterLayout.setHint(R.string.period_hint);
+            _textPeriodCounterLabel.setText(R.string.period_hint);
             _textPeriodCounter.setText(Integer.toString(((TotpInfo) info).getPeriod()));
         } else if (info instanceof HotpInfo) {
-            _textPeriodCounterLayout.setHint(R.string.counter);
+            _textPeriodCounterLabel.setText(R.string.counter);
             _textPeriodCounter.setText(Long.toString(((HotpInfo) info).getCounter()));
         } else {
             throw new RuntimeException(String.format("Unsupported OtpInfo type: %s", info.getClass()));
@@ -320,36 +312,36 @@ public class EditEntryActivity extends AegisActivity {
         _textPin.addTextChangedListener(_validationListener);
 
         // show/hide period and counter fields on type change
-        _dropdownType.setOnItemClickListener((parent, view, position, id) -> {
+        Runnable onTypeSelected = () -> {
             String type = _dropdownType.getText().toString().toLowerCase(Locale.ROOT);
             switch (type) {
                 case SteamInfo.ID:
                     _dropdownAlgo.setText(OtpInfo.DEFAULT_ALGORITHM, false);
-                    _textPeriodCounterLayout.setHint(R.string.period_hint);
+                    _textPeriodCounterLabel.setText(R.string.period_hint);
                     _textPeriodCounter.setText(String.valueOf(TotpInfo.DEFAULT_PERIOD));
                     _textDigits.setText(String.valueOf(SteamInfo.DIGITS));
                     break;
                 case TotpInfo.ID:
                     _dropdownAlgo.setText(OtpInfo.DEFAULT_ALGORITHM, false);
-                    _textPeriodCounterLayout.setHint(R.string.period_hint);
+                    _textPeriodCounterLabel.setText(R.string.period_hint);
                     _textPeriodCounter.setText(String.valueOf(TotpInfo.DEFAULT_PERIOD));
                     _textDigits.setText(String.valueOf(OtpInfo.DEFAULT_DIGITS));
                     break;
                 case HotpInfo.ID:
                     _dropdownAlgo.setText(OtpInfo.DEFAULT_ALGORITHM, false);
-                    _textPeriodCounterLayout.setHint(R.string.counter);
+                    _textPeriodCounterLabel.setText(R.string.counter);
                     _textPeriodCounter.setText(String.valueOf(HotpInfo.DEFAULT_COUNTER));
                     _textDigits.setText(String.valueOf(OtpInfo.DEFAULT_DIGITS));
                     break;
                 case YandexInfo.ID:
                     _dropdownAlgo.setText(YandexInfo.DEFAULT_ALGORITHM, false);
-                    _textPeriodCounterLayout.setHint(R.string.period_hint);
+                    _textPeriodCounterLabel.setText(R.string.period_hint);
                     _textPeriodCounter.setText(String.valueOf(TotpInfo.DEFAULT_PERIOD));
                     _textDigits.setText(String.valueOf(YandexInfo.DIGITS));
                     break;
                 case MotpInfo.ID:
                     _dropdownAlgo.setText(MotpInfo.ALGORITHM, false);
-                    _textPeriodCounterLayout.setHint(R.string.period_hint);
+                    _textPeriodCounterLabel.setText(R.string.period_hint);
                     _textPeriodCounter.setText(String.valueOf(MotpInfo.PERIOD));
                     _textDigits.setText(String.valueOf(MotpInfo.DIGITS));
                     break;
@@ -359,18 +351,12 @@ public class EditEntryActivity extends AegisActivity {
 
             updateAdvancedFieldStatus(type);
             updatePinFieldVisibility(type);
-        });
+        };
+        findViewById(R.id.row_type).setOnClickListener(v -> showChoiceSheet(R.string.type, R.array.otp_types_array, _dropdownType, onTypeSelected));
+        _dropdownAlgoLayout.setOnClickListener(v -> showChoiceSheet(R.string.algorithm_hint, R.array.otp_algo_array, _dropdownAlgo, () -> { }));
 
-        _iconView.setOnClickListener(v -> {
+        _iconFrame.setOnClickListener(v -> {
             startIconSelection();
-        });
-
-        _textGroup.setShowSoftInputOnFocus(false);
-        _textGroup.setOnClickListener(v -> showGroupSelectionDialog());
-        _textGroup.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus) {
-                showGroupSelectionDialog();
-            }
         });
 
         _textGroupLayout.setOnClickListener(v -> {
@@ -469,33 +455,56 @@ public class EditEntryActivity extends AegisActivity {
     }
 
     private void updateAdvancedFieldStatus(String otpType) {
+        if (_isNew && !_isManual) {
+            // the whole card is locked and dimmed already
+            return;
+        }
         boolean enabled = !otpType.equals(SteamInfo.ID) && !otpType.equals(YandexInfo.ID)
                 && !otpType.equals(MotpInfo.ID) && (!_isNew || _isManual);
-        _textDigitsLayout.setEnabled(enabled);
-        _textPeriodCounterLayout.setEnabled(enabled);
-        _dropdownAlgoLayout.setEnabled(enabled);
+        setRowsEnabled(_textDigitsLayout, enabled);
+        setRowsEnabled(_textPeriodCounterLayout, enabled);
+        setRowsEnabled(_dropdownAlgoLayout, enabled);
     }
 
     private void updatePinFieldVisibility(String otpType) {
         boolean visible = otpType.equals(YandexInfo.ID) || otpType.equals(MotpInfo.ID);
         _textPinLayout.setVisibility(visible ? View.VISIBLE : View.GONE);
-        _textPin.setHint(otpType.equals(MotpInfo.ID) ? R.string.motp_pin : R.string.yandex_pin);
+        _textPinLabel.setText(otpType.equals(MotpInfo.ID) ? R.string.motp_pin : R.string.yandex_pin);
     }
 
-    private void openAdvancedSettings() {
-        Animation fadeOut = new AlphaAnimation(1, 0);
-        fadeOut.setInterpolator(new AccelerateInterpolator());
-        fadeOut.setDuration((long) (220 * AnimationsHelper.Scale.ANIMATOR.getValue(this)));
-        _advancedSettingsHeader.startAnimation(fadeOut);
+    /**
+     * OTP Valid: disabled rows of the editor are dimmed, like the disabled fields of Aegis.
+     */
+    private static void setRowsEnabled(View view, boolean enabled) {
+        setViewEnabled(view, enabled);
+        view.setAlpha(enabled ? 1f : 0.45f);
+    }
 
-        fadeOut.setAnimationListener(new SimpleAnimationEndListener((a) -> {
-            _advancedSettingsHeader.setVisibility(View.GONE);
-            _advancedSettingsLayout.setVisibility(View.VISIBLE);
-            _advancedSettingsLayout.animate()
-                    .setInterpolator(new AccelerateInterpolator())
-                    .setDuration((long) (250 * AnimationsHelper.Scale.ANIMATOR.getValue(this)))
-                    .alpha(1);
-        }));
+    /**
+     * OTP Valid: a locked card keeps its background and only dims its rows.
+     */
+    private static void setCardEnabled(ViewGroup card, boolean enabled) {
+        setViewEnabled(card, enabled);
+        for (int i = 0; i < card.getChildCount(); i++) {
+            card.getChildAt(i).setAlpha(enabled ? 1f : 0.45f);
+        }
+    }
+
+    /**
+     * OTP Valid: type and hash function are chosen in a sheet with a check mark at the current value.
+     */
+    private void showChoiceSheet(@StringRes int titleId, @ArrayRes int itemsId, AutoCompleteTextView target, Runnable onChosen) {
+        String[] items = getResources().getStringArray(itemsId);
+        int checked = -1;
+        for (int i = 0; i < items.length; i++) {
+            if (items[i].equalsIgnoreCase(target.getText().toString())) {
+                checked = i;
+            }
+        }
+        OptionsBottomSheet.showSingleChoice(this, titleId, items, checked, index -> {
+            target.setText(items[index], false);
+            onChosen.run();
+        });
     }
 
     private boolean hasUnsavedChanges(VaultEntry newEntry) {
@@ -630,7 +639,7 @@ public class EditEntryActivity extends AegisActivity {
 
                     }
                 });
-        _iconView.setVisibility(View.GONE);
+        _iconFrame.setVisibility(View.GONE);
         _kropView.setVisibility(View.VISIBLE);
 
         _saveImageButton.setOnClickListener(v -> {
@@ -644,7 +653,7 @@ public class EditEntryActivity extends AegisActivity {
         if (save && _selectedIcon == null) {
             _iconView.setImageBitmap(_kropView.getCroppedBitmap());
         }
-        _iconView.setVisibility(View.VISIBLE);
+        _iconFrame.setVisibility(View.VISIBLE);
         _kropView.setVisibility(View.GONE);
 
         _hasCustomIcon = _hasCustomIcon || save;
@@ -655,6 +664,17 @@ public class EditEntryActivity extends AegisActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_edit, menu);
+
+        // OTP Valid: put the toolbar buttons into one rounded pill, like on the main screen
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.post(() -> {
+            for (int i = 0; i < toolbar.getChildCount(); i++) {
+                View child = toolbar.getChildAt(i);
+                if (child instanceof ActionMenuView) {
+                    child.setBackgroundResource(R.drawable.bg_header_pill);
+                }
+            }
+        });
         if (_isNew) {
             menu.findItem(R.id.action_delete).setVisible(false);
         }
@@ -687,7 +707,7 @@ public class EditEntryActivity extends AegisActivity {
             readableDate = dateFormat.format(new Date(timestamp));
         }
 
-        _textLastUsed.setText(String.format("%s: %s", getString(R.string.last_used), readableDate));
+        _textLastUsed.setText(readableDate);
     }
 
     private void deleteAndFinish(VaultEntry entry) {

@@ -199,7 +199,6 @@
     <string name="no">Nein</string>
     <string name="undo">Rückgängig machen</string>
     <string name="unlock">Entsperren</string>
-    <string name="advanced">Fortgeschritten</string>
     <string name="counter">Zähler</string>
     <string name="digits">Ziffern</string>
     <string name="secret">Schlüssel</string>
@@ -632,4 +631,8 @@
         <item quantity="other">%d Ordner</item>
     </plurals>
     <string name="search_no_results">Keine Treffer</string>
+    <string name="editor_section_account">Konto</string>
+    <string name="editor_section_key">Schlüssel</string>
+    <string name="editor_section_advanced">Erweitert</string>
+    <string name="editor_section_stats">Statistik</string>
 </resources>

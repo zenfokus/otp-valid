@@ -85,6 +85,8 @@
         <item name="sheetHandleColor">?attr/colorOutline</item>
         <item name="sheetAccentColor">?attr/colorPrimary</item>
         <item name="nextCodeChipColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="editorCardColor">?attr/colorSurfaceContainer</item>
+        <item name="editorRowFocusedColor">?attr/colorSurfaceContainerHighest</item>
         <item name="sheetDestructiveColor">?attr/colorError</item>
         <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
         <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
@@ -175,6 +177,8 @@
         <item name="sheetHandleColor">?attr/colorOutline</item>
         <item name="sheetAccentColor">?attr/colorPrimary</item>
         <item name="nextCodeChipColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="editorCardColor">?attr/colorSurfaceContainer</item>
+        <item name="editorRowFocusedColor">?attr/colorSurfaceContainerHighest</item>
         <item name="sheetDestructiveColor">?attr/colorError</item>
         <item name="snackbarTextViewStyle">@style/Widget.Aegis.Snackbar.TextView</item>
         <item name="dialogSurfaceColor">?attr/colorSurfaceContainerHigh</item>
@@ -230,6 +234,8 @@
         <item name="sheetHandleColor">@color/otp_amoled_sheet_handle</item>
         <item name="sheetAccentColor">@color/otp_amoled_accent</item>
         <item name="nextCodeChipColor">@color/otp_amoled_button</item>
+        <item name="editorCardColor">@color/otp_amoled_card</item>
+        <item name="editorRowFocusedColor">@color/otp_amoled_button</item>
         <item name="sheetDestructiveColor">@color/otp_amoled_destructive</item>
     </style>
 
@@ -276,6 +282,148 @@
         <item name="android:tint">?attr/colorOnSurface</item>
         <item name="switchPreferenceCompatStyle">@style/Preference.Aegis.SwitchPreference</item>
         <item name="preferenceCategoryStyle">@style/Preference.Aegis.Category</item>
+    </style>
+
+    <!-- OTP Valid: entry editor in grouped cards -->
+    <style name="Widget.Aegis.EditorSection" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorCard" parent="Widget.Material3.CardView.Filled">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="cardBackgroundColor">?attr/editorCardColor</item>
+        <item name="cardCornerRadius">14dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- A row with a small label above the input field -->
+    <style name="Widget.Aegis.EditorRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:addStatesFromChildren">true</item>
+        <item name="android:background">@drawable/bg_editor_row</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorInput" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:background">@null</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:minHeight">24dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Borderless field with the eye button for the secret and the PIN -->
+    <style name="Widget.Aegis.EditorSecretLayout" parent="Widget.Design.TextInputLayout">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="boxBackgroundMode">none</item>
+        <item name="hintEnabled">false</item>
+        <item name="endIconMode">password_toggle</item>
+        <item name="endIconTint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- A row with a title on the left and a value with a chevron on the right -->
+    <style name="Widget.Aegis.EditorValueRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">@drawable/bg_editor_row</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorNumberRow" parent="Widget.Aegis.EditorValueRow">
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:addStatesFromChildren">true</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorStatRow" parent="Widget.Aegis.EditorNumberRow">
+        <item name="android:minHeight">46dp</item>
+        <item name="android:background">@null</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorRowTitle" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorRowValue" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:background">@null</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">end</item>
+        <item name="android:focusable">false</item>
+        <item name="android:clickable">false</item>
+        <item name="android:cursorVisible">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorChevron" parent="">
+        <item name="android:layout_width">18dp</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:src">@drawable/ic_otp_chevron_right</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">?attr/colorOutline</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorNumberInput" parent="Widget.Aegis.EditorInput">
+        <item name="android:layout_width">96dp</item>
+        <item name="android:layout_marginTop">0dp</item>
+        <item name="android:gravity">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:inputType">number</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.Aegis.EditorDivider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1px</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:background">?attr/sheetDividerColor</item>
     </style>
 
     <!-- OTP Valid: the next code as a small chip with an arrow -->

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: row of the entry editor; the row with the focused field gets a lighter background -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:exitFadeDuration="@android:integer/config_shortAnimTime">
+    <item android:state_focused="true">
+        <color android:color="?attr/editorRowFocusedColor" />
+    </item>
+    <item android:state_pressed="true">
+        <color android:color="?attr/editorRowFocusedColor" />
+    </item>
+    <item>
+        <color android:color="@android:color/transparent" />
+    </item>
+</selector>

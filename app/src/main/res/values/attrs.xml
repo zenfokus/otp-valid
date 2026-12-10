@@ -21,6 +21,8 @@
     <attr name="sheetHandleColor" format="color" />
     <attr name="sheetAccentColor" format="color" />
     <attr name="nextCodeChipColor" format="color" />
+    <attr name="editorCardColor" format="color" />
+    <attr name="editorRowFocusedColor" format="color" />
     <attr name="sheetDestructiveColor" format="color" />
     <attr name="dialogPrimaryButtonColor" format="color" />
     <attr name="dialogOnPrimaryButtonColor" format="color" />

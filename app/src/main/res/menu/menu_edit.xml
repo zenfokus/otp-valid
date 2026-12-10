@@ -5,7 +5,8 @@
     tools:context="com.beemdevelopment.aegis.ui.EditEntryActivity">
     <item
         android:id="@+id/action_save"
-        app:showAsAction="ifRoom"
+        android:icon="@drawable/ic_outline_check_24"
+        app:showAsAction="always"
         android:title="@string/save"/>
     <item
         android:id="@+id/action_edit_icon"
