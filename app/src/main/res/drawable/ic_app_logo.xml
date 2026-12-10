@@ -9,17 +9,17 @@
     <group android:pivotX="54" android:pivotY="54" android:scaleX="1.25" android:scaleY="1.25">
         <path
             android:strokeColor="#FFFFFF"
-            android:strokeWidth="11"
+            android:strokeWidth="8.5"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:pathData="M79,40V30L54,21L29,30V52C29,69 39,81 54,87C66,82 75,73 78,62" />
         <path
             android:strokeColor="#FFFFFF"
-            android:strokeWidth="5.5"
+            android:strokeWidth="4.5"
             android:pathData="M47,44a7,7 0,1 0,14 0a7,7 0,1 0,-14 0" />
         <path
             android:strokeColor="#FFFFFF"
-            android:strokeWidth="5.5"
+            android:strokeWidth="4.5"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:pathData="M54,51V70M54,61H60M54,67.5H59" />
