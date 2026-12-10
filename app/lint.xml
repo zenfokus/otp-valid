@@ -12,5 +12,6 @@
         <ignore path="res/raw/aboutlibraries.json" />
         <ignore regexp="res/mipmap.*/ic_launcher_debug.*.png" />
         <ignore path="res/drawable/ic_launcher_debug_foreground.xml" />
+        <ignore path="res/drawable/ic_launcher_debug_background.xml" />
     </issue>
 </lint>

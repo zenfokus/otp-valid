@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Own design: shield drawn as one thick line that ends in a key. -->
+<!-- Own design: shield drawn as one thick line with a key inside. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#000000"
-        android:pathData="M54,0a54,54 0,1 1,0 108a54,54 0,1 1,0 -108z" />
-    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.8" android:scaleY="0.8">
+    android:viewportHeight="108"
+    android:tint="?attr/colorOnSurface">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="1.25" android:scaleY="1.25">
         <path
-            android:strokeColor="#ECEEF0"
+            android:strokeColor="#FFFFFF"
             android:strokeWidth="11"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
-            android:pathData="M79,40V30L54,21L29,30V52C29,69 39,81 54,87C66,82 75,73 78,62L60,55" />
+            android:pathData="M79,40V30L54,21L29,30V52C29,69 39,81 54,87C66,82 75,73 78,62" />
         <path
-            android:strokeColor="#ECEEF0"
-            android:strokeWidth="7"
-            android:pathData="M42,51a9,9 0,1 0,18 0a9,9 0,1 0,-18 0" />
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="5.5"
+            android:pathData="M47,44a7,7 0,1 0,14 0a7,7 0,1 0,-14 0" />
         <path
-            android:strokeColor="#ECEEF0"
-            android:strokeWidth="4.5"
-            android:pathData="M65.2,57L60.5,69.2M72.4,59.8L68.9,68.8" />
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="5.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M54,51V70M54,61H60M54,67.5H59" />
     </group>
 </vector>
