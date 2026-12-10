@@ -70,6 +70,8 @@ public class ImportEntriesActivity extends AegisActivity implements ImportEntrie
         ViewHelper.setupAppBarInsets(findViewById(R.id.app_bar_layout));
 
         ActionBar bar = getSupportActionBar();
+        // The label from the manifest is not always resolved in the language chosen in the app
+        bar.setTitle(R.string.title_activity_import_entries);
         bar.setHomeAsUpIndicator(R.drawable.ic_outline_close_24);
         bar.setDisplayHomeAsUpEnabled(true);
 

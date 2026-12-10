@@ -1,70 +1,53 @@
 <div align="center">
 
-<img src="docs/icon.png" width="96" height="96" alt="OTP Valid icon">
+<img src="docs/brand/hero.png" alt="OTP Valid: two-factor codes, neatly in folders" width="100%">
 
-# OTP Valid
+<br>
 
-**A clean, folder-based two-factor authenticator for Android.**<br>
-Free, open source and offline. Built on Aegis Authenticator.
+<a href="https://github.com/zenfokus/otp-valid/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-6FA3D8?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" height="40"></a>&nbsp;
+<a href="https://ko-fi.com/otpvalid"><img src="https://img.shields.io/badge/Support%20on%20Ko--fi-1C1F22?style=for-the-badge&logo=kofi&logoColor=white" alt="Support on Ko-fi" height="40"></a>
 
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
-[![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84.svg?logo=android&logoColor=white)](#install)
-[![Latest release](https://img.shields.io/github/v/release/zenfokus/otp-valid?include_prereleases&label=release)](https://github.com/zenfokus/otp-valid/releases)
+[![Release](https://img.shields.io/github/v/release/zenfokus/otp-valid?include_prereleases&label=release&color=6FA3D8)](https://github.com/zenfokus/otp-valid/releases)
+[![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84?logo=android&logoColor=white)](#install)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 </div>
 
-<table>
-  <tr>
-    <td><img src="docs/screenshots/vault.png" alt="Vault overview"></td>
-    <td><img src="docs/screenshots/folder.png" alt="Accounts in a folder"></td>
-    <td><img src="docs/screenshots/account-sheet.png" alt="Account sheet with next code"></td>
-    <td><img src="docs/screenshots/grid.png" alt="Grid view"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/editor.png" alt="Entry editor"></td>
-    <td><img src="docs/screenshots/manage-folders.png" alt="Manage folders"></td>
-    <td><img src="docs/screenshots/light-vault.png" alt="Light theme"></td>
-    <td><img src="docs/screenshots/lock.png" alt="Lock screen"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/import.png" alt="Import with folders"></td>
-    <td><img src="docs/screenshots/import-selection.png" alt="Leave out accounts and folders"></td>
-    <td><img src="docs/screenshots/import-replace.png" alt="Replace all accounts"></td>
-    <td></td>
-  </tr>
-</table>
+<br>
 
-## Features
+<p align="center">
+<img src="docs/brand/features.png" width="100%" alt="Folders, pinned accounts, next code, bottom sheets, swipe gestures, search, themes, encryption, backups, import from many apps, no internet permission, open source">
+</p>
 
-- **Folders**: a vault overview with pinned accounts, all accounts, "No folder"
-  and your own folders. New accounts land in the folder that is open.
-- **Pinned accounts** on top of the overview.
-- **List and grid view**, switchable per tap.
-- **Account sheet** on long press: big code, the **next code** slides in shortly
-  before it changes, share as QR, copy, pin, edit, move, select.
-- **Modern bottom sheets** for adding accounts (scan QR, scan image, enter
-  manually) and all other options.
-- **Swipe gestures**: swipe right to pin, swipe left to edit or move.
-- **Search** across issuer, account name, note and folder (configurable).
-- **Themes**: AMOLED, dark, light, follow system, and Material You dynamic
-  colours.
-- **TOTP, HOTP, Steam, Yandex and mOTP**, with SHA1, SHA256 and SHA512.
-- **Encryption** with a password (AES-256-GCM, scrypt) and optional
-  **biometric unlock**, auto-lock, screen capture protection, tap to reveal.
-- **Backups**: automatic, versioned backups to a folder of your choice, and
-  Android cloud backup.
-- **Import** from Aegis, 2FAS, andOTP, Authenticator Plus, Authy, Battle.net
-  Authenticator, Bitwarden, Duo, Ente Auth, FreeOTP, FreeOTP+, Google
-  Authenticator, Microsoft Authenticator, OTP Auth (iOS), Proton Authenticator,
-  Steam, Stratum (Authenticator Pro), TOTP Authenticator, WinAuth and plain-text
-  otpauth URIs. Folders are imported too. Before importing, choose whether to
-  add to the vault or replace its contents, and leave out single accounts or
-  whole folders. Accounts that already exist are marked and left out by default.
-- **Export** as encrypted or plain Aegis JSON, otpauth text file, or an HTML
-  page with QR codes.
-- **No internet permission.** Your secrets never leave the device unless you
-  export them.
-- **Open source** under GPL-3.0, free and without ads. The vault format stays compatible with Aegis.
+<br>
+
+<p align="center"><img src="docs/brand/show-vault.png" width="100%" alt="Everything in its place: pinned accounts, all accounts and your own folders on one screen"></p>
+<p align="center"><img src="docs/brand/show-account-sheet.png" width="100%" alt="The next code, before you need it"></p>
+<p align="center"><img src="docs/brand/show-import-selection.png" width="100%" alt="Bring your codes with you: import with folders, add or replace, leave out accounts or folders"></p>
+<p align="center"><img src="docs/brand/show-light-account-sheet.png" width="100%" alt="Dark, light or Material You"></p>
+
+<br>
+
+<details>
+<summary><b>More screenshots</b></summary>
+<br>
+<p align="center">
+<img src="docs/brand/phone-folder.png" width="200">
+<img src="docs/brand/phone-grid.png" width="200">
+<img src="docs/brand/phone-add-account.png" width="200">
+<img src="docs/brand/phone-editor.png" width="200">
+<img src="docs/brand/phone-manage-folders.png" width="200">
+<img src="docs/brand/phone-lock.png" width="200">
+</p>
+</details>
+
+<details>
+<summary><b>All supported import sources</b></summary>
+<br>
+Aegis, 2FAS, andOTP, Authenticator Plus, Authy, Battle.net Authenticator, Bitwarden, Duo, Ente Auth, FreeOTP, FreeOTP+, Google Authenticator, Microsoft Authenticator, OTP Auth (iOS), Proton Authenticator, Steam, Stratum (Authenticator Pro), TOTP Authenticator, WinAuth and plain-text otpauth URIs.
+
+Export as encrypted or plain Aegis JSON, otpauth text file, or an HTML page with QR codes. TOTP, HOTP, Steam, Yandex and mOTP with SHA1, SHA256 and SHA512.
+</details>
 
 ## Install
 
