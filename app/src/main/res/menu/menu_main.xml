@@ -8,6 +8,12 @@
         app:showAsAction="always"
         app:actionViewClass="androidx.appcompat.widget.SearchView"/>
     <item
+        android:id="@+id/action_toggle_view_mode"
+        android:icon="@drawable/ic_otp_grid"
+        app:showAsAction="always"
+        android:visible="false"
+        android:title="@string/grid_view"/>
+    <item
         android:id="@+id/action_edit_folders"
         android:icon="@drawable/ic_outline_edit_24"
         app:showAsAction="ifRoom"

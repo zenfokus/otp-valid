@@ -80,7 +80,9 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     private ViewPreloadSizeProvider<VaultEntry> _preloadSizeProvider;
     private TotpProgressBar _progressBar;
     private boolean _showProgress;
+    // The view mode that is applied right now, and the one the user picked
     private ViewMode _viewMode;
+    private ViewMode _preferredViewMode;
     private LinearLayout _emptyStateView;
 
     private UiRefresher _refresher;
@@ -133,11 +135,13 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         layoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
-                if (_viewMode == ViewMode.TILES
+                if (layoutManager.getSpanCount() > 1
                         && (_adapter.isPositionFooter(position)
                         || _adapter.isPositionErrorCard(position)
-                        || _adapter.isPositionFolderHeader(position))) {
-                    return 2;
+                        || _adapter.isPositionFolderHeader(position)
+                        || _adapter.isPositionFolderLink(position)
+                        || _adapter.isPositionAddRow(position))) {
+                    return layoutManager.getSpanCount();
                 }
 
                 return 1;
@@ -293,6 +297,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
 
     public void setSearchFilter(String search) {
         _adapter.setSearchFilter(search);
+        applyViewMode();
         _touchCallback.setIsLongPressDragEnabled(_adapter.isDragAndDropAllowed());
         updateEmptyState();
         updateDividerDecoration();
@@ -303,17 +308,52 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
     }
 
     public void setViewMode(ViewMode mode) {
+        _preferredViewMode = mode;
+        applyViewMode();
+    }
+
+    public ViewMode getViewMode() {
+        return _preferredViewMode;
+    }
+
+    /**
+     * Applies the view mode the user picked. The folder overview always stays a list, so
+     * the grid is only used for the accounts in an opened folder (and for search results).
+     */
+    private void applyViewMode() {
+        if (_preferredViewMode == null) {
+            return;
+        }
+
+        ViewMode mode = _preferredViewMode;
+        if (mode == ViewMode.GRID && _adapter.isOverviewShown()) {
+            mode = ViewMode.LIST;
+        }
+
+        boolean changed = _viewMode != null && _viewMode != mode;
         _viewMode = mode;
         updateDividerDecoration();
         _adapter.setViewMode(_viewMode);
-        if (_viewMode == ViewMode.TILES) {
+        if (_viewMode == ViewMode.TILES || _viewMode == ViewMode.GRID) {
             _touchCallback.setDragFlags(ItemTouchHelper.UP | ItemTouchHelper.DOWN | ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT);
         } else {
             _touchCallback.setDragFlags(ItemTouchHelper.UP | ItemTouchHelper.DOWN);
         }
         _touchCallback.setSwipeEnabled(_viewMode == ViewMode.LIST);
 
-        ((GridLayoutManager)_recyclerView.getLayoutManager()).setSpanCount(mode.getSpanCount());
+        ((GridLayoutManager)_recyclerView.getLayoutManager()).setSpanCount(getSpanCount(_viewMode));
+        if (changed) {
+            // The entries need other layouts, so they have to be bound again
+            _adapter.notifyDataSetChanged();
+        }
+    }
+
+    private int getSpanCount(ViewMode mode) {
+        if (mode == ViewMode.GRID && getResources().getConfiguration().screenWidthDp >= 600) {
+            return 3;
+        }
+
+        return mode.getSpanCount();
     }
 
     public void startDrag(RecyclerView.ViewHolder viewHolder) {
@@ -393,7 +433,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         setShowProgress(isUniform);
         if (_showProgress) {
             // In list mode every entry has its own countdown ring, so the bar on top is hidden
-            _progressBar.setVisibility(_viewMode == ViewMode.LIST ? View.GONE : View.VISIBLE);
+            _progressBar.setVisibility(_viewMode.isListStyle() ? View.GONE : View.VISIBLE);
             _progressBar.setPeriod(period);
             _progressBar.start();
             onRefreshStart();
@@ -445,6 +485,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
 
     public void setShowOverview(boolean showOverview) {
         _adapter.setShowOverview(showOverview);
+        applyViewMode();
         updateEmptyState();
     }
 
@@ -594,6 +635,8 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         float offset = _viewMode.getItemOffset();
         if (_viewMode == ViewMode.LIST) {
             _itemDecoration = new GroupedListItemDecoration();
+        } else if (_viewMode == ViewMode.GRID) {
+            _itemDecoration = new GridSpaceItemDecoration();
         } else if (_viewMode == ViewMode.TILES) {
             _itemDecoration = new TileSpaceItemDecoration(offset);
         } else {
@@ -881,6 +924,47 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
             VaultEntry a = _adapter.getEntryAtPosition(previous);
             VaultEntry b = _adapter.getEntryAtPosition(next);
             return a != null && b != null && a.isFavorite() != b.isFavorite();
+        }
+    }
+
+    /**
+     * OTP Valid: even gaps between the cards of ViewMode.GRID. Rows that span the full
+     * width (headers, the "add" row, the footer) keep the side insets of the list.
+     */
+    private class GridSpaceItemDecoration extends RecyclerView.ItemDecoration {
+        private final int _gap;
+        private final int _footerGap;
+        private final int _cornerRadius;
+
+        private GridSpaceItemDecoration() {
+            _gap = MetricsHelper.convertDpToPixels(requireContext(), 8);
+            _footerGap = MetricsHelper.convertDpToPixels(requireContext(), 20);
+            _cornerRadius = MetricsHelper.convertDpToPixels(requireContext(), 14);
+        }
+
+        @Override
+        public void getItemOffsets(@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+            int position = parent.getChildAdapterPosition(view);
+            if (position == NO_POSITION) {
+                return;
+            }
+
+            GridLayoutManager.LayoutParams params = (GridLayoutManager.LayoutParams) view.getLayoutParams();
+            int spanCount = ((GridLayoutManager) parent.getLayoutManager()).getSpanCount();
+            int spanIndex = params.getSpanIndex();
+            int spanSize = params.getSpanSize();
+
+            // Splits the gaps so that every card gets the same width
+            outRect.left = _gap - spanIndex * _gap / spanCount;
+            outRect.right = (spanIndex + spanSize) * _gap / spanCount;
+            outRect.top = _adapter.isPositionFooter(position) ? _footerGap : _gap;
+
+            if (view instanceof MaterialCardView) {
+                // Cards may come from the grouped list with only some corners rounded
+                ((MaterialCardView) view).setShapeAppearanceModel(ShapeAppearanceModel.builder()
+                        .setAllCorners(CornerFamily.ROUNDED, _cornerRadius)
+                        .build());
+            }
         }
     }
 

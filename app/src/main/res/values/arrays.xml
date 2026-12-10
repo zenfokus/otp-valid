@@ -28,6 +28,7 @@
         <item>@string/small_mode_title</item>
         <item>@string/tiles_mode_title</item>
         <item>@string/list_mode_title</item>
+        <item>@string/grid_mode_title</item>
     </string-array>
 
     <string-array name="pref_lang_entries">

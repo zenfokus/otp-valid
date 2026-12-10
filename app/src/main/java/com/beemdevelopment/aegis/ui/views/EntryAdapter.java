@@ -807,11 +807,11 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     }
 
     /**
-     * Reports whether an entry gets its own countdown. In list mode every TOTP entry shows
+     * Reports whether an entry gets its own countdown. In list and grid mode every TOTP entry shows
      * its own small ring, otherwise only entries whose period differs from the rest.
      */
     private boolean shouldShowEntryProgress(TotpInfo info, int mostFrequentPeriod) {
-        return _viewMode == ViewMode.LIST || info.getPeriod() != mostFrequentPeriod;
+        return _viewMode.isListStyle() || info.getPeriod() != mostFrequentPeriod;
     }
 
     public int getMostFrequentPeriod() {

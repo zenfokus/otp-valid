@@ -48,6 +48,7 @@ import com.beemdevelopment.aegis.GroupPlaceholderType;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.SortCategory;
+import com.beemdevelopment.aegis.ViewMode;
 import com.beemdevelopment.aegis.helpers.BitmapHelper;
 import com.beemdevelopment.aegis.helpers.DropdownHelper;
 import com.beemdevelopment.aegis.helpers.FabMenuHelper;
@@ -321,6 +322,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             getSupportActionBar().setDisplayHomeAsUpEnabled(_openFolder != null);
         }
         updateEditFoldersMenuItem();
+        updateViewModeMenuItem();
     }
 
     private void updateEditFoldersMenuItem() {
@@ -332,6 +334,39 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         if (item != null) {
             item.setVisible(_folderNavigation && _openFolder == null);
         }
+    }
+
+    /**
+     * Shows the button that switches between list and grid while the accounts of a folder
+     * are shown. Its icon shows the mode it switches to.
+     */
+    private void updateViewModeMenuItem() {
+        if (_menu == null) {
+            return;
+        }
+
+        MenuItem item = _menu.findItem(R.id.action_toggle_view_mode);
+        if (item == null) {
+            return;
+        }
+
+        ViewMode mode = _entryListView.getViewMode();
+        boolean showsAccounts = !_folderNavigation || _openFolder != null;
+        item.setVisible(showsAccounts && mode != null && mode.isListStyle());
+        if (mode == ViewMode.GRID) {
+            item.setIcon(R.drawable.ic_otp_list);
+            item.setTitle(R.string.list_view);
+        } else {
+            item.setIcon(R.drawable.ic_otp_grid);
+            item.setTitle(R.string.grid_view);
+        }
+    }
+
+    private void toggleViewMode() {
+        ViewMode mode = _entryListView.getViewMode() == ViewMode.GRID ? ViewMode.LIST : ViewMode.GRID;
+        _prefs.setCurrentViewMode(mode);
+        _entryListView.setViewMode(mode);
+        updateViewModeMenuItem();
     }
 
     @Override
@@ -1311,6 +1346,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         updateSortCategoryMenu();
 
         updateEditFoldersMenuItem();
+        updateViewModeMenuItem();
 
         // OTP Valid: put the toolbar buttons into one rounded pill
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -1395,6 +1431,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         int itemId = item.getItemId();
         if (itemId == android.R.id.home && _openFolder != null) {
             closeFolder();
+        } else if (itemId == R.id.action_toggle_view_mode) {
+            toggleViewMode();
         } else if (itemId == R.id.action_edit_folders) {
             // Rename, delete and sort folders
             manageFoldersResultLauncher.launch(new Intent(this, GroupManagerActivity.class));

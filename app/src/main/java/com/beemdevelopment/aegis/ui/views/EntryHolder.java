@@ -84,7 +84,7 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     private Animation _scaleIn;
     private Animation _scaleOut;
 
-    // OTP Valid: list mode (ViewMode.LIST)
+    // OTP Valid: list and grid mode (ViewMode.LIST, ViewMode.GRID)
     private boolean _listMode;
     private boolean _alwaysShowNextCode;
     private final ImageView _copyDone;
@@ -145,7 +145,7 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _codeGrouping = groupSize;
         _viewMode = viewMode;
 
-        _listMode = viewMode == ViewMode.LIST;
+        _listMode = viewMode.isListStyle();
         _accountNamePosition = accountNamePosition;
         if ((viewMode.equals(ViewMode.TILES) || _listMode) && _accountNamePosition == AccountNamePosition.END) {
             _accountNamePosition = AccountNamePosition.BELOW;

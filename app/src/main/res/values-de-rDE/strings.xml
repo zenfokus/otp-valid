@@ -404,6 +404,9 @@
     <string name="small_mode_title">Klein</string>
     <string name="tiles_mode_title">Kacheln</string>
     <string name="list_mode_title">Liste</string>
+    <string name="grid_mode_title">Raster</string>
+    <string name="grid_view">Rasteransicht</string>
+    <string name="list_view">Listenansicht</string>
     <string name="next_code_label">nächster %1$s</string>
     <string name="unknown_issuer">Unbekannter Herausgeber</string>
     <string name="unknown_account_name">Unbekannter Kontoname</string>

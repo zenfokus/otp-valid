@@ -417,6 +417,9 @@
     <string name="small_mode_title">Small</string>
     <string name="tiles_mode_title">Tiles</string>
     <string name="list_mode_title">List</string>
+    <string name="grid_mode_title">Grid</string>
+    <string name="grid_view">Grid view</string>
+    <string name="list_view">List view</string>
     <string name="next_code_label">next %1$s</string>
     <string name="unknown_issuer">Unknown issuer</string>
     <string name="unknown_account_name">Unknown account name</string>
