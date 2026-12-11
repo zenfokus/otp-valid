@@ -1,0 +1,20 @@
+OTP Valid is a free, open-source app for your two-factor authentication codes (TOTP and HOTP). It is based on Aegis Authenticator and keeps all of its security, with a clean layout built around folders.
+
+<b>Features</b>
+<ul>
+<li>Folders: sort your accounts into folders and open a folder to see its codes</li>
+<li>Pinned accounts at the top of the vault</li>
+<li>List and grid view, search, and sorting</li>
+<li>Encrypted vault (AES-256-GCM), unlock with password or biometrics</li>
+<li>Automatic encrypted backups to a folder you choose</li>
+<li>Add accounts by QR code, image or by hand; share an account as a QR code</li>
+<li>Import from Aegis, OTP Auth and many other authenticator apps, with a preview to pick what to import</li>
+<li>Export to the Aegis format, encrypted or plain</li>
+<li>Light, dark and AMOLED themes, available in more than 40 languages</li>
+</ul>
+
+<b>Privacy</b>
+OTP Valid has no ads, no analytics and no tracking. It works fully offline. The internet permission is used only if you choose to download the optional aegis-icons icon pack, which then comes over HTTPS from GitHub.
+
+<b>License</b>
+OTP Valid is licensed under the GPLv3. It is not affiliated with the Aegis team.

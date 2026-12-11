@@ -1,0 +1,1 @@
+Zwei-Faktor-Codes in klaren Ordnern. Verschlüsselt, offline, quelloffen.
