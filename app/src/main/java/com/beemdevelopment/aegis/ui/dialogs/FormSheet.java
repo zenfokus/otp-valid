@@ -180,7 +180,7 @@ public class FormSheet {
 
         for (int i = 0; i < items.length; i++) {
             final int index = i;
-            View row = SheetViews.addRow(rows, 0, items[i], null, SheetViews.END_CHECK, false, false);
+            View row = SheetViews.addRow(rows, 0, items[i], null, SheetViews.END_CHECK, false);
             View check = row.findViewById(R.id.sheet_row_end);
             Runnable apply = () -> {
                 check.setVisibility(checked[index] ? View.VISIBLE : View.INVISIBLE);

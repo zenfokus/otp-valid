@@ -171,7 +171,9 @@ public class EntrySheet {
         ViewGroup rows = SheetViews.addCard(cards);
         addRow(rows, R.drawable.ic_outline_folder_24, R.string.group, _folderName, SheetViews.END_CHEVRON, false, () -> _listener.onMoveToFolder(_entry));
         addRow(rows, R.drawable.ic_outline_check_24, R.string.sheet_select, null, SheetViews.END_NONE, false, () -> _listener.onSelect(_entry));
-        addRow(SheetViews.addCard(cards), R.drawable.ic_outline_delete_24, R.string.action_delete, null, SheetViews.END_NONE, true, () -> _listener.onDelete(_entry));
+        ViewGroup deleteRows = SheetViews.addCard(cards);
+        SheetViews.setApart(deleteRows);
+        addRow(deleteRows, R.drawable.ic_outline_delete_24, R.string.action_delete, null, SheetViews.END_NONE, true, () -> _listener.onDelete(_entry));
 
         _dialog.setOnShowListener(d -> {
             FrameLayout sheet = _dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
@@ -202,7 +204,7 @@ public class EntrySheet {
     }
 
     private void addRow(ViewGroup rows, @DrawableRes int iconId, @StringRes int labelId, String value, int end, boolean destructive, Runnable action) {
-        View row = SheetViews.addRow(rows, iconId, _activity.getString(labelId), value, end, destructive, true);
+        View row = SheetViews.addRow(rows, iconId, _activity.getString(labelId), value, end, destructive);
         row.setOnClickListener(v -> {
             _dialog.dismiss();
             action.run();

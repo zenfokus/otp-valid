@@ -41,7 +41,6 @@ public class OptionsBottomSheet {
     private CharSequence _title;
     private int _selectedIndex = -1;
     private boolean _tiles;
-    private boolean _separated;
     private BottomSheetDialog _dialog;
     private Runnable _cancelAction;
 
@@ -140,14 +139,6 @@ public class OptionsBottomSheet {
         void onChoice(int index);
     }
 
-    /**
-     * Shows every option on a card of its own instead of grouping them on one card.
-     */
-    public OptionsBottomSheet setSeparated(boolean separated) {
-        _separated = separated;
-        return this;
-    }
-
     public void show() {
         _dialog = new BottomSheetDialog(_context, R.style.ThemeOverlay_Aegis_OptionsSheet);
         View view = LayoutInflater.from(_dialog.getContext()).inflate(R.layout.dialog_options_sheet, null);
@@ -161,8 +152,7 @@ public class OptionsBottomSheet {
         }
         addCard(cards, _extraOptions, false, -1);
         addCard(cards, _destructiveOptions, true, -1);
-        addCard(cards, _quietOptions, false, -1);
-        tintQuietRows(cards);
+        addQuietCards(cards);
 
         if (_cancelAction != null) {
             _dialog.setOnCancelListener(d -> _cancelAction.run());
@@ -178,32 +168,28 @@ public class OptionsBottomSheet {
         Dialogs.showSecureDialog(_dialog);
     }
 
-    private void tintQuietRows(ViewGroup cards) {
-        if (_quietOptions.isEmpty()) {
-            return;
-        }
-
-        ViewGroup card = (ViewGroup) cards.getChildAt(cards.getChildCount() - 1);
-        ViewGroup rows = card.findViewById(R.id.sheet_card_rows);
-        int color = MaterialColors.getColor(rows, com.google.android.material.R.attr.colorOnSurfaceVariant);
-        if (_separated) {
-            // a card of its own, set apart from the actions and lightly tinted with the colour of the heart
+    /**
+     * The quiet options, like the support row, are set apart from the actions and lightly
+     * tinted with the colour of the heart.
+     */
+    private void addQuietCards(ViewGroup cards) {
+        int first = cards.getChildCount();
+        addCard(cards, _quietOptions, false, -1);
+        for (int i = first; i < cards.getChildCount(); i++) {
+            MaterialCardView card = (MaterialCardView) cards.getChildAt(i);
+            ViewGroup rows = card.findViewById(R.id.sheet_card_rows);
+            if (i == first) {
+                SheetViews.setApart(rows);
+            }
             int base = MaterialColors.getColor(card, R.attr.sheetCardColor);
             int tint = ContextCompat.getColor(card.getContext(), R.color.otp_support_heart);
-            ((MaterialCardView) card).setCardBackgroundColor(ColorUtils.blendARGB(base, tint, 0.14f));
-            ((ViewGroup.MarginLayoutParams) card.getLayoutParams()).topMargin =
-                    card.getResources().getDimensionPixelSize(R.dimen.sheet_support_gap);
-            color = MaterialColors.getColor(rows, com.google.android.material.R.attr.colorOnSurface);
-        }
-        for (int i = 0; i < rows.getChildCount(); i++) {
-            TextView label = rows.getChildAt(i).findViewById(R.id.sheet_row_label);
-            if (label != null) {
-                label.setTextColor(color);
-            }
+            card.setCardBackgroundColor(ColorUtils.blendARGB(base, tint, 0.14f));
             // the icon keeps its own colours, like the red heart of the support row
-            ImageView icon = rows.getChildAt(i).findViewById(R.id.sheet_row_icon);
-            if (icon != null) {
-                icon.setImageTintList(null);
+            for (int j = 0; j < rows.getChildCount(); j++) {
+                ImageView icon = rows.getChildAt(j).findViewById(R.id.sheet_row_icon);
+                if (icon != null) {
+                    icon.setImageTintList(null);
+                }
             }
         }
     }
@@ -213,21 +199,14 @@ public class OptionsBottomSheet {
             return;
         }
 
-        boolean hasIcons = false;
-        for (Option option : options) {
-            hasIcons |= option.iconId != 0;
-        }
-
         ViewGroup rows = SheetViews.addCard(cards);
+        if (destructive && cards.getChildCount() > 1) {
+            SheetViews.setApart(rows);
+        }
         for (int i = 0; i < options.size(); i++) {
             Option option = options.get(i);
-            if (_separated && i > 0) {
-                rows = SheetViews.addCard(cards);
-                ((ViewGroup.MarginLayoutParams) ((View) rows.getParent()).getLayoutParams()).topMargin =
-                        cards.getResources().getDimensionPixelSize(R.dimen.sheet_separated_gap);
-            }
             int end = i == selectedIndex ? SheetViews.END_CHECK : SheetViews.END_NONE;
-            View row = SheetViews.addRow(rows, option.iconId, option.label, null, end, destructive, hasIcons);
+            View row = SheetViews.addRow(rows, option.iconId, option.label, null, end, destructive);
             row.setOnClickListener(v -> {
                 _dialog.dismiss();
                 option.action.run();

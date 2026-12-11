@@ -184,11 +184,13 @@ public class SearchSheet {
             return;
         }
 
-        ViewGroup rows = SheetViews.addCard(_cards);
-        LayoutInflater inflater = LayoutInflater.from(rows.getContext());
+        LayoutInflater inflater = LayoutInflater.from(_cards.getContext());
+        int cardGap = _cards.getResources().getDimensionPixelSize(R.dimen.sheet_separated_gap);
         for (VaultEntry entry : shown) {
-            if (rows.getChildCount() > 0) {
-                rows.addView(inflater.inflate(R.layout.item_sheet_divider, rows, false));
+            // every result is a card of its own
+            ViewGroup rows = SheetViews.addCard(_cards);
+            if (_cards.getChildCount() > 1) {
+                ((ViewGroup.MarginLayoutParams) ((View) rows.getParent()).getLayoutParams()).topMargin = cardGap;
             }
             View row = inflater.inflate(R.layout.item_search_result, rows, false);
             bindRow(row, entry);
