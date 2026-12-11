@@ -697,4 +697,17 @@
     <string name="widget_open_vault">Atvērt Vault</string>
     <string name="widget_unnamed_account">Konts</string>
     <string name="pref_widget_account_names_title">Rādīt kontu nosaukumus logrīkā</string>
+    <string name="pref_section_updates_title">Atjauninājumi</string>
+    <string name="pref_section_updates_summary">Meklēt jaunas OTP Valid versijas</string>
+    <string name="pref_update_auto_title">Automātiski meklēt atjauninājumus</string>
+    <string name="update_check">Meklēt atjauninājumus</string>
+    <string name="update_consent_title">Vai automātiski meklēt atjauninājumus?</string>
+    <string name="update_available">Pieejama versija %1$s</string>
+    <string name="update_action">Atjaunināt</string>
+    <string name="update_later">Vēlāk</string>
+    <string name="update_downloading">Lejupielādē atjauninājumu</string>
+    <string name="update_install">Instalēt</string>
+    <string name="update_none">OTP Valid ir atjaunināta</string>
+    <string name="update_check_failed">Neizdevās meklēt atjauninājumus</string>
+    <string name="update_failed">Atjauninājumu neizdevās instalēt</string>
 </resources>

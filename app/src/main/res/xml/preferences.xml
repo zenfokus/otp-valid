@@ -52,4 +52,11 @@
         app:title="@string/pref_section_audit_log_title"
         app:summary="@string/pref_section_audit_log_summary" />
 
+    <Preference
+        android:key="pref_section_updates"
+        android:fragment="com.beemdevelopment.aegis.ui.fragments.preferences.UpdatesPreferencesFragment"
+        app:icon="@drawable/ic_outline_sync_24"
+        app:title="@string/pref_section_updates_title"
+        app:summary="@string/pref_section_updates_summary" />
+
 </androidx.preference.PreferenceScreen>

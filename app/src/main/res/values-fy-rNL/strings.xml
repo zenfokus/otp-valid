@@ -674,4 +674,17 @@
     <string name="widget_open_vault">Vault iepenje</string>
     <string name="widget_unnamed_account">Account</string>
     <string name="pref_widget_account_names_title">Accountnammen yn de widget toane</string>
+    <string name="pref_section_updates_title">Fernijingen</string>
+    <string name="pref_section_updates_summary">Nei nije ferzjes fan OTP Valid sykje</string>
+    <string name="pref_update_auto_title">Automatysk nei fernijingen sykje</string>
+    <string name="update_check">Nei fernijingen sykje</string>
+    <string name="update_consent_title">Automatysk nei fernijingen sykje?</string>
+    <string name="update_available">Ferzje %1$s is beskikber</string>
+    <string name="update_action">Bywurkje</string>
+    <string name="update_later">Letter</string>
+    <string name="update_downloading">Fernijing wurdt downloade</string>
+    <string name="update_install">Ynstallearje</string>
+    <string name="update_none">OTP Valid is by de tiid</string>
+    <string name="update_check_failed">Koe net nei fernijingen sykje</string>
+    <string name="update_failed">De fernijing koe net ynstallearre wurde</string>
 </resources>

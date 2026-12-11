@@ -697,4 +697,17 @@
     <string name="widget_open_vault">Отвори Vault</string>
     <string name="widget_unnamed_account">Налог</string>
     <string name="pref_widget_account_names_title">Прикажи имена налога у виџету</string>
+    <string name="pref_section_updates_title">Ажурирања</string>
+    <string name="pref_section_updates_summary">Тражи нове верзије апликације OTP Valid</string>
+    <string name="pref_update_auto_title">Аутоматски проверавај ажурирања</string>
+    <string name="update_check">Провери ажурирања</string>
+    <string name="update_consent_title">Аутоматски проверавати ажурирања?</string>
+    <string name="update_available">Доступна је верзија %1$s</string>
+    <string name="update_action">Ажурирај</string>
+    <string name="update_later">Касније</string>
+    <string name="update_downloading">Преузимање ажурирања</string>
+    <string name="update_install">Инсталирај</string>
+    <string name="update_none">OTP Valid је ажуриран</string>
+    <string name="update_check_failed">Провера ажурирања није успела</string>
+    <string name="update_failed">Ажурирање није могло да се инсталира</string>
 </resources>

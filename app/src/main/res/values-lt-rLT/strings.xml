@@ -550,4 +550,17 @@
     <string name="widget_open_vault">Atidaryti Vault</string>
     <string name="widget_unnamed_account">Paskyra</string>
     <string name="pref_widget_account_names_title">Rodyti paskyrų vardus valdiklyje</string>
+    <string name="pref_section_updates_title">Naujiniai</string>
+    <string name="pref_section_updates_summary">Ieškoti naujų OTP Valid versijų</string>
+    <string name="pref_update_auto_title">Automatiškai tikrinti naujinius</string>
+    <string name="update_check">Tikrinti naujinius</string>
+    <string name="update_consent_title">Automatiškai tikrinti naujinius?</string>
+    <string name="update_available">Galima versija %1$s</string>
+    <string name="update_action">Atnaujinti</string>
+    <string name="update_later">Vėliau</string>
+    <string name="update_downloading">Atsisiunčiamas naujinys</string>
+    <string name="update_install">Įdiegti</string>
+    <string name="update_none">OTP Valid yra naujausia</string>
+    <string name="update_check_failed">Nepavyko patikrinti naujinių</string>
+    <string name="update_failed">Nepavyko įdiegti naujinio</string>
 </resources>

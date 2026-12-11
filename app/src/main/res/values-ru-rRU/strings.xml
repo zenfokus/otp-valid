@@ -723,4 +723,17 @@
     <string name="widget_open_vault">Открыть Vault</string>
     <string name="widget_unnamed_account">Аккаунт</string>
     <string name="pref_widget_account_names_title">Показывать имена аккаунтов в виджете</string>
+    <string name="pref_section_updates_title">Обновления</string>
+    <string name="pref_section_updates_summary">Поиск новых версий OTP Valid</string>
+    <string name="pref_update_auto_title">Автоматически проверять обновления</string>
+    <string name="update_check">Проверить обновления</string>
+    <string name="update_consent_title">Автоматически проверять обновления?</string>
+    <string name="update_available">Доступна версия %1$s</string>
+    <string name="update_action">Обновить</string>
+    <string name="update_later">Позже</string>
+    <string name="update_downloading">Загрузка обновления</string>
+    <string name="update_install">Установить</string>
+    <string name="update_none">У вас последняя версия OTP Valid</string>
+    <string name="update_check_failed">Не удалось проверить обновления</string>
+    <string name="update_failed">Не удалось установить обновление</string>
 </resources>

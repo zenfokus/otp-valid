@@ -667,4 +667,17 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
     <string name="widget_open_vault">Ireki Vault-a</string>
     <string name="widget_unnamed_account">Kontua</string>
     <string name="pref_widget_account_names_title">Erakutsi kontuen izenak trepetan</string>
+    <string name="pref_section_updates_title">Eguneraketak</string>
+    <string name="pref_section_updates_summary">Bilatu OTP Valid-en bertsio berriak</string>
+    <string name="pref_update_auto_title">Bilatu eguneraketak automatikoki</string>
+    <string name="update_check">Bilatu eguneraketak</string>
+    <string name="update_consent_title">Eguneraketak automatikoki bilatu?</string>
+    <string name="update_available">%1$s bertsioa erabilgarri dago</string>
+    <string name="update_action">Eguneratu</string>
+    <string name="update_later">Geroago</string>
+    <string name="update_downloading">Eguneraketa deskargatzen</string>
+    <string name="update_install">Instalatu</string>
+    <string name="update_none">OTP Valid eguneratuta dago</string>
+    <string name="update_check_failed">Ezin izan dira eguneraketak bilatu</string>
+    <string name="update_failed">Ezin izan da eguneraketa instalatu</string>
 </resources>

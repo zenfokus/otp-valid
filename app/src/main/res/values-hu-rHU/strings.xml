@@ -673,4 +673,17 @@
     <string name="widget_open_vault">Vault megnyitása</string>
     <string name="widget_unnamed_account">Fiók</string>
     <string name="pref_widget_account_names_title">Fióknevek megjelenítése a modulban</string>
+    <string name="pref_section_updates_title">Frissítések</string>
+    <string name="pref_section_updates_summary">Az OTP Valid új verzióinak keresése</string>
+    <string name="pref_update_auto_title">Frissítések automatikus keresése</string>
+    <string name="update_check">Frissítések keresése</string>
+    <string name="update_consent_title">Automatikusan keressen frissítéseket?</string>
+    <string name="update_available">Elérhető a(z) %1$s verzió</string>
+    <string name="update_action">Frissítés</string>
+    <string name="update_later">Később</string>
+    <string name="update_downloading">Frissítés letöltése</string>
+    <string name="update_install">Telepítés</string>
+    <string name="update_none">Az OTP Valid naprakész</string>
+    <string name="update_check_failed">Nem sikerült frissítéseket keresni</string>
+    <string name="update_failed">A frissítést nem sikerült telepíteni</string>
 </resources>

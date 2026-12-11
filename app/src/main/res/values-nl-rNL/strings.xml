@@ -674,4 +674,17 @@
     <string name="widget_open_vault">Vault openen</string>
     <string name="widget_unnamed_account">Account</string>
     <string name="pref_widget_account_names_title">Accountnamen in de widget tonen</string>
+    <string name="pref_section_updates_title">Updates</string>
+    <string name="pref_section_updates_summary">Zoeken naar nieuwe versies van OTP Valid</string>
+    <string name="pref_update_auto_title">Automatisch naar updates zoeken</string>
+    <string name="update_check">Naar updates zoeken</string>
+    <string name="update_consent_title">Automatisch naar updates zoeken?</string>
+    <string name="update_available">Versie %1$s is beschikbaar</string>
+    <string name="update_action">Bijwerken</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Update downloaden</string>
+    <string name="update_install">Installeren</string>
+    <string name="update_none">OTP Valid is up-to-date</string>
+    <string name="update_check_failed">Kan niet naar updates zoeken</string>
+    <string name="update_failed">De update kan niet worden geïnstalleerd</string>
 </resources>

@@ -651,4 +651,17 @@
     <string name="widget_open_vault">Mở Vault</string>
     <string name="widget_unnamed_account">Tài khoản</string>
     <string name="pref_widget_account_names_title">Hiện tên tài khoản trong tiện ích</string>
+    <string name="pref_section_updates_title">Cập nhật</string>
+    <string name="pref_section_updates_summary">Tìm phiên bản mới của OTP Valid</string>
+    <string name="pref_update_auto_title">Tự động kiểm tra cập nhật</string>
+    <string name="update_check">Kiểm tra cập nhật</string>
+    <string name="update_consent_title">Tự động kiểm tra cập nhật?</string>
+    <string name="update_available">Đã có phiên bản %1$s</string>
+    <string name="update_action">Cập nhật</string>
+    <string name="update_later">Để sau</string>
+    <string name="update_downloading">Đang tải bản cập nhật</string>
+    <string name="update_install">Cài đặt</string>
+    <string name="update_none">OTP Valid đã là bản mới nhất</string>
+    <string name="update_check_failed">Không thể kiểm tra cập nhật</string>
+    <string name="update_failed">Không thể cài đặt bản cập nhật</string>
 </resources>

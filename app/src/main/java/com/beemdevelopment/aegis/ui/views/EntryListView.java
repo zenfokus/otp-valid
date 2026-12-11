@@ -535,6 +535,30 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         _adapter.setOverviewGroups(groups);
     }
 
+    /**
+     * OTP Valid: opens a folder (or the overview) as a new page: the rows are replaced at once,
+     * from the top, and the list fades in briefly.
+     */
+    public void showFolder(@NonNull Set<UUID> groups, boolean showOverview) {
+        _recyclerView.stopScroll();
+        RecyclerView.ItemAnimator animator = _recyclerView.getItemAnimator();
+        if (animator != null) {
+            animator.endAnimations();
+            // the old rows must not fade out over the new page, see EntryAdapter.showFolder
+            _recyclerView.setItemAnimator(null);
+            _recyclerView.post(() -> _recyclerView.post(() -> _recyclerView.setItemAnimator(animator)));
+        }
+        _adapter.showFolder(groups, showOverview);
+        applyViewMode();
+        _touchCallback.setIsLongPressDragEnabled(_adapter.isDragAndDropAllowed());
+        updateEmptyState();
+        scrollToPosition(0);
+
+        _recyclerView.animate().cancel();
+        _recyclerView.setAlpha(0f);
+        _recyclerView.animate().alpha(1f).setDuration(150).start();
+    }
+
     public void setShowOverview(boolean showOverview) {
         _adapter.setShowOverview(showOverview);
         applyViewMode();
@@ -752,6 +776,21 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         void onEntrySwiped(VaultEntry entry, boolean toRight);
     }
 
+    /**
+     * OTP Valid: the position the item decorations work with. Right after the list changed
+     * (opening or leaving a folder), RecyclerView lays out the new rows before their adapter
+     * position is known again. The decorations then returned no offsets at all, so for one
+     * frame the cards lost their side margins and were drawn wider. The layout position is
+     * the position the row is being laid out at, so it is the right one here.
+     */
+    private int getDecorPosition(@NonNull RecyclerView parent, @NonNull View view) {
+        int position = parent.getChildAdapterPosition(view);
+        if (position == NO_POSITION) {
+            position = parent.getChildLayoutPosition(view);
+        }
+        return position >= 0 && position < _adapter.getItemCount() ? position : NO_POSITION;
+    }
+
     private class VerticalSpaceItemDecoration extends RecyclerView.ItemDecoration {
         private final int _offset;
         private final ShapeAppearanceModel _defaultShapeModel;
@@ -768,7 +807,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
 
         @Override
         public void getItemOffsets(@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
-            int adapterPosition = parent.getChildAdapterPosition(view);
+            int adapterPosition = getDecorPosition(parent, view);
             if (adapterPosition == NO_POSITION) {
                 return;
             }
@@ -831,7 +870,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
         }
 
         private void decorateFavoriteEntries(@NonNull MaterialCardView view, @NonNull RecyclerView parent) {
-            int adapterPosition = parent.getChildAdapterPosition(view);
+            int adapterPosition = getDecorPosition(parent, view);
             int entryIndex = _adapter.translateEntryPosToIndex(adapterPosition);
             int totalFavorites = _adapter.getShownFavoritesCount();
 
@@ -896,7 +935,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
 
         @Override
         public void getItemOffsets(@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
-            int position = parent.getChildAdapterPosition(view);
+            int position = getDecorPosition(parent, view);
             if (position == NO_POSITION) {
                 return;
             }
@@ -1037,7 +1076,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
 
         @Override
         public void getItemOffsets(@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
-            int position = parent.getChildAdapterPosition(view);
+            int position = getDecorPosition(parent, view);
             if (position == NO_POSITION) {
                 return;
             }
@@ -1070,7 +1109,7 @@ public class EntryListView extends Fragment implements EntryAdapter.Listener {
 
         @Override
         public void getItemOffsets(@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
-            int adapterPosition = parent.getChildAdapterPosition(view);
+            int adapterPosition = getDecorPosition(parent, view);
             if (adapterPosition == NO_POSITION) {
                 return;
             }

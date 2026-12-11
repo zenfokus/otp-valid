@@ -422,4 +422,17 @@
     <string name="widget_open_vault">باز کردن Vault</string>
     <string name="widget_unnamed_account">حساب</string>
     <string name="pref_widget_account_names_title">نمایش نام حساب‌ها در ابزارک</string>
+    <string name="pref_section_updates_title">به‌روزرسانی‌ها</string>
+    <string name="pref_section_updates_summary">جستجوی نسخه‌های جدید OTP Valid</string>
+    <string name="pref_update_auto_title">بررسی خودکار به‌روزرسانی‌ها</string>
+    <string name="update_check">بررسی به‌روزرسانی‌ها</string>
+    <string name="update_consent_title">به‌روزرسانی‌ها خودکار بررسی شوند؟</string>
+    <string name="update_available">نسخه %1$s در دسترس است</string>
+    <string name="update_action">به‌روزرسانی</string>
+    <string name="update_later">بعداً</string>
+    <string name="update_downloading">در حال بارگیری به‌روزرسانی</string>
+    <string name="update_install">نصب</string>
+    <string name="update_none">OTP Valid به‌روز است</string>
+    <string name="update_check_failed">بررسی به‌روزرسانی‌ها ممکن نشد</string>
+    <string name="update_failed">نصب به‌روزرسانی ممکن نشد</string>
 </resources>

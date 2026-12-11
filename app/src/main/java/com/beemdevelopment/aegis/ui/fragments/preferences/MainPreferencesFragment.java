@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.helpers.SupportHint;
+import com.beemdevelopment.aegis.updater.Updater;
 
 public class MainPreferencesFragment extends PreferencesFragment {
     @Override
@@ -14,5 +15,9 @@ public class MainPreferencesFragment extends PreferencesFragment {
             SupportHint.openSupportPage(requireContext());
             return true;
         });
+
+        if (!Updater.isAvailable()) {
+            getPreferenceScreen().removePreference(requirePreference("pref_section_updates"));
+        }
     }
 }

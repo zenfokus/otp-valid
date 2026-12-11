@@ -769,4 +769,17 @@
     <string name="widget_open_vault">فتح الـVault</string>
     <string name="widget_unnamed_account">الحساب</string>
     <string name="pref_widget_account_names_title">إظهار أسماء الحسابات في الأداة</string>
+    <string name="pref_section_updates_title">التحديثات</string>
+    <string name="pref_section_updates_summary">البحث عن إصدارات جديدة من OTP Valid</string>
+    <string name="pref_update_auto_title">البحث عن التحديثات تلقائيًا</string>
+    <string name="update_check">البحث عن تحديثات</string>
+    <string name="update_consent_title">هل تريد البحث عن التحديثات تلقائيًا؟</string>
+    <string name="update_available">الإصدار %1$s متاح</string>
+    <string name="update_action">تحديث</string>
+    <string name="update_later">لاحقًا</string>
+    <string name="update_downloading">جارٍ تنزيل التحديث</string>
+    <string name="update_install">تثبيت</string>
+    <string name="update_none">OTP Valid محدَّث</string>
+    <string name="update_check_failed">تعذّر البحث عن التحديثات</string>
+    <string name="update_failed">تعذّر تثبيت التحديث</string>
 </resources>

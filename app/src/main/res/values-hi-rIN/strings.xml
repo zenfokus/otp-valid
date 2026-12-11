@@ -548,4 +548,17 @@
     <string name="widget_open_vault">Vault खोलें</string>
     <string name="widget_unnamed_account">खाता</string>
     <string name="pref_widget_account_names_title">विजेट में खातों के नाम दिखाएँ</string>
+    <string name="pref_section_updates_title">अपडेट</string>
+    <string name="pref_section_updates_summary">OTP Valid के नए संस्करण खोजें</string>
+    <string name="pref_update_auto_title">अपडेट अपने आप खोजें</string>
+    <string name="update_check">अपडेट खोजें</string>
+    <string name="update_consent_title">अपडेट अपने आप खोजें?</string>
+    <string name="update_available">संस्करण %1$s उपलब्ध है</string>
+    <string name="update_action">अपडेट करें</string>
+    <string name="update_later">बाद में</string>
+    <string name="update_downloading">अपडेट डाउनलोड हो रहा है</string>
+    <string name="update_install">इंस्टॉल करें</string>
+    <string name="update_none">OTP Valid अप टू डेट है</string>
+    <string name="update_check_failed">अपडेट नहीं खोजे जा सके</string>
+    <string name="update_failed">अपडेट इंस्टॉल नहीं हो सका</string>
 </resources>

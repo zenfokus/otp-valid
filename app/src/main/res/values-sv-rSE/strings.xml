@@ -674,4 +674,17 @@
     <string name="widget_open_vault">Öppna Vault</string>
     <string name="widget_unnamed_account">Konto</string>
     <string name="pref_widget_account_names_title">Visa kontonamn i widgeten</string>
+    <string name="pref_section_updates_title">Uppdateringar</string>
+    <string name="pref_section_updates_summary">Sök efter nya versioner av OTP Valid</string>
+    <string name="pref_update_auto_title">Sök efter uppdateringar automatiskt</string>
+    <string name="update_check">Sök efter uppdateringar</string>
+    <string name="update_consent_title">Sök efter uppdateringar automatiskt?</string>
+    <string name="update_available">Version %1$s är tillgänglig</string>
+    <string name="update_action">Uppdatera</string>
+    <string name="update_later">Senare</string>
+    <string name="update_downloading">Hämtar uppdatering</string>
+    <string name="update_install">Installera</string>
+    <string name="update_none">OTP Valid är uppdaterad</string>
+    <string name="update_check_failed">Kunde inte söka efter uppdateringar</string>
+    <string name="update_failed">Uppdateringen kunde inte installeras</string>
 </resources>

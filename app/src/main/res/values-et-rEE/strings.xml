@@ -669,4 +669,17 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
     <string name="widget_open_vault">Ava Vault</string>
     <string name="widget_unnamed_account">Konto</string>
     <string name="pref_widget_account_names_title">Näita vidinas kontonimesid</string>
+    <string name="pref_section_updates_title">Uuendused</string>
+    <string name="pref_section_updates_summary">Otsi OTP Validi uusi versioone</string>
+    <string name="pref_update_auto_title">Otsi uuendusi automaatselt</string>
+    <string name="update_check">Otsi uuendusi</string>
+    <string name="update_consent_title">Kas otsida uuendusi automaatselt?</string>
+    <string name="update_available">Versioon %1$s on saadaval</string>
+    <string name="update_action">Uuenda</string>
+    <string name="update_later">Hiljem</string>
+    <string name="update_downloading">Uuenduse allalaadimine</string>
+    <string name="update_install">Paigalda</string>
+    <string name="update_none">OTP Valid on ajakohane</string>
+    <string name="update_check_failed">Uuenduste otsimine ebaõnnestus</string>
+    <string name="update_failed">Uuendust ei õnnestunud paigaldada</string>
 </resources>
