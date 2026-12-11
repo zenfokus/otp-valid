@@ -576,4 +576,17 @@
     <string name="widget_open_vault">Abrir el Vault</string>
     <string name="widget_unnamed_account">Cuenta</string>
     <string name="pref_widget_account_names_title">Amosar los nomes de les cuentes nel widget</string>
+    <string name="pref_section_updates_title">Anovamientos</string>
+    <string name="pref_section_updates_summary">Busca versiones nueves d\'OTP Valid</string>
+    <string name="pref_update_auto_title">Buscar anovamientos automáticamente</string>
+    <string name="update_check">Buscar anovamientos</string>
+    <string name="update_consent_title">¿Buscar anovamientos automáticamente?</string>
+    <string name="update_available">Ta disponible la versión %1$s</string>
+    <string name="update_action">Anovar</string>
+    <string name="update_later">Más sero</string>
+    <string name="update_downloading">Baxando l\'anovamientu</string>
+    <string name="update_install">Instalar</string>
+    <string name="update_none">OTP Valid ta anováu</string>
+    <string name="update_check_failed">Nun se pudo buscar anovamientos</string>
+    <string name="update_failed">Nun se pudo instalar l\'anovamientu</string>
 </resources>

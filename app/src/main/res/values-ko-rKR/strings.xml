@@ -650,4 +650,17 @@
     <string name="widget_open_vault">Vault 열기</string>
     <string name="widget_unnamed_account">계정</string>
     <string name="pref_widget_account_names_title">위젯에 계정 이름 표시</string>
+    <string name="pref_section_updates_title">업데이트</string>
+    <string name="pref_section_updates_summary">OTP Valid의 새 버전 찾기</string>
+    <string name="pref_update_auto_title">자동으로 업데이트 확인</string>
+    <string name="update_check">업데이트 확인</string>
+    <string name="update_consent_title">자동으로 업데이트를 확인할까요?</string>
+    <string name="update_available">버전 %1$s을(를) 사용할 수 있습니다</string>
+    <string name="update_action">업데이트</string>
+    <string name="update_later">나중에</string>
+    <string name="update_downloading">업데이트 다운로드 중</string>
+    <string name="update_install">설치</string>
+    <string name="update_none">OTP Valid가 최신 버전입니다</string>
+    <string name="update_check_failed">업데이트를 확인할 수 없습니다</string>
+    <string name="update_failed">업데이트를 설치할 수 없습니다</string>
 </resources>

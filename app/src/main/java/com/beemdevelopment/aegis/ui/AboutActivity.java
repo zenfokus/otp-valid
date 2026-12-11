@@ -22,6 +22,7 @@ import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.ui.dialogs.ChangelogDialog;
 import com.beemdevelopment.aegis.ui.dialogs.LicenseDialog;
 import com.beemdevelopment.aegis.helpers.ViewHelper;
+import com.beemdevelopment.aegis.updater.Updater;
 import com.google.android.material.color.MaterialColors;
 
 public class AboutActivity extends AegisActivity {
@@ -66,6 +67,13 @@ public class AboutActivity extends AegisActivity {
         btnAppVersion.setOnClickListener(v -> {
             copyToClipboard(getCurrentAppVersion(), R.string.version_copied);
         });
+
+        View btnCheckUpdates = findViewById(R.id.btn_check_updates);
+        if (Updater.isAvailable()) {
+            btnCheckUpdates.setOnClickListener(v -> Updater.check(this, _prefs, true));
+        } else {
+            btnCheckUpdates.setVisibility(View.GONE);
+        }
 
         View btnGithub = findViewById(R.id.btn_github);
         btnGithub.setOnClickListener(v -> openUrl(getString(R.string.github_url)));

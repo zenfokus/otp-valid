@@ -670,4 +670,17 @@
     <string name="widget_open_vault">Vault\'u aç</string>
     <string name="widget_unnamed_account">Hesap</string>
     <string name="pref_widget_account_names_title">Widget\'ta hesap adlarını göster</string>
+    <string name="pref_section_updates_title">Güncellemeler</string>
+    <string name="pref_section_updates_summary">OTP Valid\'in yeni sürümlerini ara</string>
+    <string name="pref_update_auto_title">Güncellemeleri otomatik denetle</string>
+    <string name="update_check">Güncellemeleri denetle</string>
+    <string name="update_consent_title">Güncellemeler otomatik olarak denetlensin mi?</string>
+    <string name="update_available">%1$s sürümü kullanılabilir</string>
+    <string name="update_action">Güncelle</string>
+    <string name="update_later">Daha sonra</string>
+    <string name="update_downloading">Güncelleme indiriliyor</string>
+    <string name="update_install">Yükle</string>
+    <string name="update_none">OTP Valid güncel</string>
+    <string name="update_check_failed">Güncellemeler denetlenemedi</string>
+    <string name="update_failed">Güncelleme yüklenemedi</string>
 </resources>

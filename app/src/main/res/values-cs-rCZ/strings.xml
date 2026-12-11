@@ -722,4 +722,17 @@
     <string name="widget_open_vault">Otevřít Vault</string>
     <string name="widget_unnamed_account">Účet</string>
     <string name="pref_widget_account_names_title">Zobrazovat názvy účtů ve widgetu</string>
+    <string name="pref_section_updates_title">Aktualizace</string>
+    <string name="pref_section_updates_summary">Hledat nové verze OTP Valid</string>
+    <string name="pref_update_auto_title">Automaticky hledat aktualizace</string>
+    <string name="update_check">Hledat aktualizace</string>
+    <string name="update_consent_title">Automaticky hledat aktualizace?</string>
+    <string name="update_available">Je k dispozici verze %1$s</string>
+    <string name="update_action">Aktualizovat</string>
+    <string name="update_later">Později</string>
+    <string name="update_downloading">Stahování aktualizace</string>
+    <string name="update_install">Instalovat</string>
+    <string name="update_none">OTP Valid je aktuální</string>
+    <string name="update_check_failed">Aktualizace se nepodařilo zkontrolovat</string>
+    <string name="update_failed">Aktualizaci se nepodařilo nainstalovat</string>
 </resources>

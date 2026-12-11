@@ -60,6 +60,7 @@ import com.beemdevelopment.aegis.ui.dialogs.AssignIconsPrompt;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
 import com.beemdevelopment.aegis.ui.dialogs.IconPackOfferSheet;
+import com.beemdevelopment.aegis.updater.Updater;
 import com.beemdevelopment.aegis.ui.tasks.ImportIconPackTask;
 import com.beemdevelopment.aegis.ui.dialogs.EntrySheet;
 import com.beemdevelopment.aegis.widgets.PinnedWidgetProvider;
@@ -1578,6 +1579,9 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         handleWidgetEntry();
         updateErrorCard();
         updateSupportHint();
+        if (_vaultManager.isVaultLoaded() && _loaded) {
+            Updater.onVaultShown(this, _prefs);
+        }
     }
 
     @Override

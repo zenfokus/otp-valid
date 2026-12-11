@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: the GitHub build updates itself (see Updater). The store build has none of this. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application>
+        <receiver
+            android:name="com.beemdevelopment.aegis.updater.UpdateInstallReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

@@ -646,4 +646,17 @@
     <string name="widget_open_vault">Buka Vault</string>
     <string name="widget_unnamed_account">Akun</string>
     <string name="pref_widget_account_names_title">Tampilkan nama akun di widget</string>
+    <string name="pref_section_updates_title">Pembaruan</string>
+    <string name="pref_section_updates_summary">Cari versi baru OTP Valid</string>
+    <string name="pref_update_auto_title">Periksa pembaruan secara otomatis</string>
+    <string name="update_check">Periksa pembaruan</string>
+    <string name="update_consent_title">Periksa pembaruan secara otomatis?</string>
+    <string name="update_available">Versi %1$s tersedia</string>
+    <string name="update_action">Perbarui</string>
+    <string name="update_later">Nanti</string>
+    <string name="update_downloading">Mengunduh pembaruan</string>
+    <string name="update_install">Pasang</string>
+    <string name="update_none">OTP Valid sudah versi terbaru</string>
+    <string name="update_check_failed">Tidak dapat memeriksa pembaruan</string>
+    <string name="update_failed">Pembaruan tidak dapat dipasang</string>
 </resources>

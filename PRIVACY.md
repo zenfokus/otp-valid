@@ -15,10 +15,21 @@ device and nowhere else.
 OTP Valid has no analytics, no ads, no tracking and no account. It never sends
 your vault or your codes to anyone.
 
-The app connects to the internet in one case only: when you tap to download the
-optional [aegis-icons](https://github.com/aegis-icons/aegis-icons) icon pack.
-The pack is then downloaded over HTTPS from GitHub. GitHub sees your IP address
-and that the file was requested, as with any download. See
+The app connects to the internet in two cases only, both over HTTPS and to
+GitHub only:
+
+- **Icon pack:** when you tap to download the optional
+  [aegis-icons](https://github.com/aegis-icons/aegis-icons) icon pack.
+- **Updates** (the APK from GitHub only; store versions have no updater): the
+  app asks once whether it may check for updates. Only if you agree, it asks
+  GitHub for the latest OTP Valid release at most once a day, when you open the
+  app. You can also check by hand in the settings or on the About page, and turn
+  the automatic check off at any time. The request contains nothing about you
+  or your vault. A new version is only downloaded when you tap Update, is
+  checked against its published checksum and the OTP Valid signing key, and is
+  only installed after you confirm it in the Android installer.
+
+GitHub sees your IP address and what was requested, as with any download. See
 [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 Links to GitHub and Ko-fi in the app open in your browser. The app itself sends
@@ -36,7 +47,9 @@ nothing when you tap them.
 ## Permissions
 
 - Camera: to scan QR codes. Images are processed on the device and not saved.
-- Internet: only for the optional icon pack download described above.
+- Internet: only for the optional icon pack download and the update check
+  described above.
+- Install apps (GitHub build only): to install an update after you confirm it.
 - Biometrics: to unlock the vault, if you turn it on.
 - Notifications and vibration: for lock and code feedback.
 

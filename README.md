@@ -78,9 +78,13 @@ Folders ("groups" in Aegis), pins, notes and icons are kept.
 ## Build
 
 ```sh
-./gradlew assembleDebug      # debug build, app ID com.zenfokus.otpvalid.debug
-./gradlew assembleRelease    # release build, unsigned unless a key is configured
+./gradlew assembleGithubDebug     # debug build, app ID com.zenfokus.otpvalid.debug
+./gradlew assembleGithubRelease   # release build, unsigned unless a key is configured
 ```
+
+There are two flavors: `github` is the APK of the GitHub releases and updates
+itself. `store` (e.g. `assembleStoreRelease`) is for app stores that deliver
+updates themselves: it has no updater and no permission to install packages.
 
 Requires JDK 21 and the Android SDK. APKs are built locally only: this
 repository has no GitHub Actions workflows on purpose.
@@ -97,15 +101,22 @@ keyAlias=...
 keyPassword=...
 ```
 
-Without it, `assembleRelease` produces an unsigned APK. Never commit the
+Without it, the release build produces an unsigned APK. Never commit the
 keystore or its passwords.
 
 ## Privacy
 
-OTP Valid sends no analytics and makes no connections in the background. The
-internet permission is used only when you tap to download the optional
-[aegis-icons](https://github.com/aegis-icons/aegis-icons) pack: over HTTPS, from
-GitHub only. Details are in [PRIVACY.md](PRIVACY.md).
+OTP Valid sends no analytics. The internet permission is used for two things
+only, both over HTTPS and to GitHub only:
+
+- the optional [aegis-icons](https://github.com/aegis-icons/aegis-icons) pack,
+  downloaded when you tap to get it;
+- the update check of the GitHub build: off until you agree to it, then at
+  most once a day when you open the app, or when you tap “Check for updates”.
+  Updates are only installed after you confirm them, and only if they are
+  signed with the OTP Valid key.
+
+Details are in [PRIVACY.md](PRIVACY.md).
 
 ## Support
 

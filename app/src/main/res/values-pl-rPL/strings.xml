@@ -724,4 +724,17 @@ zlokalizowanego w wewnętrznym katalogu Steam.</string>
     <string name="widget_open_vault">Otwórz Vault</string>
     <string name="widget_unnamed_account">Konto</string>
     <string name="pref_widget_account_names_title">Pokazuj nazwy kont w widżecie</string>
+    <string name="pref_section_updates_title">Aktualizacje</string>
+    <string name="pref_section_updates_summary">Szukaj nowych wersji OTP Valid</string>
+    <string name="pref_update_auto_title">Automatycznie sprawdzaj aktualizacje</string>
+    <string name="update_check">Sprawdź aktualizacje</string>
+    <string name="update_consent_title">Automatycznie sprawdzać aktualizacje?</string>
+    <string name="update_available">Dostępna jest wersja %1$s</string>
+    <string name="update_action">Aktualizuj</string>
+    <string name="update_later">Później</string>
+    <string name="update_downloading">Pobieranie aktualizacji</string>
+    <string name="update_install">Zainstaluj</string>
+    <string name="update_none">OTP Valid jest aktualny</string>
+    <string name="update_check_failed">Nie udało się sprawdzić aktualizacji</string>
+    <string name="update_failed">Nie udało się zainstalować aktualizacji</string>
 </resources>

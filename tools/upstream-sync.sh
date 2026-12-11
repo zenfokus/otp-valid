@@ -50,7 +50,7 @@ echo "Merging Aegis $tag into $branch (from $base) ..."
 if ! git merge --no-ff --no-edit -m "Merge Aegis $tag" "$tag"; then
     echo
     echo "The merge has conflicts. Resolve them, run 'git merge --continue', then run the checks:"
-    echo "  ./gradlew assembleDebug lintDebug testDebugUnitTest"
+    echo "  ./gradlew assembleGithubDebug lintGithubDebug testGithubDebugUnitTest"
     git diff --name-only --diff-filter=U
     exit 2
 fi
@@ -59,7 +59,7 @@ gradle="./gradlew"
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) gradle="./gradlew.bat" ;; esac
 
 echo "Building and testing ..."
-"$gradle" -q assembleDebug lintDebug testDebugUnitTest
+"$gradle" -q assembleGithubDebug lintGithubDebug testGithubDebugUnitTest
 
 echo
 echo "Done. Aegis $tag is merged on $branch and the build, lint and unit tests pass."

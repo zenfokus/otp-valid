@@ -673,4 +673,17 @@
     <string name="widget_open_vault">Άνοιγμα Vault</string>
     <string name="widget_unnamed_account">Λογαριασμός</string>
     <string name="pref_widget_account_names_title">Εμφάνιση ονομάτων λογαριασμών στο widget</string>
+    <string name="pref_section_updates_title">Ενημερώσεις</string>
+    <string name="pref_section_updates_summary">Αναζήτηση νέων εκδόσεων του OTP Valid</string>
+    <string name="pref_update_auto_title">Αυτόματος έλεγχος για ενημερώσεις</string>
+    <string name="update_check">Έλεγχος για ενημερώσεις</string>
+    <string name="update_consent_title">Αυτόματος έλεγχος για ενημερώσεις;</string>
+    <string name="update_available">Η έκδοση %1$s είναι διαθέσιμη</string>
+    <string name="update_action">Ενημέρωση</string>
+    <string name="update_later">Αργότερα</string>
+    <string name="update_downloading">Λήψη ενημέρωσης</string>
+    <string name="update_install">Εγκατάσταση</string>
+    <string name="update_none">Το OTP Valid είναι ενημερωμένο</string>
+    <string name="update_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις</string>
+    <string name="update_failed">Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης</string>
 </resources>

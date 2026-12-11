@@ -674,4 +674,17 @@
     <string name="widget_open_vault">Ouvrir le Vault</string>
     <string name="widget_unnamed_account">Compte</string>
     <string name="pref_widget_account_names_title">Afficher les noms des comptes dans le widget</string>
+    <string name="pref_section_updates_title">Mises à jour</string>
+    <string name="pref_section_updates_summary">Rechercher les nouvelles versions d\'OTP Valid</string>
+    <string name="pref_update_auto_title">Rechercher automatiquement les mises à jour</string>
+    <string name="update_check">Rechercher des mises à jour</string>
+    <string name="update_consent_title">Rechercher automatiquement les mises à jour ?</string>
+    <string name="update_available">La version %1$s est disponible</string>
+    <string name="update_action">Mettre à jour</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_downloading">Téléchargement de la mise à jour</string>
+    <string name="update_install">Installer</string>
+    <string name="update_none">OTP Valid est à jour</string>
+    <string name="update_check_failed">Impossible de rechercher des mises à jour</string>
+    <string name="update_failed">La mise à jour n\'a pas pu être installée</string>
 </resources>

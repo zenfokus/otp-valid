@@ -662,4 +662,17 @@
     <string name="widget_open_vault">Avaa Vault</string>
     <string name="widget_unnamed_account">Tili</string>
     <string name="pref_widget_account_names_title">Näytä tilien nimet widgetissä</string>
+    <string name="pref_section_updates_title">Päivitykset</string>
+    <string name="pref_section_updates_summary">Etsi OTP Validin uusia versioita</string>
+    <string name="pref_update_auto_title">Tarkista päivitykset automaattisesti</string>
+    <string name="update_check">Tarkista päivitykset</string>
+    <string name="update_consent_title">Tarkistetaanko päivitykset automaattisesti?</string>
+    <string name="update_available">Versio %1$s on saatavilla</string>
+    <string name="update_action">Päivitä</string>
+    <string name="update_later">Myöhemmin</string>
+    <string name="update_downloading">Ladataan päivitystä</string>
+    <string name="update_install">Asenna</string>
+    <string name="update_none">OTP Valid on ajan tasalla</string>
+    <string name="update_check_failed">Päivityksiä ei voitu tarkistaa</string>
+    <string name="update_failed">Päivitystä ei voitu asentaa</string>
 </resources>

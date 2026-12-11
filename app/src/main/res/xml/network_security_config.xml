@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- OTP Valid: no plain HTTP; the only connection is the optional icon pack download over HTTPS -->
+<!-- OTP Valid: no plain HTTP. The only connections are the optional icon pack download and the
+     update check of the GitHub build, both over HTTPS to GitHub. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>

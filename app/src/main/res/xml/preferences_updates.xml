@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: the in-app updater of the GitHub build (see Updater) -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/pref_section_updates_title">
+
+    <androidx.preference.SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="pref_update_check"
+        android:title="@string/pref_update_auto_title"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:key="pref_update_check_now"
+        android:title="@string/update_check"
+        app:iconSpaceReserved="false" />
+
+</PreferenceScreen>

@@ -475,6 +475,36 @@ public class Preferences {
         return _prefs.getBoolean("pref_vault_logo", true);
     }
 
+    /**
+     * OTP Valid: whether the app looks for new versions on GitHub by itself (GitHub build only).
+     */
+    public boolean isUpdateCheckEnabled() {
+        return _prefs.getBoolean("pref_update_check", false);
+    }
+
+    public void setUpdateCheckEnabled(boolean enabled) {
+        _prefs.edit().putBoolean("pref_update_check", enabled).putBoolean("pref_update_prompt_shown", true).apply();
+    }
+
+    /**
+     * OTP Valid: whether the user was asked once about the automatic update check.
+     */
+    public boolean isUpdatePromptShown() {
+        return _prefs.getBoolean("pref_update_prompt_shown", false);
+    }
+
+    public void setUpdatePromptShown(boolean shown) {
+        _prefs.edit().putBoolean("pref_update_prompt_shown", shown).apply();
+    }
+
+    public long getUpdateLastCheck() {
+        return _prefs.getLong("pref_update_last_check", 0);
+    }
+
+    public void setUpdateLastCheck(long time) {
+        _prefs.edit().putLong("pref_update_last_check", time).apply();
+    }
+
     public boolean isSupportHintEnabled() {
         return _prefs.getBoolean("pref_support_hint", true);
     }

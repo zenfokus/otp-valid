@@ -649,4 +649,17 @@
     <string name="widget_open_vault">開啟 Vault</string>
     <string name="widget_unnamed_account">帳戶</string>
     <string name="pref_widget_account_names_title">在小工具中顯示帳戶名稱</string>
+    <string name="pref_section_updates_title">更新</string>
+    <string name="pref_section_updates_summary">尋找 OTP Valid 的新版本</string>
+    <string name="pref_update_auto_title">自動檢查更新</string>
+    <string name="update_check">檢查更新</string>
+    <string name="update_consent_title">要自動檢查更新嗎？</string>
+    <string name="update_available">版本 %1$s 已推出</string>
+    <string name="update_action">更新</string>
+    <string name="update_later">稍後</string>
+    <string name="update_downloading">正在下載更新</string>
+    <string name="update_install">安裝</string>
+    <string name="update_none">OTP Valid 已是最新版本</string>
+    <string name="update_check_failed">無法檢查更新</string>
+    <string name="update_failed">無法安裝更新</string>
 </resources>

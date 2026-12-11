@@ -55,6 +55,8 @@ android {
         multiDexEnabled true
         buildConfigField "String", "GIT_HASH", "\"${getGitHash()}\""
         buildConfigField "java.util.concurrent.atomic.AtomicBoolean", "TEST", "new java.util.concurrent.atomic.AtomicBoolean(false)"
+        // OTP Valid: the in-app updater accepts only APKs signed with this certificate (SHA-256)
+        buildConfigField "String", "UPDATE_CERT_SHA256", '"fe7453501475aa158aa207c4ba919790a52f258e9a55d27ead86d05b3f836167"'
 
         javaCompileOptions {
             annotationProcessorOptions {
@@ -85,6 +87,22 @@ android {
             }
 
             includeAndroidResources true
+        }
+    }
+
+    // OTP Valid: "github" is the APK from the GitHub releases, with the in-app updater.
+    // "store" is for app stores that deliver the updates themselves (e.g. F-Droid): no
+    // updater and no permission to install packages.
+    flavorDimensions = ["distribution"]
+    productFlavors {
+        github {
+            dimension "distribution"
+            isDefault = true
+            buildConfigField "boolean", "UPDATER", "true"
+        }
+        store {
+            dimension "distribution"
+            buildConfigField "boolean", "UPDATER", "false"
         }
     }
 

@@ -603,4 +603,17 @@
     <string name="widget_open_vault">Åpne Vault</string>
     <string name="widget_unnamed_account">Konto</string>
     <string name="pref_widget_account_names_title">Vis kontonavn i modulen</string>
+    <string name="pref_section_updates_title">Oppdateringer</string>
+    <string name="pref_section_updates_summary">Se etter nye versjoner av OTP Valid</string>
+    <string name="pref_update_auto_title">Se etter oppdateringer automatisk</string>
+    <string name="update_check">Se etter oppdateringer</string>
+    <string name="update_consent_title">Se etter oppdateringer automatisk?</string>
+    <string name="update_available">Versjon %1$s er tilgjengelig</string>
+    <string name="update_action">Oppdater</string>
+    <string name="update_later">Senere</string>
+    <string name="update_downloading">Laster ned oppdatering</string>
+    <string name="update_install">Installer</string>
+    <string name="update_none">OTP Valid er oppdatert</string>
+    <string name="update_check_failed">Kunne ikke se etter oppdateringer</string>
+    <string name="update_failed">Oppdateringen kunne ikke installeres</string>
 </resources>
