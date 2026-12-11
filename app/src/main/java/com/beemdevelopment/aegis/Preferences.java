@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.core.provider.DocumentsContractCompat;
 import androidx.preference.PreferenceManager;
 
+import com.beemdevelopment.aegis.helpers.SearchHistory;
 import com.beemdevelopment.aegis.util.JsonUtils;
 import com.beemdevelopment.aegis.util.TimeUtils;
 import com.beemdevelopment.aegis.vault.VaultBackupPermissionException;
@@ -169,6 +170,21 @@ public class Preferences {
 
     public void setCollapsedFolders(Set<String> keys) {
         _prefs.edit().putStringSet("pref_collapsed_folders", new HashSet<>(keys)).apply();
+    }
+
+    /**
+     * OTP Valid: ids of the accounts last opened from the search, newest first.
+     */
+    public List<UUID> getSearchHistory() {
+        return SearchHistory.parse(_prefs.getString("pref_search_history", null));
+    }
+
+    public void setSearchHistory(List<UUID> history) {
+        if (history.isEmpty()) {
+            _prefs.edit().remove("pref_search_history").apply();
+        } else {
+            _prefs.edit().putString("pref_search_history", SearchHistory.serialize(history)).apply();
+        }
     }
 
     public boolean isIconVisible() {

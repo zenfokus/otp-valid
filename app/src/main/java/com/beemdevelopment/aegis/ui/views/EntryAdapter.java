@@ -27,6 +27,7 @@ import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.SortCategory;
 import com.beemdevelopment.aegis.ViewMode;
+import com.beemdevelopment.aegis.helpers.EntrySearch;
 import com.beemdevelopment.aegis.helpers.FolderListBuilder;
 import com.beemdevelopment.aegis.helpers.ItemTouchHelperAdapter;
 import com.beemdevelopment.aegis.helpers.comparators.FavoriteComparator;
@@ -40,7 +41,6 @@ import com.beemdevelopment.aegis.vault.VaultEntry;
 import com.beemdevelopment.aegis.vault.VaultGroup;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
@@ -243,21 +243,10 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
     private boolean isEntryFiltered(VaultEntry entry) {
         Set<UUID> groups = entry.getGroups();
-        String issuer = entry.getIssuer().toLowerCase();
-        String name = entry.getName().toLowerCase();
-        String note = entry.getNote().toLowerCase();
 
         if (_searchFilter != null) {
-            String[] tokens = _searchFilter.toLowerCase().split("\\s+");
-
-            // Return true if not all tokens match at least one of the relevant fields
-            return !Arrays.stream(tokens)
-                    .allMatch(token ->
-                            ((_searchBehaviorMask & Preferences.SEARCH_IN_ISSUER) != 0 && issuer.contains(token)) ||
-                                    ((_searchBehaviorMask & Preferences.SEARCH_IN_NAME) != 0 && name.contains(token)) ||
-                                    ((_searchBehaviorMask & Preferences.SEARCH_IN_NOTE) != 0 && note.contains(token)) ||
-                                    ((_searchBehaviorMask & Preferences.SEARCH_IN_GROUPS) != 0 && doesAnyGroupMatchSearchFilter(groups, token))
-                    );
+            // Return true if not all words match at least one of the relevant fields
+            return !EntrySearch.matches(entry, _searchFilter, _searchBehaviorMask, _groups);
         }
 
         if (!_groupFilter.isEmpty()) {
@@ -270,13 +259,6 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         }
 
         return false;
-    }
-
-    private boolean doesAnyGroupMatchSearchFilter(Set<UUID> entryGroupUUIDs, String searchFilter) {
-        return _groups.stream()
-                .filter(group -> entryGroupUUIDs.contains(group.getUUID()))
-                .map(VaultGroup::getName)
-                .anyMatch(groupName -> groupName.toLowerCase().contains(searchFilter.toLowerCase()));
     }
 
     public void refresh(boolean hard) {

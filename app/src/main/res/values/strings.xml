@@ -688,6 +688,7 @@
     <string name="kofi_name" translatable="false">Ko-fi</string>
     <string name="support_title">Support OTP Valid</string>
     <string name="more_options">More options</string>
+    <string name="search_recent">Recent</string>
     <string name="support_no_browser">No browser found</string>
     <string name="pref_support_hint_title">Show support notice</string>
 </resources>
