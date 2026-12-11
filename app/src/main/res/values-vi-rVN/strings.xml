@@ -524,7 +524,6 @@
     <string name="import_assign_icons_dialog_title">Gán biểu tượng</string>
     <string name="import_assign_icons_dialog_text">Bạn có chắc muốn gán biểu tượng vào những mục đã nhập?</string>
     <string name="importer_encrypted_exception_google_authenticator">Đã bỏ qua mục mã hoá: %s</string>
-    <string name="importer_help_direct">Nhập trực tiếp các mục từ %s. Yêu cầu ứng dụng được cài đặt trên thiết bị này và OTP Valid được cấp quyền truy cập root.</string>
     <string name="groups">Nhóm</string>
     <string name="pref_focus_search">Mở ngay tìm kiếm</string>
     <string name="pref_focus_search_summary">Sau khi mở ứng dụng</string>

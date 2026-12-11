@@ -564,7 +564,6 @@ zlokalizowanego w wewnętrznym katalogu Steam.</string>
     <string name="import_assign_icons_dialog_title">Przypisz ikony</string>
     <string name="import_assign_icons_dialog_text">Czy chcesz przypisać ikony do zaimportowanych wpisów?</string>
     <string name="importer_encrypted_exception_google_authenticator">Zaszyfrowany wpis został pominięty: %s</string>
-    <string name="importer_help_direct">Importuj wpisy bezpośrednio z %s. Wymaga to zainstalowania aplikacji na tym urządzeniu i dostępu roota dla OTP Valid.</string>
     <string name="groups">Grupy</string>
     <string name="pref_focus_search">Podświetl wyszukiwanie na starcie aplikacji</string>
     <string name="pref_focus_search_summary">Przejdź do wyszukiwania natychmiast po otwarciu aplikacji.</string>

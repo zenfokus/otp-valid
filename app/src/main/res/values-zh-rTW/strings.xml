@@ -522,7 +522,6 @@
     <string name="import_assign_icons_dialog_title">分配圖示</string>
     <string name="import_assign_icons_dialog_text">您要對匯入的項目設定圖示嗎？</string>
     <string name="importer_encrypted_exception_google_authenticator">已跳過已加密的條目：%s</string>
-    <string name="importer_help_direct">直接從 %s 匯入條目。這個裝置需已安裝此應用程式且 OTP Valid 擁有 root 權限。</string>
     <string name="groups">群組</string>
     <string name="pref_focus_search">在應用程式啟動時把焦點放在搜尋上</string>
     <string name="pref_focus_search_summary">開啟應用程式後立即把焦點放在搜尋上</string>

@@ -535,7 +535,6 @@
     <string name="import_assign_icons_dialog_title">Assegna icone</string>
     <string name="import_assign_icons_dialog_text">Vuoi assegnare le icone alle voci importate?</string>
     <string name="importer_encrypted_exception_google_authenticator">L\'elemento crittografato è stato ignorato: %s</string>
-    <string name="importer_help_direct">Importa le voci direttamente da %s. Questa funzionalità richiede che l\'app sia installata sul dispositivo e che OTP Valid possa ottenere i permessi di root.</string>
     <string name="groups">Gruppi</string>
     <string name="pref_focus_search">Apri ricerca all\'avvio dell\'app</string>
     <string name="pref_focus_search_summary">Apri la ricerca subito dopo aver aperto l\'app.</string>

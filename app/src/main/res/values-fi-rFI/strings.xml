@@ -524,7 +524,6 @@
     <string name="import_assign_icons_dialog_title">Määritä kuvakkeet</string>
     <string name="import_assign_icons_dialog_text">Haluatko määrittää kuvakkeet tuoduille kohteille?</string>
     <string name="importer_encrypted_exception_google_authenticator">Salattu kohde ohitettiin: %s</string>
-    <string name="importer_help_direct">Tuo %s -kohteet. Tämä edellyttää, että sovellus on asennettu laitteeseen, ja pääkäyttäjän oikeuksien myöntämistä OTP Validille.</string>
     <string name="groups">Ryhmät</string>
     <string name="pref_focus_search">Keskitä haku sovelluksen avautuessa</string>
     <string name="pref_focus_search_summary">Keskitä hakukenttä heti kun sovellus avataan.</string>

@@ -536,7 +536,6 @@
     <string name="import_assign_icons_dialog_title">Asignar iconos</string>
     <string name="import_assign_icons_dialog_text">¿Deseas asignar iconos a las entradas importadas?</string>
     <string name="importer_encrypted_exception_google_authenticator">Se omitió esta clave cifrada: %s</string>
-    <string name="importer_help_direct">Importa entradas directamente de %s. Esto requiere que la aplicación esté instalada en este dispositivo y que se conceda acceso root a OTP Valid.</string>
     <string name="groups">Grupos</string>
     <string name="pref_focus_search">Resaltar el buscador al inicio</string>
     <string name="pref_focus_search_summary">Enfoca la búsqueda inmediatamente después de abrir la aplicación.</string>

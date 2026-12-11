@@ -505,7 +505,6 @@
     <string name="import_assign_icons_dialog_title">שיוך סמלים</string>
     <string name="import_assign_icons_dialog_text">האם ברצונך לשייך סמלים לרשומות שיובאו?</string>
     <string name="importer_encrypted_exception_google_authenticator">בוצע דילוג על רשומה מוצפנת: %s</string>
-    <string name="importer_help_direct">ייבא ערכים ישירות מ-%s. זה מחייב את האפליקציה להיות מותקנת במכשיר זה וכדי להעניק גישת שורש ל-OTP Valid.</string>
     <string name="groups">קבוצות</string>
     <string name="pref_focus_search">התמקד בחיפוש בהתחלת האפליקציה</string>
     <string name="pref_focus_search_summary">מקד את החיפוש מיד לאחר פתיחת האפליקציה.</string>

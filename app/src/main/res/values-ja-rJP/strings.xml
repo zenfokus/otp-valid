@@ -437,7 +437,6 @@
     <string name="import_assign_icons_dialog_title">アイコンを割り当てる</string>
     <string name="import_assign_icons_dialog_text">インポートされたエントリーにアイコンを割り当てますか？</string>
     <string name="importer_encrypted_exception_google_authenticator">暗号化されたエントリーがスキップされました: %s</string>
-    <string name="importer_help_direct">%sからエントリーを直接インポートします。これにはアプリをデバイスにインストールし、root権限をOTP Validに許可する必要があります。</string>
     <string name="groups">グループ</string>
     <string name="pref_focus_search">アプリ起動時に検索にフォーカス</string>
     <string name="pref_focus_search_summary">アプリ起動直後、検索にフォーカスする。</string>

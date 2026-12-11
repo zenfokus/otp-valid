@@ -522,7 +522,6 @@
     <string name="import_assign_icons_dialog_title">分配图标</string>
     <string name="import_assign_icons_dialog_text">您想给导入的条目分配图标吗？</string>
     <string name="importer_encrypted_exception_google_authenticator">加密条目已跳过：%s</string>
-    <string name="importer_help_direct">直接导入来自 %s 的条目。这要求将应用程序安装在此设备上，并授予 OTP Valid root 权限。</string>
     <string name="groups">分组</string>
     <string name="pref_focus_search">应用启动后聚焦搜索</string>
     <string name="pref_focus_search_summary">打开应用程序后立即聚焦搜索</string>

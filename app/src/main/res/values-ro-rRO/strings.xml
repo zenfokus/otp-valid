@@ -524,7 +524,6 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
     <string name="import_assign_icons_dialog_title">Atribuie pictograme</string>
     <string name="import_assign_icons_dialog_text">Dorești să atribui pictograme intrărilor importate?</string>
     <string name="importer_encrypted_exception_google_authenticator">Informațiile criptate au fost omise: %s</string>
-    <string name="importer_help_direct">Importă intrările direct din %s. Aceasta necesită ca aplicația să fie instalată pe acest dispozitiv și ca accesul root să fie acordat OTP Valid.</string>
     <string name="groups">Grupuri</string>
     <string name="pref_focus_search">Focalizare pe căsuţa de căutare la pornirea aplicației</string>
     <string name="pref_focus_search_summary">Focalizați căutarea imediat după deschiderea aplicației.</string>

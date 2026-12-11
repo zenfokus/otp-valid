@@ -585,7 +585,6 @@
 
     <string name="importer_encrypted_exception_google_authenticator">Encrypted entry was skipped: %s</string>
 
-    <string name="importer_help_direct">Import entries directly from %s. This requires the app to be installed on this device and for root access to be granted to OTP Valid.</string>
     <string name="groups">Folders</string>
     <string name="pref_focus_search">Focus search on app start</string>
     <string name="pref_focus_search_summary">Focus the search immediately after opening the app.</string>

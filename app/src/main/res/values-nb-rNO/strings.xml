@@ -460,7 +460,6 @@
     <string name="import_assign_icons_dialog_title">Tildel ikoner</string>
     <string name="import_assign_icons_dialog_text">Ønsker du å tildele ikoner til de importerte oppføringene?</string>
     <string name="importer_encrypted_exception_google_authenticator">Kryptert oppføring ble hoppet over: %s</string>
-    <string name="importer_help_direct">Importer oppføringer direkte fra %s. Dette krever at appen er installert på denne enheten og at OTP Valid har root-tilgang.</string>
     <string name="groups">Grupper</string>
     <string name="pref_focus_search">Fokuser på søkefelt når appen startes</string>
     <string name="pref_focus_search_summary">Fokuser på søkefelt med en gang appen er åpnet.</string>

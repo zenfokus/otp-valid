@@ -519,7 +519,6 @@
     <string name="import_assign_icons_dialog_title">Tetapkan ikon</string>
     <string name="import_assign_icons_dialog_text">Apakah Anda ingin menetapkan ikon ke entri yang diimpor?</string>
     <string name="importer_encrypted_exception_google_authenticator">Entri terenkripsi dilewati: %s</string>
-    <string name="importer_help_direct">Impor entri langsung dari %s. Ini membutuhkan aplikasi untuk diinstal pada perangkat ini dan untuk akses root diberikan ke OTP Valid.</string>
     <string name="groups">Kelompok-kelompok</string>
     <string name="pref_focus_search">Fokuskan pencarian saat aplikasi dimulai</string>
     <string name="pref_focus_search_summary">Fokuskan pencarian langsung setelah membuka aplikasi.</string>

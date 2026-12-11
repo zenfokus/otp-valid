@@ -425,7 +425,6 @@
     <string name="import_assign_icons_dialog_title">ഐക്കണുകൾ അസൈൻ ചെയ്യുക</string>
     <string name="import_assign_icons_dialog_text">ഇറക്കുമതി ചെയ്ത എൻട്രികൾക്ക് ഐക്കണുകൾ നൽകണോ?</string>
     <string name="importer_encrypted_exception_google_authenticator">എൻക്രിപ്റ്റ് ചെയ്ത എൻട്രി ഒഴിവാക്കി: %s</string>
-    <string name="importer_help_direct">%s-ൽ നിന്ന് നേരിട്ട് എൻട്രികൾ ഇറക്കുമതി ചെയ്യുക. ഇതിന് ഈ ഉപകരണത്തിൽ ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുകയും റൂട്ട് ആക്‌സസ്സ് OTP Valid-ന് നൽകുകയും വേണം.</string>
     <string name="groups">ഗ്രൂപ്പുകൾ</string>
     <string name="pref_focus_search">ആപ്പ് ആരംഭത്തിൽ സെർച്ച് ഫോക്കസ് ചെയ്യുക</string>
     <string name="pref_focus_search_summary">ആപ്പ് തുറന്ന ഉടനെ സെർച്ചിൽ ഫോക്കസ് ചെയ്യുക.</string>

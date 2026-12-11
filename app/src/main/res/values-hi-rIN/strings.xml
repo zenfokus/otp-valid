@@ -404,7 +404,6 @@
     <string name="importer_help_totp_authenticator">एक TOTP प्रमाणक निर्यात फ़ाइल की आपूर्ति करें।</string>
     <string name="importer_help_winauth">WinAuth निर्यात फ़ाइल प्रदान करें।</string>
     <string name="importer_encrypted_exception_google_authenticator">एन्क्रिप्टेड प्रविष्टि को छोड़ दिया गया था: %s</string>
-    <string name="importer_help_direct">%s से सीधे प्रविष्टियां आयात करें। इसके लिए इस डिवाइस पर ऐप को इंस्टॉल करना होगा और एजिस को रूट एक्सेस देना होगा।</string>
     <string name="groups">समूह</string>
     <string name="pref_focus_search">ऐप स्टार्ट पर खोज फोकस फोकस करें</string>
     <string name="pref_focus_search_summary">ऐप खोलने के तुरंत बाद सर्च पर फोकस करें।</string>

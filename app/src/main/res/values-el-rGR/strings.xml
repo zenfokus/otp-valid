@@ -535,7 +535,6 @@
     <string name="import_assign_icons_dialog_title">Αντιστοίχιση εικονιδίων</string>
     <string name="import_assign_icons_dialog_text">Θέλετε να αντιστοιχίσετε εικονίδια στις εισαγόμενες καταχωρήσεις;</string>
     <string name="importer_encrypted_exception_google_authenticator">Η κρυπτογραφημένη καταχώρηση παραλείφθηκε: %s</string>
-    <string name="importer_help_direct">Εισαγάγετε καταχωρήσεις απευθείας από το %s. Αυτό απαιτεί την εγκατάσταση της εφαρμογής σε αυτήν τη συσκευή και την πρόσβαση root στο OTP Valid.</string>
     <string name="groups">Ομάδες</string>
     <string name="pref_focus_search">Εστίαση αναζήτησης στο άνοιγμα της εφαρμογής</string>
     <string name="pref_focus_search_summary">Εστίαση της αναζήτησης αμέσως μετά το άνοιγμα της εφαρμογής.</string>

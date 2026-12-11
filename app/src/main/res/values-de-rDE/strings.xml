@@ -551,7 +551,6 @@
     <string name="import_assign_icons_dialog_title">Symbole zuweisen</string>
     <string name="import_assign_icons_dialog_text">Möchtest du den importierten Einträgen Symbole zuweisen?</string>
     <string name="importer_encrypted_exception_google_authenticator">Verschlüsselter Eintrag wurde übersprungen: %s</string>
-    <string name="importer_help_direct">Importiere Einträge direkt aus %s. Dazu muss die App auf diesem Gerät installiert sein und OTP Valid muss Root-Zugriff gewährt werden.</string>
     <string name="groups">Ordner</string>
     <string name="pref_focus_search">Suche beim App-Start öffnen</string>
     <string name="pref_focus_search_summary">Die Suche wird sofort nach dem Öffnen der App ausgewählt.</string>

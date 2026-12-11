@@ -536,7 +536,6 @@
     <string name="import_assign_icons_dialog_title">Association des icônes</string>
     <string name="import_assign_icons_dialog_text">Voulez-vous associer des icônes aux entrées importées ?</string>
     <string name="importer_encrypted_exception_google_authenticator">L\'entrée chiffrée a été ignorée : %s</string>
-    <string name="importer_help_direct">Importer des entrées directement depuis %s. Cela nécessite que l\'application soit installée sur cet appareil et que l\'accès root soit accordé à OTP Valid.</string>
     <string name="groups">Groupes</string>
     <string name="pref_focus_search">Cibler le champ de recherche au démarrage de l\'application</string>
     <string name="pref_focus_search_summary">Cibler immédiatement le champ de recherche au démarrage de l\'application.</string>

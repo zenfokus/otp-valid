@@ -37,6 +37,7 @@ public class OptionsBottomSheet {
     private int _selectedIndex = -1;
     private boolean _tiles;
     private BottomSheetDialog _dialog;
+    private Runnable _cancelAction;
 
     public OptionsBottomSheet(@NonNull Context context) {
         _context = context;
@@ -88,6 +89,14 @@ public class OptionsBottomSheet {
     /**
      * Marks the option at the given index as the current choice. It gets a check mark.
      */
+    /**
+     * Runs when the sheet is closed without choosing an option.
+     */
+    public OptionsBottomSheet setOnCancel(@Nullable Runnable action) {
+        _cancelAction = action;
+        return this;
+    }
+
     public OptionsBottomSheet setSelectedIndex(int index) {
         _selectedIndex = index;
         return this;
@@ -138,6 +147,9 @@ public class OptionsBottomSheet {
         addCard(cards, _extraOptions, false, -1);
         addCard(cards, _destructiveOptions, true, -1);
 
+        if (_cancelAction != null) {
+            _dialog.setOnCancelListener(d -> _cancelAction.run());
+        }
         _dialog.setOnShowListener(d -> {
             FrameLayout sheet = _dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (sheet != null) {

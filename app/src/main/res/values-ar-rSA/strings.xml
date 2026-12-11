@@ -587,7 +587,6 @@
     <string name="import_assign_icons_dialog_title">عيّن أيقونات</string>
     <string name="import_assign_icons_dialog_text">هل تريد تعيين أيقونات إلى المدخلات المستوردة؟</string>
     <string name="importer_encrypted_exception_google_authenticator">تخطَّى الإدخال المُعمّى: %s</string>
-    <string name="importer_help_direct">استيراد الإدخالات مباشرة من %s. يتطلب هذا تثبيت التطبيق على هذا الجهاز ومنح حق الوصول إلى الجذر OTP Valid.</string>
     <string name="groups">المجموعات</string>
     <string name="pref_focus_search">التركيز على البحث عند بدء التطبيق</string>
     <string name="pref_focus_search_summary">التركيز على البحث مباشرةً بعد فتح التطبيق.</string>

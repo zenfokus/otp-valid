@@ -532,7 +532,6 @@
     <string name="import_assign_icons_dialog_title">Simgeleri ata</string>
     <string name="import_assign_icons_dialog_text">İçe aktarılan girişlere simgeler atamak istiyor musunuz?</string>
     <string name="importer_encrypted_exception_google_authenticator">Şifrelenmiş giriş geçildi: %s</string>
-    <string name="importer_help_direct">Girdileri doğrudan %s\'dan içeri aktar. Bunu yapabilmek için uygulamanın cihazınızda yüklü olması ve OTP Valid\'in kök erişim iznine sahip olması gerekir.</string>
     <string name="groups">Gruplar</string>
     <string name="pref_focus_search">Uygulama başladığında arama bölümüne odaklan</string>
     <string name="pref_focus_search_summary">Uygulama açılır açılmaz arama menüsüne odaklan.</string>

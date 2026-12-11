@@ -536,7 +536,6 @@
     <string name="import_assign_icons_dialog_title">Piktogrammen tawize</string>
     <string name="import_assign_icons_dialog_text">Wolle jo piktogrammen tawize oan de ymportearre items?</string>
     <string name="importer_encrypted_exception_google_authenticator">Fersifere item is oerslaggen: %s</string>
-    <string name="importer_help_direct">Ymportearje items streekrjocht fan %s út. Dit fereasket dat de app op dit apparaat stiet en dat root-tagong oan OTP Valid ferliend wurdt.</string>
     <string name="groups">Groepen</string>
     <string name="pref_focus_search">Fokus sykfjild nei starten app</string>
     <string name="pref_focus_search_summary">Fokus it sykfjild daliks nei it iepenjen fan de app.</string>

@@ -548,7 +548,6 @@
     <string name="import_assign_icons_dialog_title">Доделите иконице</string>
     <string name="import_assign_icons_dialog_text">Желите ли да доделите иконице увезеним уносима?</string>
     <string name="importer_encrypted_exception_google_authenticator">Шифрован унос је прескочен: %s</string>
-    <string name="importer_help_direct">Увезите уносе директно из %s. Ово захтева да апликација буде инсталирана на овом уређају и да се одобри роот приступ за OTP Valid.</string>
     <string name="groups">Групе</string>
     <string name="pref_focus_search">Фокус на претрагу приликом покретања апликације</string>
     <string name="pref_focus_search_summary">Фокусирање на претрагу одмах након отварања апликације.</string>

@@ -12,11 +12,9 @@ import android.text.method.PasswordTransformationMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.ListView;
 import android.widget.NumberPicker;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
@@ -35,7 +33,6 @@ import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.helpers.EditTextHelper;
 import com.beemdevelopment.aegis.helpers.PasswordStrengthHelper;
 import com.beemdevelopment.aegis.helpers.SimpleTextWatcher;
-import com.beemdevelopment.aegis.importers.AegisImporter;
 import com.beemdevelopment.aegis.importers.DatabaseImporter;
 import com.beemdevelopment.aegis.ui.tasks.KeyDerivationTask;
 import com.beemdevelopment.aegis.vault.VaultEntry;
@@ -522,37 +519,11 @@ public class Dialogs {
     }
 
     public static void showImportersDialog(Context context, boolean isDirect, ImporterListener listener) {
-        List<DatabaseImporter.Definition> importers = DatabaseImporter.getImporters(isDirect);
-        List<String> names = importers.stream().map(DatabaseImporter.Definition::getName).collect(Collectors.toList());
-
-        // Preselect our own backup format. Look it up by importer class, as
-        // the app name no longer matches the importer's display name.
-        int i = 0;
-        if (!isDirect) {
-            for (int j = 0; j < importers.size(); j++) {
-                if (importers.get(j).getType() == AegisImporter.class) {
-                    i = j;
-                    break;
-                }
-            }
+        OptionsBottomSheet sheet = new OptionsBottomSheet(context).setTitle(R.string.choose_application);
+        for (DatabaseImporter.Definition importer : DatabaseImporter.getImporters(isDirect)) {
+            sheet.addOption(0, importer.getName(), () -> listener.onImporterSelectionResult(importer));
         }
-        View view = dialogInflater(context).inflate(R.layout.dialog_importers, null);
-        TextView helpText = view.findViewById(R.id.text_importer_help);
-        setImporterHelpText(helpText, importers.get(i), isDirect);
-        ListView listView = view.findViewById(R.id.list_importers);
-        listView.setAdapter(new ArrayAdapter<>(context, R.layout.card_importer, names));
-        listView.setItemChecked(i, true);
-        listView.setOnItemClickListener((parent, view1, position, id) -> {
-            setImporterHelpText(helpText, importers.get(position), isDirect);
-        });
-
-        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(context)
-                .setTitle(R.string.choose_application)
-                .setView(view)
-                .setPositiveButton(android.R.string.ok, (dialog1, which) -> {
-                    listener.onImporterSelectionResult(importers.get(listView.getCheckedItemPosition()));
-                })
-                .create());
+        sheet.show();
     }
 
     public static void showPartialGoogleAuthImportWarningDialog(Context context, List<Integer> missingIndexes, int entries, List<CharSequence> scanningErrors, DialogInterface.OnClickListener dismissHandler) {
@@ -642,14 +613,6 @@ public class Dialogs {
             }
         });
         showSecureDialog(alertDialog);
-    }
-
-    private static void setImporterHelpText(TextView view, DatabaseImporter.Definition definition, boolean isDirect) {
-        if (isDirect) {
-            view.setText(view.getResources().getString(R.string.importer_help_direct, definition.getName()));
-        } else {
-            view.setText(definition.getHelp());
-        }
     }
 
     public interface CheckboxInputListener {

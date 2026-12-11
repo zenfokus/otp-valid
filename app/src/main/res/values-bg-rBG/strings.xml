@@ -536,7 +536,6 @@
     <string name="import_assign_icons_dialog_title">Задаване на икони</string>
     <string name="import_assign_icons_dialog_text">Задаване на икони на внесените записи?</string>
     <string name="importer_encrypted_exception_google_authenticator">Пропуснат е шифрован запис: %s</string>
-    <string name="importer_help_direct">Внасяне на записи директно от %s. Приложението трябва да бъде инсталирано на устройството и OTP Valid да има достъп до правата на суперпотребителя.</string>
     <string name="groups">Групи</string>
     <string name="pref_focus_search">Търсене при отваряне на приложението</string>
     <string name="pref_focus_search_summary">Каретката се поставя в полето за търсене при отваряне на приложението.</string>

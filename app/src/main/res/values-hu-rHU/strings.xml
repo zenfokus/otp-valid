@@ -535,7 +535,6 @@
     <string name="import_assign_icons_dialog_title">Ikonok hozzárendelése</string>
     <string name="import_assign_icons_dialog_text">Hozzárendeli az ikonokat az importált bejegyzésekhez?</string>
     <string name="importer_encrypted_exception_google_authenticator">Titkosított bejegyzés kihagyva: %s</string>
-    <string name="importer_help_direct">Bejegyzések közvetlen importálása a következőből: %s. Ehhez szükséges, hogy telepítve legyen az alkalmazás, és hogy biztosítsa a root hozzáférést az OTP Valid számára.</string>
     <string name="groups">Csoportok</string>
     <string name="pref_focus_search">A keresésre fókuszálás az alkalmazás indításakor</string>
     <string name="pref_focus_search_summary">Azonnali fókuszálás a keresésre az alkalmazás megnyitásakor.</string>

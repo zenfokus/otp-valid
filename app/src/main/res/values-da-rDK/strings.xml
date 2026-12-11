@@ -536,7 +536,6 @@
     <string name="import_assign_icons_dialog_title">Tildel ikoner</string>
     <string name="import_assign_icons_dialog_text">Tildel ikoner til importerede poster?</string>
     <string name="importer_encrypted_exception_google_authenticator">Krypteret post blev oversprunget: %s</string>
-    <string name="importer_help_direct">Importer poster direkte fra %s. Dette kræver at appen er installeret på denne enhed og at root-adgang gives til OTP Valid.</string>
     <string name="groups">Grupper</string>
     <string name="pref_focus_search">Fokusér på søgning ved app-start</string>
     <string name="pref_focus_search_summary">Bring søgningen i fokus straks efter åbning af appen.</string>

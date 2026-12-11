@@ -536,7 +536,6 @@
     <string name="import_assign_icons_dialog_title">Tilldela ikoner</string>
     <string name="import_assign_icons_dialog_text">Vill du tilldela ikoner till de importerade posterna?</string>
     <string name="importer_encrypted_exception_google_authenticator">Krypterad post hoppades över: %s</string>
-    <string name="importer_help_direct">Importera poster direkt från %s. Detta kräver att appen är installerad på enheten och att OTP Valid får rotåtkomst.</string>
     <string name="groups">Grupper</string>
     <string name="pref_focus_search">Fokusera sökfältet vid appstart</string>
     <string name="pref_focus_search_summary">Fokusera sökfältet direkt när appen öppnas.</string>

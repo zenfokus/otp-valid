@@ -559,7 +559,6 @@
     <string name="import_assign_icons_dialog_title">Призначити піктограми</string>
     <string name="import_assign_icons_dialog_text">Ви хочете призначити значки для імпортованих записів?</string>
     <string name="importer_encrypted_exception_google_authenticator">Пропущено зашифрований запис: %s</string>
-    <string name="importer_help_direct">Імпортувати записи безпосередньо з %s. Для цього потрібно встановити додаток на цьому пристрої і надати root-доступ додатку OTP Valid.</string>
     <string name="groups">Групи</string>
     <string name="pref_focus_search">Сфокусуватися на пошуку після запуску програми</string>
     <string name="pref_focus_search_summary">Сфокусуватися на пошуку відразу після відкриття додатка.</string>

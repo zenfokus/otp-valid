@@ -531,7 +531,6 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
     <string name="import_assign_icons_dialog_title">Lisa ikoone</string>
     <string name="import_assign_icons_dialog_text">Kas sa sooviksid lisada imporditud kirjetele ikoone?</string>
     <string name="importer_encrypted_exception_google_authenticator">Krüptitud kirje jäi vahele: %s</string>
-    <string name="importer_help_direct">Impordi kirjed otse „%s“ rakendusest. See eeldab, et rakendus on nutiseadmesse paigaldatud ja OTP Validel on juurkasutaja õigused.</string>
     <string name="groups">Grupid</string>
     <string name="pref_focus_search">Rakenduse käivitamisel pane fookus otsingule</string>
     <string name="pref_focus_search_summary">Rakenduse käivitamisel võimalda kohe alustada otsingut.</string>

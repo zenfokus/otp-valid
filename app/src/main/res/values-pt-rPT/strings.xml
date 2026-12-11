@@ -525,7 +525,6 @@
     <string name="import_assign_icons_dialog_title">Atribuir ícones</string>
     <string name="import_assign_icons_dialog_text">Pretende atribuir ícones às entradas importadas?</string>
     <string name="importer_encrypted_exception_google_authenticator">A entrada encriptada foi ignorada: %s</string>
-    <string name="importer_help_direct">Importar entradas diretamente de %s. Isto requer que a aplicação seja instalada neste dispositivo e que acesso root seja concedido ao OTP Valid.</string>
     <string name="groups">Grupos</string>
     <string name="pref_focus_search">Focar pesquisa no início da aplicação</string>
     <string name="pref_focus_search_summary">Focar a pesquisa imediatamente após abrir a aplicação.</string>

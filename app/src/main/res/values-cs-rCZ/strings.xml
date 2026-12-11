@@ -562,7 +562,6 @@
     <string name="import_assign_icons_dialog_title">Přiřadit ikony</string>
     <string name="import_assign_icons_dialog_text">Chcete přiřadit ikony k importovaným záznamům?</string>
     <string name="importer_encrypted_exception_google_authenticator">Šifrovaná položka byla přeskočena: %s</string>
-    <string name="importer_help_direct">Importovat záznamy přímo z %s. Aplikace musí být nainstalována a aplikaci OTP Valid musí být udělen root přístup.</string>
     <string name="groups">Skupiny</string>
     <string name="pref_focus_search">Zaměřit hledání při spuštění aplikace</string>
     <string name="pref_focus_search_summary">Zaměřit vyhledávání ihned po otevření aplikace.</string>

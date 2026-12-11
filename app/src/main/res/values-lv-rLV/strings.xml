@@ -548,7 +548,6 @@
     <string name="import_assign_icons_dialog_title">Piešķirt ikonas</string>
     <string name="import_assign_icons_dialog_text">Vai piešķirt ikonas ievietotajiem ierakstiem?</string>
     <string name="importer_encrypted_exception_google_authenticator">Tika izlaists šifrēts ieraksts: %s</string>
-    <string name="importer_help_direct">Ievietot ierakstus uzreiz no %s. Tam ir nepieciešams, lai lietotne ir uzstādīta šajā ierīcē un lai OTP Valid ir nodrošināta saknes piekļuve.</string>
     <string name="groups">Kopas</string>
     <string name="pref_focus_search">Izcelt meklēšanas lauku pēc lietotnes sāknēšanas</string>
     <string name="pref_focus_search_summary">Izcelt meklēšanas lauku uzreiz pēc lietotnes atvēršanas.</string>

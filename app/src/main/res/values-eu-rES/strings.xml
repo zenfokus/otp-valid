@@ -529,7 +529,6 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
     <string name="import_assign_icons_dialog_title">Esleitu ikonoak</string>
     <string name="import_assign_icons_dialog_text">Inportatutako sarrerei ikonoak esleitu nahi dizkiezu?</string>
     <string name="importer_encrypted_exception_google_authenticator">Zifratutako sarrera ez da kontuan hartu: %s</string>
-    <string name="importer_help_direct">Sarrerak %s-etik inportatu. Honek funtzionatzeko aplikazioa gailu honetan instalatuta egon behar da eta OTP Validi root baimena eman beharko diozu.</string>
     <string name="groups">Taldeak</string>
     <string name="pref_focus_search">Bilaketara joan aplikazioa hastean</string>
     <string name="pref_focus_search_summary">Aplikazioa irekitzean bilaketa leihora joan.</string>

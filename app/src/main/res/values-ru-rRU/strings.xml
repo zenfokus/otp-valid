@@ -563,7 +563,6 @@
     <string name="import_assign_icons_dialog_title">Назначить значки</string>
     <string name="import_assign_icons_dialog_text">Назначить значки для импортированных записей?</string>
     <string name="importer_encrypted_exception_google_authenticator">Была пропущена зашифрованная запись: %s</string>
-    <string name="importer_help_direct">Импорт записей напрямую из %s. Для этого необходимо, чтобы приложение было установлено на этом устройстве и чтобы OTP Valid были предоставлены права суперпользователя.</string>
     <string name="groups">Группы</string>
     <string name="pref_focus_search">Поиск при запуске</string>
     <string name="pref_focus_search_summary">Начинать поиск сразу после запуска приложения.</string>

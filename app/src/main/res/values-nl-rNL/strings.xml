@@ -536,7 +536,6 @@
     <string name="import_assign_icons_dialog_title">Pictogrammen toewijzen</string>
     <string name="import_assign_icons_dialog_text">Wil je pictogrammen aan de geïmporteerde items toewijzen?</string>
     <string name="importer_encrypted_exception_google_authenticator">Versleuteld item is overgeslagen: %s</string>
-    <string name="importer_help_direct">Importeer items rechtstreeks van %s. Dit vereist dat de app op dit apparaat staat en dat root-toegang aan OTP Valid wordt verleend.</string>
     <string name="groups">Groepen</string>
     <string name="pref_focus_search">Focus zoekveld na starten app</string>
     <string name="pref_focus_search_summary">Focus het zoekveld direct na het openen van de app.</string>

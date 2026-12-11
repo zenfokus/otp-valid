@@ -536,7 +536,6 @@
     <string name="import_assign_icons_dialog_title">Atribuir ícones</string>
     <string name="import_assign_icons_dialog_text">Você quer atribuir ícones para os itens importados?</string>
     <string name="importer_encrypted_exception_google_authenticator">Item criptografado foi ignorado: %s</string>
-    <string name="importer_help_direct">Importar itens diretamente de %s. Isto requer que o app esteja instalado neste dispositivo e que o acesso ao root seja concedido ao OTP Valid.</string>
     <string name="groups">Grupos</string>
     <string name="pref_focus_search">Abrir pesquisa ao abrir o app</string>
     <string name="pref_focus_search_summary">Focar o campo de pesquisa logo após abrir o aplicativo.</string>
