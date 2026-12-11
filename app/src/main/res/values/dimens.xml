@@ -9,10 +9,10 @@
     <dimen name="sheet_separated_gap">8dp</dimen>
     <dimen name="sheet_support_gap">20dp</dimen>
     <dimen name="sheet_close_size">40dp</dimen>
-    <dimen name="vault_watermark_width">280dp</dimen>
-    <dimen name="vault_watermark_height">341dp</dimen>
-    <dimen name="vault_watermark_offset_x">-93dp</dimen>
-    <dimen name="vault_watermark_offset_y">-90dp</dimen>
+    <dimen name="vault_watermark_width">220dp</dimen>
+    <dimen name="vault_watermark_height">268dp</dimen>
+    <dimen name="vault_watermark_offset_x">-73dp</dimen>
+    <dimen name="vault_watermark_offset_y">-71dp</dimen>
     <dimen name="sheet_close_top">12dp</dimen>
     <dimen name="sheet_close_bottom">8dp</dimen>
     <dimen name="sheet_close_end">16dp</dimen>
