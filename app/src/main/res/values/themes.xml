@@ -225,9 +225,10 @@
         <item name="dialogSurfaceColor">@color/otp_amoled_dialog</item>
         <item name="dialogPrimaryButtonColor">@color/otp_amoled_text</item>
         <item name="dialogOnPrimaryButtonColor">@color/otp_amoled_background</item>
-        <!-- OTP Valid: bottom sheets with lighter cards -->
-        <item name="sheetSurfaceColor">@color/otp_amoled_card</item>
-        <item name="sheetCardColor">@color/otp_amoled_button</item>
+        <!-- OTP Valid: bottom sheets in deep black, their cards like the lists -->
+        <item name="sheetSurfaceColor">@color/otp_amoled_background</item>
+        <item name="sheetCardColor">@color/otp_amoled_card</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Aegis.Sheet</item>
         <item name="sheetDividerColor">@color/otp_amoled_sheet_divider</item>
         <item name="sheetHandleColor">@color/otp_amoled_sheet_handle</item>
         <item name="sheetAccentColor">@color/otp_amoled_accent</item>
