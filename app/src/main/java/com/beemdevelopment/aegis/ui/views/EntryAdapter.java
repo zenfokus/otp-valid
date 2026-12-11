@@ -306,6 +306,28 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         }
     }
 
+    /**
+     * OTP Valid: switches between the folder overview and a folder in one step. The content is
+     * replaced as a whole (the list view turns item animations off for it) instead of animating
+     * the difference: rows of the old page would
+     * otherwise move and fade out while the item decorations already measure them against the
+     * new page, so they were drawn without their side margins (wider) and with wrong corners.
+     */
+    public void showFolder(@NonNull Set<UUID> groups, boolean showOverview) {
+        int oldCount = getItemCount();
+        _groupFilter = groups;
+        _showOverview = showOverview;
+        _entryList = createEntryList(
+                _entryList.getEntries(),
+                calculateShownEntries(_entryList.getEntries()),
+                _entryList.getErrorCardInfo()
+        );
+        updatePeriodUniformity();
+        notifyItemRangeRemoved(0, oldCount);
+        notifyItemRangeInserted(0, getItemCount());
+        _view.onListChange();
+    }
+
     private void refreshEntryList() {
         replaceEntryList(createEntryList(
                 _entryList.getEntries(),

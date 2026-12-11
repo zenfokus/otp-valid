@@ -406,9 +406,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
         _openFolder = link;
         _groupFilter = filter;
-        _entryListView.setShowOverview(false);
-        _entryListView.setGroupFilter(filter);
-        _entryListView.scrollToPosition(0);
+        _entryListView.showFolder(filter, false);
         _folderBackPressHandler.setEnabled(true);
         updateFolderTitle();
     }
@@ -420,9 +418,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
         _openFolder = null;
         _groupFilter = new HashSet<>();
-        _entryListView.setGroupFilter(_groupFilter);
-        _entryListView.setShowOverview(true);
-        _entryListView.scrollToPosition(0);
+        _entryListView.showFolder(_groupFilter, true);
         _folderBackPressHandler.setEnabled(false);
         updateFolderTitle();
     }
