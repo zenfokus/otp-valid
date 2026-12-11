@@ -104,7 +104,7 @@ public class AboutActivity extends AegisActivity {
 
     private static String getCurrentAppVersion() {
         if (BuildConfig.DEBUG) {
-            return String.format("%s-%s (%s)", BuildConfig.VERSION_NAME, BuildConfig.GIT_HASH, BuildConfig.GIT_BRANCH);
+            return String.format("%s-%s", BuildConfig.VERSION_NAME, BuildConfig.GIT_HASH);
         }
 
         return BuildConfig.VERSION_NAME;

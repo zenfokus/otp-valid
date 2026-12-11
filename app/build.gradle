@@ -13,7 +13,6 @@ def getCmdOutput = { cmd ->
 }
 
 def getGitHash = { -> return getCmdOutput(["git", "rev-parse", "--short", "HEAD"]) }
-def getGitBranch = { -> return getCmdOutput(["git", "rev-parse", "--abbrev-ref", "HEAD"]) }
 
 // The Java/Kotlin namespace stays "com.beemdevelopment.aegis" to keep merging
 // upstream Aegis changes easy. The applicationId (the package ID users and app
@@ -55,7 +54,6 @@ android {
         versionName "0.1.1"
         multiDexEnabled true
         buildConfigField "String", "GIT_HASH", "\"${getGitHash()}\""
-        buildConfigField "String", "GIT_BRANCH", "\"${getGitBranch()}\""
         buildConfigField "java.util.concurrent.atomic.AtomicBoolean", "TEST", "new java.util.concurrent.atomic.AtomicBoolean(false)"
 
         javaCompileOptions {
