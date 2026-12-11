@@ -666,4 +666,9 @@
     <string name="refresh_code">Código seguinte</string>
     <string name="reset_icon">Restablecer a icona</string>
     <string name="import_icon_pack">Importar paquete de iconas</string>
+    <string name="widget_name">Contas fixadas</string>
+    <string name="widget_description">As túas contas fixadas. Toca unha para desbloquear e copiar o seu código.</string>
+    <string name="widget_open_vault">Abrir o Vault</string>
+    <string name="widget_unnamed_account">Conta</string>
+    <string name="pref_widget_account_names_title">Mostrar os nomes das contas no widget</string>
 </resources>

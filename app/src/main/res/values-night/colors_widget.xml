@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: colours of the home screen widget, dark (AMOLED card look) -->
+<resources>
+    <color name="widget_background">@color/otp_amoled_card</color>
+    <color name="widget_text">@color/otp_amoled_text</color>
+    <color name="widget_muted">@color/otp_amoled_muted</color>
+    <color name="widget_divider">@color/otp_amoled_divider</color>
+    <color name="widget_monogram">@color/otp_amoled_divider</color>
+    <color name="widget_on_monogram">@color/otp_amoled_icon</color>
+</resources>

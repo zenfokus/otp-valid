@@ -669,4 +669,9 @@
     <string name="refresh_code">Folgjende koade</string>
     <string name="reset_icon">Ikoan weromsette</string>
     <string name="import_icon_pack">Ikoanpakket ymportearje</string>
+    <string name="widget_name">Fêstsette accounts</string>
+    <string name="widget_description">Dyn fêstsette accounts. Tik op ien om te ûntskoatteljen en de koade te kopiearjen.</string>
+    <string name="widget_open_vault">Vault iepenje</string>
+    <string name="widget_unnamed_account">Account</string>
+    <string name="pref_widget_account_names_title">Accountnammen yn de widget toane</string>
 </resources>

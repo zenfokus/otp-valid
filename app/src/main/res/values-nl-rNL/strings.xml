@@ -669,4 +669,9 @@
     <string name="refresh_code">Volgende code</string>
     <string name="reset_icon">Pictogram herstellen</string>
     <string name="import_icon_pack">Pictogrampakket importeren</string>
+    <string name="widget_name">Vastgezette accounts</string>
+    <string name="widget_description">Je vastgezette accounts. Tik op een account om te ontgrendelen en de code te kopiëren.</string>
+    <string name="widget_open_vault">Vault openen</string>
+    <string name="widget_unnamed_account">Account</string>
+    <string name="pref_widget_account_names_title">Accountnamen in de widget tonen</string>
 </resources>

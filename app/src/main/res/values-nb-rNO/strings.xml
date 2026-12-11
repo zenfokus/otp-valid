@@ -598,4 +598,9 @@
     <string name="refresh_code">Neste kode</string>
     <string name="reset_icon">Tilbakestill ikon</string>
     <string name="import_icon_pack">Importer ikonpakke</string>
+    <string name="widget_name">Festede kontoer</string>
+    <string name="widget_description">Dine festede kontoer. Trykk på én for å låse opp og kopiere koden.</string>
+    <string name="widget_open_vault">Åpne Vault</string>
+    <string name="widget_unnamed_account">Konto</string>
+    <string name="pref_widget_account_names_title">Vis kontonavn i modulen</string>
 </resources>

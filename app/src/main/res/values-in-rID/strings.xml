@@ -641,4 +641,9 @@
     <string name="refresh_code">Kode berikutnya</string>
     <string name="reset_icon">Atur ulang ikon</string>
     <string name="import_icon_pack">Impor paket ikon</string>
+    <string name="widget_name">Akun yang disematkan</string>
+    <string name="widget_description">Akun yang Anda sematkan. Ketuk salah satu untuk membuka kunci dan menyalin kodenya.</string>
+    <string name="widget_open_vault">Buka Vault</string>
+    <string name="widget_unnamed_account">Akun</string>
+    <string name="pref_widget_account_names_title">Tampilkan nama akun di widget</string>
 </resources>

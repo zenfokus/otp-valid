@@ -62,6 +62,7 @@ import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
 import com.beemdevelopment.aegis.ui.dialogs.IconPackOfferSheet;
 import com.beemdevelopment.aegis.ui.tasks.ImportIconPackTask;
 import com.beemdevelopment.aegis.ui.dialogs.EntrySheet;
+import com.beemdevelopment.aegis.widgets.PinnedWidgetProvider;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.ui.dialogs.SearchSheet;
 import com.beemdevelopment.aegis.ui.fragments.preferences.BackupsPreferencesFragment;
@@ -1366,6 +1367,46 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         preferenceResultLauncher.launch(intent);
     }
 
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        // OTP Valid: the widget reuses this activity; onResume picks up the new intent
+        if (intent.hasExtra(PinnedWidgetProvider.EXTRA_ENTRY_UUID)) {
+            setIntent(intent);
+        }
+    }
+
+    /**
+     * OTP Valid: an account was tapped in the home screen widget. Once the vault is unlocked,
+     * copy its code and show the account sheet.
+     */
+    private void handleWidgetEntry() {
+        Intent intent = getIntent();
+        String uuid = intent.getStringExtra(PinnedWidgetProvider.EXTRA_ENTRY_UUID);
+        if (uuid == null || !_vaultManager.isVaultLoaded()) {
+            return;
+        }
+        intent.removeExtra(PinnedWidgetProvider.EXTRA_ENTRY_UUID);
+
+        UUID entryUuid;
+        try {
+            entryUuid = UUID.fromString(uuid);
+        } catch (IllegalArgumentException e) {
+            return;
+        }
+        // The account may have been removed since the widget was drawn
+        if (!_vaultManager.getVault().hasEntryByUUID(entryUuid)) {
+            return;
+        }
+        VaultEntry entry = _vaultManager.getVault().getEntryByUUID(entryUuid);
+
+        if (_openFolder != null) {
+            closeFolder();
+        }
+        onEntrySheet(entry);
+        copyEntryCode(entry);
+    }
+
     private void doShortcutActions() {
         Intent intent = getIntent();
         String action = intent.getStringExtra("action");
@@ -1534,6 +1575,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
         handleIncomingIntent();
         doShortcutActions();
+        handleWidgetEntry();
         updateErrorCard();
         updateSupportHint();
     }

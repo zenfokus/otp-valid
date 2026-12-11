@@ -669,4 +669,9 @@
     <string name="refresh_code">Nästa kod</string>
     <string name="reset_icon">Återställ ikon</string>
     <string name="import_icon_pack">Importera ikonpaket</string>
+    <string name="widget_name">Fästa konton</string>
+    <string name="widget_description">Dina fästa konton. Tryck på ett för att låsa upp och kopiera koden.</string>
+    <string name="widget_open_vault">Öppna Vault</string>
+    <string name="widget_unnamed_account">Konto</string>
+    <string name="pref_widget_account_names_title">Visa kontonamn i widgeten</string>
 </resources>

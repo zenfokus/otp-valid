@@ -654,4 +654,9 @@
     <string name="refresh_code">הקוד הבא</string>
     <string name="reset_icon">איפוס הסמל</string>
     <string name="import_icon_pack">ייבוא חבילת סמלים</string>
+    <string name="widget_name">חשבונות מוצמדים</string>
+    <string name="widget_description">החשבונות המוצמדים שלך. יש להקיש על אחד כדי לבטל את הנעילה ולהעתיק את הקוד שלו.</string>
+    <string name="widget_open_vault">פתיחת ה-Vault</string>
+    <string name="widget_unnamed_account">חשבון</string>
+    <string name="pref_widget_account_names_title">הצגת שמות החשבונות בווידג\'ט</string>
 </resources>

@@ -657,4 +657,9 @@
     <string name="refresh_code">Seuraava koodi</string>
     <string name="reset_icon">Palauta kuvake</string>
     <string name="import_icon_pack">Tuo kuvakepaketti</string>
+    <string name="widget_name">Kiinnitetyt tilit</string>
+    <string name="widget_description">Kiinnitetyt tilisi. Napauta tiliä avataksesi lukituksen ja kopioidaksesi sen koodin.</string>
+    <string name="widget_open_vault">Avaa Vault</string>
+    <string name="widget_unnamed_account">Tili</string>
+    <string name="pref_widget_account_names_title">Näytä tilien nimet widgetissä</string>
 </resources>

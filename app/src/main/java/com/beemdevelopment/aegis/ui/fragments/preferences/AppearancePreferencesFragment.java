@@ -16,6 +16,7 @@ import com.beemdevelopment.aegis.helpers.AppLanguage;
 import com.beemdevelopment.aegis.ui.GroupManagerActivity;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
+import com.beemdevelopment.aegis.widgets.PinnedWidget;
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -68,6 +69,14 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
         dynamicColorsPreference.setEnabled(DynamicColors.isDynamicColorAvailable());
         dynamicColorsPreference.setOnPreferenceChangeListener((preference, newValue) -> {
             requireActivity().recreate();
+            return true;
+        });
+
+        // OTP Valid: rewrite the widget cache with or without the account names
+        requirePreference("pref_widget_account_names").setOnPreferenceChangeListener((preference, newValue) -> {
+            if (_vaultManager.isVaultLoaded()) {
+                PinnedWidget.update(requireContext(), _vaultManager.getVault().getEntries(), (Boolean) newValue);
+            }
             return true;
         });
 

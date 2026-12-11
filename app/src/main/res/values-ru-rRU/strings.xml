@@ -718,4 +718,9 @@
     <string name="refresh_code">Следующий код</string>
     <string name="reset_icon">Сбросить значок</string>
     <string name="import_icon_pack">Импортировать набор значков</string>
+    <string name="widget_name">Закреплённые аккаунты</string>
+    <string name="widget_description">Ваши закреплённые аккаунты. Нажмите на аккаунт, чтобы разблокировать приложение и скопировать код.</string>
+    <string name="widget_open_vault">Открыть Vault</string>
+    <string name="widget_unnamed_account">Аккаунт</string>
+    <string name="pref_widget_account_names_title">Показывать имена аккаунтов в виджете</string>
 </resources>

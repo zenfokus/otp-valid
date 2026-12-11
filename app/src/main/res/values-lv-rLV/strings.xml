@@ -692,4 +692,9 @@
     <string name="refresh_code">Nākamais kods</string>
     <string name="reset_icon">Atiestatīt ikonu</string>
     <string name="import_icon_pack">Importēt ikonu pakotni</string>
+    <string name="widget_name">Piespraustie konti</string>
+    <string name="widget_description">Tavi piespraustie konti. Pieskaries kādam, lai atbloķētu un nokopētu tā kodu.</string>
+    <string name="widget_open_vault">Atvērt Vault</string>
+    <string name="widget_unnamed_account">Konts</string>
+    <string name="pref_widget_account_names_title">Rādīt kontu nosaukumus logrīkā</string>
 </resources>

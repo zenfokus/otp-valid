@@ -669,4 +669,9 @@
     <string name="refresh_code">Code suivant</string>
     <string name="reset_icon">Réinitialiser l\'icône</string>
     <string name="import_icon_pack">Importer un pack d\'icônes</string>
+    <string name="widget_name">Comptes épinglés</string>
+    <string name="widget_description">Vos comptes épinglés. Touchez-en un pour déverrouiller et copier son code.</string>
+    <string name="widget_open_vault">Ouvrir le Vault</string>
+    <string name="widget_unnamed_account">Compte</string>
+    <string name="pref_widget_account_names_title">Afficher les noms des comptes dans le widget</string>
 </resources>

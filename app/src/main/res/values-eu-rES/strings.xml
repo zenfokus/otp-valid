@@ -662,4 +662,9 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
     <string name="refresh_code">Hurrengo kodea</string>
     <string name="reset_icon">Berrezarri ikonoa</string>
     <string name="import_icon_pack">Inportatu ikono-paketea</string>
+    <string name="widget_name">Kontu ainguratuak</string>
+    <string name="widget_description">Zure kontu ainguratuak. Sakatu bat desblokeatzeko eta haren kodea kopiatzeko.</string>
+    <string name="widget_open_vault">Ireki Vault-a</string>
+    <string name="widget_unnamed_account">Kontua</string>
+    <string name="pref_widget_account_names_title">Erakutsi kontuen izenak trepetan</string>
 </resources>

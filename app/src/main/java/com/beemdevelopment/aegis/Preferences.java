@@ -397,6 +397,10 @@ public class Preferences {
         _prefs.edit().putString("pref_lang", lang).apply();
     }
 
+    public boolean isWidgetAccountNamesEnabled() {
+        return _prefs.getBoolean("pref_widget_account_names", false);
+    }
+
     public boolean isLanguageSynced() {
         return _prefs.getBoolean("pref_lang_synced", false);
     }

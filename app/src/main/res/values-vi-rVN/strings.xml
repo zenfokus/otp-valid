@@ -646,4 +646,9 @@
     <string name="refresh_code">Mã tiếp theo</string>
     <string name="reset_icon">Đặt lại biểu tượng</string>
     <string name="import_icon_pack">Nhập gói biểu tượng</string>
+    <string name="widget_name">Tài khoản đã ghim</string>
+    <string name="widget_description">Các tài khoản bạn đã ghim. Nhấn vào một tài khoản để mở khóa và sao chép mã.</string>
+    <string name="widget_open_vault">Mở Vault</string>
+    <string name="widget_unnamed_account">Tài khoản</string>
+    <string name="pref_widget_account_names_title">Hiện tên tài khoản trong tiện ích</string>
 </resources>

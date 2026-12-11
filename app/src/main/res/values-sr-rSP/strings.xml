@@ -692,4 +692,9 @@
     <string name="refresh_code">Следећи кôд</string>
     <string name="reset_icon">Ресетуј иконицу</string>
     <string name="import_icon_pack">Увези пакет иконица</string>
+    <string name="widget_name">Закачени налози</string>
+    <string name="widget_description">Ваши закачени налози. Додирните један да бисте откључали и копирали његов кôд.</string>
+    <string name="widget_open_vault">Отвори Vault</string>
+    <string name="widget_unnamed_account">Налог</string>
+    <string name="pref_widget_account_names_title">Прикажи имена налога у виџету</string>
 </resources>

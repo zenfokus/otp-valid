@@ -644,4 +644,9 @@
     <string name="refresh_code">下一个验证码</string>
     <string name="reset_icon">重置图标</string>
     <string name="import_icon_pack">导入图标包</string>
+    <string name="widget_name">已置顶的账户</string>
+    <string name="widget_description">你置顶的账户。点按一个账户即可解锁并复制其验证码。</string>
+    <string name="widget_open_vault">打开 Vault</string>
+    <string name="widget_unnamed_account">账户</string>
+    <string name="pref_widget_account_names_title">在小部件中显示账户名称</string>
 </resources>

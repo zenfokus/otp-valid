@@ -668,4 +668,9 @@
     <string name="refresh_code">Επόμενος κωδικός</string>
     <string name="reset_icon">Επαναφορά εικονιδίου</string>
     <string name="import_icon_pack">Εισαγωγή πακέτου εικονιδίων</string>
+    <string name="widget_name">Καρφιτσωμένοι λογαριασμοί</string>
+    <string name="widget_description">Οι καρφιτσωμένοι λογαριασμοί σας. Πατήστε έναν για ξεκλείδωμα και αντιγραφή του κωδικού του.</string>
+    <string name="widget_open_vault">Άνοιγμα Vault</string>
+    <string name="widget_unnamed_account">Λογαριασμός</string>
+    <string name="pref_widget_account_names_title">Εμφάνιση ονομάτων λογαριασμών στο widget</string>
 </resources>

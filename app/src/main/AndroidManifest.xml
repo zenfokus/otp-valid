@@ -140,6 +140,24 @@
             </intent-filter>
         </receiver>
 
+        <!-- OTP Valid: home screen widget with the pinned accounts -->
+        <receiver
+            android:name=".widgets.PinnedWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pinned_info" />
+        </receiver>
+
+        <service
+            android:name=".widgets.PinnedWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
         <receiver
             android:name=".receivers.QsTileRefreshReceiver"
             android:exported="false">

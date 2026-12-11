@@ -667,4 +667,9 @@ No s\'han desat els canvis    </string>
     <string name="refresh_code">Codi següent</string>
     <string name="reset_icon">Restableix la icona</string>
     <string name="import_icon_pack">Importa un paquet d\'icones</string>
+    <string name="widget_name">Comptes fixats</string>
+    <string name="widget_description">Els teus comptes fixats. Toca\'n un per desbloquejar i copiar-ne el codi.</string>
+    <string name="widget_open_vault">Obre el Vault</string>
+    <string name="widget_unnamed_account">Compte</string>
+    <string name="pref_widget_account_names_title">Mostra els noms dels comptes al giny</string>
 </resources>

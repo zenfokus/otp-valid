@@ -669,4 +669,9 @@
     <string name="refresh_code">Næste kode</string>
     <string name="reset_icon">Nulstil ikon</string>
     <string name="import_icon_pack">Importér ikonpakke</string>
+    <string name="widget_name">Fastgjorte konti</string>
+    <string name="widget_description">Dine fastgjorte konti. Tryk på en for at låse op og kopiere koden.</string>
+    <string name="widget_open_vault">Åbn Vault</string>
+    <string name="widget_unnamed_account">Konto</string>
+    <string name="pref_widget_account_names_title">Vis kontonavne i widgetten</string>
 </resources>

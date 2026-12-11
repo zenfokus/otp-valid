@@ -543,4 +543,9 @@
     <string name="refresh_code">अगला कोड</string>
     <string name="reset_icon">आइकन रीसेट करें</string>
     <string name="import_icon_pack">आइकन पैक आयात करें</string>
+    <string name="widget_name">पिन किए गए खाते</string>
+    <string name="widget_description">आपके पिन किए गए खाते। अनलॉक करने और उसका कोड कॉपी करने के लिए किसी एक पर टैप करें।</string>
+    <string name="widget_open_vault">Vault खोलें</string>
+    <string name="widget_unnamed_account">खाता</string>
+    <string name="pref_widget_account_names_title">विजेट में खातों के नाम दिखाएँ</string>
 </resources>

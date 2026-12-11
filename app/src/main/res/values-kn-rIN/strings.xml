@@ -332,4 +332,9 @@
     <string name="refresh_code">ಮುಂದಿನ ಕೋಡ್</string>
     <string name="reset_icon">ಐಕಾನ್ ಮರುಹೊಂದಿಸಿ</string>
     <string name="import_icon_pack">ಐಕಾನ್ ಪ್ಯಾಕ್ ಆಮದು ಮಾಡಿ</string>
+    <string name="widget_name">ಪಿನ್ ಮಾಡಿದ ಖಾತೆಗಳು</string>
+    <string name="widget_description">ನಿಮ್ಮ ಪಿನ್ ಮಾಡಿದ ಖಾತೆಗಳು. ಅನ್‌ಲಾಕ್ ಮಾಡಿ ಅದರ ಕೋಡ್ ನಕಲಿಸಲು ಒಂದನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="widget_open_vault">Vault ತೆರೆಯಿರಿ</string>
+    <string name="widget_unnamed_account">ಖಾತೆ</string>
+    <string name="pref_widget_account_names_title">ವಿಜೆಟ್‌ನಲ್ಲಿ ಖಾತೆಯ ಹೆಸರುಗಳನ್ನು ತೋರಿಸಿ</string>
 </resources>

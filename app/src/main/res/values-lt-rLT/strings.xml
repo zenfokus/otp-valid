@@ -545,4 +545,9 @@
     <string name="refresh_code">Kitas kodas</string>
     <string name="reset_icon">Atkurti piktogramą</string>
     <string name="import_icon_pack">Importuoti piktogramų paketą</string>
+    <string name="widget_name">Prisegtos paskyros</string>
+    <string name="widget_description">Jūsų prisegtos paskyros. Bakstelėkite vieną, kad atrakintumėte ir nukopijuotumėte jos kodą.</string>
+    <string name="widget_open_vault">Atidaryti Vault</string>
+    <string name="widget_unnamed_account">Paskyra</string>
+    <string name="pref_widget_account_names_title">Rodyti paskyrų vardus valdiklyje</string>
 </resources>

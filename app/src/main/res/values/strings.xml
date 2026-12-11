@@ -710,4 +710,15 @@
     <string name="refresh_code">Next code</string>
     <string name="reset_icon">Reset icon</string>
     <string name="import_icon_pack">Import icon pack</string>
+    <string name="widget_name">Pinned accounts</string>
+    <string name="widget_description">Your pinned accounts. Tap one to unlock and copy its code.</string>
+    <string name="widget_open_vault">Open vault</string>
+    <string name="widget_unnamed_account">Account</string>
+    <string name="pref_widget_account_names_title">Show account names in the widget</string>
+    <string name="widget_preview_mail" translatable="false">Mail</string>
+    <string name="widget_preview_mail_letter" translatable="false">M</string>
+    <string name="widget_preview_cloud" translatable="false">Cloud</string>
+    <string name="widget_preview_cloud_letter" translatable="false">C</string>
+    <string name="widget_preview_bank" translatable="false">Bank</string>
+    <string name="widget_preview_bank_letter" translatable="false">B</string>
 </resources>

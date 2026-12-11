@@ -668,4 +668,9 @@
     <string name="refresh_code">Codice successivo</string>
     <string name="reset_icon">Ripristina icona</string>
     <string name="import_icon_pack">Importa pacchetto di icone</string>
+    <string name="widget_name">Account fissati</string>
+    <string name="widget_description">I tuoi account fissati. Tocca un account per sbloccare e copiarne il codice.</string>
+    <string name="widget_open_vault">Apri il Vault</string>
+    <string name="widget_unnamed_account">Account</string>
+    <string name="pref_widget_account_names_title">Mostra i nomi degli account nel widget</string>
 </resources>

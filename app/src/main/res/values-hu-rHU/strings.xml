@@ -668,4 +668,9 @@
     <string name="refresh_code">Következő kód</string>
     <string name="reset_icon">Ikon visszaállítása</string>
     <string name="import_icon_pack">Ikoncsomag importálása</string>
+    <string name="widget_name">Rögzített fiókok</string>
+    <string name="widget_description">A rögzített fiókjaid. Koppints egyre a feloldáshoz és a kód másolásához.</string>
+    <string name="widget_open_vault">Vault megnyitása</string>
+    <string name="widget_unnamed_account">Fiók</string>
+    <string name="pref_widget_account_names_title">Fióknevek megjelenítése a modulban</string>
 </resources>

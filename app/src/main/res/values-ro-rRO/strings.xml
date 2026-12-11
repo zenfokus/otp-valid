@@ -669,4 +669,9 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
     <string name="refresh_code">Codul următor</string>
     <string name="reset_icon">Resetează pictograma</string>
     <string name="import_icon_pack">Importă un pachet de pictograme</string>
+    <string name="widget_name">Conturi fixate</string>
+    <string name="widget_description">Conturile tale fixate. Atinge unul pentru a debloca și a copia codul.</string>
+    <string name="widget_open_vault">Deschide Vault</string>
+    <string name="widget_unnamed_account">Cont</string>
+    <string name="pref_widget_account_names_title">Afișează numele conturilor în widget</string>
 </resources>

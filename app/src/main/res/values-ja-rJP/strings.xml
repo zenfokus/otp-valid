@@ -568,4 +568,9 @@
     <string name="refresh_code">次のコード</string>
     <string name="reset_icon">アイコンをリセット</string>
     <string name="import_icon_pack">アイコンパックをインポート</string>
+    <string name="widget_name">固定したアカウント</string>
+    <string name="widget_description">固定したアカウントです。タップするとロックを解除してコードをコピーします。</string>
+    <string name="widget_open_vault">Vault を開く</string>
+    <string name="widget_unnamed_account">アカウント</string>
+    <string name="pref_widget_account_names_title">ウィジェットにアカウント名を表示</string>
 </resources>

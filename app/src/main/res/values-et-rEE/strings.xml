@@ -664,4 +664,9 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
     <string name="refresh_code">Järgmine kood</string>
     <string name="reset_icon">Lähtesta ikoon</string>
     <string name="import_icon_pack">Impordi ikoonipakk</string>
+    <string name="widget_name">Kinnitatud kontod</string>
+    <string name="widget_description">Sinu kinnitatud kontod. Puuduta ühte, et avada lukk ja kopeerida selle kood.</string>
+    <string name="widget_open_vault">Ava Vault</string>
+    <string name="widget_unnamed_account">Konto</string>
+    <string name="pref_widget_account_names_title">Näita vidinas kontonimesid</string>
 </resources>

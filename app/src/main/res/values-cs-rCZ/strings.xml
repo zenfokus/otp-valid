@@ -717,4 +717,9 @@
     <string name="refresh_code">Další kód</string>
     <string name="reset_icon">Obnovit ikonu</string>
     <string name="import_icon_pack">Importovat balíček ikon</string>
+    <string name="widget_name">Připnuté účty</string>
+    <string name="widget_description">Vaše připnuté účty. Klepnutím na účet odemknete aplikaci a zkopírujete jeho kód.</string>
+    <string name="widget_open_vault">Otevřít Vault</string>
+    <string name="widget_unnamed_account">Účet</string>
+    <string name="pref_widget_account_names_title">Zobrazovat názvy účtů ve widgetu</string>
 </resources>

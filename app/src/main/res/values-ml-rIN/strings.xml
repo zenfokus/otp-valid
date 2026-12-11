@@ -568,4 +568,9 @@
     <string name="refresh_code">അടുത്ത കോഡ്</string>
     <string name="reset_icon">ഐക്കൺ പുനഃസജ്ജമാക്കുക</string>
     <string name="import_icon_pack">ഐക്കൺ പായ്ക്ക് ഇമ്പോർട്ട് ചെയ്യുക</string>
+    <string name="widget_name">പിൻ ചെയ്ത അക്കൗണ്ടുകൾ</string>
+    <string name="widget_description">നിങ്ങൾ പിൻ ചെയ്ത അക്കൗണ്ടുകൾ. അൺലോക്ക് ചെയ്ത് കോഡ് പകർത്താൻ ഒന്നിൽ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="widget_open_vault">Vault തുറക്കുക</string>
+    <string name="widget_unnamed_account">അക്കൗണ്ട്</string>
+    <string name="pref_widget_account_names_title">വിജറ്റിൽ അക്കൗണ്ട് പേരുകൾ കാണിക്കുക</string>
 </resources>

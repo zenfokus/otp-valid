@@ -417,4 +417,9 @@
     <string name="refresh_code">کد بعدی</string>
     <string name="reset_icon">بازنشانی نماد</string>
     <string name="import_icon_pack">درون‌ریزی بستهٔ نماد</string>
+    <string name="widget_name">حساب‌های سنجاق‌شده</string>
+    <string name="widget_description">حساب‌های سنجاق‌شدهٔ شما. روی یکی بزنید تا قفل باز شود و کدش کپی شود.</string>
+    <string name="widget_open_vault">باز کردن Vault</string>
+    <string name="widget_unnamed_account">حساب</string>
+    <string name="pref_widget_account_names_title">نمایش نام حساب‌ها در ابزارک</string>
 </resources>

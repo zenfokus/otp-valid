@@ -714,4 +714,9 @@
     <string name="refresh_code">Наступний код</string>
     <string name="reset_icon">Скинути значок</string>
     <string name="import_icon_pack">Імпортувати набір значків</string>
+    <string name="widget_name">Закріплені облікові записи</string>
+    <string name="widget_description">Ваші закріплені облікові записи. Торкніться одного, щоб розблокувати й скопіювати його код.</string>
+    <string name="widget_open_vault">Відкрити Vault</string>
+    <string name="widget_unnamed_account">Обліковий запис</string>
+    <string name="pref_widget_account_names_title">Показувати назви облікових записів у віджеті</string>
 </resources>

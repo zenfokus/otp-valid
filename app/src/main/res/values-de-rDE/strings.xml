@@ -667,4 +667,9 @@
     <string name="refresh_code">Nächster Code</string>
     <string name="reset_icon">Icon zurücksetzen</string>
     <string name="import_icon_pack">Icon-Paket importieren</string>
+    <string name="widget_name">Angeheftete Konten</string>
+    <string name="widget_description">Deine angehefteten Konten. Tippe auf eines, um zu entsperren und den Code zu kopieren.</string>
+    <string name="widget_open_vault">Vault öffnen</string>
+    <string name="widget_unnamed_account">Konto</string>
+    <string name="pref_widget_account_names_title">Kontonamen im Widget anzeigen</string>
 </resources>

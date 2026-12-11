@@ -645,4 +645,9 @@
     <string name="refresh_code">다음 코드</string>
     <string name="reset_icon">아이콘 초기화</string>
     <string name="import_icon_pack">아이콘 팩 가져오기</string>
+    <string name="widget_name">고정된 계정</string>
+    <string name="widget_description">고정된 계정입니다. 하나를 탭하면 잠금을 해제하고 코드를 복사합니다.</string>
+    <string name="widget_open_vault">Vault 열기</string>
+    <string name="widget_unnamed_account">계정</string>
+    <string name="pref_widget_account_names_title">위젯에 계정 이름 표시</string>
 </resources>

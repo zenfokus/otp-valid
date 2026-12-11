@@ -719,4 +719,9 @@ zlokalizowanego w wewnętrznym katalogu Steam.</string>
     <string name="refresh_code">Następny kod</string>
     <string name="reset_icon">Przywróć ikonę</string>
     <string name="import_icon_pack">Importuj pakiet ikon</string>
+    <string name="widget_name">Przypięte konta</string>
+    <string name="widget_description">Twoje przypięte konta. Dotknij konta, aby odblokować i skopiować jego kod.</string>
+    <string name="widget_open_vault">Otwórz Vault</string>
+    <string name="widget_unnamed_account">Konto</string>
+    <string name="pref_widget_account_names_title">Pokazuj nazwy kont w widżecie</string>
 </resources>

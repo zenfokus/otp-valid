@@ -609,4 +609,9 @@
     <string name="refresh_code">Ďalší kód</string>
     <string name="reset_icon">Obnoviť ikonu</string>
     <string name="import_icon_pack">Importovať balík ikon</string>
+    <string name="widget_name">Pripnuté účty</string>
+    <string name="widget_description">Vaše pripnuté účty. Ťuknutím na účet odomknete aplikáciu a skopírujete jeho kód.</string>
+    <string name="widget_open_vault">Otvoriť Vault</string>
+    <string name="widget_unnamed_account">Účet</string>
+    <string name="pref_widget_account_names_title">Zobrazovať názvy účtov vo widgete</string>
 </resources>

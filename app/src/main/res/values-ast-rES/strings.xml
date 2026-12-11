@@ -571,4 +571,9 @@
     <string name="refresh_code">Códigu siguiente</string>
     <string name="reset_icon">Reaniciar l\'iconu</string>
     <string name="import_icon_pack">Importar un paquete d\'iconos</string>
+    <string name="widget_name">Cuentes fixaes</string>
+    <string name="widget_description">Les tos cuentes fixaes. Toca una pa desbloquiar y copiar el so códigu.</string>
+    <string name="widget_open_vault">Abrir el Vault</string>
+    <string name="widget_unnamed_account">Cuenta</string>
+    <string name="pref_widget_account_names_title">Amosar los nomes de les cuentes nel widget</string>
 </resources>

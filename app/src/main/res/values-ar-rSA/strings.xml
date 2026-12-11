@@ -764,4 +764,9 @@
     <string name="refresh_code">الرمز التالي</string>
     <string name="reset_icon">إعادة تعيين الأيقونة</string>
     <string name="import_icon_pack">استيراد حزمة أيقونات</string>
+    <string name="widget_name">الحسابات المثبّتة</string>
+    <string name="widget_description">حساباتك المثبّتة. اضغط على أحدها لفتح القفل ونسخ رمزه.</string>
+    <string name="widget_open_vault">فتح الـVault</string>
+    <string name="widget_unnamed_account">الحساب</string>
+    <string name="pref_widget_account_names_title">إظهار أسماء الحسابات في الأداة</string>
 </resources>

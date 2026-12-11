@@ -669,4 +669,9 @@
     <string name="refresh_code">Следващ код</string>
     <string name="reset_icon">Нулиране на иконата</string>
     <string name="import_icon_pack">Импортиране на пакет с икони</string>
+    <string name="widget_name">Закачени акаунти</string>
+    <string name="widget_description">Вашите закачени акаунти. Докоснете някой, за да отключите и копирате кода му.</string>
+    <string name="widget_open_vault">Отваряне на Vault</string>
+    <string name="widget_unnamed_account">Акаунт</string>
+    <string name="pref_widget_account_names_title">Показване на имената на акаунтите в приспособлението</string>
 </resources>

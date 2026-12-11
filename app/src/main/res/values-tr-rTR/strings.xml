@@ -665,4 +665,9 @@
     <string name="refresh_code">Sonraki kod</string>
     <string name="reset_icon">Simgeyi sıfırla</string>
     <string name="import_icon_pack">Simge paketini içe aktar</string>
+    <string name="widget_name">Sabitlenen hesaplar</string>
+    <string name="widget_description">Sabitlediğiniz hesaplar. Kilidi açıp kodunu kopyalamak için birine dokunun.</string>
+    <string name="widget_open_vault">Vault\'u aç</string>
+    <string name="widget_unnamed_account">Hesap</string>
+    <string name="pref_widget_account_names_title">Widget\'ta hesap adlarını göster</string>
 </resources>
