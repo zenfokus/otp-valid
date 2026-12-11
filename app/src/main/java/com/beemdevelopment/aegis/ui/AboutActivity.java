@@ -26,7 +26,7 @@ import com.google.android.material.color.MaterialColors;
 
 public class AboutActivity extends AegisActivity {
 
-    private static String GITHUB = "https://github.com/zenfokus/otp-auth";
+    private static String GITHUB = "https://github.com/zenfokus/otp-valid";
     private static String WEBSITE_ALEXANDER = "https://alexbakker.me";
     private static String GITHUB_MICHAEL = "https://github.com/michaelschattgen";
 
