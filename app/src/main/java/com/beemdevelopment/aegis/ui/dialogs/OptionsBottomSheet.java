@@ -186,6 +186,11 @@ public class OptionsBottomSheet {
             if (label != null) {
                 label.setTextColor(color);
             }
+            // the icon keeps its own colours, like the red heart of the support row
+            ImageView icon = rows.getChildAt(i).findViewById(R.id.sheet_row_icon);
+            if (icon != null) {
+                icon.setImageTintList(null);
+            }
         }
     }
 

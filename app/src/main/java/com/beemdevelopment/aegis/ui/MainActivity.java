@@ -1578,7 +1578,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         sheet.addOption(R.drawable.ic_outline_settings_24, R.string.action_settings, this::startPreferencesActivity);
         sheet.addOption(R.drawable.ic_outline_info_24, R.string.action_about,
                 () -> startActivity(new Intent(this, AboutActivity.class)));
-        sheet.addQuietOption(R.drawable.ic_otp_coffee, R.string.support_title, () -> SupportHint.openSupportPage(this));
+        sheet.addQuietOption(R.drawable.ic_otp_heart, R.string.support_title, () -> SupportHint.openSupportPage(this));
         sheet.show();
     }
 

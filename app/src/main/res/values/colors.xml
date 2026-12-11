@@ -122,6 +122,7 @@
     <color name="otp_amoled_sheet_divider">#2A2E33</color>
     <color name="otp_amoled_sheet_handle">#3A3F45</color>
     <color name="otp_amoled_destructive">#F2867D</color>
+    <color name="otp_support_heart">#E5484D</color>
     <color name="otp_snackbar_background">#2A2E33</color>
     <color name="otp_light_expiring">#9A5300</color>
     <!-- Hacks to force the status bar to the correct color during action mode.
