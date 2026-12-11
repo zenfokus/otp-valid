@@ -456,6 +456,13 @@ public class Preferences {
         _prefs.edit().putBoolean("pref_icon_pack_offer_pending", pending).apply();
     }
 
+    /**
+     * OTP Valid: whether the faint logo shows on the vault home screen.
+     */
+    public boolean isVaultLogoEnabled() {
+        return _prefs.getBoolean("pref_vault_logo", true);
+    }
+
     public boolean isSupportHintEnabled() {
         return _prefs.getBoolean("pref_support_hint", true);
     }

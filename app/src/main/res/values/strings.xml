@@ -691,6 +691,7 @@
     <string name="search_recent">Recent</string>
     <string name="support_no_browser">No browser found</string>
     <string name="pref_support_hint_title">Show support notice</string>
+    <string name="pref_vault_logo_title">Show logo on home screen</string>
     <plurals name="assign_icons_prompt_title">
         <item quantity="one">Assign an icon to %d account?</item>
         <item quantity="other">Assign icons to %d accounts?</item>
