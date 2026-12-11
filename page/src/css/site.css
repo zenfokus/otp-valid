@@ -44,7 +44,7 @@ h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.04}
 @media (max-width:720px){.nav-links{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}}
 
 /* hero */
-.hero{position:relative;padding:90px 24px 120px;margin-top:-72px}
+.hero{position:relative;padding:90px 24px 120px;margin-top:-72px;overflow-x:clip}
 .hero-grid,.hero-glow{position:absolute;inset:0;pointer-events:none}
 .hero-grid{background-image:radial-gradient(#1E2328 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 65% 45%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 65% 45%,#000,transparent 70%)}
 .blob{position:absolute;border-radius:50%;filter:blur(44px)}
@@ -66,9 +66,9 @@ h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.04}
 .phone .scr img{display:block;width:100%;height:100%;object-fit:cover}
 .bob{animation:bob 8s ease-in-out infinite}.bob2{animation:bob 7s ease-in-out infinite reverse}.bob3{animation:bob 6s ease-in-out infinite}.bob4{animation:bob 9s ease-in-out infinite}
 .l-card{left:-10px;bottom:60px}
-.codecard{width:272px;background:rgba(17,19,21,.84);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:22px;padding:18px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+.codecard{min-width:272px;width:max-content;background:rgba(17,19,21,.84);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:22px;padding:18px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
 .codecard .who{font-size:13px;color:var(--tx3)}
-.codes{display:flex;align-items:baseline;gap:14px;margin-top:8px;font-size:30px;font-weight:700}
+.codes{display:flex;white-space:nowrap;align-items:baseline;gap:14px;margin-top:8px;font-size:30px;font-weight:700}
 .codes .now{color:var(--ac)}.codes .nx{opacity:0;transition:opacity .6s}.codes .nx.on{opacity:.35}
 .codecard .row{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.06em;color:var(--tx3);margin-top:4px}
 .codecard .row .nxl{opacity:0;transition:opacity .6s}.codecard .row .nxl.on{opacity:1}

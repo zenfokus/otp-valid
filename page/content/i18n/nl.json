@@ -5,7 +5,6 @@
 "skip": "Naar de inhoud",
 "nav_views": "Schermen", "nav_tour": "Rondleiding", "nav_demo": "Probeer het", "nav_compare": "Vergelijking", "nav_docs": "Docs", "nav_download": "APK downloaden",
 "lang_label": "Taal kiezen", "all_langs": "Alle talen",
-"hero_badge": "Nieuw: importeren uit OTP Auth, inclusief mappen",
 "hero_h1a": "Honderden codes.", "hero_h1b": "Nul chaos.",
 "hero_sub": "De open-source authenticator voor Android die overzichtelijk blijft: mappen, vastgezette accounts, zoeken in alles en de volgende code voordat je hem nodig hebt.",
 "cta_download": "APK downloaden van GitHub", "cta_try": "Probeer het in je browser",

@@ -5,7 +5,6 @@
 "skip": "본문으로 건너뛰기",
 "nav_views": "화면", "nav_tour": "둘러보기", "nav_demo": "체험", "nav_compare": "비교", "nav_docs": "문서", "nav_download": "APK 다운로드",
 "lang_label": "언어 선택", "all_langs": "모든 언어",
-"hero_badge": "새 기능: OTP Auth에서 폴더째 가져오기",
 "hero_h1a": "수백 개의 코드.", "hero_h1b": "혼란은 제로.",
 "hero_sub": "깔끔함을 유지하는 오픈 소스 Android 인증 앱: 폴더, 고정된 계정, 전체 검색, 필요하기 전에 보여 주는 다음 코드.",
 "cta_download": "GitHub에서 APK 다운로드", "cta_try": "브라우저에서 체험",

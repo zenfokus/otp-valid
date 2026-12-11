@@ -5,7 +5,6 @@
 "skip": "跳到正文",
 "nav_views": "界面", "nav_tour": "导览", "nav_demo": "试用", "nav_compare": "对比", "nav_docs": "文档", "nav_download": "下载 APK",
 "lang_label": "选择语言", "all_langs": "所有语言",
-"hero_badge": "新功能：从 OTP Auth 导入，连同文件夹",
 "hero_h1a": "数百个验证码。", "hero_h1b": "毫不混乱。",
 "hero_sub": "始终井然有序的开源 Android 验证器：文件夹、置顶账户、全局搜索，并在你需要之前显示下一个验证码。",
 "cta_download": "从 GitHub 下载 APK", "cta_try": "在浏览器中试用",

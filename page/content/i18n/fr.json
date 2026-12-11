@@ -5,7 +5,6 @@
 "skip": "Aller au contenu",
 "nav_views": "Écrans", "nav_tour": "Visite", "nav_demo": "Essayer", "nav_compare": "Comparatif", "nav_docs": "Docs", "nav_download": "Télécharger l’APK",
 "lang_label": "Choisir la langue", "all_langs": "Toutes les langues",
-"hero_badge": "Nouveau : import depuis OTP Auth, dossiers compris",
 "hero_h1a": "Des centaines de codes.", "hero_h1b": "Zéro chaos.",
 "hero_sub": "L’authentificateur open source pour Android qui reste ordonné : dossiers, comptes épinglés, recherche partout et le code suivant avant que vous en ayez besoin.",
 "cta_download": "Télécharger l’APK sur GitHub", "cta_try": "Essayer dans le navigateur",
