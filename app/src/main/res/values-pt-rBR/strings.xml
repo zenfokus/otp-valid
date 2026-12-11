@@ -667,4 +667,5 @@
         <item quantity="other">Atribuir ícones a %d contas?</item>
     </plurals>
     <string name="pref_lang_system">Idioma do sistema</string>
+    <string name="about_privacy">Privacidade</string>
 </resources>

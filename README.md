@@ -105,7 +105,7 @@ keystore or its passwords.
 OTP Valid sends no analytics and makes no connections in the background. The
 internet permission is used only when you tap to download the optional
 [aegis-icons](https://github.com/aegis-icons/aegis-icons) pack: over HTTPS, from
-GitHub only.
+GitHub only. Details are in [PRIVACY.md](PRIVACY.md).
 
 ## Support
 

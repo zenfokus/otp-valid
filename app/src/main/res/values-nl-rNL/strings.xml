@@ -667,4 +667,5 @@
         <item quantity="other">Pictogrammen toewijzen aan %d accounts?</item>
     </plurals>
     <string name="pref_lang_system">Systeemtaal</string>
+    <string name="about_privacy">Privacy</string>
 </resources>

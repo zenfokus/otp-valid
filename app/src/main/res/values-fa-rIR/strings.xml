@@ -415,4 +415,5 @@
         <item quantity="other">%d پوشه انتخاب شد</item>
     </plurals>
     <string name="pref_lang_system">زبان سیستم</string>
+    <string name="about_privacy">حریم خصوصی</string>
 </resources>

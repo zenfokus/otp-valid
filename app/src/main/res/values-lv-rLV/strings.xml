@@ -690,4 +690,5 @@
         <item quantity="other">Piešķirt ikonas %d kontiem?</item>
     </plurals>
     <string name="pref_lang_system">Sistēmas valoda</string>
+    <string name="about_privacy">Privātums</string>
 </resources>

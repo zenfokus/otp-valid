@@ -569,4 +569,5 @@
         <item quantity="other">¿Asignar iconos a %d cuentes?</item>
     </plurals>
     <string name="pref_lang_system">Llingua del sistema</string>
+    <string name="about_privacy">Privacidá</string>
 </resources>

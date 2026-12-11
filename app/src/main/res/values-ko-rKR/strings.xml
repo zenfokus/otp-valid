@@ -643,4 +643,5 @@
         <item quantity="other">계정 %d개에 아이콘을 할당하시겠습니까?</item>
     </plurals>
     <string name="pref_lang_system">시스템 언어</string>
+    <string name="about_privacy">개인정보 보호</string>
 </resources>

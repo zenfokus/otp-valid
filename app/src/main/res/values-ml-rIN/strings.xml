@@ -566,4 +566,5 @@
         <item quantity="other">%d അക്കൗണ്ടുകൾക്ക് ഐക്കണുകൾ നൽകണോ?</item>
     </plurals>
     <string name="pref_lang_system">സിസ്റ്റം ഭാഷ</string>
+    <string name="about_privacy">സ്വകാര്യത</string>
 </resources>

@@ -762,4 +762,5 @@
         <item quantity="other">تعيين أيقونات لـ %d حساب؟</item>
     </plurals>
     <string name="pref_lang_system">لغة النظام</string>
+    <string name="about_privacy">الخصوصية</string>
 </resources>

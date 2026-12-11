@@ -70,6 +70,8 @@ public class AboutActivity extends AegisActivity {
         View btnGithub = findViewById(R.id.btn_github);
         btnGithub.setOnClickListener(v -> openUrl(getString(R.string.github_url)));
 
+        findViewById(R.id.btn_privacy).setOnClickListener(v -> openUrl(getString(R.string.privacy_url)));
+
         View btnAlexander = findViewById(R.id.btn_alexander);
         btnAlexander.setOnClickListener(v -> openUrl(WEBSITE_ALEXANDER));
 

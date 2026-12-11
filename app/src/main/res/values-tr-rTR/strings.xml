@@ -663,4 +663,5 @@
         <item quantity="other">%d hesaba simge atansın mı?</item>
     </plurals>
     <string name="pref_lang_system">Sistem dili</string>
+    <string name="about_privacy">Gizlilik</string>
 </resources>

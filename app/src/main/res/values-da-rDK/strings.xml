@@ -667,4 +667,5 @@
         <item quantity="other">Tildel ikoner til %d konti?</item>
     </plurals>
     <string name="pref_lang_system">Systemsprog</string>
+    <string name="about_privacy">Privatliv</string>
 </resources>

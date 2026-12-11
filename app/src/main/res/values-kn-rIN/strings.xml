@@ -330,4 +330,5 @@
         <item quantity="other">%d ಖಾತೆಗಳಿಗೆ ಐಕಾನ್‌ಗಳನ್ನು ನಿಯೋಜಿಸುವುದೇ?</item>
     </plurals>
     <string name="pref_lang_system">ಸಿಸ್ಟಂ ಭಾಷೆ</string>
+    <string name="about_privacy">ಗೌಪ್ಯತೆ</string>
 </resources>

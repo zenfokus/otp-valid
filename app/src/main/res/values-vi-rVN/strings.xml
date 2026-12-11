@@ -644,4 +644,5 @@
         <item quantity="other">Gán biểu tượng cho %d tài khoản?</item>
     </plurals>
     <string name="pref_lang_system">Ngôn ngữ hệ thống</string>
+    <string name="about_privacy">Quyền riêng tư</string>
 </resources>

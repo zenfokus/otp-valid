@@ -666,4 +666,5 @@
         <item quantity="other">Ανάθεση εικονιδίων σε %d λογαριασμούς;</item>
     </plurals>
     <string name="pref_lang_system">Γλώσσα συστήματος</string>
+    <string name="about_privacy">Απόρρητο</string>
 </resources>

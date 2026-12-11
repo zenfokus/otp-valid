@@ -642,4 +642,5 @@
         <item quantity="other">要為 %d 個帳戶指派圖示嗎？</item>
     </plurals>
     <string name="pref_lang_system">系統語言</string>
+    <string name="about_privacy">隱私權</string>
 </resources>

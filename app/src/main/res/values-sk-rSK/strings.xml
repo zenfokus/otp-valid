@@ -607,4 +607,5 @@
         <item quantity="other">Priradiť ikony %d účtom?</item>
     </plurals>
     <string name="pref_lang_system">Jazyk systému</string>
+    <string name="about_privacy">Ochrana súkromia</string>
 </resources>

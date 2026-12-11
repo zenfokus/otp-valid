@@ -667,4 +667,5 @@
         <item quantity="other">Задаване на икони на %d акаунта?</item>
     </plurals>
     <string name="pref_lang_system">Системен език</string>
+    <string name="about_privacy">Поверителност</string>
 </resources>

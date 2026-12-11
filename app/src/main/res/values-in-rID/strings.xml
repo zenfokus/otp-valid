@@ -639,4 +639,5 @@
         <item quantity="other">Tetapkan ikon ke %d akun?</item>
     </plurals>
     <string name="pref_lang_system">Bahasa sistem</string>
+    <string name="about_privacy">Privasi</string>
 </resources>

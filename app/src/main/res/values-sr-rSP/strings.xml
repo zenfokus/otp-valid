@@ -690,4 +690,5 @@
         <item quantity="other">Доделити иконице за %d налога?</item>
     </plurals>
     <string name="pref_lang_system">Језик система</string>
+    <string name="about_privacy">Приватност</string>
 </resources>

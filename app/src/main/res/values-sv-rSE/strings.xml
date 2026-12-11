@@ -667,4 +667,5 @@
         <item quantity="other">Tilldela ikoner till %d konton?</item>
     </plurals>
     <string name="pref_lang_system">Systemspråk</string>
+    <string name="about_privacy">Integritet</string>
 </resources>

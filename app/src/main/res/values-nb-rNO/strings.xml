@@ -596,4 +596,5 @@
         <item quantity="other">Tildele ikoner til %d kontoer?</item>
     </plurals>
     <string name="pref_lang_system">Systemspråk</string>
+    <string name="about_privacy">Personvern</string>
 </resources>

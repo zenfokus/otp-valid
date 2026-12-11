@@ -716,4 +716,5 @@
         <item quantity="other">Назначить значки %d аккаунта?</item>
     </plurals>
     <string name="pref_lang_system">Язык системы</string>
+    <string name="about_privacy">Конфиденциальность</string>
 </resources>

@@ -543,4 +543,5 @@
         <item quantity="other">Pasirinkta %d aplankų</item>
     </plurals>
     <string name="pref_lang_system">Sistemos kalba</string>
+    <string name="about_privacy">Privatumas</string>
 </resources>

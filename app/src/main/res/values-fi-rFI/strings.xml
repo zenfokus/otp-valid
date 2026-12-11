@@ -655,4 +655,5 @@
         <item quantity="other">Määritetäänkö kuvakkeet %d tilille?</item>
     </plurals>
     <string name="pref_lang_system">Järjestelmän kieli</string>
+    <string name="about_privacy">Tietosuoja</string>
 </resources>
