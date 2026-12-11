@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Sikkerhed</string>
     <string name="pref_section_security_summary">Opsæt kryptering, biometrisk oplåsning, auto-låsning og andre sikkerhedsindstillinger.</string>
     <string name="pref_section_import_export_title">Import &amp; Eksport</string>
-    <string name="pref_section_import_export_summary">Importér sikkerhedskopier af OTP Valid eller andre godkendelsesapps. Opret manuelle eksporter af din OTP Valid-boks.</string>
+    <string name="pref_section_import_export_summary">Importér sikkerhedskopier fra Aegis, OTP Valid eller andre godkendelsesapps. Opret manuelle eksporter af din OTP Valid-boks.</string>
     <string name="pref_section_audit_log_title">Revisionslog</string>
     <string name="pref_section_audit_log_summary">Find en liste over alle rapporterede vigtige hændelser i appen.</string>
     <string name="pref_section_backups_title">Sikkerhedskopier</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Skift kodefarverne, når de er ved at udløbe</string>
     <string name="pref_shared_issuer_account_name_title">Vis kun kontonavn, når nødvendigt</string>
     <string name="pref_shared_issuer_account_name_summary">Vis kun kontonavne, når de har samme udsteder. Andre kontonavne skjules.</string>
-    <string name="pref_account_name_position_summary_override">Denne indstilling tilsidesættes ved visningstilstand i fliser. Kontonavnet vises under udstederen.</string>
+    <string name="pref_account_name_position_summary_override">Denne indstilling tilsidesættes af den valgte visningstilstand (fliser eller liste). Kontonavnet vises under udstederen.</string>
     <string name="pref_import_file_title">Import fra fil</string>
     <string name="pref_import_file_summary">Importér tokens fra en fil</string>
     <string name="pref_android_backups_title">Android-sikkerhedskopier i cloud</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Navn</string>
     <string name="pref_search_behavior_type_issuer">Udsteder</string>
     <string name="pref_search_behavior_type_note">Notat</string>
-    <string name="pref_search_behavior_type_groups">Grupper</string>
+    <string name="pref_search_behavior_type_groups">Mapper</string>
     <string name="pref_set_password_title">Skift adgangskode</string>
     <string name="pref_set_password_summary">Sæt ny adgangskode til brug for oplåsning af din Boks</string>
     <string name="no_events_title">Ingen rapporterede hændelser</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Tekstfil (.TXT)</string>
     <string name="export_format_html">Webside (.HTML)</string>
     <string name="export_format_hint">Eksportformat</string>
-    <string name="export_all_groups">Eksportér alle grupper</string>
-    <string name="export_choose_groups">Vælg de grupper, som skal eksporteres</string>
+    <string name="export_all_groups">Eksportér alle mapper</string>
+    <string name="export_choose_groups">Vælg hvilke mapper der skal eksporteres</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d gruppe valgt</item>
-        <item quantity="other">%d grupper valgt</item>
+        <item quantity="one">%d mappe valgt</item>
+        <item quantity="other">%d mapper valgt</item>
     </plurals>
-    <string name="export_no_groups_selected">Ingen grupper valgt til eksport</string>
-    <string name="export_html_title" comment="The title of an HTML export document">OTP Valid Eksport</string>
+    <string name="export_no_groups_selected">Ingen mapper valgt til eksport</string>
+    <string name="export_html_title">OTP Valid-eksport</string>
     <string name="choose_authentication_method">Sikkerhed</string>
     <string name="authentication_method_explanation">OTP Valid er en sikkerhedsfokuseret 2FA-app. Tokener opbevares i en Boks, der kan krypteres med en valgfri adgangskode. Opnår en angriber adgang til den krypteret Boks-fil, vil vedkommende ikke kunne tilgå indholdet uden brug af adgangskoden.\n\nVi har på forhånd valgt den indstilling, som vi mener passer bedst til enheden.</string>
     <string name="authentication_method_none">Ingen</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Lås\nboksen op</string>
     <string name="auth_use_biometrics">Eller tryk her for at bruge <font fgcolor="#FF0D86C1">biometri</font></string>
     <string name="set_password">Angiv adgangskode</string>
-    <string name="set_group">Angiv et gruppenavn</string>
+    <string name="set_group">Indtast et mappenavn</string>
     <string name="set_number">Angiv et tal</string>
     <string name="set_password_confirm">Bekræft adgangskoden</string>
     <string name="invalid_password">Adgangskoden er forkert</string>
@@ -209,9 +209,9 @@
     <string name="edit">Rediger</string>
     <string name="select_all">Vælg alle</string>
     <string name="assign_icons">Tildel ikoner</string>
-    <string name="assign_groups">Tildel til gruppe</string>
-    <string name="assign_groups_dialog_summary">Vælg en gruppe, som de valgte poster ønskes tilknyttet.</string>
-    <string name="assign_groups_dialog_dropdown">Vælg gruppe</string>
+    <string name="assign_groups">Tildel til mappe</string>
+    <string name="assign_groups_dialog_summary">Vælg den mappe, som de valgte poster skal tildeles.</string>
+    <string name="assign_groups_dialog_dropdown">Vælg mappe</string>
     <string name="favorite" comment="Verb">Tilføj som favorit</string>
     <string name="unfavorite" comment="Verb">Fjern som favorit</string>
     <string name="error_all_caps">FEJL</string>
@@ -329,19 +329,19 @@
     <string name="unrelated_google_auth_batches_error">Eksporten indeholder information om et urelateret sæt. Prøv at importere 1 sæt ad gangen.</string>
     <string name="no_tokens_can_be_imported">Som konsekvens, kan ingen tokener importeres</string>
     <string name="unlocking_vault">Låser boksen op</string>
-    <string name="rename_group">Omdøb gruppe</string>
-    <string name="no_group_selection">Er en post ikke en del af en gruppe, kan den findes under \"Ingen gruppe\".</string>
-    <string name="remove_group">Fjern gruppe</string>
-    <string name="remove_group_description">Sikker på, at denne gruppe skal fjernes? Poster heri vil automatisk skifte til \'Ingen gruppe\'.</string>
-    <string name="remove_unused_groups">Slet ubrugte grupper</string>
-    <string name="remove_unused_groups_description">Sikker på, at alle grupper uden en posttilknytning skal slettes?</string>
+    <string name="rename_group">Omdøb mappe</string>
+    <string name="no_group_selection">Hvis en post ikke tilhører nogen mappe, findes den under \"Ingen mappe\".</string>
+    <string name="remove_group">Fjern mappe</string>
+    <string name="remove_group_description">Er du sikker på, at du vil fjerne denne mappe? Dens poster flyttes automatisk til \"Ingen mappe\".</string>
+    <string name="remove_unused_groups">Slet ubrugte mapper</string>
+    <string name="remove_unused_groups_description">Er du sikker på, at du vil slette alle mapper, der ikke er tildelt en post?</string>
     <string name="remove_icon_pack">Fjern ikonpakke</string>
     <string name="remove_icon_pack_description">Sikker på, at du vil fjerne denne ikonpakke? Poster, som bruger ikoner fra denne pakke, påvirkes ikke.</string>
     <string name="details">Detaljer</string>
     <string name="show_error_details">Vis fejloplysninger</string>
     <string name="lock">Lås</string>
     <string name="name">Navn</string>
-    <string name="no_group">Ingen gruppe</string>
+    <string name="no_group">Ingen mappe</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Sortér</string>
     <string name="sort_alphabetically">Udsteder (A til Z)</string>
     <string name="sort_alphabetically_reverse">Udsteder (Z til A)</string>
@@ -352,11 +352,11 @@
     <string name="sort_custom">Tilpasset</string>
     <string name="last_used">Senest brugt</string>
     <string name="last_used_never">aldrig</string>
-    <string name="new_group">Ny gruppe…</string>
-    <string name="group">Gruppe</string>
-    <string name="group_name_hint">Gruppenavn</string>
-    <string name="preference_manage_groups">Redigér grupper</string>
-    <string name="preference_manage_groups_summary">Håndtér og slet grupper her</string>
+    <string name="new_group">Ny mappe…</string>
+    <string name="group">Mappe</string>
+    <string name="group_name_hint">Mappenavn</string>
+    <string name="preference_manage_groups">Rediger mapper</string>
+    <string name="preference_manage_groups_summary">Administrer og slet dine mapper her</string>
     <string name="preference_reset_usage_count">Nulstil brugstæller</string>
     <string name="preference_reset_usage_count_summary">Nulstil alle brugstællingsposter i din Boks</string>
     <string name="preference_reset_usage_count_dialog">Sikker på, at alle brugstællingsposter i din Boks skal nulstilles?</string>
@@ -375,12 +375,12 @@
         <item quantity="other">Sikker på, at der skal slettes %d poster med flg. navn:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Bekræft sletning</string>
-    <string name="pref_haptic_feedback_summary">Få enheden til at vibrere, når koder opdateres</string>
+    <string name="pref_haptic_feedback_summary">Lad enheden vibrere, når koder opdateres, eller en kode kopieres</string>
     <string name="pref_haptic_feedback_title">Haptisk feedback</string>
     <string name="pref_highlight_entry_title">Fremhæv tokener ved tryk</string>
     <string name="pref_highlight_entry_summary">Gør tokener lettere at skelne fra hinanden ved midlertidigt at fremhæve dem, når der trykkes på dem</string>
-    <string name="pref_groups_multiselect_title">Multivalg af grupper</string>
-    <string name="pref_groups_multiselect_summary">Muliggør valg af flere grupper samtidig</string>
+    <string name="pref_groups_multiselect_title">Vælg flere mapper</string>
+    <string name="pref_groups_multiselect_summary">Tillad valg af flere mapper på samme tid</string>
     <string name="pref_minimize_on_copy_title">Minimér under kopiering</string>
     <string name="pref_minimize_on_copy_summary">Minimér appen efter kopiering af et token</string>
     <string name="pref_copy_behavior_title">Kopiér tokener til udklipsholder</string>
@@ -424,7 +424,7 @@
     <string name="whats_new">Nyheder</string>
     <string name="github_description">Kildekode, problematikker og information</string>
     <string name="license">Licens</string>
-    <string name="license_description">OTP Valid er licenseret under GPLv3</string>
+    <string name="license_description">OTP Valid er baseret på Aegis Authenticator og licenseret under GPLv3</string>
     <string name="third_party_licenses">Tredjepartslicenser</string>
     <string name="third_party_licenses_description">Licenser fra tredjepartsbibliotekerne OTP Valid bruger</string>
     <string name="country_netherlands">Nederlandene</string>
@@ -470,7 +470,7 @@
     <string name="switch_camera">Skift kamera</string>
     <string name="empty_list">Der er ingen koder at vise. Begynd at tilføje poster ved at trykke på plus-tegnet i nederste højre hjørne</string>
     <string name="empty_list_title">Ingen poster fundet</string>
-    <string name="empty_group_list_title">Ingen grupper fundet</string>
+    <string name="empty_group_list_title">Ingen mapper fundet</string>
     <string name="no_icon_packs">Ingen ikonpakker importeret endnu. Tryk på plus-tegnet for at importere en. Tip: Prøv <a href="https://aegis-icons.github.io">aegis-ikoner</a>.</string>
     <string name="no_icon_packs_title">Ingen ikonpakker</string>
     <string name="pick_icon">Vælg et ikon</string>
@@ -497,7 +497,7 @@
     <string name="pref_pin_keyboard_title">Benyt pintastatur på låseskærm</string>
     <string name="pref_pin_keyboard_summary">Aktiver dette, hvis du vil aktivere pinkode-tastaturet på låseskærmen. Dette virker kun for numeriske adgangskoder</string>
     <string name="title_activity_preferences">Indstillinger</string>
-    <string name="title_activity_manage_groups">Administrer grupper</string>
+    <string name="title_activity_manage_groups">Administrer mapper</string>
     <string name="title_activity_transfer">Overfør poster</string>
     <string name="title_activity_about">Om</string>
     <string name="title_activity_edit_entry">Redigér post</string>
@@ -536,7 +536,7 @@
     <string name="import_assign_icons_dialog_title">Tildel ikoner</string>
     <string name="import_assign_icons_dialog_text">Tildel ikoner til importerede poster?</string>
     <string name="importer_encrypted_exception_google_authenticator">Krypteret post blev oversprunget: %s</string>
-    <string name="groups">Grupper</string>
+    <string name="groups">Mapper</string>
     <string name="pref_focus_search">Fokusér på søgning ved app-start</string>
     <string name="pref_focus_search_summary">Bring søgningen i fokus straks efter åbning af appen.</string>
     <string name="pref_grouping_halves">Halve</string>
@@ -573,5 +573,97 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d element valgt</item>
         <item quantity="other">%d elementer valgt</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Denne OTP Auth-sikkerhedskopi ser ud til at være krypteret. Indtast adgangskoden nedenfor.</string>
+    <string name="list_mode_title">Liste</string>
+    <string name="grid_mode_title">Gitter</string>
+    <string name="grid_view">Gittervisning</string>
+    <string name="list_view">Listevisning</string>
+    <string name="sheet_pin">Fastgør</string>
+    <string name="sheet_unpin">Frigør</string>
+    <string name="sheet_share_qr">Del QR-kode</string>
+    <string name="sheet_select">Vælg</string>
+    <string name="close">Luk</string>
+    <string name="hide_notice">Skjul meddelelse</string>
+    <string name="hide_until_next_launch">Indtil næste start</string>
+    <string name="hide_permanently">Permanent</string>
+    <string name="pref_backup_error_card_title">Vis fejl ved sikkerhedskopiering</string>
+    <string name="next_code_label">næste %1$s</string>
+    <string name="next_code_title">næste</string>
+    <string name="importer_help_otpauth">Angiv en OTP Auth-sikkerhedskopi (.otpauthdb) eller en eksporteret konto (.otpauth).</string>
+    <string name="folder_favorites">Fastgjort</string>
+    <string name="folder_collapsed">skjult</string>
+    <string name="folder_expanded">udvidet</string>
+    <string name="folder_header_description">Mappe %1$s, %2$d poster, %3$s</string>
+    <string name="pref_folder_view_title">Mappevisning</string>
+    <string name="pref_folder_view_summary">Start med en oversigt over mapper, og åbn en mappe for at se dens konti</string>
+    <string name="folder_section_system">System</string>
+    <string name="folder_section_own">Mine mapper</string>
+    <string name="folder_all_accounts">Alle konti</string>
+    <string name="folder_no_folder">Ingen mappe</string>
+    <string name="move_to_folder">Flyt til mappe</string>
+    <string name="edit_folders">Rediger mapper</string>
+    <string name="folder_empty">Ingen konti i denne mappe endnu</string>
+    <string name="add_folder_or_account">Tilføj mappe eller konto</string>
+    <string name="add_account">Tilføj konto</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Ny mappe</string>
+    <string name="folder_link_description">%1$s, %2$d konti</string>
+    <string name="add_scan_qr">Scan QR-kode</string>
+    <string name="add_scan_image">Scan billede</string>
+    <string name="add_enter_manually">Indtast manuelt</string>
+    <string name="rename_folder">Omdøb mappe</string>
+    <string name="delete_folder">Slet mappe</string>
+    <string name="delete_folder_message">Mappen fjernes. Dens konti bliver i boksen.</string>
+    <string name="reorder_folder">Omarranger mappe</string>
+    <string name="search_no_results">Ingen resultater</string>
+    <string name="editor_section_account">Konto</string>
+    <string name="editor_section_key">Nøgle</string>
+    <string name="editor_section_advanced">Avanceret</string>
+    <string name="editor_section_stats">Statistik</string>
+    <string name="import_mode_add">Tilføj</string>
+    <string name="import_mode_replace">Erstat alle</string>
+    <string name="import_select_all">Vælg alle</string>
+    <string name="import_select_none">Fravælg alle</string>
+    <string name="import_selected_count">%1$d af %2$d valgt</string>
+    <string name="import_duplicate_label">Findes allerede</string>
+    <string name="import_folder_checkbox_description">Importér mappen %1$s</string>
+    <string name="import_replace_title">Erstat alle konti?</string>
+    <string name="import_replace_backup">Opret først en sikkerhedskopi</string>
+    <string name="import_replace_confirm">Erstat</string>
+    <string name="support_github_star">Stjerne på GitHub</string>
+    <string name="support_title">Støt OTP Valid</string>
+    <string name="more_options">Flere muligheder</string>
+    <string name="search_recent">Seneste</string>
+    <string name="support_no_browser">Ingen browser fundet</string>
+    <string name="pref_support_hint_title">Vis støttemeddelelse</string>
+    <string name="pref_vault_logo_title">Vis logo på startskærmen</string>
+    <string name="assign_icons_prompt_assign">Tildel</string>
+    <string name="assign_icons_manually">Tildel ikoner automatisk</string>
+    <string name="assign_icons_none_found">Ingen matchende ikoner fundet</string>
+    <string name="icon_pack_offer_title">Hent ikonpakke</string>
+    <string name="icon_pack_offer_download">Download aegis-icons</string>
+    <string name="icon_pack_downloading">Downloader aegis-icons</string>
+    <string name="icon_pack_offer_choose">Vælg ZIP-fil</string>
+    <string name="icon_pack_offer_not_now">Ikke nu</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d konto</item>
+        <item quantity="other">%d konti</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d mappe</item>
+        <item quantity="other">%d mapper</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Importér %d konto</item>
+        <item quantity="other">Importér %d konti</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d eksisterende konto slettes.</item>
+        <item quantity="other">%d eksisterende konti slettes.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Tildel et ikon til %d konto?</item>
+        <item quantity="other">Tildel ikoner til %d konti?</item>
     </plurals>
 </resources>

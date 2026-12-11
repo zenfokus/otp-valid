@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Säkerhet</string>
     <string name="pref_section_security_summary">Konfigurera kryptering, biometrisk upplåsning, automatisk låsning och andra säkerhetsinställningar.</string>
     <string name="pref_section_import_export_title">Import &amp; export</string>
-    <string name="pref_section_import_export_summary">Importera säkerhetskopior från OTP Valid eller andra autentiseringsappar. Skapa manuella exporter av ditt OTP Valid-valv.</string>
+    <string name="pref_section_import_export_summary">Importera säkerhetskopior från Aegis, OTP Valid eller andra autentiseringsappar. Skapa manuella exporter av ditt OTP Valid-valv.</string>
     <string name="pref_section_audit_log_title">Granskningslogg</string>
     <string name="pref_section_audit_log_summary">Hitta en lista över alla rapporterade viktiga händelser som har inträffat i appen.</string>
     <string name="pref_section_backups_title">Säkerhetskopior</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Ändra färgen på koderna när de är på väg att utlöpa</string>
     <string name="pref_shared_issuer_account_name_title">Visa kontonamn endast vid behov</string>
     <string name="pref_shared_issuer_account_name_summary">Visa kontonamn endast när de har samma utfärdare. Andra kontonamn kommer att döljas.</string>
-    <string name="pref_account_name_position_summary_override">Denna inställning åsidosätts av visningsläget paneler. Kontonamn kommer att visas nedanför utfärdaren.</string>
+    <string name="pref_account_name_position_summary_override">Den här inställningen åsidosätts av det valda visningsläget (rutor eller lista). Kontonamnet visas under utfärdaren.</string>
     <string name="pref_import_file_title">Importera från fil</string>
     <string name="pref_import_file_summary">Importera polletter från en fil</string>
     <string name="pref_android_backups_title">Android-molnsäkerhetskopior</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Namn</string>
     <string name="pref_search_behavior_type_issuer">Utfärdare</string>
     <string name="pref_search_behavior_type_note">Anteckning</string>
-    <string name="pref_search_behavior_type_groups">Grupper</string>
+    <string name="pref_search_behavior_type_groups">Mappar</string>
     <string name="pref_set_password_title">Ändra lösenord</string>
     <string name="pref_set_password_summary">Ange ett nytt lösenord som kommer att krävas för att låsa upp ditt valv</string>
     <string name="no_events_title">Inga rapporterade händelser</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Textfil (.TXT)</string>
     <string name="export_format_html">Webbsida (.HTML)</string>
     <string name="export_format_hint">Exportformat</string>
-    <string name="export_all_groups">Exportera alla grupper</string>
-    <string name="export_choose_groups">Välj vilka grupper som ska exporteras</string>
+    <string name="export_all_groups">Exportera alla mappar</string>
+    <string name="export_choose_groups">Välj vilka mappar som ska exporteras</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d grupp vald</item>
-        <item quantity="other">%d grupper valda</item>
+        <item quantity="one">%d mapp markerad</item>
+        <item quantity="other">%d mappar markerade</item>
     </plurals>
-    <string name="export_no_groups_selected">Inga grupper valda för exportering</string>
-    <string name="export_html_title" comment="The title of an HTML export document">OTP Valid-export</string>
+    <string name="export_no_groups_selected">Inga mappar markerade för export</string>
+    <string name="export_html_title">OTP Valid-export</string>
     <string name="choose_authentication_method">Säkerhet</string>
     <string name="authentication_method_explanation">OTP Valid är en säkerhetsfokuserad 2FA-app. Polletter lagras i ett valv som, om så önskas, kan krypteras med ett lösenord som du väljer. Om en angripare får tag i din krypterade valvfil, kommer hen inte att kunna komma åt innehållet utan att känna till lösenordet.\n\nVi har förvalt det alternativ som vi tror passar bäst för din enhet.</string>
     <string name="authentication_method_none">Ingen</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Lås upp\nvalvet</string>
     <string name="auth_use_biometrics">Eller tryck här för att använda <font fgcolor="#FF0D86C1">biometri</font></string>
     <string name="set_password">Ange ett lösenord</string>
-    <string name="set_group">Ange ett gruppnamn</string>
+    <string name="set_group">Ange ett mappnamn</string>
     <string name="set_number">Ange ett nummer</string>
     <string name="set_password_confirm">Bekräfta lösenordet</string>
     <string name="invalid_password">Lösenordet är felaktigt</string>
@@ -209,9 +209,9 @@
     <string name="edit">Redigera</string>
     <string name="select_all">Markera alla</string>
     <string name="assign_icons">Tilldela ikoner</string>
-    <string name="assign_groups">Tilldela grupp</string>
-    <string name="assign_groups_dialog_summary">Välj en grupp som du vill tilldela de valda posterna till.</string>
-    <string name="assign_groups_dialog_dropdown">Välj grupp</string>
+    <string name="assign_groups">Tilldela till mapp</string>
+    <string name="assign_groups_dialog_summary">Välj den mapp som de markerade posterna ska tilldelas.</string>
+    <string name="assign_groups_dialog_dropdown">Välj mapp</string>
     <string name="favorite" comment="Verb">Favoritmarkera</string>
     <string name="unfavorite" comment="Verb">Ta bort som favorit</string>
     <string name="error_all_caps">FEL</string>
@@ -329,19 +329,19 @@
     <string name="unrelated_google_auth_batches_error">Exporten innehåller information gällande en orelaterad omgång. Försök att importera 1 omgång i taget.</string>
     <string name="no_tokens_can_be_imported">Inga polletter kan importeras till följd av detta</string>
     <string name="unlocking_vault">Låser upp valvet</string>
-    <string name="rename_group">Byt namn på grupp</string>
-    <string name="no_group_selection">Om en post inte tillhör någon grupp hittar du den under \"Grupplös\".</string>
-    <string name="remove_group">Ta bort grupp</string>
-    <string name="remove_group_description">Är du säker på att du vill ta bort denna grupp? Poster i denna grupp kommer automatiskt att flyttas till \'Grupplös\'.</string>
-    <string name="remove_unused_groups">Radera oanvända grupper</string>
-    <string name="remove_unused_groups_description">Är du säker på att du vill radera alla grupper som inte är tilldelade någon post?</string>
+    <string name="rename_group">Byt namn på mapp</string>
+    <string name="no_group_selection">Om en post inte tillhör någon mapp finns den under ”Ingen mapp”.</string>
+    <string name="remove_group">Ta bort mapp</string>
+    <string name="remove_group_description">Vill du verkligen ta bort den här mappen? Dess poster flyttas automatiskt till ”Ingen mapp”.</string>
+    <string name="remove_unused_groups">Ta bort oanvända mappar</string>
+    <string name="remove_unused_groups_description">Vill du verkligen ta bort alla mappar som inte är tilldelade någon post?</string>
     <string name="remove_icon_pack">Ta bort ikonpaket</string>
     <string name="remove_icon_pack_description">Är du säker på att du vill ta bort detta ikonpaket? Poster som använder ikoner från detta paket kommer inte att påverkas.</string>
     <string name="details">Detaljer</string>
     <string name="show_error_details">Visa detaljerad felinformation</string>
     <string name="lock">Lås</string>
     <string name="name">Namn</string>
-    <string name="no_group">Grupplös</string>
+    <string name="no_group">Ingen mapp</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Sortera</string>
     <string name="sort_alphabetically">Utfärdare (A till Ö)</string>
     <string name="sort_alphabetically_reverse">Utfärdare (Ö till A)</string>
@@ -352,11 +352,11 @@
     <string name="sort_custom">Anpassad</string>
     <string name="last_used">Senast använd</string>
     <string name="last_used_never">aldrig</string>
-    <string name="new_group">Ny grupp…</string>
-    <string name="group">Grupp</string>
-    <string name="group_name_hint">Gruppnamn</string>
-    <string name="preference_manage_groups">Redigera grupper</string>
-    <string name="preference_manage_groups_summary">Hantera och radera dina grupper här</string>
+    <string name="new_group">Ny mapp…</string>
+    <string name="group">Mapp</string>
+    <string name="group_name_hint">Mappnamn</string>
+    <string name="preference_manage_groups">Redigera mappar</string>
+    <string name="preference_manage_groups_summary">Hantera och ta bort dina mappar här</string>
     <string name="preference_reset_usage_count">Nollställ användningsantal</string>
     <string name="preference_reset_usage_count_summary">Nollställ antalet användningar av alla poster i ditt valv</string>
     <string name="preference_reset_usage_count_dialog">Är du säker på att du vill ändra antalet användningar av alla poster i ditt valv till 0?</string>
@@ -375,12 +375,12 @@
         <item quantity="other">Är du säker på att du vill ta bort %d poster med följande namn:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Bekräfta borttagning</string>
-    <string name="pref_haptic_feedback_summary">Få enheten att vibrera när koder uppdateras</string>
+    <string name="pref_haptic_feedback_summary">Låt enheten vibrera när koder uppdateras eller en kod kopieras</string>
     <string name="pref_haptic_feedback_title">Haptisk återkoppling</string>
     <string name="pref_highlight_entry_title">Markera polletter vid tryck</string>
     <string name="pref_highlight_entry_summary">Gör polletterna lättare att särskilja från varandra genom att tillfälligt markera dem vid tryck</string>
-    <string name="pref_groups_multiselect_title">Välj flera grupper</string>
-    <string name="pref_groups_multiselect_summary">Tillåt val av flera grupper samtidigt</string>
+    <string name="pref_groups_multiselect_title">Välj flera mappar</string>
+    <string name="pref_groups_multiselect_summary">Tillåt att flera mappar väljs samtidigt</string>
     <string name="pref_minimize_on_copy_title">Minimera vid kopiering</string>
     <string name="pref_minimize_on_copy_summary">Minimera appen efter att en pollett har kopierats</string>
     <string name="pref_copy_behavior_title">Kopiera polletter till urklipp</string>
@@ -424,7 +424,7 @@
     <string name="whats_new">Vad är nytt</string>
     <string name="github_description">Källkod, problem och information</string>
     <string name="license">Licens</string>
-    <string name="license_description">OTP Valid är licensierad under GPLv3</string>
+    <string name="license_description">OTP Valid bygger på Aegis Authenticator och är licensierat under GPLv3</string>
     <string name="third_party_licenses">Tredjepartslicenser</string>
     <string name="third_party_licenses_description">Licenser för de tredjepartsbibliotek OTP Valid använder</string>
     <string name="country_netherlands">Nederländerna</string>
@@ -470,7 +470,7 @@
     <string name="switch_camera">Byt kamera</string>
     <string name="empty_list">Det finns inga koder att visa. Börja lägga till poster genom att trycka på plustecknet i det nedre högra hörnet.</string>
     <string name="empty_list_title">Inga poster hittades</string>
-    <string name="empty_group_list_title">Inga grupper hittades</string>
+    <string name="empty_group_list_title">Inga mappar hittades</string>
     <string name="no_icon_packs">Inga ikonpaket har importerats ännu. Tryck på plustecknet för att importera ett. Tips: testa <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Inga ikonpaket</string>
     <string name="pick_icon">Välj en ikon</string>
@@ -497,7 +497,7 @@
     <string name="pref_pin_keyboard_title">Använd pinkodstangentbordet på låsskärmen</string>
     <string name="pref_pin_keyboard_summary">Aktivera denna om du vill aktivera pinkodstangentbordet på låsskärmen. Detta fungerar endast med numeriska lösenord.</string>
     <string name="title_activity_preferences">Inställningar</string>
-    <string name="title_activity_manage_groups">Hantera grupper</string>
+    <string name="title_activity_manage_groups">Hantera mappar</string>
     <string name="title_activity_transfer">Överför poster</string>
     <string name="title_activity_about">Om</string>
     <string name="title_activity_edit_entry">Redigera post</string>
@@ -536,7 +536,7 @@
     <string name="import_assign_icons_dialog_title">Tilldela ikoner</string>
     <string name="import_assign_icons_dialog_text">Vill du tilldela ikoner till de importerade posterna?</string>
     <string name="importer_encrypted_exception_google_authenticator">Krypterad post hoppades över: %s</string>
-    <string name="groups">Grupper</string>
+    <string name="groups">Mappar</string>
     <string name="pref_focus_search">Fokusera sökfältet vid appstart</string>
     <string name="pref_focus_search_summary">Fokusera sökfältet direkt när appen öppnas.</string>
     <string name="pref_grouping_halves">Halvor</string>
@@ -573,5 +573,97 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d objekt valt</item>
         <item quantity="other">%d objekt valda</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Den här OTP Auth-säkerhetskopian verkar vara krypterad. Ange lösenordet nedan.</string>
+    <string name="list_mode_title">Lista</string>
+    <string name="grid_mode_title">Rutnät</string>
+    <string name="grid_view">Rutnätsvy</string>
+    <string name="list_view">Listvy</string>
+    <string name="sheet_pin">Fäst</string>
+    <string name="sheet_unpin">Lossa</string>
+    <string name="sheet_share_qr">Dela QR-kod</string>
+    <string name="sheet_select">Välj</string>
+    <string name="close">Stäng</string>
+    <string name="hide_notice">Dölj meddelande</string>
+    <string name="hide_until_next_launch">Till nästa start</string>
+    <string name="hide_permanently">Permanent</string>
+    <string name="pref_backup_error_card_title">Visa säkerhetskopieringsfel</string>
+    <string name="next_code_label">nästa %1$s</string>
+    <string name="next_code_title">nästa</string>
+    <string name="importer_help_otpauth">Ange en säkerhetskopia från OTP Auth (.otpauthdb) eller ett exporterat konto (.otpauth).</string>
+    <string name="folder_favorites">Fästa</string>
+    <string name="folder_collapsed">hopfälld</string>
+    <string name="folder_expanded">utfälld</string>
+    <string name="folder_header_description">Mapp %1$s, %2$d poster, %3$s</string>
+    <string name="pref_folder_view_title">Mappvy</string>
+    <string name="pref_folder_view_summary">Börja med en översikt över mappar och öppna en mapp för att se dess konton</string>
+    <string name="folder_section_system">System</string>
+    <string name="folder_section_own">Mina mappar</string>
+    <string name="folder_all_accounts">Alla konton</string>
+    <string name="folder_no_folder">Ingen mapp</string>
+    <string name="move_to_folder">Flytta till mapp</string>
+    <string name="edit_folders">Redigera mappar</string>
+    <string name="folder_empty">Inga konton i den här mappen än</string>
+    <string name="add_folder_or_account">Lägg till mapp eller konto</string>
+    <string name="add_account">Lägg till konto</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Ny mapp</string>
+    <string name="folder_link_description">%1$s, %2$d konton</string>
+    <string name="add_scan_qr">Skanna QR-kod</string>
+    <string name="add_scan_image">Skanna bild</string>
+    <string name="add_enter_manually">Ange manuellt</string>
+    <string name="rename_folder">Byt namn på mapp</string>
+    <string name="delete_folder">Ta bort mapp</string>
+    <string name="delete_folder_message">Mappen tas bort. Dess konton finns kvar i valvet.</string>
+    <string name="reorder_folder">Ändra ordning på mapp</string>
+    <string name="search_no_results">Inga resultat</string>
+    <string name="editor_section_account">Konto</string>
+    <string name="editor_section_key">Nyckel</string>
+    <string name="editor_section_advanced">Avancerat</string>
+    <string name="editor_section_stats">Statistik</string>
+    <string name="import_mode_add">Lägg till</string>
+    <string name="import_mode_replace">Ersätt allt</string>
+    <string name="import_select_all">Markera alla</string>
+    <string name="import_select_none">Avmarkera alla</string>
+    <string name="import_selected_count">%1$d av %2$d markerade</string>
+    <string name="import_duplicate_label">Finns redan</string>
+    <string name="import_folder_checkbox_description">Importera mappen %1$s</string>
+    <string name="import_replace_title">Ersätta alla konton?</string>
+    <string name="import_replace_backup">Skapa en säkerhetskopia först</string>
+    <string name="import_replace_confirm">Ersätt</string>
+    <string name="support_github_star">Stjärna på GitHub</string>
+    <string name="support_title">Stöd OTP Valid</string>
+    <string name="more_options">Fler alternativ</string>
+    <string name="search_recent">Senaste</string>
+    <string name="support_no_browser">Ingen webbläsare hittades</string>
+    <string name="pref_support_hint_title">Visa stödmeddelande</string>
+    <string name="pref_vault_logo_title">Visa logotyp på startskärmen</string>
+    <string name="assign_icons_prompt_assign">Tilldela</string>
+    <string name="assign_icons_manually">Tilldela ikoner automatiskt</string>
+    <string name="assign_icons_none_found">Inga matchande ikoner hittades</string>
+    <string name="icon_pack_offer_title">Hämta ikonpaket</string>
+    <string name="icon_pack_offer_download">Ladda ner aegis-icons</string>
+    <string name="icon_pack_downloading">Laddar ner aegis-icons</string>
+    <string name="icon_pack_offer_choose">Välj ZIP-fil</string>
+    <string name="icon_pack_offer_not_now">Inte nu</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d konto</item>
+        <item quantity="other">%d konton</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d mapp</item>
+        <item quantity="other">%d mappar</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Importera %d konto</item>
+        <item quantity="other">Importera %d konton</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d befintligt konto tas bort.</item>
+        <item quantity="other">%d befintliga konton tas bort.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Tilldela en ikon till %d konto?</item>
+        <item quantity="other">Tilldela ikoner till %d konton?</item>
     </plurals>
 </resources>

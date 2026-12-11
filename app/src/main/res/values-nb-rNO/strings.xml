@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Sikkerhet</string>
     <string name="pref_section_security_summary">Konfigurer kryptering, biometrisk opplåsing, automatisk låsing og andre sikkerhetsinnstillinger.</string>
     <string name="pref_section_import_export_title">Import &amp; Eksport</string>
-    <string name="pref_section_import_export_summary">Importer sikkerhetskopier av OTP Valid eller andre autentiseringsapper. Opprett en manuell eksport av OTP Valid-hvelvet ditt.</string>
+    <string name="pref_section_import_export_summary">Importer sikkerhetskopier fra Aegis, OTP Valid eller andre autentiseringsapper. Lag manuelle eksporter av OTP Valid-hvelvet ditt.</string>
     <string name="pref_section_audit_log_title">Revisjonslogg</string>
     <string name="pref_section_audit_log_summary">Finn en liste over alle rapporterte viktige hendelser i appen.</string>
     <string name="pref_section_backups_title">Sikkerhetskopier</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Endre farge på koder når de er i ferd med å utløpe</string>
     <string name="pref_shared_issuer_account_name_title">Bare vis brukernavn ved behov</string>
     <string name="pref_shared_issuer_account_name_summary">Vis kun brukernavn hvis oppføringene har felles utsteder. Andre brukernavn vil være skjult.</string>
-    <string name="pref_account_name_position_summary_override">Denne innstillingen blir overstyrt av visningsmodusen «Fliser». Kontonavn vil vises under utstederen.</string>
+    <string name="pref_account_name_position_summary_override">Denne innstillingen overstyres av valgt visningsmodus (fliser eller liste). Kontonavnet vises under utstederen.</string>
     <string name="pref_import_file_title">Importer fra fil</string>
     <string name="pref_import_file_summary">Importer nøkler fra en fil</string>
     <string name="pref_android_backups_title">Android-sikkerhetskopiering i skyen</string>
@@ -117,7 +117,7 @@
     <string name="pref_search_behavior_type_name">Navn</string>
     <string name="pref_search_behavior_type_issuer">Utsteder</string>
     <string name="pref_search_behavior_type_note">Notat</string>
-    <string name="pref_search_behavior_type_groups">Grupper</string>
+    <string name="pref_search_behavior_type_groups">Mapper</string>
     <string name="pref_set_password_title">Bytt passord</string>
     <string name="pref_set_password_summary">Angi et nytt passord til opplåsing av hvelvet ditt</string>
     <string name="no_events_title">Ingen rapporterte hendelser</string>
@@ -149,14 +149,14 @@
     <string name="export_format_google_auth_uri">Tekstfil (.TXT)</string>
     <string name="export_format_html">Nettside (.HTML)</string>
     <string name="export_format_hint">Eksporteringsformat</string>
-    <string name="export_all_groups">Eksporter alle grupper</string>
-    <string name="export_choose_groups">Velg hvilke grupper som skal eksporteres</string>
+    <string name="export_all_groups">Eksporter alle mapper</string>
+    <string name="export_choose_groups">Velg hvilke mapper som skal eksporteres</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d gruppe valgt</item>
-        <item quantity="other">%d grupper valgt</item>
+        <item quantity="one">%d mappe valgt</item>
+        <item quantity="other">%d mapper valgt</item>
     </plurals>
-    <string name="export_no_groups_selected">Ingen grupper valgt for eksportering</string>
-    <string name="export_html_title" comment="The title of an HTML export document">OTP Valid eksportering</string>
+    <string name="export_no_groups_selected">Ingen mapper valgt for eksport</string>
+    <string name="export_html_title">OTP Valid-eksport</string>
     <string name="choose_authentication_method">Sikkerhet</string>
     <string name="authentication_method_explanation">OTP Valid er en sikkerhetsfokusert app for tofaktorautentisering (2FA). Nøklene blir lagret i et hvelv, som kan krypteres med passord etter eget ønske. Hvis en angriper får tilgang til den krypterte hvelv-filen, vil de i så fall ikke kunne få tilgang til innholdet uten passordet.\n\nVi har forhåndsvalgt løsningen vi mener passer best til enheten din.</string>
     <string name="authentication_method_none">Ingen</string>
@@ -170,7 +170,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Lås opp\nhvelvet</string>
     <string name="auth_use_biometrics">Eller trykk her for å bruke <font fgcolor="#FF0D86C1">biometri</font></string>
     <string name="set_password">Vennligst skriv inn et passord</string>
-    <string name="set_group">Vennligst skriv inn et gruppenavn</string>
+    <string name="set_group">Skriv inn et mappenavn</string>
     <string name="set_number">Vennligst skriv inn et nummer</string>
     <string name="set_password_confirm">Vennligst bekreft passordet</string>
     <string name="invalid_password">Passordet er feil</string>
@@ -204,9 +204,9 @@
     <string name="edit">Rediger</string>
     <string name="select_all">Velg alle</string>
     <string name="assign_icons">Tildel ikoner</string>
-    <string name="assign_groups">Legg til i gruppe</string>
-    <string name="assign_groups_dialog_summary">Velg i hvilken gruppe du vil legge til de valgte oppføringene.</string>
-    <string name="assign_groups_dialog_dropdown">Velg gruppe</string>
+    <string name="assign_groups">Tildel til mappe</string>
+    <string name="assign_groups_dialog_summary">Velg mappen du vil tildele de valgte oppføringene til.</string>
+    <string name="assign_groups_dialog_dropdown">Velg mappe</string>
     <string name="favorite" comment="Verb">Legg til som favoritt</string>
     <string name="unfavorite" comment="Verb">Fjern fra favoritter</string>
     <string name="error_all_caps">FEIL</string>
@@ -323,16 +323,16 @@
     <string name="import_google_auth_failure">Importering av eksport fra Google Authenticator mislyktes</string>
     <string name="no_tokens_can_be_imported">Ingen nøkler kan importeres som resultat</string>
     <string name="unlocking_vault">Låser opp hvelvet</string>
-    <string name="rename_group">Endre gruppenavn</string>
-    <string name="remove_group">Fjern gruppe</string>
-    <string name="remove_unused_groups">Slett ubrukte grupper</string>
-    <string name="remove_unused_groups_description">Er du sikker på at du ønsker å slette alle grupper som ikke brukes av noen oppføringer?</string>
+    <string name="rename_group">Gi mappen nytt navn</string>
+    <string name="remove_group">Fjern mappe</string>
+    <string name="remove_unused_groups">Slett ubrukte mapper</string>
+    <string name="remove_unused_groups_description">Er du sikker på at du vil slette alle mapper som ikke er tildelt en oppføring?</string>
     <string name="remove_icon_pack">Fjern ikonpakke</string>
     <string name="details">Detaljer</string>
     <string name="show_error_details">Vis feildetaljer</string>
     <string name="lock">Lås</string>
     <string name="name">Navn</string>
-    <string name="no_group">Ingen gruppe</string>
+    <string name="no_group">Ingen mappe</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Sorter</string>
     <string name="sort_alphabetically">Utsteder (A til Å)</string>
     <string name="sort_alphabetically_reverse">Utsteder (Å til A)</string>
@@ -343,11 +343,11 @@
     <string name="sort_custom">Egendefinert</string>
     <string name="last_used">Sist brukt</string>
     <string name="last_used_never">aldri</string>
-    <string name="new_group">Ny gruppe…</string>
-    <string name="group">Gruppe</string>
-    <string name="group_name_hint">Gruppenavn</string>
-    <string name="preference_manage_groups">Rediger grupper</string>
-    <string name="preference_manage_groups_summary">Administrer og slett gruppene dine her</string>
+    <string name="new_group">Ny mappe…</string>
+    <string name="group">Mappe</string>
+    <string name="group_name_hint">Mappenavn</string>
+    <string name="preference_manage_groups">Rediger mapper</string>
+    <string name="preference_manage_groups_summary">Administrer og slett mappene dine her</string>
     <string name="preference_reset_usage_count">Tilbakestill bruksfrekvens</string>
     <string name="note" comment="Users can add a note to an entry">Notat</string>
     <string name="clear">Tøm</string>
@@ -387,7 +387,7 @@
     <string name="whats_new">Nyheter</string>
     <string name="github_description">Kildekode, problemer og informasjon</string>
     <string name="license">Lisens</string>
-    <string name="license_description">OTP Valid er lisensiert under GPLv3</string>
+    <string name="license_description">OTP Valid er basert på Aegis Authenticator og lisensiert under GPLv3</string>
     <string name="third_party_licenses">Tredjepartslisenser</string>
     <string name="third_party_licenses_description">Lisenser til tredjepartsbiblioteker OTP Valid benytter</string>
     <string name="country_netherlands">Nederland</string>
@@ -416,7 +416,7 @@
     <string name="switch_camera">Bytt kamera</string>
     <string name="empty_list">Det er ingen koder å vise. Legg til oppføringer ved å trykke på pluss-ikonet nederst til høyre</string>
     <string name="empty_list_title">Ingen oppføringer funnet</string>
-    <string name="empty_group_list_title">Ingen grupper funnet</string>
+    <string name="empty_group_list_title">Fant ingen mapper</string>
     <string name="no_icon_packs">Ingen importerte ikonpakker enda. Trykk på pluss-ikonet for å importere en. Tips: prøv <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Ingen ikonpakker</string>
     <string name="pick_icon">Velg et ikon</string>
@@ -441,7 +441,7 @@
     <string name="password_strength_unknown">Passordet er for langt for styrkeanalyse</string>
     <string name="pref_pin_keyboard_title">Bruk PIN-kode tastatur på appens låseskjerm</string>
     <string name="title_activity_preferences">Innstillinger</string>
-    <string name="title_activity_manage_groups">Administrer grupper</string>
+    <string name="title_activity_manage_groups">Administrer mapper</string>
     <string name="title_activity_transfer">Overfør oppføringer</string>
     <string name="title_activity_about">Om</string>
     <string name="title_activity_edit_entry">Rediger oppføring</string>
@@ -460,7 +460,7 @@
     <string name="import_assign_icons_dialog_title">Tildel ikoner</string>
     <string name="import_assign_icons_dialog_text">Ønsker du å tildele ikoner til de importerte oppføringene?</string>
     <string name="importer_encrypted_exception_google_authenticator">Kryptert oppføring ble hoppet over: %s</string>
-    <string name="groups">Grupper</string>
+    <string name="groups">Mapper</string>
     <string name="pref_focus_search">Fokuser på søkefelt når appen startes</string>
     <string name="pref_focus_search_summary">Fokuser på søkefelt med en gang appen er åpnet.</string>
     <string name="pref_grouping_halves">Halvert</string>
@@ -497,5 +497,102 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d element valgt</item>
         <item quantity="other">%d elementer valgt</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Denne OTP Auth-sikkerhetskopien ser ut til å være kryptert. Skriv inn passordet nedenfor.</string>
+    <string name="list_mode_title">Liste</string>
+    <string name="grid_mode_title">Rutenett</string>
+    <string name="grid_view">Rutenettvisning</string>
+    <string name="list_view">Listevisning</string>
+    <string name="sheet_pin">Fest</string>
+    <string name="sheet_unpin">Løsne</string>
+    <string name="sheet_share_qr">Del QR-kode</string>
+    <string name="sheet_select">Velg</string>
+    <string name="close">Lukk</string>
+    <string name="hide_notice">Skjul melding</string>
+    <string name="hide_until_next_launch">Til neste oppstart</string>
+    <string name="hide_permanently">Permanent</string>
+    <string name="pref_backup_error_card_title">Vis feil ved sikkerhetskopiering</string>
+    <string name="next_code_label">neste %1$s</string>
+    <string name="next_code_title">neste</string>
+    <string name="importer_help_otpauth">Oppgi en OTP Auth-sikkerhetskopi (.otpauthdb) eller en eksportert konto (.otpauth).</string>
+    <string name="folder_favorites">Festet</string>
+    <string name="folder_collapsed">skjult</string>
+    <string name="folder_expanded">utvidet</string>
+    <string name="folder_header_description">Mappe %1$s, %2$d oppføringer, %3$s</string>
+    <string name="pref_folder_view_title">Mappevisning</string>
+    <string name="pref_folder_view_summary">Start med en oversikt over mapper, og åpne en mappe for å se kontoene i den</string>
+    <string name="folder_section_system">System</string>
+    <string name="folder_section_own">Mine mapper</string>
+    <string name="folder_all_accounts">Alle kontoer</string>
+    <string name="folder_no_folder">Ingen mappe</string>
+    <string name="move_to_folder">Flytt til mappe</string>
+    <string name="edit_folders">Rediger mapper</string>
+    <string name="folder_empty">Ingen kontoer i denne mappen ennå</string>
+    <string name="add_folder_or_account">Legg til mappe eller konto</string>
+    <string name="add_account">Legg til konto</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Ny mappe</string>
+    <string name="folder_link_description">%1$s, %2$d kontoer</string>
+    <string name="add_scan_qr">Skann QR-kode</string>
+    <string name="add_scan_image">Skann bilde</string>
+    <string name="add_enter_manually">Skriv inn manuelt</string>
+    <string name="rename_folder">Gi mappen nytt navn</string>
+    <string name="delete_folder">Slett mappe</string>
+    <string name="delete_folder_message">Mappen fjernes. Kontoene i den blir værende i hvelvet.</string>
+    <string name="reorder_folder">Endre rekkefølge på mappe</string>
+    <string name="search_no_results">Ingen resultater</string>
+    <string name="editor_section_account">Konto</string>
+    <string name="editor_section_key">Nøkkel</string>
+    <string name="editor_section_advanced">Avansert</string>
+    <string name="editor_section_stats">Statistikk</string>
+    <string name="import_mode_add">Legg til</string>
+    <string name="import_mode_replace">Erstatt alle</string>
+    <string name="import_select_all">Velg alle</string>
+    <string name="import_select_none">Velg ingen</string>
+    <string name="import_selected_count">%1$d av %2$d valgt</string>
+    <string name="import_duplicate_label">Finnes allerede</string>
+    <string name="import_folder_checkbox_description">Importer mappen %1$s</string>
+    <string name="import_replace_title">Erstatte alle kontoer?</string>
+    <string name="import_replace_backup">Lag en sikkerhetskopi først</string>
+    <string name="import_replace_confirm">Erstatt</string>
+    <string name="support_github_star">Stjerne på GitHub</string>
+    <string name="support_title">Støtt OTP Valid</string>
+    <string name="more_options">Flere alternativer</string>
+    <string name="search_recent">Nylige</string>
+    <string name="support_no_browser">Fant ingen nettleser</string>
+    <string name="pref_support_hint_title">Vis støttemelding</string>
+    <string name="pref_vault_logo_title">Vis logo på startskjermen</string>
+    <string name="assign_icons_prompt_assign">Tildel</string>
+    <string name="assign_icons_manually">Tildel ikoner automatisk</string>
+    <string name="assign_icons_none_found">Fant ingen samsvarende ikoner</string>
+    <string name="icon_pack_offer_title">Hent ikonpakke</string>
+    <string name="icon_pack_offer_download">Last ned aegis-icons</string>
+    <string name="icon_pack_downloading">Laster ned aegis-icons</string>
+    <string name="icon_pack_offer_choose">Velg ZIP-fil</string>
+    <string name="icon_pack_offer_not_now">Ikke nå</string>
+    <string name="no_group_selection">Hvis en oppføring ikke tilhører noen mappe, finner du den under «Ingen mappe».</string>
+    <string name="remove_group_description">Er du sikker på at du vil fjerne denne mappen? Oppføringene i den flyttes automatisk til «Ingen mappe».</string>
+    <string name="pref_haptic_feedback_summary">La enheten vibrere når koder oppdateres eller en kode kopieres</string>
+    <string name="pref_groups_multiselect_title">Velg flere mapper</string>
+    <string name="pref_groups_multiselect_summary">Tillat valg av flere mapper samtidig</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d konto</item>
+        <item quantity="other">%d kontoer</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d mappe</item>
+        <item quantity="other">%d mapper</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Importer %d konto</item>
+        <item quantity="other">Importer %d kontoer</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d eksisterende konto slettes.</item>
+        <item quantity="other">%d eksisterende kontoer slettes.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Tildele et ikon til %d konto?</item>
+        <item quantity="other">Tildele ikoner til %d kontoer?</item>
     </plurals>
 </resources>

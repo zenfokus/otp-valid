@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Segurtasuna</string>
     <string name="pref_section_security_summary">Zifratzea, desblokeatzeko elementu biometrikoak erabiltzea, automatikoki blokeatzea eta beste segurtasun ezarpen batzuk kudeatu.</string>
     <string name="pref_section_import_export_title">Inportatu eta esportatu</string>
-    <string name="pref_section_import_export_summary">OTP Valid edo beste aplikazio batzuen segurtasun-kopiak inportatu. Zure OTP Valid biltegiaren eskuzko esportazioak sortu.</string>
+    <string name="pref_section_import_export_summary">Inportatu Aegis, OTP Valid edo beste autentifikazio-aplikazio batzuen babeskopiak. Sortu zure OTP Valid kutxa gotorraren esportazio eskuzkoak.</string>
     <string name="pref_section_audit_log_title">Erregistroa</string>
     <string name="pref_section_audit_log_summary">Appean gertatutako gertaeren zerrenda agertuko da.</string>
     <string name="pref_section_backups_title">Segurtasun-kopiak</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Aldatu kodeen koloreak iraungitzera doazenean</string>
     <string name="pref_shared_issuer_account_name_title">Kontuaren izena beharrezkoa denean bakarrik erakutsi</string>
     <string name="pref_shared_issuer_account_name_summary">Kontuen izenak jaulkitzaile bera dutenean bakarrik erakutsi. Beste kontu izenak ezkutuan egongo dira.</string>
-    <string name="pref_account_name_position_summary_override">Ezarpen hau lauzen bistak gainidazten du. Kontuaren izena jaulkitzailearen azpian erakutsiko da beti.</string>
+    <string name="pref_account_name_position_summary_override">Ezarpen hau aukeratutako ikuspegi-moduak (lauzak edo zerrenda) gainidazten du. Kontuaren izena jaulkitzailearen azpian agertuko da.</string>
     <string name="pref_import_file_title">Inportatu fitxategi batetik</string>
     <string name="pref_import_file_summary">Inportatu marka-ikurrak fitxategi batetik</string>
     <string name="pref_android_backups_title">Androiden lainoko segurtasun kopiak</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Izena</string>
     <string name="pref_search_behavior_type_issuer">Jaulkitzailea</string>
     <string name="pref_search_behavior_type_note">Oharra</string>
-    <string name="pref_search_behavior_type_groups">Taldeak</string>
+    <string name="pref_search_behavior_type_groups">Karpetak</string>
     <string name="pref_set_password_title">Aldatu pasahitza</string>
     <string name="pref_set_password_summary">Ezarri biltegia desblokeatzeko erabiliko duzun pasahitz berria</string>
     <string name="no_events_title">Ez dago gertaerarik</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Testu fitxategia (.TXT)</string>
     <string name="export_format_html">Web orrialdea (.HTML)</string>
     <string name="export_format_hint">Esportazio formatua</string>
-    <string name="export_all_groups">Esportatu talde guztiak</string>
-    <string name="export_choose_groups">Aukeratu zein talde esportatu</string>
+    <string name="export_all_groups">Esportatu karpeta guztiak</string>
+    <string name="export_choose_groups">Hautatu esportatu beharreko karpetak</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">Talde %d aukeratuta</item>
-        <item quantity="other">%d talde aukeratuta</item>
+        <item quantity="one">Karpeta %d hautatuta</item>
+        <item quantity="other">%d karpeta hautatuta</item>
     </plurals>
-    <string name="export_no_groups_selected">Ez duzu talderik aukeratu esportatzeko</string>
-    <string name="export_html_title" comment="The title of an HTML export document">OTP Valid Esportazioa</string>
+    <string name="export_no_groups_selected">Ez da karpetarik hautatu esportatzeko</string>
+    <string name="export_html_title">OTP Valid esportazioa</string>
     <string name="choose_authentication_method">Segurtasuna</string>
     <string name="authentication_method_explanation">OTP Valid segurtasunean oinarritutako 2FA aplikazioa da. Tokenak biltegi batean gordetzen dira. Biltegi hori nahi izanez gero, aukeratu duzun pasahitzarekin zifratu daiteke. Erasotzaile batek biltegi enkriptatuko fitxategia lortzen badu, ezingo du edukira sartu pasahitza jakin gabe.\n\nZure gailuarentzat hobeto egokituko litzatekeela uste dugun aukera hautatu dugu.</string>
     <string name="authentication_method_none">Bat ere ez</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Desblokeatu\nbiltegia</string>
     <string name="auth_use_biometrics">Edo sakatu hemen <font fgcolor="#FF0D86C1">biometria</font> erabiltzeko</string>
     <string name="set_password">Sartu pasahitz bat mesedez</string>
-    <string name="set_group">Sartu talde izen bat mesedez</string>
+    <string name="set_group">Idatzi karpetaren izena</string>
     <string name="set_number">Sartu zenbaki bat mesedez</string>
     <string name="set_password_confirm">Berretsi pasahitza mesedez</string>
     <string name="invalid_password">Pasahitza ez da zuzena</string>
@@ -208,9 +208,9 @@
     <string name="edit">Editatu</string>
     <string name="select_all">Aukeratu guztiak</string>
     <string name="assign_icons">Esleitu ikonoak</string>
-    <string name="assign_groups">Esleitu taldeari</string>
-    <string name="assign_groups_dialog_summary">Aukeratu aukeratutako elementuak zein talderi esleitu.</string>
-    <string name="assign_groups_dialog_dropdown">Aukeratu taldea</string>
+    <string name="assign_groups">Esleitu karpetari</string>
+    <string name="assign_groups_dialog_summary">Hautatu hautatutako sarrerak zein karpetari esleitu nahi dizkiozun.</string>
+    <string name="assign_groups_dialog_dropdown">Hautatu karpeta</string>
     <string name="favorite" comment="Verb">Gogokoa</string>
     <string name="unfavorite" comment="Verb">Gogokoetatik kendu</string>
     <string name="error_all_caps">Errorea</string>
@@ -328,19 +328,19 @@
     <string name="unrelated_google_auth_batches_error">Esportazioak zerikusirik ez duen sorta baten informazioa du. Saiatu sorta bakoitza bere aldetik inportatzen.</string>
     <string name="no_tokens_can_be_imported">Ez izan da tokenik inportatu</string>
     <string name="unlocking_vault">Biltegia desblokeatzen</string>
-    <string name="rename_group">Berrizendatu taldea</string>
-    <string name="no_group_selection">Sarrera ez bada talde baten parte \"Talde gabekoak\" atalean egongo da.</string>
-    <string name="remove_group">Ezabatu taldea</string>
-    <string name="remove_group_description">Ziur zaude talde hau ezabatu nahi duzula? Talde honetako sarrerak automatikoki aldatuko dira \'Talderik ez\' aukerara.</string>
-    <string name="remove_unused_groups">Ezabatu erabili gabeko taldeak</string>
-    <string name="remove_unused_groups_description">Ziur zaude sarrera bati ere esleitu gabeko talde guztiak ezabatu nahi dituzula?</string>
+    <string name="rename_group">Aldatu karpetaren izena</string>
+    <string name="no_group_selection">Sarrera bat inongo karpetatan ez badago, «Karpetarik gabe» atalean aurkituko duzu.</string>
+    <string name="remove_group">Kendu karpeta</string>
+    <string name="remove_group_description">Ziur karpeta hau kendu nahi duzula? Bere sarrerak automatikoki «Karpetarik gabe» atalera pasatuko dira.</string>
+    <string name="remove_unused_groups">Ezabatu erabili gabeko karpetak</string>
+    <string name="remove_unused_groups_description">Ziur inongo sarrerari esleituta ez dauden karpeta guztiak ezabatu nahi dituzula?</string>
     <string name="remove_icon_pack">Ezabatu ikono multzoa</string>
     <string name="remove_icon_pack_description">Ziur zaude ikono multzo hau ezabatzeaz? Ikono multzo honetako ikonoak darabiltzaten sarreretan ez da aldaketarik egongo.</string>
     <string name="details">Xehetasunak</string>
     <string name="show_error_details">Erakutsi errorearen xehetasunak</string>
     <string name="lock">Blokeatu</string>
     <string name="name">Izena</string>
-    <string name="no_group">Talderik ez</string>
+    <string name="no_group">Karpetarik gabe</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Ordenatu</string>
     <string name="sort_alphabetically">Igorlea (A-tik Z-ra)</string>
     <string name="sort_alphabetically_reverse">Igorlea (Z-tik A-ra)</string>
@@ -351,11 +351,11 @@
     <string name="sort_custom">Pertsonalizatua</string>
     <string name="last_used">Azken erabilera</string>
     <string name="last_used_never">sekula ez</string>
-    <string name="new_group">Talde berria…</string>
-    <string name="group">Taldea</string>
-    <string name="group_name_hint">Taldearen izena</string>
-    <string name="preference_manage_groups">Editatu taldeak</string>
-    <string name="preference_manage_groups_summary">Kudeatu eta ezabatu zure taldeak hemen</string>
+    <string name="new_group">Karpeta berria…</string>
+    <string name="group">Karpeta</string>
+    <string name="group_name_hint">Karpetaren izena</string>
+    <string name="preference_manage_groups">Editatu karpetak</string>
+    <string name="preference_manage_groups_summary">Kudeatu eta ezabatu zure karpetak hemen</string>
     <string name="preference_reset_usage_count">Berrezarri erabilera kopurua</string>
     <string name="preference_reset_usage_count_summary">Berrezarri elementu guztien erabilera kopurua</string>
     <string name="preference_reset_usage_count_dialog">Ziur zaude elementu guztien erabilera kopurua 0ra berrezartzeaz?</string>
@@ -370,12 +370,12 @@
     <string name="dialog_duplicate_entry_cancel_title">Ezeztatu gordetzea</string>
     <string name="dialog_duplicate_entry_cancel_subtitle">Sarrera editazen uzten dizu berriz gordetzen saiatu aurretik</string>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Baieztatu ezabapena</string>
-    <string name="pref_haptic_feedback_summary">Bibratu gailua zure kodeak freskatzen daudenean</string>
+    <string name="pref_haptic_feedback_summary">Bibratu gailua kodeak freskatzean edo kode bat kopiatzean</string>
     <string name="pref_haptic_feedback_title">Erantzun haptikoa</string>
     <string name="pref_highlight_entry_title">Nabarmendu tokenak ukitzean</string>
     <string name="pref_highlight_entry_summary">Egin elkarrengandik errazago bereizten diren tokenak, sakatzen dituzunean aldi baterako nabarmenduz</string>
-    <string name="pref_groups_multiselect_title">Talde bat baino gehiago aukeratu</string>
-    <string name="pref_groups_multiselect_summary">Talde bat baino gehiago aldi berean aukeratzea baimendu</string>
+    <string name="pref_groups_multiselect_title">Karpeta anitz hautatzea</string>
+    <string name="pref_groups_multiselect_summary">Baimendu karpeta bat baino gehiago aldi berean hautatzea</string>
     <string name="pref_minimize_on_copy_title">Txikitu kopiatzean</string>
     <string name="pref_minimize_on_copy_summary">Aplikazioa txikitu tokena kopiatutakoan</string>
     <string name="pref_copy_behavior_title">Kopiatu tokenak arbelera</string>
@@ -419,7 +419,7 @@
     <string name="whats_new">Zer berri</string>
     <string name="github_description">Iturburu-kodea, arazoak eta informazioa</string>
     <string name="license">Lizentzia</string>
-    <string name="license_description">OTP Valid Autenticator GPLv3 lizentziapean banatzen da</string>
+    <string name="license_description">OTP Valid Aegis Authenticator-en oinarrituta dago eta GPLv3 lizentzia du</string>
     <string name="third_party_licenses">Hirugarrenen lizentziak</string>
     <string name="third_party_licenses_description">OTP Validek erabiltzen dituen hirugarrenen lizentziak</string>
     <string name="country_netherlands">Herbehereak</string>
@@ -462,7 +462,7 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
     <string name="switch_camera">Aldatu kamera</string>
     <string name="empty_list">Ez dago erakutsi beharreko sarrerarik. Sarrerak gehitzen hasteko, ukitu beheko eskuineko izkinako plus ikurra</string>
     <string name="empty_list_title">Ez da sarrerarik aurkitu</string>
-    <string name="empty_group_list_title">Ez da talderik aurkitu</string>
+    <string name="empty_group_list_title">Ez da karpetarik aurkitu</string>
     <string name="no_icon_packs">Ez duzu ikono multzorik inportatu. Sakatu + ikurra bat inportatzeko. Aholkua: probatu <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Ez dago ikono multzorik</string>
     <string name="pick_icon">Aukeratu ikono bat</string>
@@ -489,7 +489,7 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
     <string name="pref_pin_keyboard_title">Erabili PIN teklatua blokeo pantailan</string>
     <string name="pref_pin_keyboard_summary">Gaitu hau, blokeatzeko pantailan PIN teklatua gaitu nahi baduzu. Honek zenbaki-pasahitzetarako bakarrik balio du</string>
     <string name="title_activity_preferences">Ezarpenak</string>
-    <string name="title_activity_manage_groups">Kudeatu taldeak</string>
+    <string name="title_activity_manage_groups">Kudeatu karpetak</string>
     <string name="title_activity_transfer">Transferitu sarrerak</string>
     <string name="title_activity_about">Honi buruz</string>
     <string name="title_activity_edit_entry">Editatu sarrera</string>
@@ -529,7 +529,7 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
     <string name="import_assign_icons_dialog_title">Esleitu ikonoak</string>
     <string name="import_assign_icons_dialog_text">Inportatutako sarrerei ikonoak esleitu nahi dizkiezu?</string>
     <string name="importer_encrypted_exception_google_authenticator">Zifratutako sarrera ez da kontuan hartu: %s</string>
-    <string name="groups">Taldeak</string>
+    <string name="groups">Karpetak</string>
     <string name="pref_focus_search">Bilaketara joan aplikazioa hastean</string>
     <string name="pref_focus_search_summary">Aplikazioa irekitzean bilaketa leihora joan.</string>
     <string name="pref_grouping_halves">Erdiak</string>
@@ -566,5 +566,97 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">Elementu %d aukeratuta</item>
         <item quantity="other">%d elementu aukeratuta</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Badirudi OTP Auth-en babeskopia hau zifratuta dagoela. Idatzi pasahitza behean.</string>
+    <string name="list_mode_title">Zerrenda</string>
+    <string name="grid_mode_title">Sareta</string>
+    <string name="grid_view">Sareta-ikuspegia</string>
+    <string name="list_view">Zerrenda-ikuspegia</string>
+    <string name="sheet_pin">Ainguratu</string>
+    <string name="sheet_unpin">Kendu aingura</string>
+    <string name="sheet_share_qr">Partekatu QR kodea</string>
+    <string name="sheet_select">Hautatu</string>
+    <string name="close">Itxi</string>
+    <string name="hide_notice">Ezkutatu oharra</string>
+    <string name="hide_until_next_launch">Hurrengo abiarazi arte</string>
+    <string name="hide_permanently">Betiko</string>
+    <string name="pref_backup_error_card_title">Erakutsi babeskopia-erroreak</string>
+    <string name="next_code_label">hurrengoa %1$s</string>
+    <string name="next_code_title">hurrengoa</string>
+    <string name="importer_help_otpauth">Eman OTP Auth-en babeskopia-fitxategi bat (.otpauthdb) edo esportatutako kontu bat (.otpauth).</string>
+    <string name="folder_favorites">Ainguratuak</string>
+    <string name="folder_collapsed">tolestuta</string>
+    <string name="folder_expanded">zabalduta</string>
+    <string name="folder_header_description">%1$s karpeta, %2$d sarrera, %3$s</string>
+    <string name="pref_folder_view_title">Karpeten ikuspegia</string>
+    <string name="pref_folder_view_summary">Hasi karpeten ikuspegi orokorrarekin eta ireki karpeta bat bere kontuak ikusteko</string>
+    <string name="folder_section_system">Sistema</string>
+    <string name="folder_section_own">Nire karpetak</string>
+    <string name="folder_all_accounts">Kontu guztiak</string>
+    <string name="folder_no_folder">Karpetarik gabe</string>
+    <string name="move_to_folder">Eraman karpetara</string>
+    <string name="edit_folders">Editatu karpetak</string>
+    <string name="folder_empty">Oraindik ez dago konturik karpeta honetan</string>
+    <string name="add_folder_or_account">Gehitu karpeta edo kontua</string>
+    <string name="add_account">Gehitu kontua</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Karpeta berria</string>
+    <string name="folder_link_description">%1$s, %2$d kontu</string>
+    <string name="add_scan_qr">Eskaneatu QR kodea</string>
+    <string name="add_scan_image">Eskaneatu irudia</string>
+    <string name="add_enter_manually">Idatzi eskuz</string>
+    <string name="rename_folder">Aldatu karpetaren izena</string>
+    <string name="delete_folder">Ezabatu karpeta</string>
+    <string name="delete_folder_message">Karpeta kenduko da. Bere kontuak kutxa gotorrean geratuko dira.</string>
+    <string name="reorder_folder">Berrordenatu karpeta</string>
+    <string name="search_no_results">Ez dago emaitzarik</string>
+    <string name="editor_section_account">Kontua</string>
+    <string name="editor_section_key">Gakoa</string>
+    <string name="editor_section_advanced">Aurreratua</string>
+    <string name="editor_section_stats">Estatistikak</string>
+    <string name="import_mode_add">Gehitu</string>
+    <string name="import_mode_replace">Ordeztu dena</string>
+    <string name="import_select_all">Hautatu denak</string>
+    <string name="import_select_none">Desautatu denak</string>
+    <string name="import_selected_count">%2$d(e)tik %1$d hautatuta</string>
+    <string name="import_duplicate_label">Badago lehendik</string>
+    <string name="import_folder_checkbox_description">Inportatu %1$s karpeta</string>
+    <string name="import_replace_title">Kontu guztiak ordeztu?</string>
+    <string name="import_replace_backup">Sortu babeskopia lehenik</string>
+    <string name="import_replace_confirm">Ordeztu</string>
+    <string name="support_github_star">Izarra GitHub-en</string>
+    <string name="support_title">Lagundu OTP Valid</string>
+    <string name="more_options">Aukera gehiago</string>
+    <string name="search_recent">Azkenak</string>
+    <string name="support_no_browser">Ez da nabigatzailerik aurkitu</string>
+    <string name="pref_support_hint_title">Erakutsi laguntza-oharra</string>
+    <string name="pref_vault_logo_title">Erakutsi logoa hasierako pantailan</string>
+    <string name="assign_icons_prompt_assign">Esleitu</string>
+    <string name="assign_icons_manually">Esleitu ikonoak automatikoki</string>
+    <string name="assign_icons_none_found">Ez da bat datorren ikonorik aurkitu</string>
+    <string name="icon_pack_offer_title">Lortu ikono-paketea</string>
+    <string name="icon_pack_offer_download">Deskargatu aegis-icons</string>
+    <string name="icon_pack_downloading">aegis-icons deskargatzen</string>
+    <string name="icon_pack_offer_choose">Aukeratu ZIP fitxategia</string>
+    <string name="icon_pack_offer_not_now">Orain ez</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d kontu</item>
+        <item quantity="other">%d kontu</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d karpeta</item>
+        <item quantity="other">%d karpeta</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Inportatu kontu %d</item>
+        <item quantity="other">Inportatu %d kontu</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">Lehendik dagoen kontu %d ezabatuko da.</item>
+        <item quantity="other">Lehendik dauden %d kontu ezabatuko dira.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Ikono bat esleitu kontu %d(e)ri?</item>
+        <item quantity="other">Ikonoak esleitu %d konturi?</item>
     </plurals>
 </resources>

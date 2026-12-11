@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">الحماية</string>
     <string name="pref_section_security_summary">اضبط التعمية، وفك القفل المقاييس الحيوية، والقفل التلقائي وإعدادات الأمان الأخرى.</string>
     <string name="pref_section_import_export_title">الاستيراد والتصدير</string>
-    <string name="pref_section_import_export_summary">استورد النسخ الاحتياطية من OTP Valid أو من تطبيقات استيثاق أخرى. أنشئ تصدير يدوي لمخزن OTP Valid.</string>
+    <string name="pref_section_import_export_summary">استيراد نسخ احتياطية من Aegis أو OTP Valid أو تطبيقات مصادقة أخرى. إنشاء تصديرات يدوية لخزنة OTP Valid.</string>
     <string name="pref_section_audit_log_title">سجل المراجعة</string>
     <string name="pref_section_audit_log_summary">العثور على قائمة بجميع الأحداث الهامة المبلغ عنها التي حدثت داخل التطبيق.</string>
     <string name="pref_section_backups_title">نُسخ احتياطية</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">غيّر لون الرموز عندما تكون على وشك الانتهاء</string>
     <string name="pref_shared_issuer_account_name_title">أظهر اسم الحساب فقط عند الضرورة</string>
     <string name="pref_shared_issuer_account_name_summary">أظهر أسماء الحسابات فقط عندما يشتركون نفس المُصدِّر. سيتم إخفاء أسماء الحسابات الأخرى.</string>
-    <string name="pref_account_name_position_summary_override">تم تجاوز هذا الإعداد بوضع عرض مربعات. سيتم عرض اسم الحساب أسفل المُصدّر.</string>
+    <string name="pref_account_name_position_summary_override">يتجاوز وضع العرض المحدد (مربعات أو قائمة) هذا الإعداد. سيظهر اسم الحساب أسفل الجهة المُصدِرة.</string>
     <string name="pref_import_file_title">استورد من ملف</string>
     <string name="pref_import_file_summary">استورد الرموز من ملف</string>
     <string name="pref_android_backups_title">النُسخ الاحتياطية السحابية للأندرويد</string>
@@ -129,7 +129,7 @@
     <string name="pref_search_behavior_type_name">الاسم</string>
     <string name="pref_search_behavior_type_issuer">المُصدِّر</string>
     <string name="pref_search_behavior_type_note">ملاحظة</string>
-    <string name="pref_search_behavior_type_groups">المجموعات</string>
+    <string name="pref_search_behavior_type_groups">المجلدات</string>
     <string name="pref_set_password_title">غيّر كلمة السر</string>
     <string name="pref_set_password_summary">عيّن كلمة سر جديدة، ستحتاجها لفتح قفل المخزن</string>
     <string name="no_events_title">لا توجد أحداث مبلّغ عنها</string>
@@ -161,18 +161,18 @@
     <string name="export_format_google_auth_uri">ملف نصي (.TXT)</string>
     <string name="export_format_html">صفحة ويب (.HTML)</string>
     <string name="export_format_hint">صدِّر الصيغة</string>
-    <string name="export_all_groups">صدِّر جميع المجموعات</string>
-    <string name="export_choose_groups">حدّد المجموعات التي ستُصدِّر</string>
+    <string name="export_all_groups">تصدير جميع المجلدات</string>
+    <string name="export_choose_groups">اختر المجلدات المراد تصديرها</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="zero">المجموعة المحددة صفر</item>
-        <item quantity="one">%d مجموعة حُددت</item>
-        <item quantity="two">مجموعتان مُحددة</item>
-        <item quantity="few">%d مجموعة حُددت</item>
-        <item quantity="many">%d مجموعة حُددت</item>
-        <item quantity="other">%d مجموعة حُددت</item>
+        <item quantity="zero">لم يُحدَّد أي مجلد</item>
+        <item quantity="one">تم تحديد مجلد واحد</item>
+        <item quantity="two">تم تحديد مجلدين</item>
+        <item quantity="few">تم تحديد %d مجلدات</item>
+        <item quantity="many">تم تحديد %d مجلدًا</item>
+        <item quantity="other">تم تحديد %d مجلد</item>
     </plurals>
-    <string name="export_no_groups_selected">لم يُحدد مجموعات للتصدير</string>
-    <string name="export_html_title" comment="The title of an HTML export document">تصدير OTP Valid</string>
+    <string name="export_no_groups_selected">لم تُحدَّد مجلدات للتصدير</string>
+    <string name="export_html_title">تصدير OTP Valid</string>
     <string name="choose_authentication_method">الأمن</string>
     <string name="authentication_method_explanation">تطبيق OTP Valid هو تطبيق استيثاق يركز على الأمان. تُخزّن الرموز في مخزن، يمكن تعميتها اختياريًا بكلمة سر من اختيارك. إذا حصل مهاجم على ملف المخزن المُعمّى الخاص بك، فإنه لن يتمكن من الوصول إلى المحتوى بدون معرفة كلمة السر.\n\nلقد حددنا مسبقًا الخيار الذي نعتقد أنه يناسب جهازك.</string>
     <string name="authentication_method_none">بلا</string>
@@ -186,7 +186,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">افتح \nالمخزن</string>
     <string name="auth_use_biometrics">أو انقر هنا لاستعمال <font fgcolor="#FF0D86C1">المقاييس الحيوية</font></string>
     <string name="set_password">الرجاء إدخال كلمة السر</string>
-    <string name="set_group">الرجاء إدخال اسم المجموعة</string>
+    <string name="set_group">يُرجى إدخال اسم المجلد</string>
     <string name="set_number">الرجاء إدخال رقم</string>
     <string name="set_password_confirm">الرجاء تأكيد كلمة السر</string>
     <string name="invalid_password">كلمة السر غير صحيحة</string>
@@ -221,9 +221,9 @@
     <string name="edit">عدّل</string>
     <string name="select_all">حدّد الكل</string>
     <string name="assign_icons">عيّن أيقونات</string>
-    <string name="assign_groups">عيّن لمجموعة</string>
-    <string name="assign_groups_dialog_summary">حدّد مجموعة ترغب في تعيين المواد المختارة إليها.</string>
-    <string name="assign_groups_dialog_dropdown">حدّد مجموعة</string>
+    <string name="assign_groups">تعيين إلى مجلد</string>
+    <string name="assign_groups_dialog_summary">اختر المجلد الذي تريد تعيين الإدخالات المحددة إليه.</string>
+    <string name="assign_groups_dialog_dropdown">اختيار مجلد</string>
     <string name="favorite" comment="Verb">أضِف للمفضلة</string>
     <string name="unfavorite" comment="Verb">أزِل من المفضلة</string>
     <string name="error_all_caps">خطأ</string>
@@ -365,19 +365,19 @@
     <string name="unrelated_google_auth_batches_error">يحتوي التصدير على معلومات عن دُفعة غير ذات صلة. حاول استيراد دفعة واحدة في كل مرة.</string>
     <string name="no_tokens_can_be_imported">نتيجة لذلك، لا يمكن استيراد أي رموز</string>
     <string name="unlocking_vault">جارِ فتح المخزن</string>
-    <string name="rename_group">أعد تسمية المجموعة</string>
-    <string name="no_group_selection">إذا كان الإدخال لا ينتمي إلى أي مجموعة، فيمكن العثور عليه تحت \"بلا مجموعة\".</string>
-    <string name="remove_group">أزل المجموعة</string>
-    <string name="remove_group_description">هل ترغب حقًا في إزالة هذه المجموعة؟ ستتحول المدخلات في هذه المجموعة تلقائيًا إلى \'بلا مجموعة\'.</string>
-    <string name="remove_unused_groups">احذف المجموعات غير المستخدمة</string>
-    <string name="remove_unused_groups_description">هل أنت متأكد من أنك تريد حذف جميع المجموعات التي لم يتم تعيينها إلى إدخال؟</string>
+    <string name="rename_group">إعادة تسمية المجلد</string>
+    <string name="no_group_selection">إذا لم يكن الإدخال ضمن أي مجلد، فستجده تحت «بلا مجلد».</string>
+    <string name="remove_group">إزالة المجلد</string>
+    <string name="remove_group_description">هل تريد بالتأكيد إزالة هذا المجلد؟ ستنتقل إدخالاته تلقائيًا إلى «بلا مجلد».</string>
+    <string name="remove_unused_groups">حذف المجلدات غير المستخدمة</string>
+    <string name="remove_unused_groups_description">هل تريد بالتأكيد حذف جميع المجلدات غير المعيّنة لأي إدخال؟</string>
     <string name="remove_icon_pack">أزل حزمة الأيقونات</string>
     <string name="remove_icon_pack_description">هل أنت متأكد من أنك تريد إزالة حزمة الأيقونات هذه؟ لن تتأثر المدخلات التي تستخدم الرموز من هذه الحزمة.</string>
     <string name="details">التفاصيل</string>
     <string name="show_error_details">أظهر تفاصيل الخطأ</string>
     <string name="lock">اقفل</string>
     <string name="name">الاسم</string>
-    <string name="no_group">بلا مجموعة</string>
+    <string name="no_group">بلا مجلد</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">افرز</string>
     <string name="sort_alphabetically">المُصدِّر (أ إلى ي)</string>
     <string name="sort_alphabetically_reverse">المُصدِّر (ي إلى أ)</string>
@@ -388,11 +388,11 @@
     <string name="sort_custom">مخصّص</string>
     <string name="last_used">آخر استخدام</string>
     <string name="last_used_never">أبدًا</string>
-    <string name="new_group">مجموعة جديدة</string>
-    <string name="group">مجموعة</string>
-    <string name="group_name_hint">اسم المجموعة</string>
-    <string name="preference_manage_groups">عدّل المجموعات</string>
-    <string name="preference_manage_groups_summary">أدر واحذف مجموعاتك هنا</string>
+    <string name="new_group">مجلد جديد…</string>
+    <string name="group">مجلد</string>
+    <string name="group_name_hint">اسم المجلد</string>
+    <string name="preference_manage_groups">تعديل المجلدات</string>
+    <string name="preference_manage_groups_summary">إدارة مجلداتك وحذفها من هنا</string>
     <string name="preference_reset_usage_count">صفّر عدد الاستخدام</string>
     <string name="preference_reset_usage_count_summary">صفّر عدد الاستخدام لكل إدخال في مخزنك</string>
     <string name="preference_reset_usage_count_dialog">هل أنت متأكد من أنك تريد جعل العداد لكل مدخل في خزنتك يصبح 0؟</string>
@@ -415,12 +415,12 @@
         <item quantity="other">هل أنت متأكد من أنك تريد حذف %d مدخل بالاسم التالي:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">أكّد الحذف</string>
-    <string name="pref_haptic_feedback_summary">اجعل جهازك يهتز عند تحديث الرموز</string>
+    <string name="pref_haptic_feedback_summary">اهتزاز الجهاز عند تحديث الرموز أو نسخ رمز</string>
     <string name="pref_haptic_feedback_title">الاستجابة اللمسية</string>
     <string name="pref_highlight_entry_title">ابرز الرموز عندما تُنقر</string>
     <string name="pref_highlight_entry_summary">يسهل تمييز الرموز عن بعضها عن طريق تبريزهم عندما تُنقر عليهم</string>
-    <string name="pref_groups_multiselect_title">مجموعات متعددة الإختيار</string>
-    <string name="pref_groups_multiselect_summary">اسمح باختيار مجموعات متعددة في نفس الوقت</string>
+    <string name="pref_groups_multiselect_title">تحديد عدة مجلدات</string>
+    <string name="pref_groups_multiselect_summary">السماح بتحديد عدة مجلدات في الوقت نفسه</string>
     <string name="pref_minimize_on_copy_title">تصغير عند النسخ</string>
     <string name="pref_minimize_on_copy_summary">تصغير التطبيق بعد نسخ رمز</string>
     <string name="pref_copy_behavior_title">انسخ الرموز إلى الحافظة</string>
@@ -468,7 +468,7 @@
     <string name="whats_new">ما الجديد</string>
     <string name="github_description">المصدر البرمجي والعلل والمعلومات</string>
     <string name="license">الرخصة</string>
-    <string name="license_description">OTP Valid مرخص بموجب GPLv3</string>
+    <string name="license_description">يعتمد OTP Valid على Aegis Authenticator وهو مرخّص بموجب GPLv3</string>
     <string name="third_party_licenses">تراخيص طرف ثالث</string>
     <string name="third_party_licenses_description">تراخيص مكتبات الطرف الثالث التي يستعملها OTP Valid</string>
     <string name="country_netherlands">هولندا</string>
@@ -517,7 +517,7 @@
     <string name="switch_camera">بدّل الكاميرا</string>
     <string name="empty_list">لا توجد رموز لعرضها. ابدأ بإضافة مدخلات بالنقر على علامة الزائد في أسفل الركن الأيسر</string>
     <string name="empty_list_title">لم يُعثر على مدخلات</string>
-    <string name="empty_group_list_title">لم يُعثر على مجموعات</string>
+    <string name="empty_group_list_title">لم يُعثر على مجلدات</string>
     <string name="no_icon_packs">لم يتم استيراد أي حزم أيقونات بعد. انقر فوق علامة الزائد لاستيراد حزمة. نصيحة: جرب <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">لا توجد حزم أيقونات</string>
     <string name="pick_icon">اختر أيقونة</string>
@@ -548,7 +548,7 @@
     <string name="pref_pin_keyboard_title">استخدام لوحة المفاتيح PIN على شاشة القفل</string>
     <string name="pref_pin_keyboard_summary">مكّن هذا إذا كنت تريد تمكين لوحة مفاتيح PIN على شاشة القفل. هذا يعمل فقط مع كلمات المرور الرقمية</string>
     <string name="title_activity_preferences">الإعدادات</string>
-    <string name="title_activity_manage_groups">أدر المجموعات</string>
+    <string name="title_activity_manage_groups">إدارة المجلدات</string>
     <string name="title_activity_transfer">انقل المدخلات</string>
     <string name="title_activity_about">عن</string>
     <string name="title_activity_edit_entry">عدّل الإدخال</string>
@@ -587,7 +587,7 @@
     <string name="import_assign_icons_dialog_title">عيّن أيقونات</string>
     <string name="import_assign_icons_dialog_text">هل تريد تعيين أيقونات إلى المدخلات المستوردة؟</string>
     <string name="importer_encrypted_exception_google_authenticator">تخطَّى الإدخال المُعمّى: %s</string>
-    <string name="groups">المجموعات</string>
+    <string name="groups">المجلدات</string>
     <string name="pref_focus_search">التركيز على البحث عند بدء التطبيق</string>
     <string name="pref_focus_search_summary">التركيز على البحث مباشرةً بعد فتح التطبيق.</string>
     <string name="pref_grouping_halves">نصفان</string>
@@ -648,5 +648,117 @@
         <item quantity="few">تم تحديد %d عناصر</item>
         <item quantity="many">تم تحديد %d عنصر</item>
         <item quantity="other">تم تحديد %d عنصر</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">يبدو أن هذه النسخة الاحتياطية من OTP Auth مشفّرة. يُرجى إدخال كلمة المرور أدناه.</string>
+    <string name="list_mode_title">قائمة</string>
+    <string name="grid_mode_title">شبكة</string>
+    <string name="grid_view">عرض الشبكة</string>
+    <string name="list_view">عرض القائمة</string>
+    <string name="sheet_pin">تثبيت</string>
+    <string name="sheet_unpin">إلغاء التثبيت</string>
+    <string name="sheet_share_qr">مشاركة رمز QR</string>
+    <string name="sheet_select">تحديد</string>
+    <string name="close">إغلاق</string>
+    <string name="hide_notice">إخفاء الإشعار</string>
+    <string name="hide_until_next_launch">حتى التشغيل التالي</string>
+    <string name="hide_permanently">نهائيًا</string>
+    <string name="pref_backup_error_card_title">عرض أخطاء النسخ الاحتياطي</string>
+    <string name="next_code_label">التالي %1$s</string>
+    <string name="next_code_title">التالي</string>
+    <string name="importer_help_otpauth">قدّم ملف نسخة احتياطية من OTP Auth ‏(.otpauthdb) أو حسابًا مُصدَّرًا ‏(.otpauth).</string>
+    <string name="folder_favorites">المثبّتة</string>
+    <string name="folder_collapsed">مطويّ</string>
+    <string name="folder_expanded">موسَّع</string>
+    <string name="folder_header_description">المجلد %1$s، %2$d إدخالات، %3$s</string>
+    <string name="pref_folder_view_title">عرض المجلدات</string>
+    <string name="pref_folder_view_summary">البدء بنظرة عامة على المجلدات وفتح مجلد لعرض حساباته</string>
+    <string name="folder_section_system">النظام</string>
+    <string name="folder_section_own">مجلداتي</string>
+    <string name="folder_all_accounts">جميع الحسابات</string>
+    <string name="folder_no_folder">بلا مجلد</string>
+    <string name="move_to_folder">نقل إلى مجلد</string>
+    <string name="edit_folders">تعديل المجلدات</string>
+    <string name="folder_empty">لا توجد حسابات في هذا المجلد بعد</string>
+    <string name="add_folder_or_account">إضافة مجلد أو حساب</string>
+    <string name="add_account">إضافة حساب</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">مجلد جديد</string>
+    <string name="folder_link_description">%1$s، %2$d حسابات</string>
+    <string name="add_scan_qr">مسح رمز QR</string>
+    <string name="add_scan_image">مسح صورة</string>
+    <string name="add_enter_manually">إدخال يدوي</string>
+    <string name="rename_folder">إعادة تسمية المجلد</string>
+    <string name="delete_folder">حذف المجلد</string>
+    <string name="delete_folder_message">سيُزال المجلد. تبقى حساباته في الخزنة.</string>
+    <string name="reorder_folder">إعادة ترتيب المجلد</string>
+    <string name="search_no_results">لا توجد نتائج</string>
+    <string name="editor_section_account">الحساب</string>
+    <string name="editor_section_key">المفتاح</string>
+    <string name="editor_section_advanced">متقدم</string>
+    <string name="editor_section_stats">الإحصاءات</string>
+    <string name="import_mode_add">إضافة</string>
+    <string name="import_mode_replace">استبدال الكل</string>
+    <string name="import_select_all">تحديد الكل</string>
+    <string name="import_select_none">إلغاء تحديد الكل</string>
+    <string name="import_selected_count">تم تحديد %1$d من %2$d</string>
+    <string name="import_duplicate_label">موجود مسبقًا</string>
+    <string name="import_folder_checkbox_description">استيراد المجلد %1$s</string>
+    <string name="import_replace_title">استبدال جميع الحسابات؟</string>
+    <string name="import_replace_backup">إنشاء نسخة احتياطية أولًا</string>
+    <string name="import_replace_confirm">استبدال</string>
+    <string name="support_github_star">نجمة على GitHub</string>
+    <string name="support_title">ادعم OTP Valid</string>
+    <string name="more_options">مزيد من الخيارات</string>
+    <string name="search_recent">الأخيرة</string>
+    <string name="support_no_browser">لم يُعثر على متصفح</string>
+    <string name="pref_support_hint_title">عرض إشعار الدعم</string>
+    <string name="pref_vault_logo_title">عرض الشعار على الشاشة الرئيسية</string>
+    <string name="assign_icons_prompt_assign">تعيين</string>
+    <string name="assign_icons_manually">تعيين الأيقونات تلقائيًا</string>
+    <string name="assign_icons_none_found">لم يُعثر على أيقونات مطابقة</string>
+    <string name="icon_pack_offer_title">الحصول على حزمة أيقونات</string>
+    <string name="icon_pack_offer_download">تنزيل aegis-icons</string>
+    <string name="icon_pack_downloading">جارٍ تنزيل aegis-icons</string>
+    <string name="icon_pack_offer_choose">اختيار ملف ZIP</string>
+    <string name="icon_pack_offer_not_now">ليس الآن</string>
+    <plurals name="folder_account_count">
+        <item quantity="zero">لا حسابات</item>
+        <item quantity="one">حساب واحد</item>
+        <item quantity="two">حسابان</item>
+        <item quantity="few">%d حسابات</item>
+        <item quantity="many">%d حسابًا</item>
+        <item quantity="other">%d حساب</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="zero">لا مجلدات</item>
+        <item quantity="one">مجلد واحد</item>
+        <item quantity="two">مجلدان</item>
+        <item quantity="few">%d مجلدات</item>
+        <item quantity="many">%d مجلدًا</item>
+        <item quantity="other">%d مجلد</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="zero">استيراد %d حساب</item>
+        <item quantity="one">استيراد حساب واحد</item>
+        <item quantity="two">استيراد حسابين</item>
+        <item quantity="few">استيراد %d حسابات</item>
+        <item quantity="many">استيراد %d حسابًا</item>
+        <item quantity="other">استيراد %d حساب</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="zero">سيُحذف %d حساب موجود.</item>
+        <item quantity="one">سيُحذف حساب موجود واحد.</item>
+        <item quantity="two">سيُحذف حسابان موجودان.</item>
+        <item quantity="few">ستُحذف %d حسابات موجودة.</item>
+        <item quantity="many">سيُحذف %d حسابًا موجودًا.</item>
+        <item quantity="other">سيُحذف %d حساب موجود.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="zero">تعيين أيقونات لـ %d حساب؟</item>
+        <item quantity="one">تعيين أيقونة لحساب واحد؟</item>
+        <item quantity="two">تعيين أيقونات لحسابين؟</item>
+        <item quantity="few">تعيين أيقونات لـ %d حسابات؟</item>
+        <item quantity="many">تعيين أيقونات لـ %d حسابًا؟</item>
+        <item quantity="other">تعيين أيقونات لـ %d حساب؟</item>
     </plurals>
 </resources>

@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Turvalisus</string>
     <string name="pref_section_security_summary">Seadista krüptimist, biomeetrilist tuvastust, automaatset lukustust ja muid turvaseadistusi.</string>
     <string name="pref_section_import_export_title">Andmete import ja eksport</string>
-    <string name="pref_section_import_export_summary">Impordi OTP Valide või teiste autentimisrakenduste varukoopiaid. Tee OTP Valide andmehoidlast käsitsi varukoopia.</string>
+    <string name="pref_section_import_export_summary">Impordi varukoopiaid Aegisest, OTP Validist või teistest autentimisrakendustest. Loo OTP Validi hoidlast käsitsi ekspordid.</string>
     <string name="pref_section_audit_log_title">Rakenduse logi</string>
     <string name="pref_section_audit_log_summary">Kõikide oluliste rakendusega juhtunud sündmuste logi hilisema auditeerimise jaoks.</string>
     <string name="pref_section_backups_title">Varukoopiad</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Enne aegumist muuda kinnituskoodi värvi</string>
     <string name="pref_shared_issuer_account_name_title">Näita kasutajakonto nime vaid siis, kui see vajalik on</string>
     <string name="pref_shared_issuer_account_name_summary">Näita kasutajakontode nimesid vaid siis, kui neil on sama väljaandja. Muul juhul on kasutajakontode nimed peidetud.</string>
-    <string name="pref_account_name_position_summary_override">See seadistus ei toimi ruudustikuvaates. Kasutajakonto nimi on näha väljaandja all.</string>
+    <string name="pref_account_name_position_summary_override">Selle sätte tühistab valitud vaaterežiim (paanid või loend). Konto nime näidatakse väljastaja all.</string>
     <string name="pref_import_file_title">Impordi failist</string>
     <string name="pref_import_file_summary">Impordi andmekirjed failist</string>
     <string name="pref_android_backups_title">Androidi pilvevarundus</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Nimi</string>
     <string name="pref_search_behavior_type_issuer">Väljaandja</string>
     <string name="pref_search_behavior_type_note">Märkus</string>
-    <string name="pref_search_behavior_type_groups">Grupid</string>
+    <string name="pref_search_behavior_type_groups">Kaustad</string>
     <string name="pref_set_password_title">Muuda salasõna</string>
     <string name="pref_set_password_summary">Muuda salasõna, mida kasutatakse andmehoidla lukustuse eemaldamiseks</string>
     <string name="no_events_title">Teadaolevaid sündmusi pole</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Tekstifail (.TXT)</string>
     <string name="export_format_html">Veebileht (.HTML)</string>
     <string name="export_format_hint">Eksportimise vorming</string>
-    <string name="export_all_groups">Ekspordi kõik grupid</string>
-    <string name="export_choose_groups">Vali eksporditavad grupid</string>
+    <string name="export_all_groups">Ekspordi kõik kaustad</string>
+    <string name="export_choose_groups">Vali eksporditavad kaustad</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d grupp on valitud</item>
-        <item quantity="other">%d gruppi on valitud</item>
+        <item quantity="one">%d kaust valitud</item>
+        <item quantity="other">%d kausta valitud</item>
     </plurals>
-    <string name="export_no_groups_selected">Sa pole eksportimiseks valinud ühtegi gruppi</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Eksport OTP Validist</string>
+    <string name="export_no_groups_selected">Eksportimiseks pole kaustu valitud</string>
+    <string name="export_html_title">OTP Validi eksport</string>
     <string name="choose_authentication_method">Turvalisus</string>
     <string name="authentication_method_explanation">OTP Valid on turvalisuskeskne kaheastmelise autentimise haldusrakendus. Kirjed on salvestatud andmehoidlas, mida saad soovi korral enda valitud salasõnaga krüptida. Kui see krüptitud andmehoidla satub pahatahtlike kavatsustega kolmanda osapoole kätte, siis pole tal ilma salasõna teadmata võimalust sisu lugeda.\n\nJärgnevalt oleme eelvalinud eelistuse, mis võiks sinu nutiseadmele parimal viisil sobida.</string>
     <string name="authentication_method_none">Puudub</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Võta andmehoidla\nlukust lahti</string>
     <string name="auth_use_biometrics">Või klõpsi siin <font fgcolor="#FF0D86C1">biomeetrilise tuvastuse</font> kasutamiseks</string>
     <string name="set_password">Palun sisesta salasõna</string>
-    <string name="set_group">Palun sisesta grupi nimi</string>
+    <string name="set_group">Sisesta kausta nimi</string>
     <string name="set_number">Palun sisesta number</string>
     <string name="set_password_confirm">Palun korda salasõna</string>
     <string name="invalid_password">Sisestatud salasõna pole õige</string>
@@ -209,9 +209,9 @@
     <string name="edit">Muuda</string>
     <string name="select_all">Vali kõik</string>
     <string name="assign_icons">Lisa ikoone</string>
-    <string name="assign_groups">Lisa gruppi</string>
-    <string name="assign_groups_dialog_summary">Vali grupp, kuhu soovid antud kirjed lisada.</string>
-    <string name="assign_groups_dialog_dropdown">Vali grupp</string>
+    <string name="assign_groups">Määra kausta</string>
+    <string name="assign_groups_dialog_summary">Vali kaust, kuhu valitud kirjed määrata.</string>
+    <string name="assign_groups_dialog_dropdown">Vali kaust</string>
     <string name="favorite" comment="Verb">Lisa lemmikuks</string>
     <string name="unfavorite" comment="Verb">Eemalda lemmikutest</string>
     <string name="error_all_caps">VIGA</string>
@@ -329,19 +329,19 @@
     <string name="unrelated_google_auth_batches_error">Ekspordis on teave mitteseotud töötluspakkide kohta. Proovida importida ühe paki kaupa.</string>
     <string name="no_tokens_can_be_imported">Tulemusena pole võimalik ühtegi kirjet importida</string>
     <string name="unlocking_vault">Andmehoidla lukustus on eemaldamisel</string>
-    <string name="rename_group">Muuda grupi nime</string>
-    <string name="no_group_selection">Kui kirje ei kuulu ühtegi gruppi, siis leidub ta valikus „Grupp puudub“.</string>
-    <string name="remove_group">Eemalda grupp</string>
-    <string name="remove_group_description">Kas sa oled kindel, et soovid selle grupi eemaldada? Selle ja teiste sama grupiga kirjete uus grupp saab olema „Grupp puudub“.</string>
-    <string name="remove_unused_groups">Kustuta kasutamata grupid</string>
-    <string name="remove_unused_groups_description">Kas sa oled kindel, et soovid kustutada kõik grupid, mis pole ühegi kirjega seotud?</string>
+    <string name="rename_group">Nimeta kaust ümber</string>
+    <string name="no_group_selection">Kui kirje ei kuulu ühtegi kausta, leiad selle jaotisest „Kaustata”.</string>
+    <string name="remove_group">Eemalda kaust</string>
+    <string name="remove_group_description">Kas soovid kindlasti selle kausta eemaldada? Selle kirjed liigutatakse automaatselt jaotisse „Kaustata”.</string>
+    <string name="remove_unused_groups">Kustuta kasutamata kaustad</string>
+    <string name="remove_unused_groups_description">Kas soovid kindlasti kustutada kõik kaustad, mis pole ühelegi kirjele määratud?</string>
     <string name="remove_icon_pack">Eemalda ikoonipakk</string>
     <string name="remove_icon_pack_description">Kas sa oled kindel, et soovid selle ikoonipaki eemaldada? Sellest pakist ikoone kasutavad kirjed jäävad alles.</string>
     <string name="details">Üksikasjad</string>
     <string name="show_error_details">Näita vea üksikasju</string>
     <string name="lock">Lukusta</string>
     <string name="name">Nimi</string>
-    <string name="no_group">Grupp puudub</string>
+    <string name="no_group">Kaustata</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Järjesta</string>
     <string name="sort_alphabetically">Väljaandja (A kuni Z)</string>
     <string name="sort_alphabetically_reverse">Väljaandja (Z kuni A)</string>
@@ -352,11 +352,11 @@
     <string name="sort_custom">Sinu järjestus</string>
     <string name="last_used">Viimati kasutatud</string>
     <string name="last_used_never">mitte kunagi</string>
-    <string name="new_group">Uus grupp…</string>
-    <string name="group">Grupp</string>
-    <string name="group_name_hint">Grupi nimi</string>
-    <string name="preference_manage_groups">Muuda gruppe</string>
-    <string name="preference_manage_groups_summary">Halda ja kustuta oma gruppe siin</string>
+    <string name="new_group">Uus kaust…</string>
+    <string name="group">Kaust</string>
+    <string name="group_name_hint">Kausta nimi</string>
+    <string name="preference_manage_groups">Muuda kaustu</string>
+    <string name="preference_manage_groups_summary">Halda ja kustuta siin oma kaustu</string>
     <string name="preference_reset_usage_count">Nulli kasutuskordade loendur</string>
     <string name="preference_reset_usage_count_summary">Lähtesta andmehoidla kõikide kirjete loendurid</string>
     <string name="preference_reset_usage_count_dialog">Kas sa oled kindel, et soovid nullida andmehoidla kõikide kirjete kasutuskordade loenduri?</string>
@@ -375,12 +375,12 @@
         <item quantity="other">Kas sa oled kindel, et soovid kustutada %d kirjet järgnevate nimedega:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Kinnita kustutamine</string>
-    <string name="pref_haptic_feedback_summary">Anna koodide muutumisest märgi värinaga</string>
+    <string name="pref_haptic_feedback_summary">Seade vibreerib, kui koodid värskenevad või kood kopeeritakse</string>
     <string name="pref_haptic_feedback_title">Haptiline tagasiside</string>
     <string name="pref_highlight_entry_title">Puudutamisel tõsta kinnituskood esile</string>
     <string name="pref_highlight_entry_summary">Peale kinnituskoodi puudutamist tõsta ta ajutiselt esile ja tee seeläbi teistest kergemini eristatavaks</string>
-    <string name="pref_groups_multiselect_title">Vali mitu grupi korraga</string>
-    <string name="pref_groups_multiselect_summary">Võimalda mitme grupi korraga valimist</string>
+    <string name="pref_groups_multiselect_title">Mitme kausta valimine</string>
+    <string name="pref_groups_multiselect_summary">Luba valida korraga mitu kausta</string>
     <string name="pref_minimize_on_copy_title">Kopeerimisel peida rakendus</string>
     <string name="pref_minimize_on_copy_summary">Peale kinnituskoodi kopeerimist minimeeri rakendus</string>
     <string name="pref_copy_behavior_title">Kopeeri kinnituskoodid lõikelauale</string>
@@ -424,7 +424,7 @@
     <string name="whats_new">Mida on uut</string>
     <string name="github_description">Lähtekood, veahaldus ja teave</string>
     <string name="license">Litsents</string>
-    <string name="license_description">OTP Valid on litsentseeritud GPLv3 alusel</string>
+    <string name="license_description">OTP Valid põhineb Aegis Authenticatoril ja on litsentsitud GPLv3 alusel</string>
     <string name="third_party_licenses">Kolmandate osapoolte litsentsid</string>
     <string name="third_party_licenses_description">OTP Valide kasutatavate kolmandate osapoolte teekide litsentsid</string>
     <string name="country_netherlands">Madalmaad</string>
@@ -465,7 +465,7 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
     <string name="switch_camera">Vaheta kaamerat</string>
     <string name="empty_list">Me ei saa sulle näidata ühtegi koodi. Kirjete lisamiseks klõpsi + ikooni lehe all paremas nurgas</string>
     <string name="empty_list_title">Ühtegi kirjet ei leidu</string>
-    <string name="empty_group_list_title">Ühtegi gruppi ei leidu</string>
+    <string name="empty_group_list_title">Kaustu ei leitud</string>
     <string name="no_icon_packs">Ühtegi ikoonipakki pole veel imporditud. Mõne sellise importimisejs klõpsi + ikooni. Soovitus: vaata ka <a href="https://aegis-icons.github.io">aegise ikoone</a>.</string>
     <string name="no_icon_packs_title">Ikoonipakke pole</string>
     <string name="pick_icon">Vali ikoon</string>
@@ -492,7 +492,7 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
     <string name="pref_pin_keyboard_title">Kasuta lukustusvaates numbriklahvistikku</string>
     <string name="pref_pin_keyboard_summary">Kasuta seda eelistust, kui soovid lukustusvaates näha numbriklahvistikku. Kasutatav vaid numbritest koosneva salasõna puhul</string>
     <string name="title_activity_preferences">Seadistused</string>
-    <string name="title_activity_manage_groups">Halda gruppe</string>
+    <string name="title_activity_manage_groups">Halda kaustu</string>
     <string name="title_activity_transfer">Kirjete teisaldamine mujale</string>
     <string name="title_activity_about">Rakenduse teave</string>
     <string name="title_activity_edit_entry">Muuda kirjet</string>
@@ -531,7 +531,7 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
     <string name="import_assign_icons_dialog_title">Lisa ikoone</string>
     <string name="import_assign_icons_dialog_text">Kas sa sooviksid lisada imporditud kirjetele ikoone?</string>
     <string name="importer_encrypted_exception_google_authenticator">Krüptitud kirje jäi vahele: %s</string>
-    <string name="groups">Grupid</string>
+    <string name="groups">Kaustad</string>
     <string name="pref_focus_search">Rakenduse käivitamisel pane fookus otsingule</string>
     <string name="pref_focus_search_summary">Rakenduse käivitamisel võimalda kohe alustada otsingut.</string>
     <string name="pref_grouping_halves">Rühmita kahes osas</string>
@@ -568,5 +568,97 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d kirje on valitud</item>
         <item quantity="other">%d kirjet on valitud</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">See OTP Authi varukoopia paistab olevat krüptitud. Sisesta allpool parool.</string>
+    <string name="list_mode_title">Loend</string>
+    <string name="grid_mode_title">Ruudustik</string>
+    <string name="grid_view">Ruudustikuvaade</string>
+    <string name="list_view">Loendivaade</string>
+    <string name="sheet_pin">Kinnita</string>
+    <string name="sheet_unpin">Vabasta</string>
+    <string name="sheet_share_qr">Jaga QR-koodi</string>
+    <string name="sheet_select">Vali</string>
+    <string name="close">Sulge</string>
+    <string name="hide_notice">Peida teade</string>
+    <string name="hide_until_next_launch">Järgmise käivituseni</string>
+    <string name="hide_permanently">Jäädavalt</string>
+    <string name="pref_backup_error_card_title">Näita varundusvigu</string>
+    <string name="next_code_label">järgmine %1$s</string>
+    <string name="next_code_title">järgmine</string>
+    <string name="importer_help_otpauth">Vali OTP Authi varukoopiafail (.otpauthdb) või eksporditud konto (.otpauth).</string>
+    <string name="folder_favorites">Kinnitatud</string>
+    <string name="folder_collapsed">ahendatud</string>
+    <string name="folder_expanded">laiendatud</string>
+    <string name="folder_header_description">Kaust %1$s, %2$d kirjet, %3$s</string>
+    <string name="pref_folder_view_title">Kaustavaade</string>
+    <string name="pref_folder_view_summary">Alusta kaustade ülevaatest ja ava kaust, et näha selle kontosid</string>
+    <string name="folder_section_system">Süsteem</string>
+    <string name="folder_section_own">Minu kaustad</string>
+    <string name="folder_all_accounts">Kõik kontod</string>
+    <string name="folder_no_folder">Kaustata</string>
+    <string name="move_to_folder">Teisalda kausta</string>
+    <string name="edit_folders">Muuda kaustu</string>
+    <string name="folder_empty">Selles kaustas pole veel kontosid</string>
+    <string name="add_folder_or_account">Lisa kaust või konto</string>
+    <string name="add_account">Lisa konto</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Uus kaust</string>
+    <string name="folder_link_description">%1$s, %2$d kontot</string>
+    <string name="add_scan_qr">Skanni QR-kood</string>
+    <string name="add_scan_image">Skanni pilt</string>
+    <string name="add_enter_manually">Sisesta käsitsi</string>
+    <string name="rename_folder">Nimeta kaust ümber</string>
+    <string name="delete_folder">Kustuta kaust</string>
+    <string name="delete_folder_message">Kaust eemaldatakse. Selle kontod jäävad hoidlasse.</string>
+    <string name="reorder_folder">Muuda kausta järjekorda</string>
+    <string name="search_no_results">Tulemusi pole</string>
+    <string name="editor_section_account">Konto</string>
+    <string name="editor_section_key">Võti</string>
+    <string name="editor_section_advanced">Täpsem</string>
+    <string name="editor_section_stats">Statistika</string>
+    <string name="import_mode_add">Lisa</string>
+    <string name="import_mode_replace">Asenda kõik</string>
+    <string name="import_select_all">Vali kõik</string>
+    <string name="import_select_none">Tühista valik</string>
+    <string name="import_selected_count">Valitud %1$d / %2$d</string>
+    <string name="import_duplicate_label">On juba olemas</string>
+    <string name="import_folder_checkbox_description">Impordi kaust %1$s</string>
+    <string name="import_replace_title">Kas asendada kõik kontod?</string>
+    <string name="import_replace_backup">Loo esmalt varukoopia</string>
+    <string name="import_replace_confirm">Asenda</string>
+    <string name="support_github_star">Täht GitHubis</string>
+    <string name="support_title">Toeta OTP Validit</string>
+    <string name="more_options">Rohkem valikuid</string>
+    <string name="search_recent">Hiljutised</string>
+    <string name="support_no_browser">Brauserit ei leitud</string>
+    <string name="pref_support_hint_title">Näita toetusteadet</string>
+    <string name="pref_vault_logo_title">Näita logo avakuval</string>
+    <string name="assign_icons_prompt_assign">Määra</string>
+    <string name="assign_icons_manually">Määra ikoonid automaatselt</string>
+    <string name="assign_icons_none_found">Sobivaid ikoone ei leitud</string>
+    <string name="icon_pack_offer_title">Hangi ikoonipakk</string>
+    <string name="icon_pack_offer_download">Laadi alla aegis-icons</string>
+    <string name="icon_pack_downloading">aegis-icons laaditakse alla</string>
+    <string name="icon_pack_offer_choose">Vali ZIP-fail</string>
+    <string name="icon_pack_offer_not_now">Mitte praegu</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d konto</item>
+        <item quantity="other">%d kontot</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d kaust</item>
+        <item quantity="other">%d kausta</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Impordi %d konto</item>
+        <item quantity="other">Impordi %d kontot</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d olemasolev konto kustutatakse.</item>
+        <item quantity="other">%d olemasolevat kontot kustutatakse.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Kas määrata ikoon %d kontole?</item>
+        <item quantity="other">Kas määrata ikoonid %d kontole?</item>
     </plurals>
 </resources>

@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Securitate</string>
     <string name="pref_section_security_summary">Configurați criptarea, deblocarea biometrică, blocarea automată și alte setări de securitate.</string>
     <string name="pref_section_import_export_title">Importă &amp; Exportă</string>
-    <string name="pref_section_import_export_summary">Importă copii de rezervă ale OTP Valid sau ale altor aplicații de autentificare. Creează exporturi manuale în seiful dvs. OTP Valid.</string>
+    <string name="pref_section_import_export_summary">Importă copii de rezervă din Aegis, OTP Valid sau alte aplicații de autentificare. Creează exporturi manuale ale seifului OTP Valid.</string>
     <string name="pref_section_audit_log_title">Jurnal de audit</string>
     <string name="pref_section_audit_log_summary">Găsiți o listă cu toate evenimentele importante raportate care s-au întâmplat în cadrul aplicației.</string>
     <string name="pref_section_backups_title">Backup-uri</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Schimbă culoarea codurilor când sunt pe cale să expire</string>
     <string name="pref_shared_issuer_account_name_title">Arată numele contului doar atunci când este necesar</string>
     <string name="pref_shared_issuer_account_name_summary">Arată numai numele de cont ce au același emitent. Alte nume de cont vor fi ascunse.</string>
-    <string name="pref_account_name_position_summary_override">Această setare este suprascrisă de modul vizualizare dale. Numele contului va fi afișat mai jos de emitent.</string>
+    <string name="pref_account_name_position_summary_override">Această setare este suprascrisă de modul de vizualizare ales (dale sau listă). Numele contului va fi afișat sub emitent.</string>
     <string name="pref_import_file_title">Importă din fișier</string>
     <string name="pref_import_file_summary">Importă token-uri dintr-un fișier</string>
     <string name="pref_android_backups_title">Backup-uri Android în cloud</string>
@@ -123,7 +123,7 @@
     <string name="pref_search_behavior_type_name">Nume</string>
     <string name="pref_search_behavior_type_issuer">Emitent</string>
     <string name="pref_search_behavior_type_note">Notă</string>
-    <string name="pref_search_behavior_type_groups">Grupuri</string>
+    <string name="pref_search_behavior_type_groups">Dosare</string>
     <string name="pref_set_password_title">Schimbă parola</string>
     <string name="pref_set_password_summary">Setează o parolă nouă cu care va trebui să deblochezi seiful</string>
     <string name="no_events_title">Nu s-au raportat evenimente</string>
@@ -155,15 +155,15 @@
     <string name="export_format_google_auth_uri">Fișier text (.TXT)</string>
     <string name="export_format_html">Pagină web (.HTML)</string>
     <string name="export_format_hint">Formatul în care se exportă</string>
-    <string name="export_all_groups">Exportă toate grupurile</string>
-    <string name="export_choose_groups">Selectează ce grupuri să exporți</string>
+    <string name="export_all_groups">Exportă toate dosarele</string>
+    <string name="export_choose_groups">Selectează dosarele de exportat</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d grup selectat</item>
-        <item quantity="few">%d grupuri selectate</item>
-        <item quantity="other">%d de grupuri selectate</item>
+        <item quantity="one">%d dosar selectat</item>
+        <item quantity="few">%d dosare selectate</item>
+        <item quantity="other">%d de dosare selectate</item>
     </plurals>
-    <string name="export_no_groups_selected">Nici un grup selectat pentru export</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Exportul aplicației OTP Valid</string>
+    <string name="export_no_groups_selected">Niciun dosar selectat pentru export</string>
+    <string name="export_html_title">Export OTP Valid</string>
     <string name="choose_authentication_method">Securitate</string>
     <string name="authentication_method_explanation">OTP Valid este o aplicație 2FA concentrată pe securitate. Token-urile sunt stocate într-un seif, care poate criptat cu o parolă aleasă. Dacă un atacator obține fișierul criptat al seifului, nu va putea accesa conținutul fără a cunoaște parola.\n\nAm selectat opțiunea pe care o credem cea mai potrivită pentru dispozitivul tău.</string>
     <string name="authentication_method_none">Fără</string>
@@ -177,7 +177,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Deblocare\nseif</string>
     <string name="auth_use_biometrics">Sau apasă aici pentru a utiliza <font fgcolor="#FF0D86C1">datele biometrice</font></string>
     <string name="set_password">Te rugăm să introduci o parolă</string>
-    <string name="set_group">Te rugăm să introduci un nume de grup</string>
+    <string name="set_group">Introdu un nume de dosar</string>
     <string name="set_number">Te rugăm să introduci un număr</string>
     <string name="set_password_confirm">Te rugăm să confirmi parola</string>
     <string name="invalid_password">Parola este incorectă</string>
@@ -211,9 +211,9 @@
     <string name="edit">Editare</string>
     <string name="select_all">Selectează tot</string>
     <string name="assign_icons">Atribuie pictograme</string>
-    <string name="assign_groups">Abonează în grup</string>
-    <string name="assign_groups_dialog_summary">Selectează un grup căruia dorești să îi atribui intrările selectate.</string>
-    <string name="assign_groups_dialog_dropdown">Selectează grupul</string>
+    <string name="assign_groups">Atribuie dosarului</string>
+    <string name="assign_groups_dialog_summary">Selectează dosarul căruia vrei să-i atribui intrările selectate.</string>
+    <string name="assign_groups_dialog_dropdown">Selectează dosarul</string>
     <string name="favorite" comment="Verb">Favorit</string>
     <string name="unfavorite" comment="Verb">Elimină din favorite</string>
     <string name="error_all_caps">EROARE</string>
@@ -332,19 +332,19 @@
     <string name="unrelated_google_auth_batches_error">Exportul conține informații pentru un calup neasociat. Încercați să importați câte un calup pe rând.</string>
     <string name="no_tokens_can_be_imported">Nu se pot importa token-uri drept rezultat</string>
     <string name="unlocking_vault">Deblocarea seifului</string>
-    <string name="rename_group">Redenumește grupul</string>
-    <string name="no_group_selection">În cazul în care o intrare nu face parte din niciun grup, aceasta poate fi găsită în categoria „Niciun grup”.</string>
-    <string name="remove_group">Elimină grupul</string>
-    <string name="remove_group_description">Ești sigur că dorești să ștergi acest grup? Intrările din acest grup vor comuta automat la \'Niciun grup\'.</string>
-    <string name="remove_unused_groups">Ștergeți grupurile neutilizate</string>
-    <string name="remove_unused_groups_description">Sunteţi sigur că doriţi să ştergeţi toate grupurile care nu sunt atribuite unei intrări?</string>
+    <string name="rename_group">Redenumește dosarul</string>
+    <string name="no_group_selection">Dacă o intrare nu aparține niciunui dosar, o găsești la „Fără dosar”.</string>
+    <string name="remove_group">Elimină dosarul</string>
+    <string name="remove_group_description">Sigur vrei să elimini acest dosar? Intrările sale vor trece automat la „Fără dosar”.</string>
+    <string name="remove_unused_groups">Șterge dosarele nefolosite</string>
+    <string name="remove_unused_groups_description">Sigur vrei să ștergi toate dosarele care nu sunt atribuite niciunei intrări?</string>
     <string name="remove_icon_pack">Ștergeți pachetul de pictograme</string>
     <string name="remove_icon_pack_description">Sunteţi sigur că doriţi să ştergeţi acest pachet de pictograme? Intrările care folosesc pictograme din acest pachet nu vor fi afectate.</string>
     <string name="details">Detalii</string>
     <string name="show_error_details">Arată detaliile erorii</string>
     <string name="lock">Blocare</string>
     <string name="name">Nume</string>
-    <string name="no_group">Niciun grup</string>
+    <string name="no_group">Fără dosar</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Sortează</string>
     <string name="sort_alphabetically">Emitent (A - Z)</string>
     <string name="sort_alphabetically_reverse">Emitent (Z - A)</string>
@@ -355,11 +355,11 @@
     <string name="sort_custom">Personalizat</string>
     <string name="last_used">Utilizat ultima dată</string>
     <string name="last_used_never">niciodată</string>
-    <string name="new_group">Grup nou…</string>
-    <string name="group">Grup</string>
-    <string name="group_name_hint">Numele grupului</string>
-    <string name="preference_manage_groups">Editează grupuri</string>
-    <string name="preference_manage_groups_summary">Gestionează și șterge grupurile tale aici</string>
+    <string name="new_group">Dosar nou…</string>
+    <string name="group">Dosar</string>
+    <string name="group_name_hint">Numele dosarului</string>
+    <string name="preference_manage_groups">Editează dosarele</string>
+    <string name="preference_manage_groups_summary">Gestionează și șterge dosarele aici</string>
     <string name="preference_reset_usage_count">Resetează numărul de utilizări</string>
     <string name="preference_reset_usage_count_summary">Resetează numărul de utilizări al fiecărei intrări din seiful tău</string>
     <string name="preference_reset_usage_count_dialog">Sunteţi sigur că doriţi să setaţi numărul de utilizări pentru fiecare intrare din seif la 0?</string>
@@ -376,8 +376,8 @@
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Confirmă ștergerea</string>
     <string name="pref_highlight_entry_title">Evidențiază simbolurile când apăsați</string>
     <string name="pref_highlight_entry_summary">Fă token-urile mai ușor să se distingă între ele prin evidențierea lor temporară atunci când sunt apăsate</string>
-    <string name="pref_groups_multiselect_title">Grupuri multiple</string>
-    <string name="pref_groups_multiselect_summary">Permite selecția mai multor grupuri în același timp</string>
+    <string name="pref_groups_multiselect_title">Selectare multiplă de dosare</string>
+    <string name="pref_groups_multiselect_summary">Permite selectarea mai multor dosare în același timp</string>
     <string name="pref_minimize_on_copy_title">Minimizează după copiere</string>
     <string name="pref_minimize_on_copy_summary">Minimizează aplicația după copierea unui token</string>
     <string name="pref_copy_behavior_title">Copiați tokenul în clipboard</string>
@@ -422,7 +422,7 @@
     <string name="whats_new">Ce este nou</string>
     <string name="github_description">Cod sursă, probleme și informații</string>
     <string name="license">Licență</string>
-    <string name="license_description">OTP Valid este licențiat sub licență GPLv3</string>
+    <string name="license_description">OTP Valid se bazează pe Aegis Authenticator și este licențiat sub GPLv3</string>
     <string name="third_party_licenses">Licențe terțe</string>
     <string name="third_party_licenses_description">Licenţele bibliotecilor terţe pe care OTP Valid le utilizează</string>
     <string name="country_netherlands">Olanda</string>
@@ -462,7 +462,7 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
     <string name="switch_camera">Comută camera foto</string>
     <string name="empty_list">Nu există coduri care să fie afișate. Începe să adaugi intrări apăsând pe semnul plus în colțul din dreapta jos</string>
     <string name="empty_list_title">Nicio intrare găsită</string>
-    <string name="empty_group_list_title">Niciun grup găsit</string>
+    <string name="empty_group_list_title">Nu s-au găsit dosare</string>
     <string name="no_icon_packs">Nu au fost importate încă pachete de pictograme. Apăsați pe semnul plus pentru a importa unul. Sfat: încercați <a href="https://aegis-icons.github.io">aegis-icon-uri</a>.</string>
     <string name="no_icon_packs_title">Niciun pachet de pictograme</string>
     <string name="pick_icon">Alege o pictogramă</string>
@@ -489,7 +489,7 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
     <string name="pref_pin_keyboard_title">Utilizează tastatura PIN pe ecranul de blocare</string>
     <string name="pref_pin_keyboard_summary">Activează dacă dorești să activezi tastatura PIN pe ecranul de blocare. Acest lucru funcționează numai pentru parolele numerice</string>
     <string name="title_activity_preferences">Setări</string>
-    <string name="title_activity_manage_groups">Gestionare grupuri</string>
+    <string name="title_activity_manage_groups">Gestionează dosarele</string>
     <string name="title_activity_transfer">Transfer intrare</string>
     <string name="title_activity_about">Despre</string>
     <string name="title_activity_edit_entry">Editați intrarea</string>
@@ -524,7 +524,7 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
     <string name="import_assign_icons_dialog_title">Atribuie pictograme</string>
     <string name="import_assign_icons_dialog_text">Dorești să atribui pictograme intrărilor importate?</string>
     <string name="importer_encrypted_exception_google_authenticator">Informațiile criptate au fost omise: %s</string>
-    <string name="groups">Grupuri</string>
+    <string name="groups">Dosare</string>
     <string name="pref_focus_search">Focalizare pe căsuţa de căutare la pornirea aplicației</string>
     <string name="pref_focus_search_summary">Focalizați căutarea imediat după deschiderea aplicației.</string>
     <string name="pref_grouping_halves">Jumătăți</string>
@@ -567,5 +567,103 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
         <item quantity="one">%d element selectat</item>
         <item quantity="few">%d elemente selectate</item>
         <item quantity="other">%d de elemente selectate</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Se pare că această copie de rezervă OTP Auth este criptată. Introduceți parola mai jos.</string>
+    <string name="list_mode_title">Listă</string>
+    <string name="grid_mode_title">Grilă</string>
+    <string name="grid_view">Vizualizare grilă</string>
+    <string name="list_view">Vizualizare listă</string>
+    <string name="sheet_pin">Fixează</string>
+    <string name="sheet_unpin">Anulează fixarea</string>
+    <string name="sheet_share_qr">Distribuie codul QR</string>
+    <string name="sheet_select">Selectează</string>
+    <string name="close">Închide</string>
+    <string name="hide_notice">Ascunde notificarea</string>
+    <string name="hide_until_next_launch">Până la următoarea pornire</string>
+    <string name="hide_permanently">Definitiv</string>
+    <string name="pref_backup_error_card_title">Afișează erorile de backup</string>
+    <string name="next_code_label">următorul %1$s</string>
+    <string name="next_code_title">următorul</string>
+    <string name="importer_help_otpauth">Furnizați un fișier de backup OTP Auth (.otpauthdb) sau un cont exportat (.otpauth).</string>
+    <string name="folder_favorites">Fixate</string>
+    <string name="folder_collapsed">restrâns</string>
+    <string name="folder_expanded">extins</string>
+    <string name="folder_header_description">Dosar %1$s, %2$d intrări, %3$s</string>
+    <string name="pref_folder_view_title">Vizualizare dosare</string>
+    <string name="pref_folder_view_summary">Începe cu o prezentare a dosarelor și deschide un dosar pentru a vedea conturile sale</string>
+    <string name="folder_section_system">Sistem</string>
+    <string name="folder_section_own">Dosarele mele</string>
+    <string name="folder_all_accounts">Toate conturile</string>
+    <string name="folder_no_folder">Fără dosar</string>
+    <string name="move_to_folder">Mută în dosar</string>
+    <string name="edit_folders">Editează dosarele</string>
+    <string name="folder_empty">Încă nu există conturi în acest dosar</string>
+    <string name="add_folder_or_account">Adaugă dosar sau cont</string>
+    <string name="add_account">Adaugă cont</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Dosar nou</string>
+    <string name="folder_link_description">%1$s, %2$d conturi</string>
+    <string name="add_scan_qr">Scanează cod QR</string>
+    <string name="add_scan_image">Scanează imagine</string>
+    <string name="add_enter_manually">Introdu manual</string>
+    <string name="rename_folder">Redenumește dosarul</string>
+    <string name="delete_folder">Șterge dosarul</string>
+    <string name="delete_folder_message">Dosarul este eliminat. Conturile sale rămân în seif.</string>
+    <string name="reorder_folder">Reordonează dosarul</string>
+    <string name="search_no_results">Niciun rezultat</string>
+    <string name="editor_section_account">Cont</string>
+    <string name="editor_section_key">Cheie</string>
+    <string name="editor_section_advanced">Avansat</string>
+    <string name="editor_section_stats">Statistici</string>
+    <string name="import_mode_add">Adaugă</string>
+    <string name="import_mode_replace">Înlocuiește tot</string>
+    <string name="import_select_all">Selectează tot</string>
+    <string name="import_select_none">Deselectează tot</string>
+    <string name="import_selected_count">%1$d din %2$d selectate</string>
+    <string name="import_duplicate_label">Există deja</string>
+    <string name="import_folder_checkbox_description">Importă dosarul %1$s</string>
+    <string name="import_replace_title">Înlocuiești toate conturile?</string>
+    <string name="import_replace_backup">Creează mai întâi un backup</string>
+    <string name="import_replace_confirm">Înlocuiește</string>
+    <string name="support_github_star">Stea pe GitHub</string>
+    <string name="support_title">Susține OTP Valid</string>
+    <string name="more_options">Mai multe opțiuni</string>
+    <string name="search_recent">Recente</string>
+    <string name="support_no_browser">Nu s-a găsit niciun browser</string>
+    <string name="pref_support_hint_title">Afișează notificarea de susținere</string>
+    <string name="pref_vault_logo_title">Afișează sigla pe ecranul principal</string>
+    <string name="assign_icons_prompt_assign">Atribuie</string>
+    <string name="assign_icons_manually">Atribuie pictogramele automat</string>
+    <string name="assign_icons_none_found">Nu s-au găsit pictograme potrivite</string>
+    <string name="icon_pack_offer_title">Obține pachet de pictograme</string>
+    <string name="icon_pack_offer_download">Descarcă aegis-icons</string>
+    <string name="icon_pack_downloading">Se descarcă aegis-icons</string>
+    <string name="icon_pack_offer_choose">Alege fișier ZIP</string>
+    <string name="icon_pack_offer_not_now">Nu acum</string>
+    <string name="pref_haptic_feedback_summary">Dispozitivul vibrează când codurile se actualizează sau un cod este copiat</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d cont</item>
+        <item quantity="few">%d conturi</item>
+        <item quantity="other">%d de conturi</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d dosar</item>
+        <item quantity="few">%d dosare</item>
+        <item quantity="other">%d de dosare</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Importă %d cont</item>
+        <item quantity="few">Importă %d conturi</item>
+        <item quantity="other">Importă %d de conturi</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d cont existent va fi șters.</item>
+        <item quantity="few">%d conturi existente vor fi șterse.</item>
+        <item quantity="other">%d de conturi existente vor fi șterse.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Atribui o pictogramă pentru %d cont?</item>
+        <item quantity="few">Atribui pictograme pentru %d conturi?</item>
+        <item quantity="other">Atribui pictograme pentru %d de conturi?</item>
     </plurals>
 </resources>

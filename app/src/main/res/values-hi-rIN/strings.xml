@@ -27,7 +27,7 @@
     <string name="pref_section_security_title">सुरक्षा</string>
     <string name="pref_section_security_summary">एन्क्रिप्शन, बायोमेट्रिक अनलॉक, ऑटो लॉक और अन्य सुरक्षा सेटिंग्स कॉन्फ़िगर करें।</string>
     <string name="pref_section_import_export_title">आयात &amp; निर्यात</string>
-    <string name="pref_section_import_export_summary">एजिस या अन्य प्रमाणक ऐप्स का बैकअप आयात करें। अपने एजिस वॉल्ट का मैन्युअल निर्यात बनाएं।</string>
+    <string name="pref_section_import_export_summary">Aegis, OTP Valid या अन्य ऑथेंटिकेटर ऐप्स से बैकअप आयात करें। अपने OTP Valid वॉल्ट का मैन्युअल निर्यात बनाएं।</string>
     <string name="pref_section_backups_title">बैकअप्स</string>
     <string name="pref_section_backups_summary">अपने चुने हुए स्थान पर स्वचालित बैकअप सेट करें या एंड्रॉयड के क्लाउड बैकअप सिस्टम में भागीदारी को सक्षम करें।</string>
     <string name="pref_section_icon_packs">आइकन पैक्स</string>
@@ -104,14 +104,14 @@
     <string name="export_format_google_auth_uri">टेक्स्ट फ़ाइल (.TXT)</string>
     <string name="export_format_html">वेब पेज (.html)</string>
     <string name="export_format_hint">निर्यात स्वरूप</string>
-    <string name="export_all_groups">सभी समूहों को एक्सपोर्ट करें</string>
-    <string name="export_choose_groups">चुनें कि कौन से समूह एक्सपोर्ट करने हैं</string>
+    <string name="export_all_groups">सभी फ़ोल्डर निर्यात करें</string>
+    <string name="export_choose_groups">निर्यात करने के लिए फ़ोल्डर चुनें</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d समूह चयनित</item>
-        <item quantity="other">%d समूह चयनित</item>
+        <item quantity="one">%d फ़ोल्डर चुना गया</item>
+        <item quantity="other">%d फ़ोल्डर चुने गए</item>
     </plurals>
-    <string name="export_no_groups_selected">एक्सपोर्ट करने के लिए किसी भी ग्रुप का चयन नही किया गया</string>
-    <string name="export_html_title" comment="The title of an HTML export document">एजिस ऑथेंटिकेटर एक्सपोर्ट</string>
+    <string name="export_no_groups_selected">निर्यात के लिए कोई फ़ोल्डर नहीं चुना गया</string>
+    <string name="export_html_title">OTP Valid निर्यात</string>
     <string name="choose_authentication_method">सुरक्षा</string>
     <string name="authentication_method_explanation">OTP Valid एक सुरक्षा-केंद्रित 2FA ऐप है। टोकनों को एक वॉल्ट में संग्रहीत किया जाता है, जिसे वैकल्पिक रूप से आपके चुने पासवर्ड के साथ एन्क्रिप्ट किया जा सकता है। यदि कोई हमलावर आपकी एन्क्रिप्टेड वॉल्ट फ़ाइल प्राप्त करता है, तो वे पासवर्ड को जाने बिना सामग्री तक नहीं पहुँच पाएंगे। \n\nहमने उन विकल्पों पहले से सेट कर रखा है जो हमें लगता है कि आपके डिवाइस के लिए सबसे उपयुक्त होगा।</string>
     <string name="authentication_method_none">कोई नहीं</string>
@@ -125,7 +125,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">वॉल्ट\nअनलॉक करें</string>
     <string name="auth_use_biometrics"><font fgcolor="#FF0D86C1">बॉयोमेट्रिक्स</font> का उपयोग करने के लिए टैप करें</string>
     <string name="set_password">कृपया पासवर्ड दर्ज करें</string>
-    <string name="set_group">कृपया समूह नाम दर्ज़ करें</string>
+    <string name="set_group">कृपया फ़ोल्डर का नाम डालें</string>
     <string name="set_number">कृप्या कोई संख्या दर्ज़ करें</string>
     <string name="set_password_confirm">कृपया पासवर्ड की पुष्टि करें</string>
     <string name="invalid_password">पासवर्ड ग़लत है</string>
@@ -260,15 +260,15 @@
     <string name="unrelated_google_auth_batches_error">एक्सपोर्ट में किसी असंबंधित बैच की जानकारी शामिल है. एक समय में 1 बैच इंपोर्ट करने का प्रयास करें।</string>
     <string name="no_tokens_can_be_imported">परिणामस्वरूप कोई टोकन आयात नहीं किया जा सकता</string>
     <string name="unlocking_vault">वॉल्ट अनलॉक हो रहा है</string>
-    <string name="remove_group">समूह हटाये</string>
-    <string name="remove_group_description">क्या आप वाकई इस समूह को हटाना चाहते हैं? इस समूह में प्रविष्टियाँ स्वतः ही \'नो ग्रुप\' में बदल जाएँगी।</string>
+    <string name="remove_group">फ़ोल्डर हटाएं</string>
+    <string name="remove_group_description">क्या आप वाकई यह फ़ोल्डर हटाना चाहते हैं? इसकी प्रविष्टियां अपने-आप \"कोई फ़ोल्डर नहीं\" में चली जाएंगी।</string>
     <string name="remove_icon_pack">आइकन पैक हटाएं</string>
     <string name="remove_icon_pack_description">क्या आप वाकई इस आइकन पैक को हटाना चाहते हैं? इस पैक से आइकॉन का उपयोग करने वाली प्रविष्टियां प्रभावित नहीं होंगी।</string>
     <string name="details">विवरण</string>
     <string name="show_error_details">एरर की जानकारी दिखाएं </string>
     <string name="lock">लॉक करें</string>
     <string name="name">नाम</string>
-    <string name="no_group">कोई समूह नहीं</string>
+    <string name="no_group">कोई फ़ोल्डर नहीं</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">क्रमबद्ध</string>
     <string name="sort_alphabetically">जारीकर्ता (A से Z)</string>
     <string name="sort_alphabetically_reverse">जारीकर्ता (Z से A)</string>
@@ -276,11 +276,11 @@
     <string name="sort_alphabetically_name_reverse">खाता (Z से A)</string>
     <string name="sort_usage_count">उपयोग गिनती</string>
     <string name="sort_custom">कस्टम</string>
-    <string name="new_group">नया समूह...</string>
-    <string name="group">समूह</string>
-    <string name="group_name_hint">समूह का नाम</string>
-    <string name="preference_manage_groups">समूहों को संपादित करें</string>
-    <string name="preference_manage_groups_summary">यहां अपने समूहों को प्रबंधित करें और हटाएँ</string>
+    <string name="new_group">नया फ़ोल्डर…</string>
+    <string name="group">फ़ोल्डर</string>
+    <string name="group_name_hint">फ़ोल्डर का नाम</string>
+    <string name="preference_manage_groups">फ़ोल्डर संपादित करें</string>
+    <string name="preference_manage_groups_summary">अपने फ़ोल्डर यहां प्रबंधित करें और हटाएं</string>
     <string name="preference_reset_usage_count">उपयोग गणना रीसेट करें</string>
     <string name="preference_reset_usage_count_summary">अपनी तिजोरी में प्रत्येक प्रविष्टि की उपयोग संख्या को रीसेट करें</string>
     <string name="preference_reset_usage_count_dialog">क्या आप वाकई अपनी तिजोरी में प्रत्येक प्रविष्टि की उपयोग संख्या को 0 पर सेट करना चाहते हैं?</string>
@@ -323,7 +323,7 @@
     <string name="whats_new">नया क्या है</string>
     <string name="github_description">सोर्स कोड, मुद्दे और जानकारी</string>
     <string name="license">लाइसेंस</string>
-    <string name="license_description">एजिस प्रमाणक को जीपीएलवी3 के तहत लाइसेंस दिया गया है</string>
+    <string name="license_description">OTP Valid, Aegis Authenticator पर आधारित है और GPLv3 के तहत लाइसेंस प्राप्त है</string>
     <string name="third_party_licenses">तीसरे-पक्ष के लाइसेंस</string>
     <string name="third_party_licenses_description">एजिस तीसरे पक्ष के पुस्तकालयों के लाइसेंस का उपयोग करता है</string>
     <string name="country_netherlands">नीदरलैंड</string>
@@ -354,7 +354,7 @@
     <string name="switch_camera">कैमरा स्विच करें</string>
     <string name="empty_list">दिखाए जाने के लिए कोई कोड नहीं हैं। नीचे दाएं कोने में प्लस साइन टैप करके प्रविष्टियां जोड़ना प्रारंभ करें</string>
     <string name="empty_list_title">कोई प्रविष्टियाँ नहीं मिलीं</string>
-    <string name="empty_group_list_title">कोई समूह नहीं मिले</string>
+    <string name="empty_group_list_title">कोई फ़ोल्डर नहीं मिला</string>
     <string name="no_icon_packs">अभी तक कोई आइकन पैक आयात नहीं किया गया है। एक आयात करने के लिए प्लस चिह्न टैप करें। युक्ति: <a href="https://aegis-icons.github.io">एजिस-आइकन</a> आज़माएं।</string>
     <string name="no_icon_packs_title">कोई आइकन पैक नहीं</string>
     <string name="pick_icon">चिह्न चुनें</string>
@@ -379,7 +379,7 @@
     <string name="pref_pin_keyboard_title">लॉकस्क्रीन पर पिन कीबोर्ड का उपयोग करें</string>
     <string name="pref_pin_keyboard_summary">यदि आप लॉकस्क्रीन पर पिन कीबोर्ड को सक्षम करना चाहते हैं तो इसे सक्षम करें। यह केवल संख्यात्मक पासवर्ड के लिए काम करता है</string>
     <string name="title_activity_preferences">सेटिंग्स</string>
-    <string name="title_activity_manage_groups">समूह प्रबंधित करें</string>
+    <string name="title_activity_manage_groups">फ़ोल्डर प्रबंधित करें</string>
     <string name="title_activity_transfer">प्रविष्टियाँ स्थानांतरित करें</string>
     <string name="title_activity_about">ऐप के बारे में</string>
     <string name="title_activity_edit_entry">प्रविष्टि संपादित करें</string>
@@ -404,7 +404,7 @@
     <string name="importer_help_totp_authenticator">एक TOTP प्रमाणक निर्यात फ़ाइल की आपूर्ति करें।</string>
     <string name="importer_help_winauth">WinAuth निर्यात फ़ाइल प्रदान करें।</string>
     <string name="importer_encrypted_exception_google_authenticator">एन्क्रिप्टेड प्रविष्टि को छोड़ दिया गया था: %s</string>
-    <string name="groups">समूह</string>
+    <string name="groups">फ़ोल्डर</string>
     <string name="pref_focus_search">ऐप स्टार्ट पर खोज फोकस फोकस करें</string>
     <string name="pref_focus_search_summary">ऐप खोलने के तुरंत बाद सर्च पर फोकस करें।</string>
     <string name="pref_grouping_halves">आधा</string>
@@ -435,5 +435,109 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d आइटम चयनित</item>
         <item quantity="other">%d आइटम्स चयनित</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">ऐसा लगता है कि यह OTP Auth बैकअप एन्क्रिप्टेड है। कृपया नीचे पासवर्ड डालें।</string>
+    <string name="list_mode_title">सूची</string>
+    <string name="grid_mode_title">ग्रिड</string>
+    <string name="grid_view">ग्रिड व्यू</string>
+    <string name="list_view">सूची व्यू</string>
+    <string name="sheet_pin">पिन करें</string>
+    <string name="sheet_unpin">अनपिन करें</string>
+    <string name="sheet_share_qr">QR कोड शेयर करें</string>
+    <string name="sheet_select">चुनें</string>
+    <string name="close">बंद करें</string>
+    <string name="hide_notice">सूचना छिपाएं</string>
+    <string name="hide_until_next_launch">अगली बार खोलने तक</string>
+    <string name="hide_permanently">हमेशा के लिए</string>
+    <string name="pref_backup_error_card_title">बैकअप त्रुटियां दिखाएं</string>
+    <string name="next_code_label">अगला %1$s</string>
+    <string name="next_code_title">अगला</string>
+    <string name="importer_help_otpauth">OTP Auth बैकअप फ़ाइल (.otpauthdb) या निर्यात किया गया खाता (.otpauth) दें।</string>
+    <string name="folder_favorites">पिन किए गए</string>
+    <string name="folder_collapsed">छोटा किया गया</string>
+    <string name="folder_expanded">बड़ा किया गया</string>
+    <string name="folder_header_description">फ़ोल्डर %1$s, %2$d प्रविष्टियां, %3$s</string>
+    <string name="pref_folder_view_title">फ़ोल्डर व्यू</string>
+    <string name="pref_folder_view_summary">फ़ोल्डरों के अवलोकन से शुरू करें और खाते देखने के लिए कोई फ़ोल्डर खोलें</string>
+    <string name="folder_section_system">सिस्टम</string>
+    <string name="folder_section_own">मेरे फ़ोल्डर</string>
+    <string name="folder_all_accounts">सभी खाते</string>
+    <string name="folder_no_folder">कोई फ़ोल्डर नहीं</string>
+    <string name="move_to_folder">फ़ोल्डर में ले जाएं</string>
+    <string name="edit_folders">फ़ोल्डर संपादित करें</string>
+    <string name="folder_empty">इस फ़ोल्डर में अभी कोई खाता नहीं है</string>
+    <string name="add_folder_or_account">फ़ोल्डर या खाता जोड़ें</string>
+    <string name="add_account">खाता जोड़ें</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">नया फ़ोल्डर</string>
+    <string name="folder_link_description">%1$s, %2$d खाते</string>
+    <string name="add_scan_qr">QR कोड स्कैन करें</string>
+    <string name="add_scan_image">इमेज स्कैन करें</string>
+    <string name="add_enter_manually">मैन्युअल रूप से डालें</string>
+    <string name="rename_folder">फ़ोल्डर का नाम बदलें</string>
+    <string name="delete_folder">फ़ोल्डर हटाएं</string>
+    <string name="delete_folder_message">फ़ोल्डर हटा दिया जाएगा। इसके खाते वॉल्ट में बने रहेंगे।</string>
+    <string name="reorder_folder">फ़ोल्डर का क्रम बदलें</string>
+    <string name="search_no_results">कोई परिणाम नहीं</string>
+    <string name="editor_section_account">खाता</string>
+    <string name="editor_section_key">कुंजी</string>
+    <string name="editor_section_advanced">उन्नत</string>
+    <string name="editor_section_stats">आंकड़े</string>
+    <string name="import_mode_add">जोड़ें</string>
+    <string name="import_mode_replace">सब बदलें</string>
+    <string name="import_select_all">सभी चुनें</string>
+    <string name="import_select_none">कोई नहीं चुनें</string>
+    <string name="import_selected_count">%2$d में से %1$d चुने गए</string>
+    <string name="import_duplicate_label">पहले से मौजूद है</string>
+    <string name="import_folder_checkbox_description">फ़ोल्डर %1$s आयात करें</string>
+    <string name="import_replace_title">सभी खाते बदलें?</string>
+    <string name="import_replace_backup">पहले बैकअप बनाएं</string>
+    <string name="import_replace_confirm">बदलें</string>
+    <string name="support_github_star">GitHub पर स्टार दें</string>
+    <string name="support_title">OTP Valid का समर्थन करें</string>
+    <string name="more_options">और विकल्प</string>
+    <string name="search_recent">हाल के</string>
+    <string name="support_no_browser">कोई ब्राउज़र नहीं मिला</string>
+    <string name="pref_support_hint_title">समर्थन सूचना दिखाएं</string>
+    <string name="pref_vault_logo_title">होम स्क्रीन पर लोगो दिखाएं</string>
+    <string name="assign_icons_prompt_assign">असाइन करें</string>
+    <string name="assign_icons_manually">आइकन अपने-आप असाइन करें</string>
+    <string name="assign_icons_none_found">कोई मेल खाता आइकन नहीं मिला</string>
+    <string name="icon_pack_offer_title">आइकन पैक पाएं</string>
+    <string name="icon_pack_offer_download">aegis-icons डाउनलोड करें</string>
+    <string name="icon_pack_downloading">aegis-icons डाउनलोड हो रहा है</string>
+    <string name="icon_pack_offer_choose">ZIP फ़ाइल चुनें</string>
+    <string name="icon_pack_offer_not_now">अभी नहीं</string>
+    <string name="pref_account_name_position_summary_override">यह सेटिंग चुने गए व्यू मोड (टाइल या सूची) से ओवरराइड होती है। खाते का नाम जारीकर्ता के नीचे दिखेगा।</string>
+    <string name="pref_search_behavior_type_groups">फ़ोल्डर</string>
+    <string name="assign_groups">फ़ोल्डर को असाइन करें</string>
+    <string name="assign_groups_dialog_summary">वह फ़ोल्डर चुनें जिसमें चुनी गई प्रविष्टियां असाइन करनी हैं।</string>
+    <string name="assign_groups_dialog_dropdown">फ़ोल्डर चुनें</string>
+    <string name="rename_group">फ़ोल्डर का नाम बदलें</string>
+    <string name="no_group_selection">जो प्रविष्टि किसी फ़ोल्डर में नहीं है, वह \"कोई फ़ोल्डर नहीं\" में मिलेगी।</string>
+    <string name="remove_unused_groups">अप्रयुक्त फ़ोल्डर हटाएं</string>
+    <string name="remove_unused_groups_description">क्या आप वाकई उन सभी फ़ोल्डरों को हटाना चाहते हैं जो किसी प्रविष्टि को असाइन नहीं हैं?</string>
+    <string name="pref_haptic_feedback_summary">कोड रीफ़्रेश होने या कोड कॉपी होने पर डिवाइस वाइब्रेट करें</string>
+    <string name="pref_groups_multiselect_title">कई फ़ोल्डर चुनें</string>
+    <string name="pref_groups_multiselect_summary">एक साथ कई फ़ोल्डर चुनने की अनुमति दें</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d खाता</item>
+        <item quantity="other">%d खाते</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d फ़ोल्डर</item>
+        <item quantity="other">%d फ़ोल्डर</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">%d खाता आयात करें</item>
+        <item quantity="other">%d खाते आयात करें</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d मौजूदा खाता हटा दिया जाएगा।</item>
+        <item quantity="other">%d मौजूदा खाते हटा दिए जाएंगे।</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">%d खाते को आइकन असाइन करें?</item>
+        <item quantity="other">%d खातों को आइकन असाइन करें?</item>
     </plurals>
 </resources>

@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Segurança</string>
     <string name="pref_section_security_summary">Configure a criptografia, desbloqueio biométrico, bloqueio automático e outras configurações de segurança.</string>
     <string name="pref_section_import_export_title">Importação e Exportação</string>
-    <string name="pref_section_import_export_summary">Importe backups do OTP Valid ou de outros aplicativos de autenticação. Crie exportações manuais do seu cofre do OTP Valid.</string>
+    <string name="pref_section_import_export_summary">Importe backups do Aegis, do OTP Valid ou de outros apps autenticadores. Crie exportações manuais do seu cofre do OTP Valid.</string>
     <string name="pref_section_audit_log_title">Registro de auditoria</string>
     <string name="pref_section_audit_log_summary">Encontre uma lista de todos os eventos importantes reportados que aconteceram dentro do aplicativo.</string>
     <string name="pref_section_backups_title">Backups</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Mudar a cor dos códigos quando estão prestes a expirar</string>
     <string name="pref_shared_issuer_account_name_title">Apenas mostrar o nome da conta quando necessário</string>
     <string name="pref_shared_issuer_account_name_summary">Mostra os nomes de conta apenas quando eles compartilham o mesmo emissor. Outros nomes de conta serão ocultados.</string>
-    <string name="pref_account_name_position_summary_override">Esta configuração é sobrescrita pelo modo de visualização em grade. O nome da conta será mostrado abaixo do emissor.</string>
+    <string name="pref_account_name_position_summary_override">Esta configuração é substituída pelo modo de visualização escolhido (blocos ou lista). O nome da conta será exibido abaixo do emissor.</string>
     <string name="pref_import_file_title">Importar de um arquivo</string>
     <string name="pref_import_file_summary">Importe tokens de um arquivo</string>
     <string name="pref_android_backups_title">Backups na nuvem do Android</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Nome</string>
     <string name="pref_search_behavior_type_issuer">Emissor</string>
     <string name="pref_search_behavior_type_note">Observação</string>
-    <string name="pref_search_behavior_type_groups">Grupos</string>
+    <string name="pref_search_behavior_type_groups">Pastas</string>
     <string name="pref_set_password_title">Alterar senha</string>
     <string name="pref_set_password_summary">Configure uma nova senha que será necessária para desbloquear o cofre</string>
     <string name="no_events_title">Não há eventos reportados</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Arquivo de texto (.TXT)</string>
     <string name="export_format_html">Página da web (.HTML)</string>
     <string name="export_format_hint">Formato de exportação</string>
-    <string name="export_all_groups">Exportar todos os grupos</string>
-    <string name="export_choose_groups">Selecione quais grupos exportar</string>
+    <string name="export_all_groups">Exportar todas as pastas</string>
+    <string name="export_choose_groups">Selecione quais pastas exportar</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d grupo selecionado</item>
-        <item quantity="other">%d grupos selecionados</item>
+        <item quantity="one">%d pasta selecionada</item>
+        <item quantity="other">%d pastas selecionadas</item>
     </plurals>
-    <string name="export_no_groups_selected">Nenhum grupo selecionado para exportar</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Exportação do OTP Valid</string>
+    <string name="export_no_groups_selected">Nenhuma pasta selecionada para exportar</string>
+    <string name="export_html_title">Exportação do OTP Valid</string>
     <string name="choose_authentication_method">Segurança</string>
     <string name="authentication_method_explanation">O OTP Valid é um app de 2FA focado em segurança. Os tokens serão armazenados em um cofre, que pode opcionalmente ser criptografado com uma senha da sua escolha. Caso um invasor obtenha seu arquivo do cofre criptografado, ele não será capaz de acessar os conteúdos sem saber sua senha.\n\nNós pré-selecionamos a opção que nós pensamos que melhor se adapta ao seu dispositivo.</string>
     <string name="authentication_method_none">Nenhuma</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Desbloqueie\no cofre</string>
     <string name="auth_use_biometrics">Ou toque aqui para usar a <font fgcolor="#FF0D86C1">biometria</font></string>
     <string name="set_password">Por favor, digite uma senha</string>
-    <string name="set_group">Por favor, digite um nome de grupo</string>
+    <string name="set_group">Digite um nome para a pasta</string>
     <string name="set_number">Por favor, digite um número</string>
     <string name="set_password_confirm">Por favor, confirme a senha</string>
     <string name="invalid_password">A senha está incorreta</string>
@@ -209,9 +209,9 @@
     <string name="edit">Editar</string>
     <string name="select_all">Selecionar tudo</string>
     <string name="assign_icons">Atribuir ícones</string>
-    <string name="assign_groups">Atribuir grupos</string>
-    <string name="assign_groups_dialog_summary">Selecione um grupo para o qual deseja atribuir os itens selecionados.</string>
-    <string name="assign_groups_dialog_dropdown">Selecionar grupo</string>
+    <string name="assign_groups">Atribuir à pasta</string>
+    <string name="assign_groups_dialog_summary">Selecione a pasta à qual deseja atribuir as entradas selecionadas.</string>
+    <string name="assign_groups_dialog_dropdown">Selecionar pasta</string>
     <string name="favorite" comment="Verb">Curtir</string>
     <string name="unfavorite" comment="Verb">Descurtir</string>
     <string name="error_all_caps">ERRO</string>
@@ -329,19 +329,19 @@
     <string name="unrelated_google_auth_batches_error">A exportação contém informações para um lote irrelevante. Tente importar 1 lote de cada vez.</string>
     <string name="no_tokens_can_be_imported">Como resultado, nenhum token pode ser importado</string>
     <string name="unlocking_vault">Desbloqueando o cofre</string>
-    <string name="rename_group">Renomear Grupo</string>
-    <string name="no_group_selection">Se um item não faz parte de qualquer grupo, ele pode ser encontrada em \"Sem grupo\".</string>
-    <string name="remove_group">Remover grupo</string>
-    <string name="remove_group_description">Você tem certeza que deseja remover este grupo? Itens neste grupo serão alterados automaticamente para \'Sem grupo\'.</string>
-    <string name="remove_unused_groups">Apagar grupos não utilizados</string>
-    <string name="remove_unused_groups_description">Tem certeza que deseja apagar todos os grupos que não são atribuídos a um item?</string>
+    <string name="rename_group">Renomear pasta</string>
+    <string name="no_group_selection">Se uma entrada não pertencer a nenhuma pasta, ela estará em \"Sem pasta\".</string>
+    <string name="remove_group">Remover pasta</string>
+    <string name="remove_group_description">Tem certeza de que deseja remover esta pasta? As entradas dela passarão automaticamente para \"Sem pasta\".</string>
+    <string name="remove_unused_groups">Excluir pastas não usadas</string>
+    <string name="remove_unused_groups_description">Tem certeza de que deseja excluir todas as pastas que não estão atribuídas a nenhuma entrada?</string>
     <string name="remove_icon_pack">Remover pacote de ícones</string>
     <string name="remove_icon_pack_description">Tem certeza que deseja remover este pacote de ícones? Itens que usam ícones deste pacote não serão afetados.</string>
     <string name="details">Detalhes</string>
     <string name="show_error_details">Mostrar detalhes do erro</string>
     <string name="lock">Bloquear</string>
     <string name="name">Nome</string>
-    <string name="no_group">Sem grupo</string>
+    <string name="no_group">Sem pasta</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Ordenar</string>
     <string name="sort_alphabetically">Emissor (A a Z)</string>
     <string name="sort_alphabetically_reverse">Emissor (Z a A)</string>
@@ -352,11 +352,11 @@
     <string name="sort_custom">Personalizado</string>
     <string name="last_used">Último uso</string>
     <string name="last_used_never">nunca</string>
-    <string name="new_group">Novo grupo…</string>
-    <string name="group">Grupo</string>
-    <string name="group_name_hint">Nome do grupo</string>
-    <string name="preference_manage_groups">Editar grupos</string>
-    <string name="preference_manage_groups_summary">Gerencie e apague seus grupos aqui</string>
+    <string name="new_group">Nova pasta…</string>
+    <string name="group">Pasta</string>
+    <string name="group_name_hint">Nome da pasta</string>
+    <string name="preference_manage_groups">Editar pastas</string>
+    <string name="preference_manage_groups_summary">Gerencie e exclua suas pastas aqui</string>
     <string name="preference_reset_usage_count">Reconfigurar contagem de uso</string>
     <string name="preference_reset_usage_count_summary">Reconfigure a contagem de uso de todos os itens no seu cofre</string>
     <string name="preference_reset_usage_count_dialog">Tem certeza que deseja configurar a contagem de uso de todos os itens no seu cofre para 0?</string>
@@ -375,12 +375,12 @@
         <item quantity="other">Tem certeza de que deseja apagar %d itens com os seguintes nomes:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Confirmar apagamento</string>
-    <string name="pref_haptic_feedback_summary">Faça que seu dispositivo vibre na atualização dos códigos</string>
+    <string name="pref_haptic_feedback_summary">Vibrar o dispositivo quando os códigos forem atualizados ou um código for copiado</string>
     <string name="pref_haptic_feedback_title">Retorno tátil</string>
     <string name="pref_highlight_entry_title">Destacar tokens ao tocar</string>
     <string name="pref_highlight_entry_summary">Torna tokens mais fáceis de distinguir dos outros destacando eles temporariamente quando tocados</string>
-    <string name="pref_groups_multiselect_title">Múltipla seleção de grupos</string>
-    <string name="pref_groups_multiselect_summary">Permitir a seleção de vários grupos ao mesmo tempo</string>
+    <string name="pref_groups_multiselect_title">Seleção múltipla de pastas</string>
+    <string name="pref_groups_multiselect_summary">Permitir selecionar várias pastas ao mesmo tempo</string>
     <string name="pref_minimize_on_copy_title">Minimizar ao copiar</string>
     <string name="pref_minimize_on_copy_summary">Minimizar o aplicativo após copiar um token</string>
     <string name="pref_copy_behavior_title">Copiar tokens pra área de transferência</string>
@@ -424,7 +424,7 @@
     <string name="whats_new">O que há de novo</string>
     <string name="github_description">Código-fonte, problemas e informações</string>
     <string name="license">Licença</string>
-    <string name="license_description">O OTP Valid é licenciado sob a GPLv3</string>
+    <string name="license_description">O OTP Valid é baseado no Aegis Authenticator e licenciado sob a GPLv3</string>
     <string name="third_party_licenses">Licenças de terceiros</string>
     <string name="third_party_licenses_description">Licenças das bibliotecas de terceiros usadas pelo OTP Valid</string>
     <string name="country_netherlands">Países Baixos</string>
@@ -470,7 +470,7 @@
     <string name="switch_camera">Virar câmera</string>
     <string name="empty_list">Não há códigos para mostrar. Comece adicionando itens tocando no sinal de mais no canto inferior direito</string>
     <string name="empty_list_title">Nenhum item encontrado</string>
-    <string name="empty_group_list_title">Nenhum grupo encontrado</string>
+    <string name="empty_group_list_title">Nenhuma pasta encontrada</string>
     <string name="no_icon_packs">Nenhum pacote de ícones foi importado ainda. Toque no sinal de mais para importar um. Dica: experimente o <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nenhum pacote de ícones</string>
     <string name="pick_icon">Selecione um ícone</string>
@@ -497,7 +497,7 @@
     <string name="pref_pin_keyboard_title">Usar o teclado de dígitos na tela de bloqueio</string>
     <string name="pref_pin_keyboard_summary">Ative esta opção se quiser ativar o teclado de dígitos na tela de bloqueio. Isso só funciona para senhas numéricas</string>
     <string name="title_activity_preferences">Configurações</string>
-    <string name="title_activity_manage_groups">Gerenciar grupos</string>
+    <string name="title_activity_manage_groups">Gerenciar pastas</string>
     <string name="title_activity_transfer">Transferir itens</string>
     <string name="title_activity_about">Sobre</string>
     <string name="title_activity_edit_entry">Editar item</string>
@@ -536,7 +536,7 @@
     <string name="import_assign_icons_dialog_title">Atribuir ícones</string>
     <string name="import_assign_icons_dialog_text">Você quer atribuir ícones para os itens importados?</string>
     <string name="importer_encrypted_exception_google_authenticator">Item criptografado foi ignorado: %s</string>
-    <string name="groups">Grupos</string>
+    <string name="groups">Pastas</string>
     <string name="pref_focus_search">Abrir pesquisa ao abrir o app</string>
     <string name="pref_focus_search_summary">Focar o campo de pesquisa logo após abrir o aplicativo.</string>
     <string name="pref_grouping_halves">Metade</string>
@@ -573,5 +573,97 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d item selecionado</item>
         <item quantity="other">%d itens selecionados</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Parece que este backup do OTP Auth está criptografado. Digite a senha abaixo.</string>
+    <string name="list_mode_title">Lista</string>
+    <string name="grid_mode_title">Grade</string>
+    <string name="grid_view">Visualização em grade</string>
+    <string name="list_view">Visualização em lista</string>
+    <string name="sheet_pin">Fixar</string>
+    <string name="sheet_unpin">Desafixar</string>
+    <string name="sheet_share_qr">Compartilhar código QR</string>
+    <string name="sheet_select">Selecionar</string>
+    <string name="close">Fechar</string>
+    <string name="hide_notice">Ocultar aviso</string>
+    <string name="hide_until_next_launch">Até a próxima abertura</string>
+    <string name="hide_permanently">Permanentemente</string>
+    <string name="pref_backup_error_card_title">Mostrar erros de backup</string>
+    <string name="next_code_label">próximo %1$s</string>
+    <string name="next_code_title">próximo</string>
+    <string name="importer_help_otpauth">Forneça um arquivo de backup do OTP Auth (.otpauthdb) ou uma conta exportada (.otpauth).</string>
+    <string name="folder_favorites">Fixadas</string>
+    <string name="folder_collapsed">recolhida</string>
+    <string name="folder_expanded">expandida</string>
+    <string name="folder_header_description">Pasta %1$s, %2$d entradas, %3$s</string>
+    <string name="pref_folder_view_title">Visualização por pastas</string>
+    <string name="pref_folder_view_summary">Começar com uma visão geral das pastas e abrir uma pasta para ver suas contas</string>
+    <string name="folder_section_system">Sistema</string>
+    <string name="folder_section_own">Minhas pastas</string>
+    <string name="folder_all_accounts">Todas as contas</string>
+    <string name="folder_no_folder">Sem pasta</string>
+    <string name="move_to_folder">Mover para pasta</string>
+    <string name="edit_folders">Editar pastas</string>
+    <string name="folder_empty">Ainda não há contas nesta pasta</string>
+    <string name="add_folder_or_account">Adicionar pasta ou conta</string>
+    <string name="add_account">Adicionar conta</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Nova pasta</string>
+    <string name="folder_link_description">%1$s, %2$d contas</string>
+    <string name="add_scan_qr">Escanear código QR</string>
+    <string name="add_scan_image">Escanear imagem</string>
+    <string name="add_enter_manually">Inserir manualmente</string>
+    <string name="rename_folder">Renomear pasta</string>
+    <string name="delete_folder">Excluir pasta</string>
+    <string name="delete_folder_message">A pasta será removida. As contas dela permanecem no cofre.</string>
+    <string name="reorder_folder">Reordenar pasta</string>
+    <string name="search_no_results">Nenhum resultado</string>
+    <string name="editor_section_account">Conta</string>
+    <string name="editor_section_key">Chave</string>
+    <string name="editor_section_advanced">Avançado</string>
+    <string name="editor_section_stats">Estatísticas</string>
+    <string name="import_mode_add">Adicionar</string>
+    <string name="import_mode_replace">Substituir tudo</string>
+    <string name="import_select_all">Selecionar tudo</string>
+    <string name="import_select_none">Desmarcar tudo</string>
+    <string name="import_selected_count">%1$d de %2$d selecionadas</string>
+    <string name="import_duplicate_label">Já existe</string>
+    <string name="import_folder_checkbox_description">Importar pasta %1$s</string>
+    <string name="import_replace_title">Substituir todas as contas?</string>
+    <string name="import_replace_backup">Criar um backup primeiro</string>
+    <string name="import_replace_confirm">Substituir</string>
+    <string name="support_github_star">Estrela no GitHub</string>
+    <string name="support_title">Apoiar o OTP Valid</string>
+    <string name="more_options">Mais opções</string>
+    <string name="search_recent">Recentes</string>
+    <string name="support_no_browser">Nenhum navegador encontrado</string>
+    <string name="pref_support_hint_title">Mostrar aviso de apoio</string>
+    <string name="pref_vault_logo_title">Mostrar logotipo na tela inicial</string>
+    <string name="assign_icons_prompt_assign">Atribuir</string>
+    <string name="assign_icons_manually">Atribuir ícones automaticamente</string>
+    <string name="assign_icons_none_found">Nenhum ícone correspondente encontrado</string>
+    <string name="icon_pack_offer_title">Obter pacote de ícones</string>
+    <string name="icon_pack_offer_download">Baixar aegis-icons</string>
+    <string name="icon_pack_downloading">Baixando aegis-icons</string>
+    <string name="icon_pack_offer_choose">Escolher arquivo ZIP</string>
+    <string name="icon_pack_offer_not_now">Agora não</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d conta</item>
+        <item quantity="other">%d contas</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d pasta</item>
+        <item quantity="other">%d pastas</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Importar %d conta</item>
+        <item quantity="other">Importar %d contas</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d conta existente será excluída.</item>
+        <item quantity="other">%d contas existentes serão excluídas.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Atribuir um ícone a %d conta?</item>
+        <item quantity="other">Atribuir ícones a %d contas?</item>
     </plurals>
 </resources>

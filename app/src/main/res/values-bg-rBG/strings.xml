@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Сигурност</string>
     <string name="pref_section_security_summary">Настройки на шифроване, отключване с биометрични данни, автоматично заключване и други настройки за сигурност.</string>
     <string name="pref_section_import_export_title">Внасяне и изнасяне</string>
-    <string name="pref_section_import_export_summary">Внасяне на резервни копия от OTP Valid или други приложения за удостоверяване. Ръчно изнасяне на хранилището на OTP Valid.</string>
+    <string name="pref_section_import_export_summary">Импортиране на резервни копия от Aegis, OTP Valid или други приложения за удостоверяване. Ръчно експортиране на трезора на OTP Valid.</string>
     <string name="pref_section_audit_log_title">Одитен дневник</string>
     <string name="pref_section_audit_log_summary">Списък с всички важни събития, докладвани от приложението.</string>
     <string name="pref_section_backups_title">Резервни копия</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Променете цвета на кодовете, когато изтичат</string>
     <string name="pref_shared_issuer_account_name_title">Показване на името на профила при необходимост</string>
     <string name="pref_shared_issuer_account_name_summary">Показва имената на профилите само когато имат един и същ издател. Другите имена на профили ще бъдат скрити.</string>
-    <string name="pref_account_name_position_summary_override">Тази настройка е заменена от режима на изглед на плочки. Името на профила ще се показва под издателя.</string>
+    <string name="pref_account_name_position_summary_override">Тази настройка се заменя от избрания режим на изглед (плочки или списък). Името на акаунта ще се показва под издателя.</string>
     <string name="pref_import_file_title">Внасяне от файл</string>
     <string name="pref_import_file_summary">Внасяне на кодове за защита от файл</string>
     <string name="pref_android_backups_title">Облачни резервни копия на Андроид</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Име</string>
     <string name="pref_search_behavior_type_issuer">Издател</string>
     <string name="pref_search_behavior_type_note">Бележка</string>
-    <string name="pref_search_behavior_type_groups">Групи</string>
+    <string name="pref_search_behavior_type_groups">Папки</string>
     <string name="pref_set_password_title">Смяна на паролата</string>
     <string name="pref_set_password_summary">Задайте нова парола, с която да отключвате хранилището</string>
     <string name="no_events_title">Не са докладвани събития</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Текстов файл (.TXT)</string>
     <string name="export_format_html">Интернет страница (.HTML)</string>
     <string name="export_format_hint">Изнасяне като</string>
-    <string name="export_all_groups">Изнасяне на всички групи</string>
-    <string name="export_choose_groups">Изберете кои групи да бъдат изнесени</string>
+    <string name="export_all_groups">Експортиране на всички папки</string>
+    <string name="export_choose_groups">Изберете кои папки да се експортират</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d избрана група</item>
-        <item quantity="other">%d избрани групи</item>
+        <item quantity="one">Избрана е %d папка</item>
+        <item quantity="other">Избрани са %d папки</item>
     </plurals>
-    <string name="export_no_groups_selected">Не са избрани групи, които да бъдат изнесени</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Изнесени данни от OTP Valid</string>
+    <string name="export_no_groups_selected">Няма избрани папки за експортиране</string>
+    <string name="export_html_title">Експорт от OTP Valid</string>
     <string name="choose_authentication_method">Сигурност</string>
     <string name="authentication_method_explanation">OTP Valid е 2FA приложение, фокусирано върху сигурността. Кодовете за защита се пазят в хранилище, което по желание може да бъде шифровано с избрана от вас парола. Ако нападател получи шифрования файл на хранилището, той няма да може да осъществи достъп до съдържанието му, без паролата. \n\nПодбрахме стойността, която според нас най-добре пасва на устройството.</string>
     <string name="authentication_method_none">Нищо</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Отключете\nхранилището</string>
     <string name="auth_use_biometrics">Или докоснете тук, за да използвате <font fgcolor="#FF0D86C1">биометрични данни</font></string>
     <string name="set_password">Моля въведете парола</string>
-    <string name="set_group">Моля, въведете име на групата</string>
+    <string name="set_group">Въведете име на папка</string>
     <string name="set_number">Въведете число</string>
     <string name="set_password_confirm">Моля, потвърдете паролата</string>
     <string name="invalid_password">Паролата е неправилна</string>
@@ -209,9 +209,9 @@
     <string name="edit">Променяне</string>
     <string name="select_all">Избиране на всички</string>
     <string name="assign_icons">Задаване на икони</string>
-    <string name="assign_groups">Прибавяне към група</string>
-    <string name="assign_groups_dialog_summary">Изберете групата, в която да добавите избраните записи.</string>
-    <string name="assign_groups_dialog_dropdown">Избиране на група</string>
+    <string name="assign_groups">Задаване към папка</string>
+    <string name="assign_groups_dialog_summary">Изберете папката, към която да се зададат избраните записи.</string>
+    <string name="assign_groups_dialog_dropdown">Избиране на папка</string>
     <string name="favorite" comment="Verb">Добавя в избрани</string>
     <string name="unfavorite" comment="Verb">Премахва от избраните</string>
     <string name="error_all_caps">ГРЕШКА</string>
@@ -329,19 +329,19 @@
     <string name="unrelated_google_auth_batches_error">Изнесеното съдържа части от несвързана порция кодове. Внасяйте всяка порция поотделно.</string>
     <string name="no_tokens_can_be_imported">Като резултат не са внесени кодове за защита</string>
     <string name="unlocking_vault">Отключване на хранилището</string>
-    <string name="rename_group">Преименуване на група</string>
-    <string name="no_group_selection">Ако запис не принадлежи към никоя група, може да бъде намерен в „Без група“.</string>
-    <string name="remove_group">Премахване на група</string>
-    <string name="remove_group_description">Наистина ли искате да премахнете тази група? Записите в нея ще бъдат преместени в групата „Без група“.</string>
-    <string name="remove_unused_groups">Премахване на неизползваните групи</string>
-    <string name="remove_unused_groups_description">Да бъдат ли премахнати групите, в които няма записи?</string>
+    <string name="rename_group">Преименуване на папката</string>
+    <string name="no_group_selection">Ако даден запис не е в никоя папка, той се намира в „Без папка“.</string>
+    <string name="remove_group">Премахване на папката</string>
+    <string name="remove_group_description">Наистина ли искате да премахнете тази папка? Записите в нея автоматично ще преминат в „Без папка“.</string>
+    <string name="remove_unused_groups">Изтриване на неизползваните папки</string>
+    <string name="remove_unused_groups_description">Наистина ли искате да изтриете всички папки, които не са зададени на нито един запис?</string>
     <string name="remove_icon_pack">Премахване на пакет с икони</string>
     <string name="remove_icon_pack_description">Искате ли този пакет с икони да бъде премахнат? Записите, които използват икони от него няма да бъдат засегнати.</string>
     <string name="details">Подробности</string>
     <string name="show_error_details">Подробности за грешката</string>
     <string name="lock">Заключва</string>
     <string name="name">Име</string>
-    <string name="no_group">Без група</string>
+    <string name="no_group">Без папка</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Сортиране</string>
     <string name="sort_alphabetically">Издател (А → Я)</string>
     <string name="sort_alphabetically_reverse">Издател (Я → А)</string>
@@ -352,11 +352,11 @@
     <string name="sort_custom">По избор</string>
     <string name="last_used">Последно използване</string>
     <string name="last_used_never">никога</string>
-    <string name="new_group">Нова група…</string>
-    <string name="group">Група</string>
-    <string name="group_name_hint">Име на групата</string>
-    <string name="preference_manage_groups">Промяна на групите</string>
-    <string name="preference_manage_groups_summary">Управлявайте и изтривайте групите си тук</string>
+    <string name="new_group">Нова папка…</string>
+    <string name="group">Папка</string>
+    <string name="group_name_hint">Име на папката</string>
+    <string name="preference_manage_groups">Редактиране на папки</string>
+    <string name="preference_manage_groups_summary">Управлявайте и изтривайте папките си тук</string>
     <string name="preference_reset_usage_count">Нулиране на броя използвания</string>
     <string name="preference_reset_usage_count_summary">Нулира броя на използванията на всеки запис в хранилището</string>
     <string name="preference_reset_usage_count_dialog">Сигурни ли сте, че желаете броя на използванията на всеки запис в хранилището да бъде нулиран?</string>
@@ -375,12 +375,12 @@
         <item quantity="other">Желаете ли да бъдат премахнати %d елемента с име: \n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Потвърждаване на премахване</string>
-    <string name="pref_haptic_feedback_summary">Кара устройството да вибрира при презареждане на кодовете</string>
+    <string name="pref_haptic_feedback_summary">Вибриране при опресняване на кодовете или копиране на код</string>
     <string name="pref_haptic_feedback_title">Тактилна обратна връзка</string>
     <string name="pref_highlight_entry_title">Осветяване на запис при докосване</string>
     <string name="pref_highlight_entry_summary">Прави записите в списъка по-лесни за различаване един от друг, като при докосване временно ги осветява</string>
-    <string name="pref_groups_multiselect_title">Групи за множествен избор</string>
-    <string name="pref_groups_multiselect_summary">Дава възможност за избиране на няколко групи едновременно</string>
+    <string name="pref_groups_multiselect_title">Избор на няколко папки</string>
+    <string name="pref_groups_multiselect_summary">Разрешаване на избор на няколко папки едновременно</string>
     <string name="pref_minimize_on_copy_title">Свиване при копиране</string>
     <string name="pref_minimize_on_copy_summary">Приложението се свива при копиране на код за достъп</string>
     <string name="pref_copy_behavior_title">Копиране на кодове за защита в междинната памет</string>
@@ -424,7 +424,7 @@
     <string name="whats_new">Какво ново</string>
     <string name="github_description">Изходен код, дефекти и информация</string>
     <string name="license">Лиценз</string>
-    <string name="license_description">OTP Valid е лицензиран под GPLv3</string>
+    <string name="license_description">OTP Valid е базиран на Aegis Authenticator и е лицензиран под GPLv3</string>
     <string name="third_party_licenses">Лицензи на трети страни</string>
     <string name="third_party_licenses_description">Лицензи на използвани външни библиотеки</string>
     <string name="country_netherlands">Нидерландия </string>
@@ -470,7 +470,7 @@
     <string name="switch_camera">Смяна на камера</string>
     <string name="empty_list">Няма кодове, които да бъдат показани. Добавете записи от бутона със знак плюс в долния десен ъгъл</string>
     <string name="empty_list_title">Не са открити записи</string>
-    <string name="empty_group_list_title">Не са намерени групи</string>
+    <string name="empty_group_list_title">Не са намерени папки</string>
     <string name="no_icon_packs">Не са внесени пакети с икони. Докоснете бутона със знак плюс. Съвет: пробвайте <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Липсват икони</string>
     <string name="pick_icon">Избор на икона</string>
@@ -497,7 +497,7 @@
     <string name="pref_pin_keyboard_title">Цифрова клавиатура на заключения екран</string>
     <string name="pref_pin_keyboard_summary">Ако е включено на заключения екран ще се използва цифрова клавиатура. Това е удачно само ако вашата парола се състои само от цифри</string>
     <string name="title_activity_preferences">Настройки</string>
-    <string name="title_activity_manage_groups">Управление на групи</string>
+    <string name="title_activity_manage_groups">Управление на папки</string>
     <string name="title_activity_transfer">Прехвърляне на записи</string>
     <string name="title_activity_about">Относно</string>
     <string name="title_activity_edit_entry">Променяне на запис</string>
@@ -536,7 +536,7 @@
     <string name="import_assign_icons_dialog_title">Задаване на икони</string>
     <string name="import_assign_icons_dialog_text">Задаване на икони на внесените записи?</string>
     <string name="importer_encrypted_exception_google_authenticator">Пропуснат е шифрован запис: %s</string>
-    <string name="groups">Групи</string>
+    <string name="groups">Папки</string>
     <string name="pref_focus_search">Търсене при отваряне на приложението</string>
     <string name="pref_focus_search_summary">Каретката се поставя в полето за търсене при отваряне на приложението.</string>
     <string name="pref_grouping_halves">В две групи</string>
@@ -573,5 +573,97 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d избран елемент</item>
         <item quantity="other">%d избрани елемента</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Изглежда, че това резервно копие на OTP Auth е шифровано. Въведете паролата по-долу.</string>
+    <string name="list_mode_title">Списък</string>
+    <string name="grid_mode_title">Решетка</string>
+    <string name="grid_view">Изглед като решетка</string>
+    <string name="list_view">Изглед като списък</string>
+    <string name="sheet_pin">Закачане</string>
+    <string name="sheet_unpin">Откачане</string>
+    <string name="sheet_share_qr">Споделяне на QR код</string>
+    <string name="sheet_select">Избиране</string>
+    <string name="close">Затваряне</string>
+    <string name="hide_notice">Скриване на известието</string>
+    <string name="hide_until_next_launch">До следващото стартиране</string>
+    <string name="hide_permanently">Завинаги</string>
+    <string name="pref_backup_error_card_title">Показване на грешки при архивиране</string>
+    <string name="next_code_label">следващ %1$s</string>
+    <string name="next_code_title">следващ</string>
+    <string name="importer_help_otpauth">Посочете файл с резервно копие на OTP Auth (.otpauthdb) или експортиран акаунт (.otpauth).</string>
+    <string name="folder_favorites">Закачени</string>
+    <string name="folder_collapsed">свита</string>
+    <string name="folder_expanded">разгъната</string>
+    <string name="folder_header_description">Папка %1$s, %2$d записа, %3$s</string>
+    <string name="pref_folder_view_title">Изглед с папки</string>
+    <string name="pref_folder_view_summary">Започване с преглед на папките и отваряне на папка, за да видите акаунтите в нея</string>
+    <string name="folder_section_system">Система</string>
+    <string name="folder_section_own">Моите папки</string>
+    <string name="folder_all_accounts">Всички акаунти</string>
+    <string name="folder_no_folder">Без папка</string>
+    <string name="move_to_folder">Преместване в папка</string>
+    <string name="edit_folders">Редактиране на папки</string>
+    <string name="folder_empty">Все още няма акаунти в тази папка</string>
+    <string name="add_folder_or_account">Добавяне на папка или акаунт</string>
+    <string name="add_account">Добавяне на акаунт</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Нова папка</string>
+    <string name="folder_link_description">%1$s, %2$d акаунта</string>
+    <string name="add_scan_qr">Сканиране на QR код</string>
+    <string name="add_scan_image">Сканиране на изображение</string>
+    <string name="add_enter_manually">Ръчно въвеждане</string>
+    <string name="rename_folder">Преименуване на папката</string>
+    <string name="delete_folder">Изтриване на папката</string>
+    <string name="delete_folder_message">Папката се премахва. Акаунтите в нея остават в трезора.</string>
+    <string name="reorder_folder">Пренареждане на папката</string>
+    <string name="search_no_results">Няма резултати</string>
+    <string name="editor_section_account">Акаунт</string>
+    <string name="editor_section_key">Ключ</string>
+    <string name="editor_section_advanced">Разширени</string>
+    <string name="editor_section_stats">Статистика</string>
+    <string name="import_mode_add">Добавяне</string>
+    <string name="import_mode_replace">Замяна на всички</string>
+    <string name="import_select_all">Избиране на всички</string>
+    <string name="import_select_none">Премахване на избора</string>
+    <string name="import_selected_count">Избрани %1$d от %2$d</string>
+    <string name="import_duplicate_label">Вече съществува</string>
+    <string name="import_folder_checkbox_description">Импортиране на папка %1$s</string>
+    <string name="import_replace_title">Замяна на всички акаунти?</string>
+    <string name="import_replace_backup">Първо създаване на резервно копие</string>
+    <string name="import_replace_confirm">Замяна</string>
+    <string name="support_github_star">Звезда в GitHub</string>
+    <string name="support_title">Подкрепете OTP Valid</string>
+    <string name="more_options">Още опции</string>
+    <string name="search_recent">Скорошни</string>
+    <string name="support_no_browser">Не е намерен браузър</string>
+    <string name="pref_support_hint_title">Показване на известие за подкрепа</string>
+    <string name="pref_vault_logo_title">Показване на логото на началния екран</string>
+    <string name="assign_icons_prompt_assign">Задаване</string>
+    <string name="assign_icons_manually">Автоматично задаване на икони</string>
+    <string name="assign_icons_none_found">Не са намерени съответстващи икони</string>
+    <string name="icon_pack_offer_title">Изтегляне на пакет с икони</string>
+    <string name="icon_pack_offer_download">Изтегляне на aegis-icons</string>
+    <string name="icon_pack_downloading">Изтегляне на aegis-icons…</string>
+    <string name="icon_pack_offer_choose">Избиране на ZIP файл</string>
+    <string name="icon_pack_offer_not_now">Не сега</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d акаунт</item>
+        <item quantity="other">%d акаунта</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d папка</item>
+        <item quantity="other">%d папки</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Импортиране на %d акаунт</item>
+        <item quantity="other">Импортиране на %d акаунта</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d съществуващ акаунт ще бъде изтрит.</item>
+        <item quantity="other">%d съществуващи акаунта ще бъдат изтрити.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Задаване на икона на %d акаунт?</item>
+        <item quantity="other">Задаване на икони на %d акаунта?</item>
     </plurals>
 </resources>

@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Sécurité</string>
     <string name="pref_section_security_summary">Configurer le chiffrement, le déverrouillage biométrique, le verrouillage automatique et d\'autres paramètres de sécurité.</string>
     <string name="pref_section_import_export_title">Importer &amp; Exporter</string>
-    <string name="pref_section_import_export_summary">Importer des sauvegardes d\'OTP Valid ou d\'autres applications d\'authentification. Créez des exportations manuelles de votre coffre OTP Valid.</string>
+    <string name="pref_section_import_export_summary">Importer des sauvegardes d\'Aegis, d\'OTP Valid ou d\'autres applications d\'authentification. Créer des exports manuels de votre coffre OTP Valid.</string>
     <string name="pref_section_audit_log_title">Journal d\'audit</string>
     <string name="pref_section_audit_log_summary">Trouver une liste de tous les événements importants signalés qui se sont produits dans l\'application.</string>
     <string name="pref_section_backups_title">Sauvegardes</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Changer la couleur des codes quand ils sont sur le point d\'expirer</string>
     <string name="pref_shared_issuer_account_name_title">Afficher le nom de compte seulement si nécessaire</string>
     <string name="pref_shared_issuer_account_name_summary">Afficher les noms de compte seulement lorsqu\'ils partagent le même émetteur. Les autres noms de compte seront masqués.</string>
-    <string name="pref_account_name_position_summary_override">Ce paramètre est remplacé par le mode d\'affichage par tuiles. Le nom de compte sera affiché sous l\'émetteur.</string>
+    <string name="pref_account_name_position_summary_override">Ce paramètre est remplacé par le mode d\'affichage choisi (tuiles ou liste). Le nom du compte s\'affiche sous l\'émetteur.</string>
     <string name="pref_import_file_title">Importer depuis un fichier</string>
     <string name="pref_import_file_summary">Importer des jetons depuis un fichier</string>
     <string name="pref_android_backups_title">Sauvegardes cloud d\'Android</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Nom</string>
     <string name="pref_search_behavior_type_issuer">Émetteur</string>
     <string name="pref_search_behavior_type_note">Note</string>
-    <string name="pref_search_behavior_type_groups">Groupes</string>
+    <string name="pref_search_behavior_type_groups">Dossiers</string>
     <string name="pref_set_password_title">Changer le mot de passe</string>
     <string name="pref_set_password_summary">Définir un nouveau mot de passe dont vous aurez besoin pour déverrouiller votre coffre-fort</string>
     <string name="no_events_title">Aucun événement signalé</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Fichier texte (.TXT)</string>
     <string name="export_format_html">Page Web (.HTML)</string>
     <string name="export_format_hint">Format d\'export</string>
-    <string name="export_all_groups">Exporter tous les groupes</string>
-    <string name="export_choose_groups">Sélectionnez les groupes à exporter</string>
+    <string name="export_all_groups">Exporter tous les dossiers</string>
+    <string name="export_choose_groups">Choisissez les dossiers à exporter</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d groupe sélectionné</item>
-        <item quantity="other">%d groupes sélectionnés</item>
+        <item quantity="one">%d dossier sélectionné</item>
+        <item quantity="other">%d dossiers sélectionnés</item>
     </plurals>
-    <string name="export_no_groups_selected">Aucun groupe sélectionné pour l\'export</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Export OTP Valid</string>
+    <string name="export_no_groups_selected">Aucun dossier sélectionné pour l\'export</string>
+    <string name="export_html_title">Export OTP Valid</string>
     <string name="choose_authentication_method">Sécurité</string>
     <string name="authentication_method_explanation">OTP Valid est une application d\'authentification à deux facteurs (2FA) axée sur la sécurité. Les jetons sont stockés dans un coffre-fort, qui peut être éventuellement chiffré avec un mot de passe de votre choix. Si un attaquant obtient votre fichier de coffre-fort chiffré, il ne pourra pas accéder au contenu sans connaître le mot de passe.\n\nNous avons présélectionné l\'option que nous pensons la plus adaptée à votre appareil.</string>
     <string name="authentication_method_none">Aucun</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Déverrouiller\nle coffre-fort</string>
     <string name="auth_use_biometrics">Ou appuyez ici pour utiliser la <font fgcolor="#FF0D86C1">biométrie</font></string>
     <string name="set_password">Veuillez saisir un mot de passe</string>
-    <string name="set_group">Veuillez saisir un nom de groupe</string>
+    <string name="set_group">Veuillez saisir un nom de dossier</string>
     <string name="set_number">Veuillez saisir un nombre</string>
     <string name="set_password_confirm">Veuillez confirmer le mot de passe</string>
     <string name="invalid_password">Le mot de passe est incorrect</string>
@@ -209,9 +209,9 @@
     <string name="edit">Modifier</string>
     <string name="select_all">Tout sélectionner</string>
     <string name="assign_icons">Association des icônes</string>
-    <string name="assign_groups">Associer au groupe</string>
-    <string name="assign_groups_dialog_summary">Sélectionnez un groupe auquel vous souhaitez assigner les entrées sélectionnées.</string>
-    <string name="assign_groups_dialog_dropdown">Sélectionner groupe</string>
+    <string name="assign_groups">Attribuer à un dossier</string>
+    <string name="assign_groups_dialog_summary">Choisissez le dossier auquel attribuer les entrées sélectionnées.</string>
+    <string name="assign_groups_dialog_dropdown">Choisir un dossier</string>
     <string name="favorite" comment="Verb">Ajouter aux favoris</string>
     <string name="unfavorite" comment="Verb">Retirer des favoris</string>
     <string name="error_all_caps">ERREUR</string>
@@ -329,19 +329,19 @@
     <string name="unrelated_google_auth_batches_error">L\'export contient des informations pour un lot non lié. Essayez d\'importer 1 lot à la fois.</string>
     <string name="no_tokens_can_be_imported">Aucun jeton ne peut être importé en conséquence</string>
     <string name="unlocking_vault">Déverrouillage du coffre-fort</string>
-    <string name="rename_group">Renommer le groupe</string>
-    <string name="no_group_selection">Si une entrée ne fait partie d\'aucun groupe, elle peut être trouvée sous \"Aucun groupe\".</string>
-    <string name="remove_group">Supprimer groupe</string>
-    <string name="remove_group_description">Êtes-vous sûr de vouloir supprimer ce groupe ? Les entrées dans ce groupe seront basculées automatiquement dans \"Aucun groupe\".</string>
-    <string name="remove_unused_groups">Supprimer les groupes inutilisés</string>
-    <string name="remove_unused_groups_description">Êtes-vous sûr de vouloir supprimer tous les groupes qui ne sont pas associés à une entrée ?</string>
+    <string name="rename_group">Renommer le dossier</string>
+    <string name="no_group_selection">Si une entrée n\'appartient à aucun dossier, elle se trouve sous « Sans dossier ».</string>
+    <string name="remove_group">Supprimer le dossier</string>
+    <string name="remove_group_description">Voulez-vous vraiment supprimer ce dossier ? Ses entrées passeront automatiquement dans « Sans dossier ».</string>
+    <string name="remove_unused_groups">Supprimer les dossiers inutilisés</string>
+    <string name="remove_unused_groups_description">Voulez-vous vraiment supprimer tous les dossiers qui ne sont attribués à aucune entrée ?</string>
     <string name="remove_icon_pack">Supprimer le pack d\'icônes</string>
     <string name="remove_icon_pack_description">Êtes-vous sûr de vouloir supprimer ce pack d\'icônes ? Les entrées qui utilisent les icônes de ce pack ne seront pas affectées.</string>
     <string name="details">Détails</string>
     <string name="show_error_details">Afficher les détails de l\'erreur</string>
     <string name="lock">Verrouiller</string>
     <string name="name">Nom</string>
-    <string name="no_group">Aucun groupe</string>
+    <string name="no_group">Sans dossier</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Trier</string>
     <string name="sort_alphabetically">Émetteur (de A à Z)</string>
     <string name="sort_alphabetically_reverse">Émetteur (de Z à A)</string>
@@ -352,11 +352,11 @@
     <string name="sort_custom">Personnalisé</string>
     <string name="last_used">Dernière utilisation</string>
     <string name="last_used_never">jamais</string>
-    <string name="new_group">Nouveau groupe…</string>
-    <string name="group">Groupe</string>
-    <string name="group_name_hint">Nom de groupe</string>
-    <string name="preference_manage_groups">Modifier les groupes</string>
-    <string name="preference_manage_groups_summary">Gérez et supprimez vos groupes ici</string>
+    <string name="new_group">Nouveau dossier…</string>
+    <string name="group">Dossier</string>
+    <string name="group_name_hint">Nom du dossier</string>
+    <string name="preference_manage_groups">Modifier les dossiers</string>
+    <string name="preference_manage_groups_summary">Gérez et supprimez vos dossiers ici</string>
     <string name="preference_reset_usage_count">Réinitialiser le nombre d\'utilisations</string>
     <string name="preference_reset_usage_count_summary">Réinitialiser le nombre d\'utilisations de chaque entrée de votre coffre-fort</string>
     <string name="preference_reset_usage_count_dialog">Êtes-vous sûr de vouloir définir le nombre d\'utilisations de chaque entrée de votre coffre-fort à 0 ?</string>
@@ -375,12 +375,12 @@
         <item quantity="other">Êtes-vous sûr de vouloir supprimer %d entrées avec le nom suivant :\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Confirmer la suppression</string>
-    <string name="pref_haptic_feedback_summary">Faire vibrer votre appareil lorsque les codes sont actualisés</string>
+    <string name="pref_haptic_feedback_summary">Faire vibrer l\'appareil lorsque les codes sont actualisés ou qu\'un code est copié</string>
     <string name="pref_haptic_feedback_title">Retour haptique</string>
     <string name="pref_highlight_entry_title">Surligner les jetons lorsqu\'ils sont appuyés</string>
     <string name="pref_highlight_entry_summary">Rendre les jetons plus faciles à distinguer les uns des autres en les surlignant temporairement lorsqu\'ils sont appuyés</string>
-    <string name="pref_groups_multiselect_title">Groupes avec sélection multiple</string>
-    <string name="pref_groups_multiselect_summary">Autoriser la sélection de plusieurs groupes en même temps</string>
+    <string name="pref_groups_multiselect_title">Sélection multiple de dossiers</string>
+    <string name="pref_groups_multiselect_summary">Permettre de sélectionner plusieurs dossiers à la fois</string>
     <string name="pref_minimize_on_copy_title">Minimiser lors de la copie</string>
     <string name="pref_minimize_on_copy_summary">Minimiser l\'application après avoir copié un jeton</string>
     <string name="pref_copy_behavior_title">Copier les jetons dans le presse-papier</string>
@@ -424,7 +424,7 @@
     <string name="whats_new">Les nouveautés</string>
     <string name="github_description">Code source, problèmes et informations</string>
     <string name="license">Licence</string>
-    <string name="license_description">OTP Valid est sous licence GPLv3</string>
+    <string name="license_description">OTP Valid est basé sur Aegis Authenticator et distribué sous licence GPLv3</string>
     <string name="third_party_licenses">Licences tierces</string>
     <string name="third_party_licenses_description">Licences des bibliothèques tierces utilisées par OTP Valid</string>
     <string name="country_netherlands">Pays-Bas</string>
@@ -470,7 +470,7 @@
     <string name="switch_camera">Permuter l\'appareil photo</string>
     <string name="empty_list">Il n\'y a pas de code à afficher. Commencez à ajouter des entrées en appuyant sur le signe plus dans le coin inférieur droit</string>
     <string name="empty_list_title">Aucune entrée trouvée</string>
-    <string name="empty_group_list_title">Aucun groupe trouvé</string>
+    <string name="empty_group_list_title">Aucun dossier trouvé</string>
     <string name="no_icon_packs">Aucun pack d\'icônes n\'a encore été importé. Appuyez sur le signe plus pour en importer un. Astuce : essayez <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Aucun pack d\'icônes</string>
     <string name="pick_icon">Choisissez une icône</string>
@@ -497,7 +497,7 @@
     <string name="pref_pin_keyboard_title">Utiliser le clavier PIN sur l\'écran de verrouillage</string>
     <string name="pref_pin_keyboard_summary">Activez ceci si vous voulez activer le clavier PIN sur l\'écran de verrouillage. Cela ne fonctionne que pour les mots de passe numériques</string>
     <string name="title_activity_preferences">Paramètres</string>
-    <string name="title_activity_manage_groups">Gérer les groupes</string>
+    <string name="title_activity_manage_groups">Gérer les dossiers</string>
     <string name="title_activity_transfer">Transférer les entrées</string>
     <string name="title_activity_about">À propos</string>
     <string name="title_activity_edit_entry">Modifier l\'entrée</string>
@@ -536,7 +536,7 @@
     <string name="import_assign_icons_dialog_title">Association des icônes</string>
     <string name="import_assign_icons_dialog_text">Voulez-vous associer des icônes aux entrées importées ?</string>
     <string name="importer_encrypted_exception_google_authenticator">L\'entrée chiffrée a été ignorée : %s</string>
-    <string name="groups">Groupes</string>
+    <string name="groups">Dossiers</string>
     <string name="pref_focus_search">Cibler le champ de recherche au démarrage de l\'application</string>
     <string name="pref_focus_search_summary">Cibler immédiatement le champ de recherche au démarrage de l\'application.</string>
     <string name="pref_grouping_halves">Moitiés</string>
@@ -573,5 +573,97 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d élément sélectionné</item>
         <item quantity="other">%d éléments sélectionnés</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Cette sauvegarde OTP Auth semble chiffrée. Saisissez le mot de passe ci-dessous.</string>
+    <string name="list_mode_title">Liste</string>
+    <string name="grid_mode_title">Grille</string>
+    <string name="grid_view">Vue en grille</string>
+    <string name="list_view">Vue en liste</string>
+    <string name="sheet_pin">Épingler</string>
+    <string name="sheet_unpin">Désépingler</string>
+    <string name="sheet_share_qr">Partager le code QR</string>
+    <string name="sheet_select">Sélectionner</string>
+    <string name="close">Fermer</string>
+    <string name="hide_notice">Masquer l\'avis</string>
+    <string name="hide_until_next_launch">Jusqu\'au prochain lancement</string>
+    <string name="hide_permanently">Définitivement</string>
+    <string name="pref_backup_error_card_title">Afficher les erreurs de sauvegarde</string>
+    <string name="next_code_label">suivant %1$s</string>
+    <string name="next_code_title">suivant</string>
+    <string name="importer_help_otpauth">Fournissez un fichier de sauvegarde OTP Auth (.otpauthdb) ou un compte exporté (.otpauth).</string>
+    <string name="folder_favorites">Épinglés</string>
+    <string name="folder_collapsed">réduit</string>
+    <string name="folder_expanded">développé</string>
+    <string name="folder_header_description">Dossier %1$s, %2$d entrées, %3$s</string>
+    <string name="pref_folder_view_title">Vue par dossiers</string>
+    <string name="pref_folder_view_summary">Commencer par un aperçu des dossiers et ouvrir un dossier pour voir ses comptes</string>
+    <string name="folder_section_system">Système</string>
+    <string name="folder_section_own">Mes dossiers</string>
+    <string name="folder_all_accounts">Tous les comptes</string>
+    <string name="folder_no_folder">Sans dossier</string>
+    <string name="move_to_folder">Déplacer vers un dossier</string>
+    <string name="edit_folders">Modifier les dossiers</string>
+    <string name="folder_empty">Aucun compte dans ce dossier pour l\'instant</string>
+    <string name="add_folder_or_account">Ajouter un dossier ou un compte</string>
+    <string name="add_account">Ajouter un compte</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Nouveau dossier</string>
+    <string name="folder_link_description">%1$s, %2$d comptes</string>
+    <string name="add_scan_qr">Scanner un code QR</string>
+    <string name="add_scan_image">Scanner une image</string>
+    <string name="add_enter_manually">Saisir manuellement</string>
+    <string name="rename_folder">Renommer le dossier</string>
+    <string name="delete_folder">Supprimer le dossier</string>
+    <string name="delete_folder_message">Le dossier est supprimé. Ses comptes restent dans le coffre.</string>
+    <string name="reorder_folder">Réorganiser le dossier</string>
+    <string name="search_no_results">Aucun résultat</string>
+    <string name="editor_section_account">Compte</string>
+    <string name="editor_section_key">Clé</string>
+    <string name="editor_section_advanced">Avancé</string>
+    <string name="editor_section_stats">Statistiques</string>
+    <string name="import_mode_add">Ajouter</string>
+    <string name="import_mode_replace">Tout remplacer</string>
+    <string name="import_select_all">Tout sélectionner</string>
+    <string name="import_select_none">Ne rien sélectionner</string>
+    <string name="import_selected_count">%1$d sur %2$d sélectionnés</string>
+    <string name="import_duplicate_label">Existe déjà</string>
+    <string name="import_folder_checkbox_description">Importer le dossier %1$s</string>
+    <string name="import_replace_title">Remplacer tous les comptes ?</string>
+    <string name="import_replace_backup">Créer d\'abord une sauvegarde</string>
+    <string name="import_replace_confirm">Remplacer</string>
+    <string name="support_github_star">Étoile sur GitHub</string>
+    <string name="support_title">Soutenir OTP Valid</string>
+    <string name="more_options">Plus d\'options</string>
+    <string name="search_recent">Récents</string>
+    <string name="support_no_browser">Aucun navigateur trouvé</string>
+    <string name="pref_support_hint_title">Afficher l\'avis de soutien</string>
+    <string name="pref_vault_logo_title">Afficher le logo sur l\'écran d\'accueil</string>
+    <string name="assign_icons_prompt_assign">Attribuer</string>
+    <string name="assign_icons_manually">Attribuer les icônes automatiquement</string>
+    <string name="assign_icons_none_found">Aucune icône correspondante trouvée</string>
+    <string name="icon_pack_offer_title">Obtenir un pack d\'icônes</string>
+    <string name="icon_pack_offer_download">Télécharger aegis-icons</string>
+    <string name="icon_pack_downloading">Téléchargement d\'aegis-icons</string>
+    <string name="icon_pack_offer_choose">Choisir un fichier ZIP</string>
+    <string name="icon_pack_offer_not_now">Pas maintenant</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d compte</item>
+        <item quantity="other">%d comptes</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d dossier</item>
+        <item quantity="other">%d dossiers</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Importer %d compte</item>
+        <item quantity="other">Importer %d comptes</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d compte existant sera supprimé.</item>
+        <item quantity="other">%d comptes existants seront supprimés.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Attribuer une icône à %d compte ?</item>
+        <item quantity="other">Attribuer des icônes à %d comptes ?</item>
     </plurals>
 </resources>

@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Seguridade</string>
     <string name="pref_section_security_summary">Configura o cifrado, o desbloqueo por biometría, o bloqueo automático e outros axustes de seguridade.</string>
     <string name="pref_section_import_export_title">Importar e exportar</string>
-    <string name="pref_section_import_export_summary">Importa copias de seguridade de OTP Valid ou de outras aplicacións de autenticación. Exporta manualmente o teu almacén de OTP Valid.</string>
+    <string name="pref_section_import_export_summary">Importa copias de seguranza de Aegis, OTP Valid ou outras aplicacións de autenticación. Crea exportacións manuais da túa caixa forte de OTP Valid.</string>
     <string name="pref_section_audit_log_title">Rexistro de auditoría</string>
     <string name="pref_section_audit_log_summary">Atopa unha lista de tódolos eventos importantes que ocorreron na app.</string>
     <string name="pref_section_backups_title">Copias de seguridade</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Cambia a cor dos códigos cando estean a piques de caducar</string>
     <string name="pref_shared_issuer_account_name_title">Mostrar o nome da conta só cando sexa necesario</string>
     <string name="pref_shared_issuer_account_name_summary">Mostrar nomes de conta só cando teñan o mesmo provedor. Os demáis nomes de conta ocultaranse.</string>
-    <string name="pref_account_name_position_summary_override">Este axuste está anulado polo modo de visualización de mosaico. O nome da conta mostrarase debaixo do provedor.</string>
+    <string name="pref_account_name_position_summary_override">Este axuste anúlao o modo de vista escollido (mosaicos ou lista). O nome da conta mostrarase debaixo do emisor.</string>
     <string name="pref_import_file_title">Importar desde un ficheiro</string>
     <string name="pref_import_file_summary">Importar tokens desde un ficheiro</string>
     <string name="pref_android_backups_title">Copias de seguridade na nube de Android</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Nome</string>
     <string name="pref_search_behavior_type_issuer">Provedor</string>
     <string name="pref_search_behavior_type_note">Nota</string>
-    <string name="pref_search_behavior_type_groups">Grupos</string>
+    <string name="pref_search_behavior_type_groups">Cartafoles</string>
     <string name="pref_set_password_title">Cambiar contrasinal</string>
     <string name="pref_set_password_summary">Establece un novo contrasinal co que desbloquear o teu almacén</string>
     <string name="no_events_title">Non hai ningún evento rexistrado</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Ficheiro de texto (.TXT)</string>
     <string name="export_format_html">Páxina web (.HTML)</string>
     <string name="export_format_hint">Formato da exportación</string>
-    <string name="export_all_groups">Exportar tódolos grupos</string>
-    <string name="export_choose_groups">Escolle os grupos a exportar</string>
+    <string name="export_all_groups">Exportar todos os cartafoles</string>
+    <string name="export_choose_groups">Selecciona os cartafoles que queres exportar</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d grupo seleccionado</item>
-        <item quantity="other">%d grupos seleccionados</item>
+        <item quantity="one">%d cartafol seleccionado</item>
+        <item quantity="other">%d cartafoles seleccionados</item>
     </plurals>
-    <string name="export_no_groups_selected">Non se seleccionou ningún grupo para exportar</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Exportación de OTP Valid</string>
+    <string name="export_no_groups_selected">Non hai cartafoles seleccionados para exportar</string>
+    <string name="export_html_title">Exportación de OTP Valid</string>
     <string name="choose_authentication_method">Seguridade</string>
     <string name="authentication_method_explanation">OTP Valid é unha aplicación 2FA centrada na seguridade. Os tokens gárdanse nun almacén, o cal se pode cifrar cun contrasinal da túa elección. Se un atacante obtén o ficheiro do teu almacén cifrado, non será capaz de acceder á información se non sabe o contrasinal.\n\nPreseleccionouse a opción que cremos que encaixa mellor co teu dispositivo.</string>
     <string name="authentication_method_none">Ningunha</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Desbloquea\no almacén</string>
     <string name="auth_use_biometrics">Ou preme aquí para usar a <font fgcolor="#FF0D86C1">biometría</font></string>
     <string name="set_password">Introduce un contrasinal</string>
-    <string name="set_group">Introduce un nome de grupo</string>
+    <string name="set_group">Introduce un nome para o cartafol</string>
     <string name="set_number">Introduce un número</string>
     <string name="set_password_confirm">Confirma o contrasinal</string>
     <string name="invalid_password">O contrasinal é incorrecto</string>
@@ -208,9 +208,9 @@
     <string name="edit">Editar</string>
     <string name="select_all">Seleccionar todo</string>
     <string name="assign_icons">Asignar iconas</string>
-    <string name="assign_groups">Asignar a un grupo</string>
-    <string name="assign_groups_dialog_summary">Escolle o grupo ao que queiras asignar os elementos seleccionados.</string>
-    <string name="assign_groups_dialog_dropdown">Escolle o grupo</string>
+    <string name="assign_groups">Asignar a cartafol</string>
+    <string name="assign_groups_dialog_summary">Selecciona o cartafol ao que queres asignar as entradas seleccionadas.</string>
+    <string name="assign_groups_dialog_dropdown">Seleccionar cartafol</string>
     <string name="favorite" comment="Verb">Marcar como favorito</string>
     <string name="unfavorite" comment="Verb">Desmarcar como favorito</string>
     <string name="error_all_caps">ERRO</string>
@@ -328,19 +328,19 @@
     <string name="unrelated_google_auth_batches_error">A exportación contén información sobre un lote non relacionado. Intenta importar 1 lote de cada vez.</string>
     <string name="no_tokens_can_be_imported">Polo tanto, non se pode importar ningún token</string>
     <string name="unlocking_vault">Desbloqueando o almacén</string>
-    <string name="rename_group">Renomear o grupo</string>
-    <string name="no_group_selection">Os elementos que non sexan parte de ningún grupo poderanse atopar dentro de \"Sen grupo\".</string>
-    <string name="remove_group">Quitar grupo</string>
-    <string name="remove_group_description">Tes a certeza de que queres quitar este grupo? As entradas deste grupo pasarán automaticamente a \"Sen grupo\".</string>
-    <string name="remove_unused_groups">Borrar grupos sen usar</string>
-    <string name="remove_unused_groups_description">Tes a certeza de que queres eliminar tódolos grupos que non estean asignados a algunha entrada?</string>
+    <string name="rename_group">Renomear cartafol</string>
+    <string name="no_group_selection">Se unha entrada non pertence a ningún cartafol, atópase en «Sen cartafol».</string>
+    <string name="remove_group">Quitar cartafol</string>
+    <string name="remove_group_description">Seguro que queres quitar este cartafol? As súas entradas pasarán automaticamente a «Sen cartafol».</string>
+    <string name="remove_unused_groups">Eliminar cartafoles sen usar</string>
+    <string name="remove_unused_groups_description">Seguro que queres eliminar todos os cartafoles que non están asignados a ningunha entrada?</string>
     <string name="remove_icon_pack">Quitar paquete de iconas</string>
     <string name="remove_icon_pack_description">Tes a certeza de que queres quitar este paquete de iconas? As entradas que usen iconas desde paquete non se verán afectadas.</string>
     <string name="details">Detalles</string>
     <string name="show_error_details">Mostrar detalles do erro</string>
     <string name="lock">Bloquear</string>
     <string name="name">Nome</string>
-    <string name="no_group">Sen grupo</string>
+    <string name="no_group">Sen cartafol</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Ordenar</string>
     <string name="sort_alphabetically">Provedor (A a Z)</string>
     <string name="sort_alphabetically_reverse">Provedor (Z a A)</string>
@@ -351,11 +351,11 @@
     <string name="sort_custom">Personalizado</string>
     <string name="last_used">Último uso</string>
     <string name="last_used_never">nunca</string>
-    <string name="new_group">Novo grupo…</string>
-    <string name="group">Grupo</string>
-    <string name="group_name_hint">Nome do grupo</string>
-    <string name="preference_manage_groups">Editar grupos</string>
-    <string name="preference_manage_groups_summary">Xestiona e elimina os teus grupos aquí</string>
+    <string name="new_group">Novo cartafol…</string>
+    <string name="group">Cartafol</string>
+    <string name="group_name_hint">Nome do cartafol</string>
+    <string name="preference_manage_groups">Editar cartafoles</string>
+    <string name="preference_manage_groups_summary">Xestiona e elimina aquí os teus cartafoles</string>
     <string name="preference_reset_usage_count">Reiniciar contador de usos</string>
     <string name="preference_reset_usage_count_summary">Reinicia o contador de usos de cada entrada do almacén</string>
     <string name="preference_reset_usage_count_dialog">Tes a certeza de que queres poñer o contador de usos de tódalas entradas do teu almacén a cero?</string>
@@ -374,12 +374,12 @@
         <item quantity="other">Ten certeza de querer eliminar %d entradas co seguinte nome:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Confirmar a eliminación</string>
-    <string name="pref_haptic_feedback_summary">Facer que o dispositivo vibre cando se actualizan os códigos</string>
+    <string name="pref_haptic_feedback_summary">Facer vibrar o dispositivo cando se actualizan os códigos ou se copia un código</string>
     <string name="pref_haptic_feedback_title">Resposta táctil</string>
     <string name="pref_highlight_entry_title">Resaltar tokens ao premelos</string>
     <string name="pref_highlight_entry_summary">Resalta temporalmente os tokens cando se preman para podelos distinguir máis facilmente</string>
-    <string name="pref_groups_multiselect_title">Selección múltiple de grupos</string>
-    <string name="pref_groups_multiselect_summary">Permite ter seleccionados varios grupos ao mesmo tempo</string>
+    <string name="pref_groups_multiselect_title">Selección múltiple de cartafoles</string>
+    <string name="pref_groups_multiselect_summary">Permitir seleccionar varios cartafoles á vez</string>
     <string name="pref_minimize_on_copy_title">Minimizar ao copiar</string>
     <string name="pref_minimize_on_copy_summary">Minimiza a aplicación despois de copiar un token</string>
     <string name="pref_copy_behavior_title">Copiar códigos no portapapeis</string>
@@ -423,7 +423,7 @@
     <string name="whats_new">Novidades</string>
     <string name="github_description">Código fonte, problemas e información</string>
     <string name="license">Licenza</string>
-    <string name="license_description">OTP Valid está baixo unha licenza GPLv3</string>
+    <string name="license_description">OTP Valid baséase en Aegis Authenticator e ten licenza GPLv3</string>
     <string name="third_party_licenses">Licenzas de terceiros</string>
     <string name="third_party_licenses_description">As licenzas das librerías de terceiros usadas por OTP Valid</string>
     <string name="country_netherlands">Países Baixos</string>
@@ -469,7 +469,7 @@
     <string name="switch_camera">Cambiar de cámara</string>
     <string name="empty_list">Non hai ningún código que mostrar. Comeza a engadir entradas premendo no signo máis na esquina inferior dereita</string>
     <string name="empty_list_title">Non hai entradas</string>
-    <string name="empty_group_list_title">Non hai grupos</string>
+    <string name="empty_group_list_title">Non se atoparon cartafoles</string>
     <string name="no_icon_packs">Aínda non se importou ningún paquete de iconas. Preme no signo máis para importar un. Consello: proba <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Non hai paquetes de iconas</string>
     <string name="pick_icon">Escolle unha icona</string>
@@ -496,7 +496,7 @@
     <string name="pref_pin_keyboard_title">Usar teclado PIN na pantalla de bloqueo</string>
     <string name="pref_pin_keyboard_summary">Activa isto se queres habilitar o teclado do PIN na pantalla de bloqueo. Isto só funciona para os contrasinais numéricos</string>
     <string name="title_activity_preferences">Axustes</string>
-    <string name="title_activity_manage_groups">Xestionar grupos</string>
+    <string name="title_activity_manage_groups">Xestionar cartafoles</string>
     <string name="title_activity_transfer">Transferir entradas</string>
     <string name="title_activity_about">Información</string>
     <string name="title_activity_edit_entry">Editar entrada</string>
@@ -533,7 +533,7 @@
     <string name="import_assign_icons_dialog_title">Asignar iconas</string>
     <string name="import_assign_icons_dialog_text">Queres asignar iconas ás entradas importadas?</string>
     <string name="importer_encrypted_exception_google_authenticator">Omitiuse unha entrada cifrada: %s</string>
-    <string name="groups">Grupos</string>
+    <string name="groups">Cartafoles</string>
     <string name="pref_focus_search">Foco na busca ao abrir a app</string>
     <string name="pref_focus_search_summary">Poñer o foco na busca xusto tras abrir a aplicación.</string>
     <string name="pref_grouping_halves">Metades</string>
@@ -570,5 +570,97 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d elemento seleccionado</item>
         <item quantity="other">%d elementos seleccionados</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Parece que esta copia de seguranza de OTP Auth está cifrada. Introduce o contrasinal a continuación.</string>
+    <string name="list_mode_title">Lista</string>
+    <string name="grid_mode_title">Grade</string>
+    <string name="grid_view">Vista en grade</string>
+    <string name="list_view">Vista en lista</string>
+    <string name="sheet_pin">Fixar</string>
+    <string name="sheet_unpin">Soltar</string>
+    <string name="sheet_share_qr">Compartir código QR</string>
+    <string name="sheet_select">Seleccionar</string>
+    <string name="close">Pechar</string>
+    <string name="hide_notice">Ocultar aviso</string>
+    <string name="hide_until_next_launch">Ata o próximo inicio</string>
+    <string name="hide_permanently">Permanentemente</string>
+    <string name="pref_backup_error_card_title">Mostrar erros de copia de seguranza</string>
+    <string name="next_code_label">seguinte %1$s</string>
+    <string name="next_code_title">seguinte</string>
+    <string name="importer_help_otpauth">Proporciona un ficheiro de copia de seguranza de OTP Auth (.otpauthdb) ou unha conta exportada (.otpauth).</string>
+    <string name="folder_favorites">Fixadas</string>
+    <string name="folder_collapsed">pregado</string>
+    <string name="folder_expanded">despregado</string>
+    <string name="folder_header_description">Cartafol %1$s, %2$d entradas, %3$s</string>
+    <string name="pref_folder_view_title">Vista de cartafoles</string>
+    <string name="pref_folder_view_summary">Comezar cunha vista xeral dos cartafoles e abrir un cartafol para ver as súas contas</string>
+    <string name="folder_section_system">Sistema</string>
+    <string name="folder_section_own">Os meus cartafoles</string>
+    <string name="folder_all_accounts">Todas as contas</string>
+    <string name="folder_no_folder">Sen cartafol</string>
+    <string name="move_to_folder">Mover a un cartafol</string>
+    <string name="edit_folders">Editar cartafoles</string>
+    <string name="folder_empty">Aínda non hai contas neste cartafol</string>
+    <string name="add_folder_or_account">Engadir cartafol ou conta</string>
+    <string name="add_account">Engadir conta</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Novo cartafol</string>
+    <string name="folder_link_description">%1$s, %2$d contas</string>
+    <string name="add_scan_qr">Escanear código QR</string>
+    <string name="add_scan_image">Escanear imaxe</string>
+    <string name="add_enter_manually">Introducir manualmente</string>
+    <string name="rename_folder">Renomear cartafol</string>
+    <string name="delete_folder">Eliminar cartafol</string>
+    <string name="delete_folder_message">O cartafol elimínase. As súas contas quedan na caixa forte.</string>
+    <string name="reorder_folder">Reordenar cartafol</string>
+    <string name="search_no_results">Sen resultados</string>
+    <string name="editor_section_account">Conta</string>
+    <string name="editor_section_key">Clave</string>
+    <string name="editor_section_advanced">Avanzado</string>
+    <string name="editor_section_stats">Estatísticas</string>
+    <string name="import_mode_add">Engadir</string>
+    <string name="import_mode_replace">Substituír todo</string>
+    <string name="import_select_all">Seleccionar todo</string>
+    <string name="import_select_none">Non seleccionar nada</string>
+    <string name="import_selected_count">%1$d de %2$d seleccionadas</string>
+    <string name="import_duplicate_label">Xa existe</string>
+    <string name="import_folder_checkbox_description">Importar cartafol %1$s</string>
+    <string name="import_replace_title">Substituír todas as contas?</string>
+    <string name="import_replace_backup">Crear primeiro unha copia de seguranza</string>
+    <string name="import_replace_confirm">Substituír</string>
+    <string name="support_github_star">Estrela en GitHub</string>
+    <string name="support_title">Apoiar OTP Valid</string>
+    <string name="more_options">Máis opcións</string>
+    <string name="search_recent">Recentes</string>
+    <string name="support_no_browser">Non se atopou ningún navegador</string>
+    <string name="pref_support_hint_title">Mostrar aviso de apoio</string>
+    <string name="pref_vault_logo_title">Mostrar o logotipo na pantalla de inicio</string>
+    <string name="assign_icons_prompt_assign">Asignar</string>
+    <string name="assign_icons_manually">Asignar iconas automaticamente</string>
+    <string name="assign_icons_none_found">Non se atoparon iconas coincidentes</string>
+    <string name="icon_pack_offer_title">Obter paquete de iconas</string>
+    <string name="icon_pack_offer_download">Descargar aegis-icons</string>
+    <string name="icon_pack_downloading">Descargando aegis-icons</string>
+    <string name="icon_pack_offer_choose">Escoller ficheiro ZIP</string>
+    <string name="icon_pack_offer_not_now">Agora non</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d conta</item>
+        <item quantity="other">%d contas</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d cartafol</item>
+        <item quantity="other">%d cartafoles</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Importar %d conta</item>
+        <item quantity="other">Importar %d contas</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">Eliminarase %d conta existente.</item>
+        <item quantity="other">Eliminaranse %d contas existentes.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Asignar unha icona a %d conta?</item>
+        <item quantity="other">Asignar iconas a %d contas?</item>
     </plurals>
 </resources>

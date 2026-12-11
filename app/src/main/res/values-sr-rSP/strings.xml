@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Безбедност</string>
     <string name="pref_section_security_summary">Конфигуришите шифровање, биометријско откључавање и друга безбедносна подешавања.</string>
     <string name="pref_section_import_export_title">Увоз и извоз</string>
-    <string name="pref_section_import_export_summary">Увезите резервне копије за OTP Valid или друге апликације за аутентификацију. Ручно извезите ваш OTP Valid трезор.</string>
+    <string name="pref_section_import_export_summary">Увезите резервне копије из Aegis-а, OTP Valid-а или других апликација за аутентификацију. Направите ручне извозе свог OTP Valid трезора.</string>
     <string name="pref_section_audit_log_title">Евиденција ревизије</string>
     <string name="pref_section_audit_log_summary">Пронађите листу свих пријављених важних догађаја који су се десили у апликацији.</string>
     <string name="pref_section_backups_title">Резервне копије</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Промените боју кодова када су близу истека</string>
     <string name="pref_shared_issuer_account_name_title">Приказуј само назив налога када је неопходно</string>
     <string name="pref_shared_issuer_account_name_summary">Приказујте називе налога само када деле истог издаваоца. Остали називи налога ће бити сакривени.</string>
-    <string name="pref_account_name_position_summary_override">Ово подешавање је замењено режимом приказа плочица. Назив налога ће бити приказан испод издаваоца.</string>
+    <string name="pref_account_name_position_summary_override">Ово подешавање замењује изабрани режим приказа (плочице или листа). Назив налога ће бити приказан испод издаваоца.</string>
     <string name="pref_import_file_title">Увоз из фајла</string>
     <string name="pref_import_file_summary">Увоз токена из фајла</string>
     <string name="pref_android_backups_title">Android резервне копије у облаку</string>
@@ -123,7 +123,7 @@
     <string name="pref_search_behavior_type_name">Назив</string>
     <string name="pref_search_behavior_type_issuer">Издавач</string>
     <string name="pref_search_behavior_type_note">Напомена</string>
-    <string name="pref_search_behavior_type_groups">Групе</string>
+    <string name="pref_search_behavior_type_groups">Фасцикле</string>
     <string name="pref_set_password_title">Промена лозинке</string>
     <string name="pref_set_password_summary">Поставите нову лозинку која ће вам требати да откључате свој трезор</string>
     <string name="no_events_title">Нема пријављених догађаја</string>
@@ -155,15 +155,15 @@
     <string name="export_format_google_auth_uri">Текстуални фајл (.TXT)</string>
     <string name="export_format_html">Веб-страница (.HTML)</string>
     <string name="export_format_hint">Формат извоза</string>
-    <string name="export_all_groups">Извоз свих група</string>
-    <string name="export_choose_groups">Изаберите групе за извоз</string>
+    <string name="export_all_groups">Извези све фасцикле</string>
+    <string name="export_choose_groups">Изаберите фасцикле за извоз</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d група изабрана</item>
-        <item quantity="few">%d групе изабрано</item>
-        <item quantity="other">%d група изабрано</item>
+        <item quantity="one">Изабрана је %d фасцикла</item>
+        <item quantity="few">Изабране су %d фасцикле</item>
+        <item quantity="other">Изабрано је %d фасцикли</item>
     </plurals>
-    <string name="export_no_groups_selected">Није изабрана ниједна група за извоз</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Извоз OTP Valid-a</string>
+    <string name="export_no_groups_selected">Није изабрана ниједна фасцикла за извоз</string>
+    <string name="export_html_title">OTP Valid извоз</string>
     <string name="choose_authentication_method">Безбедност</string>
     <string name="authentication_method_explanation">OTP Valid је апликација двофакторске аутентификације (2FA), фокусирана на безбедност. Токени се чувају у трезору, који се опционално може шифровати лозинком по вашем избору. Ако нападач добије ваш шифрован фајл трезора, неће моћи да приступи садржају без познавања лозинке.\n\nУнапред смо изабрали опцију за коју мислимо да би најбоље одговарала вашем уређају.</string>
     <string name="authentication_method_none">Ниједно</string>
@@ -177,7 +177,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Откључајте\nтрезор</string>
     <string name="auth_use_biometrics">Или додирните овде да користите <font fgcolor="#FF0D86C1">биометрију</font></string>
     <string name="set_password">Унесите лозинку</string>
-    <string name="set_group">Унесите назив групе</string>
+    <string name="set_group">Унесите назив фасцикле</string>
     <string name="set_number">Унесите број</string>
     <string name="set_password_confirm">Потврдите лозинку</string>
     <string name="invalid_password">Нетачна лозинка</string>
@@ -212,9 +212,9 @@
     <string name="edit">Измени</string>
     <string name="select_all">Изабери све</string>
     <string name="assign_icons">Додели иконице</string>
-    <string name="assign_groups">Додели групи</string>
-    <string name="assign_groups_dialog_summary">Изаберите групу којој желите да доделите изабране уносе.</string>
-    <string name="assign_groups_dialog_dropdown">Изаберите групу</string>
+    <string name="assign_groups">Додели фасцикли</string>
+    <string name="assign_groups_dialog_summary">Изаберите фасциклу којој желите да доделите изабране ставке.</string>
+    <string name="assign_groups_dialog_dropdown">Изабери фасциклу</string>
     <string name="favorite" comment="Verb">Додај у омиљено</string>
     <string name="unfavorite" comment="Verb">Уклони из омиљеног</string>
     <string name="error_all_caps">ГРЕШКА</string>
@@ -338,19 +338,19 @@
     <string name="unrelated_google_auth_batches_error">Извоз садржи информације за неповезану серију. Покушајте да увезете 1 по једну серију.</string>
     <string name="no_tokens_can_be_imported">Као резултат тога, не могу се увести токени</string>
     <string name="unlocking_vault">Откључавање трезора</string>
-    <string name="rename_group">Преименовање групе</string>
-    <string name="no_group_selection">Ако унос није део ниједне групе, може се наћи под „Нема групе”.</string>
-    <string name="remove_group">Уклоните групу</string>
-    <string name="remove_group_description">Сигурно желите да уклоните ову групу? Уноси у овој групи ће аутоматски бити пребачени у ”Без групе”.</string>
-    <string name="remove_unused_groups">Избришите некоришћене групе</string>
-    <string name="remove_unused_groups_description">Желите ли заиста да избришете све групе које нису додељене уносу?</string>
+    <string name="rename_group">Преименуј фасциклу</string>
+    <string name="no_group_selection">Ако ставка не припада ниједној фасцикли, налази се под „Без фасцикле“.</string>
+    <string name="remove_group">Уклони фасциклу</string>
+    <string name="remove_group_description">Да ли сигурно желите да уклоните ову фасциклу? Њене ставке ће аутоматски прећи у „Без фасцикле“.</string>
+    <string name="remove_unused_groups">Избриши некоришћене фасцикле</string>
+    <string name="remove_unused_groups_description">Да ли сигурно желите да избришете све фасцикле које нису додељене ниједној ставци?</string>
     <string name="remove_icon_pack">Уклоните пакет иконица</string>
     <string name="remove_icon_pack_description">Сигурно желите да уклоните овај пакет иконица? Уноси који користе овај пакет иконица неће бити промењени.</string>
     <string name="details">Детаљи</string>
     <string name="show_error_details">Прикажи детаље грешке</string>
     <string name="lock">Закључавање</string>
     <string name="name">Назив</string>
-    <string name="no_group">Без групе</string>
+    <string name="no_group">Без фасцикле</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Сортирај</string>
     <string name="sort_alphabetically">Издавач (А до Ш)</string>
     <string name="sort_alphabetically_reverse">Издавач (Ш до А)</string>
@@ -361,11 +361,11 @@
     <string name="sort_custom">Прилагођено</string>
     <string name="last_used">Последње коришћење</string>
     <string name="last_used_never">никада</string>
-    <string name="new_group">Нова група…</string>
-    <string name="group">Група</string>
-    <string name="group_name_hint">Назив групе</string>
-    <string name="preference_manage_groups">Измените групе</string>
-    <string name="preference_manage_groups_summary">Управљајте групама и бришите их овде</string>
+    <string name="new_group">Нова фасцикла…</string>
+    <string name="group">Фасцикла</string>
+    <string name="group_name_hint">Назив фасцикле</string>
+    <string name="preference_manage_groups">Уреди фасцикле</string>
+    <string name="preference_manage_groups_summary">Овде управљајте фасциклама и бришите их</string>
     <string name="preference_reset_usage_count">Поништи бројач коришћења</string>
     <string name="preference_reset_usage_count_summary">Поништи бројач коришћења за све уносе у трезору</string>
     <string name="preference_reset_usage_count_dialog">Сигурно подесити бројач коришћења на 0 за све уносе у трезору?</string>
@@ -385,12 +385,12 @@
         <item quantity="other">Да ли сте сигурни да желите да избришете %d уноса са следећим именом:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Потврда брисања</string>
-    <string name="pref_haptic_feedback_summary">Омогућите вибрацију уређаја приликом освежавања кодова</string>
+    <string name="pref_haptic_feedback_summary">Вибрирај када се кодови освеже или се кôд копира</string>
     <string name="pref_haptic_feedback_title">Хактички одзив</string>
     <string name="pref_highlight_entry_title">Нагласи токене на додир</string>
     <string name="pref_highlight_entry_summary">Привремено нагласи токене на додир како би били видљивији</string>
-    <string name="pref_groups_multiselect_title">Вишеструки избор група</string>
-    <string name="pref_groups_multiselect_summary">Омогућите избор више група истовремено</string>
+    <string name="pref_groups_multiselect_title">Избор више фасцикли</string>
+    <string name="pref_groups_multiselect_summary">Дозволи избор више фасцикли истовремено</string>
     <string name="pref_minimize_on_copy_title">Минимизирај приликом копирања</string>
     <string name="pref_minimize_on_copy_summary">Минимизирајте апликацију након копирања токена</string>
     <string name="pref_copy_behavior_title">Копирај токене у привремену меморију</string>
@@ -435,7 +435,7 @@
     <string name="whats_new">Шта је ново</string>
     <string name="github_description">Изворни кôд, проблеми и информације</string>
     <string name="license">Лиценца</string>
-    <string name="license_description">OTP Valid је лиценциран под GPLv3</string>
+    <string name="license_description">OTP Valid је заснован на Aegis Authenticator-у и лиценциран под GPLv3</string>
     <string name="third_party_licenses">Лиценце треће стране</string>
     <string name="third_party_licenses_description">Лиценце библиотека трећих страна које користи OTP Valid</string>
     <string name="country_netherlands">Холандија</string>
@@ -481,7 +481,7 @@
     <string name="switch_camera">Промени камеру</string>
     <string name="empty_list">Нема кодова за приказ. Почните да додајете уносе додиром на знак плус у доњем десном углу</string>
     <string name="empty_list_title">Нема пронађених уноса</string>
-    <string name="empty_group_list_title">Нема пронађених група</string>
+    <string name="empty_group_list_title">Нису пронађене фасцикле</string>
     <string name="no_icon_packs">Још увек није увезен ниједан пакет иконица. Додирните знак плус да бисте га увезли. Савет: испробајте <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Нема пакета иконица</string>
     <string name="pick_icon">Изаберите иконицу</string>
@@ -509,7 +509,7 @@
     <string name="pref_pin_keyboard_title">Користи PIN тастатуру на закључаном екрану</string>
     <string name="pref_pin_keyboard_summary">Омогућите ово ако желите да омогућите PIN тастатуру на закључаном екрану. Ово функционише само за нумеричке лозинке</string>
     <string name="title_activity_preferences">Подешавања</string>
-    <string name="title_activity_manage_groups">Управљање групама</string>
+    <string name="title_activity_manage_groups">Управљај фасциклама</string>
     <string name="title_activity_transfer">Пренос уноса</string>
     <string name="title_activity_about">О програму</string>
     <string name="title_activity_edit_entry">Измена уноса</string>
@@ -548,7 +548,7 @@
     <string name="import_assign_icons_dialog_title">Доделите иконице</string>
     <string name="import_assign_icons_dialog_text">Желите ли да доделите иконице увезеним уносима?</string>
     <string name="importer_encrypted_exception_google_authenticator">Шифрован унос је прескочен: %s</string>
-    <string name="groups">Групе</string>
+    <string name="groups">Фасцикле</string>
     <string name="pref_focus_search">Фокус на претрагу приликом покретања апликације</string>
     <string name="pref_focus_search_summary">Фокусирање на претрагу одмах након отварања апликације.</string>
     <string name="pref_grouping_halves">Половине</string>
@@ -591,5 +591,102 @@
         <item quantity="one">%d предмет изабран</item>
         <item quantity="few">%d предмета изабрано</item>
         <item quantity="other">%d предмета изабрано</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Изгледа да је ова OTP Auth резервна копија шифрована. Унесите лозинку испод.</string>
+    <string name="list_mode_title">Листа</string>
+    <string name="grid_mode_title">Мрежа</string>
+    <string name="grid_view">Приказ мреже</string>
+    <string name="list_view">Приказ листе</string>
+    <string name="sheet_pin">Закачи</string>
+    <string name="sheet_unpin">Откачи</string>
+    <string name="sheet_share_qr">Дели QR кôд</string>
+    <string name="sheet_select">Изабери</string>
+    <string name="close">Затвори</string>
+    <string name="hide_notice">Сакриј обавештење</string>
+    <string name="hide_until_next_launch">До следећег покретања</string>
+    <string name="hide_permanently">Трајно</string>
+    <string name="pref_backup_error_card_title">Прикажи грешке резервне копије</string>
+    <string name="next_code_label">следећи %1$s</string>
+    <string name="next_code_title">следећи</string>
+    <string name="importer_help_otpauth">Наведите OTP Auth датотеку резервне копије (.otpauthdb) или извезени налог (.otpauth).</string>
+    <string name="folder_favorites">Закачено</string>
+    <string name="folder_collapsed">скупљено</string>
+    <string name="folder_expanded">проширено</string>
+    <string name="folder_header_description">Фасцикла %1$s, ставки: %2$d, %3$s</string>
+    <string name="pref_folder_view_title">Приказ фасцикли</string>
+    <string name="pref_folder_view_summary">Почни прегледом фасцикли и отвори фасциклу да видиш њене налоге</string>
+    <string name="folder_section_system">Систем</string>
+    <string name="folder_section_own">Моје фасцикле</string>
+    <string name="folder_all_accounts">Сви налози</string>
+    <string name="folder_no_folder">Без фасцикле</string>
+    <string name="move_to_folder">Премести у фасциклу</string>
+    <string name="edit_folders">Уреди фасцикле</string>
+    <string name="folder_empty">У овој фасцикли још нема налога</string>
+    <string name="add_folder_or_account">Додај фасциклу или налог</string>
+    <string name="add_account">Додај налог</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Нова фасцикла</string>
+    <string name="folder_link_description">%1$s, налога: %2$d</string>
+    <string name="add_scan_qr">Скенирај QR кôд</string>
+    <string name="add_scan_image">Скенирај слику</string>
+    <string name="add_enter_manually">Унеси ручно</string>
+    <string name="rename_folder">Преименуј фасциклу</string>
+    <string name="delete_folder">Избриши фасциклу</string>
+    <string name="delete_folder_message">Фасцикла се уклања. Њени налози остају у трезору.</string>
+    <string name="reorder_folder">Промени редослед фасцикле</string>
+    <string name="search_no_results">Нема резултата</string>
+    <string name="editor_section_account">Налог</string>
+    <string name="editor_section_key">Кључ</string>
+    <string name="editor_section_advanced">Напредно</string>
+    <string name="editor_section_stats">Статистика</string>
+    <string name="import_mode_add">Додај</string>
+    <string name="import_mode_replace">Замени све</string>
+    <string name="import_select_all">Изабери све</string>
+    <string name="import_select_none">Поништи избор</string>
+    <string name="import_selected_count">Изабрано %1$d од %2$d</string>
+    <string name="import_duplicate_label">Већ постоји</string>
+    <string name="import_folder_checkbox_description">Увези фасциклу %1$s</string>
+    <string name="import_replace_title">Заменити све налоге?</string>
+    <string name="import_replace_backup">Прво направи резервну копију</string>
+    <string name="import_replace_confirm">Замени</string>
+    <string name="support_github_star">Звездица на GitHub-у</string>
+    <string name="support_title">Подржи OTP Valid</string>
+    <string name="more_options">Још опција</string>
+    <string name="search_recent">Недавно</string>
+    <string name="support_no_browser">Прегледач није пронађен</string>
+    <string name="pref_support_hint_title">Прикажи обавештење о подршци</string>
+    <string name="pref_vault_logo_title">Прикажи лого на почетном екрану</string>
+    <string name="assign_icons_prompt_assign">Додели</string>
+    <string name="assign_icons_manually">Аутоматски додели иконице</string>
+    <string name="assign_icons_none_found">Нису пронађене одговарајуће иконице</string>
+    <string name="icon_pack_offer_title">Набави пакет иконица</string>
+    <string name="icon_pack_offer_download">Преузми aegis-icons</string>
+    <string name="icon_pack_downloading">Преузимање aegis-icons</string>
+    <string name="icon_pack_offer_choose">Изабери ZIP датотеку</string>
+    <string name="icon_pack_offer_not_now">Не сада</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d налог</item>
+        <item quantity="few">%d налога</item>
+        <item quantity="other">%d налога</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d фасцикла</item>
+        <item quantity="few">%d фасцикле</item>
+        <item quantity="other">%d фасцикли</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Увези %d налог</item>
+        <item quantity="few">Увези %d налога</item>
+        <item quantity="other">Увези %d налога</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d постојећи налог ће бити избрисан.</item>
+        <item quantity="few">%d постојећа налога ће бити избрисана.</item>
+        <item quantity="other">%d постојећих налога ће бити избрисано.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Доделити иконицу за %d налог?</item>
+        <item quantity="few">Доделити иконице за %d налога?</item>
+        <item quantity="other">Доделити иконице за %d налога?</item>
     </plurals>
 </resources>

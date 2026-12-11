@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Befeiliging</string>
     <string name="pref_section_security_summary">Ynstellen fan fersifering, biometrysk ûntskoatteljen, automatysk fergrindelje en oare befeiligingsynstellingen.</string>
     <string name="pref_section_import_export_title">Ymportearje &amp; Eksportearje</string>
-    <string name="pref_section_import_export_summary">Reservekopyen fan OTP Valid of oare autentikator-apps ymportearje. Meitsje hânmjittige eksport fan jo OTP Valid-klûs oan.</string>
+    <string name="pref_section_import_export_summary">Ymportearje reservekopyen fan Aegis, OTP Valid of oare autentikaasje-apps. Meitsje hânmjittige eksporten fan dyn OTP Valid-klûs.</string>
     <string name="pref_section_audit_log_title">Auditlochboek</string>
     <string name="pref_section_audit_log_summary">Sykje in list mei alle rapporteare wichtige ôfspraken dy’t yn de app plakfûn hawwe.</string>
     <string name="pref_section_backups_title">Reservekopyen</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Wizigje de kleur fan de koaden wannear’t se op it punt stean te ferrinnen</string>
     <string name="pref_shared_issuer_account_name_title">Accountnamme allinnich wannear nedich toane</string>
     <string name="pref_shared_issuer_account_name_summary">Accountnammen allinnich toane wannear’t se deselde útjouwer diele. Oare accountnammen wurde ferstoppe.</string>
-    <string name="pref_account_name_position_summary_override">Dizze ynstelling wurdt oerskreaun troch de werjeftemodus Tegels. Accountnamme wurdt ûnder de útjouwer toand.</string>
+    <string name="pref_account_name_position_summary_override">Dizze ynstelling wurdt oerskreaun troch de keazen werjeftemodus (tegels of list). De accountnamme wurdt ûnder de útjouwer toand.</string>
     <string name="pref_import_file_title">Ut bestân ymportearje</string>
     <string name="pref_import_file_summary">Tokens fan in bestân út ymportearje</string>
     <string name="pref_android_backups_title">Android cloud-reservekopyen</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Namme</string>
     <string name="pref_search_behavior_type_issuer">Utjouwer</string>
     <string name="pref_search_behavior_type_note">Notysje</string>
-    <string name="pref_search_behavior_type_groups">Groepen</string>
+    <string name="pref_search_behavior_type_groups">Mappen</string>
     <string name="pref_set_password_title">Wachtwurd wizigje</string>
     <string name="pref_set_password_summary">Stel in nij wachtwurd yn wêrmei’t jo de klûs ûntskoattelje kinne</string>
     <string name="no_events_title">Gjin rapportearre barrens</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Tekstbestân (.TXT)</string>
     <string name="export_format_html">Webside (.HTML)</string>
     <string name="export_format_hint">Bestânsformaat</string>
-    <string name="export_all_groups">Alle groepen eksportearje</string>
-    <string name="export_choose_groups">Kies groepen om te eksportearjen</string>
+    <string name="export_all_groups">Alle mappen eksportearje</string>
+    <string name="export_choose_groups">Kies hokker mappen eksportearre wurde</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d groep selektearre</item>
-        <item quantity="other">%d groepen selektearre</item>
+        <item quantity="one">%d map selektearre</item>
+        <item quantity="other">%d mappen selektearre</item>
     </plurals>
-    <string name="export_no_groups_selected">Gjin groepen keazen om te eksportearjen</string>
-    <string name="export_html_title" comment="The title of an HTML export document">OTP Valid Export</string>
+    <string name="export_no_groups_selected">Gjin mappen selektearre om te eksportearjen</string>
+    <string name="export_html_title">OTP Valid-eksport</string>
     <string name="choose_authentication_method">Befeiliging</string>
     <string name="authentication_method_explanation">OTP Valid is in op feilichheid rjochte 2FA-applikaasje. Tokens wurde bewarre yn in klûs, dy’t opsjoneel fersifere wurde kin mei in wachtwurd nei eigen idee. As in oanfaller jo fersifere klûsbestân yn hannen krijt, sil dizze gjin tagong hawwe ta de ynhâld sûnder it wachtwurd te kennen.\n\nWy hawwe de opsje keazen dy’t neffens ús it beste past by jo apparaat.</string>
     <string name="authentication_method_none">Gjin</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Klûs\nûntskoattelje</string>
     <string name="auth_use_biometrics">Of tik hjir om <font fgcolor="#FF0D86C1">biometry</font> te brûken</string>
     <string name="set_password">Fier in wachtwurd yn</string>
-    <string name="set_group">Fier in groepsnamme yn</string>
+    <string name="set_group">Fier in mapnamme yn</string>
     <string name="set_number">Kies in getal</string>
     <string name="set_password_confirm">Befêstigje it wachtwurd</string>
     <string name="invalid_password">It wachtwurd kloppet net</string>
@@ -209,9 +209,9 @@
     <string name="edit">Bewurkje</string>
     <string name="select_all">Alles selektearje</string>
     <string name="assign_icons">Piktogrammen tawize</string>
-    <string name="assign_groups">Oan groep tawize</string>
-    <string name="assign_groups_dialog_summary">Selektearje in groep wêroan jo de selektearre items tawize wolle.</string>
-    <string name="assign_groups_dialog_dropdown">Groep selektearje</string>
+    <string name="assign_groups">Oan map tawize</string>
+    <string name="assign_groups_dialog_summary">Kies de map dêr\'t de selektearre items oan tawiisd wurde moatte.</string>
+    <string name="assign_groups_dialog_dropdown">Map kieze</string>
     <string name="favorite" comment="Verb">Oan favoriten tafoegje</string>
     <string name="unfavorite" comment="Verb">Ut favoriten fuortsmite</string>
     <string name="error_all_caps">FLATER</string>
@@ -329,19 +329,19 @@
     <string name="unrelated_google_auth_batches_error">Eksport befettet ynformaasje foar in net relatearre batch. Probearje 1 batch tagelyk te ymportearjen.</string>
     <string name="no_tokens_can_be_imported">Hjirtroch kinne gjin tokens ymportearre wurde</string>
     <string name="unlocking_vault">Klûs wurdt ûntskoattele</string>
-    <string name="rename_group">Groep omneame</string>
-    <string name="no_group_selection">As in item net yn in groep sit, kin dit fûn wurde ûnder ‘Gjin groep’.</string>
-    <string name="remove_group">Groep fuortsmite</string>
-    <string name="remove_group_description">Binne jo wis dat jo dizze groep fuortsmite wolle? Alle items binnen dizze groep wurde automatysk ferpleatst nei ‘Gjin groep’.</string>
-    <string name="remove_unused_groups">Net brûkte groepen fuortsmite</string>
-    <string name="remove_unused_groups_description">Binne jo wis dat jo alle groepen, dy’t net tawizen binne ta in item, fuortsmite wolle?</string>
+    <string name="rename_group">Map omneame</string>
+    <string name="no_group_selection">As in item yn gjin inkelde map sit, stiet it ûnder \'Gjin map\'.</string>
+    <string name="remove_group">Map fuortsmite</string>
+    <string name="remove_group_description">Wolsto dizze map wier fuortsmite? De items deryn geane automatysk nei \'Gjin map\'.</string>
+    <string name="remove_unused_groups">Net brûkte mappen fuortsmite</string>
+    <string name="remove_unused_groups_description">Wolsto wier alle mappen fuortsmite dy\'t oan gjin inkeld item tawiisd binne?</string>
     <string name="remove_icon_pack">Piktogrammepakket fuortsmite</string>
     <string name="remove_icon_pack_description">Binne jo wis dat jo dit piktogrammepakket fuortsmite wolle? Items dy’t piktogrammen út dit pakket brûke, wurde net beynfloede.</string>
     <string name="details">Details</string>
     <string name="show_error_details">Flaterdetails toane</string>
     <string name="lock">Beskoattelje</string>
     <string name="name">Namme</string>
-    <string name="no_group">Gjin groep</string>
+    <string name="no_group">Gjin map</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Sortearje</string>
     <string name="sort_alphabetically">Utjouwer (A t/m Z)</string>
     <string name="sort_alphabetically_reverse">Utjouwer (Z t/m A)</string>
@@ -352,11 +352,11 @@
     <string name="sort_custom">Oanpast</string>
     <string name="last_used">Lêst brûkt</string>
     <string name="last_used_never">nea</string>
-    <string name="new_group">Nije groep…</string>
-    <string name="group">Groep</string>
-    <string name="group_name_hint">Groepsnamme</string>
-    <string name="preference_manage_groups">Groepen bewurkje</string>
-    <string name="preference_manage_groups_summary">Behear en smyt hjir jo groepen fuort</string>
+    <string name="new_group">Nije map…</string>
+    <string name="group">Map</string>
+    <string name="group_name_hint">Mapnamme</string>
+    <string name="preference_manage_groups">Mappen bewurkje</string>
+    <string name="preference_manage_groups_summary">Beheare en smyt hjir dyn mappen fuort</string>
     <string name="preference_reset_usage_count">Gebrûksteller op 0 ynstelle</string>
     <string name="preference_reset_usage_count_summary">De gebrûksteller fan elk item yn jo klûs opnij ynstelle</string>
     <string name="preference_reset_usage_count_dialog">Binne jo wis dat jo de gebrûksteller fan alle items yn de klûs op 0 sette wolle?</string>
@@ -375,12 +375,12 @@
         <item quantity="other">Bisto wis datsto %d ynfier mei de folgjende namme fuortsmite wolst:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Fuortsmiten befêstigje</string>
-    <string name="pref_haptic_feedback_summary">Lit dy apparaat trille wannear’t de koaden fernije</string>
+    <string name="pref_haptic_feedback_summary">It apparaat trilje litte as koades fernije of in koade kopiearre wurdt</string>
     <string name="pref_haptic_feedback_title">Haptyske feedback</string>
     <string name="pref_highlight_entry_title">Koaden markearje nei oantikken</string>
     <string name="pref_highlight_entry_summary">Meitsje koaden makliker te ûnderskieden fan inoar troch se tydlik te markearjen nei it oantikken</string>
-    <string name="pref_groups_multiselect_title">Meardere groepen selektearje</string>
-    <string name="pref_groups_multiselect_summary">Seleksje fan meardere groepen tagelyk tastean</string>
+    <string name="pref_groups_multiselect_title">Meardere mappen selektearje</string>
+    <string name="pref_groups_multiselect_summary">Tastean dat meardere mappen tagelyk selektearre wurde</string>
     <string name="pref_minimize_on_copy_title">By kopiearjen minimalisearje</string>
     <string name="pref_minimize_on_copy_summary">App nei kopiearjen fan in koade minimalisearje</string>
     <string name="pref_copy_behavior_title">Koaden nei it klamboerd kopiearje</string>
@@ -424,7 +424,7 @@
     <string name="whats_new">Wat is der nij</string>
     <string name="github_description">Boarnekoade, problemen en ynformaasje</string>
     <string name="license">Lisinsje</string>
-    <string name="license_description">OTP Valid is lisinsearre ûnder de GPLv3</string>
+    <string name="license_description">OTP Valid is basearre op Aegis Authenticator en falt ûnder de GPLv3-lisinsje</string>
     <string name="third_party_licenses">Lisinsjes fan tredden</string>
     <string name="third_party_licenses_description">Lisinsjes fan biblioteken fan tredden brûkt troch OTP Valid</string>
     <string name="country_netherlands">Nederlân</string>
@@ -470,7 +470,7 @@
     <string name="switch_camera">Kamera wikselje</string>
     <string name="empty_list">Der binne gjin koaden om te toanen. Begjin mei it tafoegjen fan items troch op it plusteken yn de rjochterûnderhoek te tikken.</string>
     <string name="empty_list_title">Gjin items fûn</string>
-    <string name="empty_group_list_title">Gjin groepen fûn</string>
+    <string name="empty_group_list_title">Gjin mappen fûn</string>
     <string name="no_icon_packs">Der binne noch gjin piktogrampakketten ymportearre. Tik op it plusteken om der ien te ymportearjen. Tip: probearje <a href="https://aegis-icons.github.io">OTP Valid-piktogrammen</a>.</string>
     <string name="no_icon_packs_title">Gjin piktogrampakketten</string>
     <string name="pick_icon">Kies in piktogram</string>
@@ -497,7 +497,7 @@
     <string name="pref_pin_keyboard_title">PIN-toetsen op beskoattelskerm</string>
     <string name="pref_pin_keyboard_summary">Skeakelje dit yn as jo it PIN-toetseboerd op it beskoattelskerm brûke wolle. Wurket allinnich by numerike wachtwurden</string>
     <string name="title_activity_preferences">Ynstellingen</string>
-    <string name="title_activity_manage_groups">Groepen beheare</string>
+    <string name="title_activity_manage_groups">Mappen beheare</string>
     <string name="title_activity_transfer">Items oerbringe</string>
     <string name="title_activity_about">Oer</string>
     <string name="title_activity_edit_entry">Item bewurkje</string>
@@ -536,7 +536,7 @@
     <string name="import_assign_icons_dialog_title">Piktogrammen tawize</string>
     <string name="import_assign_icons_dialog_text">Wolle jo piktogrammen tawize oan de ymportearre items?</string>
     <string name="importer_encrypted_exception_google_authenticator">Fersifere item is oerslaggen: %s</string>
-    <string name="groups">Groepen</string>
+    <string name="groups">Mappen</string>
     <string name="pref_focus_search">Fokus sykfjild nei starten app</string>
     <string name="pref_focus_search_summary">Fokus it sykfjild daliks nei it iepenjen fan de app.</string>
     <string name="pref_grouping_halves">Helten</string>
@@ -573,5 +573,97 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d item selektearre</item>
         <item quantity="other">%d items selektearre</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Dizze OTP Auth-reservekopy liket fersifere te wêzen. Fier hjirûnder it wachtwurd yn.</string>
+    <string name="list_mode_title">List</string>
+    <string name="grid_mode_title">Raster</string>
+    <string name="grid_view">Rasterwerjefte</string>
+    <string name="list_view">Listwerjefte</string>
+    <string name="sheet_pin">Fêstsette</string>
+    <string name="sheet_unpin">Losmeitsje</string>
+    <string name="sheet_share_qr">QR-koade diele</string>
+    <string name="sheet_select">Selektearje</string>
+    <string name="close">Slute</string>
+    <string name="hide_notice">Melding ferbergje</string>
+    <string name="hide_until_next_launch">Oant de folgjende start</string>
+    <string name="hide_permanently">Permanint</string>
+    <string name="pref_backup_error_card_title">Reservekopyflaters toane</string>
+    <string name="next_code_label">folgjende %1$s</string>
+    <string name="next_code_title">folgjende</string>
+    <string name="importer_help_otpauth">Jou in OTP Auth-reservekopybestân (.otpauthdb) of in eksportearre account (.otpauth) op.</string>
+    <string name="folder_favorites">Fêstset</string>
+    <string name="folder_collapsed">ynklapt</string>
+    <string name="folder_expanded">útklapt</string>
+    <string name="folder_header_description">Map %1$s, %2$d items, %3$s</string>
+    <string name="pref_folder_view_title">Mapwerjefte</string>
+    <string name="pref_folder_view_summary">Begjin mei in oersjoch fan mappen en iepenje in map om de accounts te sjen</string>
+    <string name="folder_section_system">Systeem</string>
+    <string name="folder_section_own">Myn mappen</string>
+    <string name="folder_all_accounts">Alle accounts</string>
+    <string name="folder_no_folder">Gjin map</string>
+    <string name="move_to_folder">Nei map ferpleatse</string>
+    <string name="edit_folders">Mappen bewurkje</string>
+    <string name="folder_empty">Noch gjin accounts yn dizze map</string>
+    <string name="add_folder_or_account">Map of account tafoegje</string>
+    <string name="add_account">Account tafoegje</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Nije map</string>
+    <string name="folder_link_description">%1$s, %2$d accounts</string>
+    <string name="add_scan_qr">QR-koade scanne</string>
+    <string name="add_scan_image">Ofbylding scanne</string>
+    <string name="add_enter_manually">Hânmjittich ynfiere</string>
+    <string name="rename_folder">Map omneame</string>
+    <string name="delete_folder">Map fuortsmite</string>
+    <string name="delete_folder_message">De map wurdt fuortsmiten. De accounts bliuwe yn de klûs.</string>
+    <string name="reorder_folder">Map werskikke</string>
+    <string name="search_no_results">Gjin resultaten</string>
+    <string name="editor_section_account">Account</string>
+    <string name="editor_section_key">Kaai</string>
+    <string name="editor_section_advanced">Avansearre</string>
+    <string name="editor_section_stats">Statistiken</string>
+    <string name="import_mode_add">Tafoegje</string>
+    <string name="import_mode_replace">Alles ferfange</string>
+    <string name="import_select_all">Alles selektearje</string>
+    <string name="import_select_none">Neat selektearje</string>
+    <string name="import_selected_count">%1$d fan %2$d selektearre</string>
+    <string name="import_duplicate_label">Bestiet al</string>
+    <string name="import_folder_checkbox_description">Map %1$s ymportearje</string>
+    <string name="import_replace_title">Alle accounts ferfange?</string>
+    <string name="import_replace_backup">Earst in reservekopy meitsje</string>
+    <string name="import_replace_confirm">Ferfange</string>
+    <string name="support_github_star">Stjer op GitHub</string>
+    <string name="support_title">OTP Valid stypje</string>
+    <string name="more_options">Mear opsjes</string>
+    <string name="search_recent">Resint</string>
+    <string name="support_no_browser">Gjin browser fûn</string>
+    <string name="pref_support_hint_title">Stipemelding toane</string>
+    <string name="pref_vault_logo_title">Logo op it startskerm toane</string>
+    <string name="assign_icons_prompt_assign">Tawize</string>
+    <string name="assign_icons_manually">Ikoanen automatysk tawize</string>
+    <string name="assign_icons_none_found">Gjin oerienkommende ikoanen fûn</string>
+    <string name="icon_pack_offer_title">Ikoanpakket ophelje</string>
+    <string name="icon_pack_offer_download">aegis-icons downloade</string>
+    <string name="icon_pack_downloading">aegis-icons wurdt downloade</string>
+    <string name="icon_pack_offer_choose">ZIP-bestân kieze</string>
+    <string name="icon_pack_offer_not_now">No net</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d account</item>
+        <item quantity="other">%d accounts</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d map</item>
+        <item quantity="other">%d mappen</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">%d account ymportearje</item>
+        <item quantity="other">%d accounts ymportearje</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d besteand account wurdt fuortsmiten.</item>
+        <item quantity="other">%d besteande accounts wurde fuortsmiten.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">In ikoan tawize oan %d account?</item>
+        <item quantity="other">Ikoanen tawize oan %d accounts?</item>
     </plurals>
 </resources>

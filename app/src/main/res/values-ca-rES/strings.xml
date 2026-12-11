@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Seguretat</string>
     <string name="pref_section_security_summary">Configurar xifrat, desbloqueig biometric i altres opcions de seguretat.</string>
     <string name="pref_section_import_export_title">Importa i exporta</string>
-    <string name="pref_section_import_export_summary">Importa còpies de seguretat d\'OTP Valid o altres aplicacions d\'autentificació. Exporta manualment la caixa forta d\'OTP Valid.</string>
+    <string name="pref_section_import_export_summary">Importeu còpies de seguretat d\'Aegis, d\'OTP Valid o d\'altres aplicacions d\'autenticació. Creeu exportacions manuals de la vostra caixa forta d\'OTP Valid.</string>
     <string name="pref_section_audit_log_title">Registre d\'auditoria</string>
     <string name="pref_section_audit_log_summary">Llista de tots els esdeveniments importants registrats de l\'aplicació.</string>
     <string name="pref_section_backups_title">Còpies de seguretat</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Canvia el color dels codis quan són a punt de caducar</string>
     <string name="pref_shared_issuer_account_name_title">Mostra el nom del compte només quan sigui necessari</string>
     <string name="pref_shared_issuer_account_name_summary">Mostra el nom de compte només quan es comparteixi el mateix emissor. Altres noms de compte estaran ocults.</string>
-    <string name="pref_account_name_position_summary_override">S\'omet aquesta configuració en usar la visualització en mosaic. Els noms de compte es mostraran a sota de l\'emissor.</string>
+    <string name="pref_account_name_position_summary_override">Aquest paràmetre el substitueix el mode de vista triat (mosaic o llista). El nom del compte es mostrarà sota l\'emissor.</string>
     <string name="pref_import_file_title">Importa des d\'un fitxer</string>
     <string name="pref_import_file_summary">Importar fitxes des d\'un fitxer</string>
     <string name="pref_android_backups_title">Copies al núvol d\'Android</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Nom</string>
     <string name="pref_search_behavior_type_issuer">Emissor</string>
     <string name="pref_search_behavior_type_note">Nota</string>
-    <string name="pref_search_behavior_type_groups">Grups</string>
+    <string name="pref_search_behavior_type_groups">Carpetes</string>
     <string name="pref_set_password_title">Canvia la contrasenya</string>
     <string name="pref_set_password_summary">Defineix una nova contrasenya per a desbloquejar la caixa forta</string>
     <string name="no_events_title">Cap esdeveniment registrat</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Fitxers de text (*.txt)</string>
     <string name="export_format_html">Pàgina web (.HTML)</string>
     <string name="export_format_hint">Format d\'exportació</string>
-    <string name="export_all_groups">Exportar tots els grups</string>
-    <string name="export_choose_groups">Tria els grups a exportar</string>
+    <string name="export_all_groups">Exporta totes les carpetes</string>
+    <string name="export_choose_groups">Seleccioneu les carpetes que voleu exportar</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d grup seleccionat</item>
-        <item quantity="other">%d grups seleccionats</item>
+        <item quantity="one">%d carpeta seleccionada</item>
+        <item quantity="other">%d carpetes seleccionades</item>
     </plurals>
-    <string name="export_no_groups_selected">No s\'han triat grups per a exportar</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Exportat d\'OTP Valid</string>
+    <string name="export_no_groups_selected">No hi ha cap carpeta seleccionada per exportar</string>
+    <string name="export_html_title">Exportació d\'OTP Valid</string>
     <string name="choose_authentication_method">Seguretat</string>
     <string name="authentication_method_explanation">OTP Valid es una app d\'A2F. Les fitxes es desen a una caixa forta que opcionalment pot ser xifrada amb una contrasenya. Si un atacant obté el fitxer de la caixa forta, no hi podrà accedir sense la contrasenya.\n\nHem preseleccionat la opció que creiem que anirà millor al teu dispositiu.</string>
     <string name="authentication_method_none">Cap</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Desbloqueja la \ncaixa forta</string>
     <string name="auth_use_biometrics">O toca aquí per a fer servir el <font fgcolor="#FF0D86C1">desbloqueig biomètric</font></string>
     <string name="set_password">Si et plau, introdueix una contrasenya</string>
-    <string name="set_group">Introdueix un nom de grup</string>
+    <string name="set_group">Introduïu un nom per a la carpeta</string>
     <string name="set_number">Introdueix un número</string>
     <string name="set_password_confirm">Confirma la contrasenya</string>
     <string name="invalid_password">La contrasenya no és correcta</string>
@@ -209,9 +209,9 @@
     <string name="edit">Edita</string>
     <string name="select_all">Seleccionar-ho tot</string>
     <string name="assign_icons">Assignar icones</string>
-    <string name="assign_groups">Assignar a grup</string>
-    <string name="assign_groups_dialog_summary">Tria el grup on vols assignar les entrades seleccionades.</string>
-    <string name="assign_groups_dialog_dropdown">Tria un grup</string>
+    <string name="assign_groups">Assigna a una carpeta</string>
+    <string name="assign_groups_dialog_summary">Seleccioneu la carpeta a la qual voleu assignar les entrades seleccionades.</string>
+    <string name="assign_groups_dialog_dropdown">Selecciona una carpeta</string>
     <string name="favorite" comment="Verb">Preferit</string>
     <string name="unfavorite" comment="Verb">No preferit</string>
     <string name="error_all_caps">ERROR</string>
@@ -329,19 +329,19 @@
     <string name="unrelated_google_auth_batches_error">L\'exportació conté informació d\'un lot no relacionat. Proveu d\'importar 1 lot alhora.</string>
     <string name="no_tokens_can_be_imported">Com a resultat, no es poden importar tokens</string>
     <string name="unlocking_vault">Desbloquejant la caixa forta</string>
-    <string name="rename_group">Canvia el nom del grup</string>
-    <string name="no_group_selection">Si una entrada no pertany a cap grup, es podrà trobar a \"Sense grup\".</string>
-    <string name="remove_group">Elimina el grup</string>
-    <string name="remove_group_description">Segur que vols eliminar aquest grup? Les entrades canviaran automàticament a \"Sense grup\".</string>
-    <string name="remove_unused_groups">Esborrar grups no utilitzats</string>
-    <string name="remove_unused_groups_description">Estàs segur que vols esborrar tots els grups que no estan assignats a una entrada?</string>
+    <string name="rename_group">Canvia el nom de la carpeta</string>
+    <string name="no_group_selection">Si una entrada no pertany a cap carpeta, la trobareu a «Sense carpeta».</string>
+    <string name="remove_group">Elimina la carpeta</string>
+    <string name="remove_group_description">Segur que voleu eliminar aquesta carpeta? Les seves entrades passaran automàticament a «Sense carpeta».</string>
+    <string name="remove_unused_groups">Suprimeix les carpetes no utilitzades</string>
+    <string name="remove_unused_groups_description">Segur que voleu suprimir totes les carpetes que no estan assignades a cap entrada?</string>
     <string name="remove_icon_pack">Esborra el paquet d\'icones</string>
     <string name="remove_icon_pack_description">Segur que vols eliminar aquest paquet d\'icones? Les entrades que fan servir icones d\'aquest paquet no es veuran afectades.</string>
     <string name="details">Detalls</string>
     <string name="show_error_details">Mostra els detalls de l\'error</string>
     <string name="lock">Bloqueja</string>
     <string name="name">Nom</string>
-    <string name="no_group">Sense grup</string>
+    <string name="no_group">Sense carpeta</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Ordena</string>
     <string name="sort_alphabetically">Emissor (A a Z)</string>
     <string name="sort_alphabetically_reverse">Emissor (Z a A)</string>
@@ -352,11 +352,11 @@
     <string name="sort_custom">Personalitza</string>
     <string name="last_used">Últim usat</string>
     <string name="last_used_never">mai</string>
-    <string name="new_group">Grup nou…</string>
-    <string name="group">Grup</string>
-    <string name="group_name_hint">Nom del grup</string>
-    <string name="preference_manage_groups">Edita els grups</string>
-    <string name="preference_manage_groups_summary">Gestiona i elimina els grups aquí</string>
+    <string name="new_group">Carpeta nova…</string>
+    <string name="group">Carpeta</string>
+    <string name="group_name_hint">Nom de la carpeta</string>
+    <string name="preference_manage_groups">Edita les carpetes</string>
+    <string name="preference_manage_groups_summary">Gestioneu i suprimiu les vostres carpetes aquí</string>
     <string name="preference_reset_usage_count">Reiniciar comptador d\'usos</string>
     <string name="preference_reset_usage_count_summary">Reinicia el comptador d\'usos de totes les entrades</string>
     <string name="preference_reset_usage_count_dialog">Segur que vols reiniciar el comptador d\'us de cada entrada a 0?</string>
@@ -375,12 +375,12 @@
         <item quantity="other">Estàs segur de voler esborrar %d entrades amb aquests noms:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Confirma la supressió</string>
-    <string name="pref_haptic_feedback_summary">Fes que el dispositiu vibri quan s\'actualitzin els codis</string>
+    <string name="pref_haptic_feedback_summary">Fes vibrar el dispositiu quan s\'actualitzen els codis o es copia un codi</string>
     <string name="pref_haptic_feedback_title">Resposta hàptica</string>
     <string name="pref_highlight_entry_title">Il·luminar les fitxes al tocar</string>
     <string name="pref_highlight_entry_summary">Fes les fitxes més fàcils de distingir de la resta il·luminant-les temporalment quan les toquis</string>
-    <string name="pref_groups_multiselect_title">Selecció múltiple de grups</string>
-    <string name="pref_groups_multiselect_summary">Permet la selecció de múltiples grups al mateix temps</string>
+    <string name="pref_groups_multiselect_title">Selecció múltiple de carpetes</string>
+    <string name="pref_groups_multiselect_summary">Permet seleccionar diverses carpetes alhora</string>
     <string name="pref_minimize_on_copy_title">Minimitzar al copiar</string>
     <string name="pref_minimize_on_copy_summary">Minimitzar l\'aplicació després de copiar una fitxa</string>
     <string name="pref_copy_behavior_title">Copia les fitxes al porta-retalls</string>
@@ -424,7 +424,7 @@
     <string name="whats_new">Què hi ha de nou</string>
     <string name="github_description">Codi font, problemes i informació</string>
     <string name="license">Llicència</string>
-    <string name="license_description">L\'OTP Valid està llicenciat amb GPLv3</string>
+    <string name="license_description">OTP Valid es basa en Aegis Authenticator i té llicència GPLv3</string>
     <string name="third_party_licenses">Llicències de tercers</string>
     <string name="third_party_licenses_description">Llicències de llibreries de tercers que fa servir OTP Valid</string>
     <string name="country_netherlands">Països Baixos</string>
@@ -468,7 +468,7 @@ No s\'han desat els canvis    </string>
     <string name="switch_camera">Canvia la càmera</string>
     <string name="empty_list">No hi ha codis a mostrar. Afegeix entrades tocant el signe més de la cantonada inferior dreta</string>
     <string name="empty_list_title">No s\'ha trobat cap entrada</string>
-    <string name="empty_group_list_title">No s\'ha trobat cap grup</string>
+    <string name="empty_group_list_title">No s\'ha trobat cap carpeta</string>
     <string name="no_icon_packs">No s\'ha importat cap pack d\'icones. Toca el signe més per a importar-ne un. Truc: Prova <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">No hi ha cap pack d\'icones</string>
     <string name="pick_icon">Tria una icona</string>
@@ -495,7 +495,7 @@ No s\'han desat els canvis    </string>
     <string name="pref_pin_keyboard_title">Fes servir teclat PIN a la pantalla de bloqueig</string>
     <string name="pref_pin_keyboard_summary">Activa això si vols fer servir el teclat pin. Només funciona per a contrasenyes numèriques</string>
     <string name="title_activity_preferences">Configuració</string>
-    <string name="title_activity_manage_groups">Gestiona els grups</string>
+    <string name="title_activity_manage_groups">Gestiona les carpetes</string>
     <string name="title_activity_transfer">Transferir entrades</string>
     <string name="title_activity_about">Quant a</string>
     <string name="title_activity_edit_entry">Editar entrada</string>
@@ -534,7 +534,7 @@ No s\'han desat els canvis    </string>
     <string name="import_assign_icons_dialog_title">Assignar icones</string>
     <string name="import_assign_icons_dialog_text">Vols assignar icones a les entrades importades?</string>
     <string name="importer_encrypted_exception_google_authenticator">S\'ha omès l\'entrada xifrada: %s</string>
-    <string name="groups">Grups</string>
+    <string name="groups">Carpetes</string>
     <string name="pref_focus_search">Posar el cursor a la casella de cerca en iniciar</string>
     <string name="pref_focus_search_summary">Enfocar la cerca immediatament després d\'obrir l\'aplicació.</string>
     <string name="pref_grouping_halves">Meitats</string>
@@ -571,5 +571,97 @@ No s\'han desat els canvis    </string>
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="one">%d entrada seleccionada</item>
         <item quantity="other">%d entrades seleccionades</item>
+    </plurals>
+    <string name="enter_password_otpauth_message">Sembla que aquesta còpia de seguretat d\'OTP Auth està xifrada. Introduïu la contrasenya a continuació.</string>
+    <string name="list_mode_title">Llista</string>
+    <string name="grid_mode_title">Quadrícula</string>
+    <string name="grid_view">Vista de quadrícula</string>
+    <string name="list_view">Vista de llista</string>
+    <string name="sheet_pin">Fixa</string>
+    <string name="sheet_unpin">Deixa de fixar</string>
+    <string name="sheet_share_qr">Comparteix el codi QR</string>
+    <string name="sheet_select">Selecciona</string>
+    <string name="close">Tanca</string>
+    <string name="hide_notice">Amaga l\'avís</string>
+    <string name="hide_until_next_launch">Fins al pròxim inici</string>
+    <string name="hide_permanently">Permanentment</string>
+    <string name="pref_backup_error_card_title">Mostra els errors de còpia de seguretat</string>
+    <string name="next_code_label">següent %1$s</string>
+    <string name="next_code_title">següent</string>
+    <string name="importer_help_otpauth">Proporcioneu un fitxer de còpia de seguretat d\'OTP Auth (.otpauthdb) o un compte exportat (.otpauth).</string>
+    <string name="folder_favorites">Fixats</string>
+    <string name="folder_collapsed">plegada</string>
+    <string name="folder_expanded">desplegada</string>
+    <string name="folder_header_description">Carpeta %1$s, %2$d entrades, %3$s</string>
+    <string name="pref_folder_view_title">Vista de carpetes</string>
+    <string name="pref_folder_view_summary">Comença amb una visió general de les carpetes i obre una carpeta per veure\'n els comptes</string>
+    <string name="folder_section_system">Sistema</string>
+    <string name="folder_section_own">Les meves carpetes</string>
+    <string name="folder_all_accounts">Tots els comptes</string>
+    <string name="folder_no_folder">Sense carpeta</string>
+    <string name="move_to_folder">Mou a una carpeta</string>
+    <string name="edit_folders">Edita les carpetes</string>
+    <string name="folder_empty">Encara no hi ha comptes en aquesta carpeta</string>
+    <string name="add_folder_or_account">Afegeix una carpeta o un compte</string>
+    <string name="add_account">Afegeix un compte</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Carpeta nova</string>
+    <string name="folder_link_description">%1$s, %2$d comptes</string>
+    <string name="add_scan_qr">Escaneja un codi QR</string>
+    <string name="add_scan_image">Escaneja una imatge</string>
+    <string name="add_enter_manually">Introdueix manualment</string>
+    <string name="rename_folder">Canvia el nom de la carpeta</string>
+    <string name="delete_folder">Suprimeix la carpeta</string>
+    <string name="delete_folder_message">Se suprimeix la carpeta. Els seus comptes es queden a la caixa forta.</string>
+    <string name="reorder_folder">Reordena la carpeta</string>
+    <string name="search_no_results">Cap resultat</string>
+    <string name="editor_section_account">Compte</string>
+    <string name="editor_section_key">Clau</string>
+    <string name="editor_section_advanced">Avançat</string>
+    <string name="editor_section_stats">Estadístiques</string>
+    <string name="import_mode_add">Afegeix</string>
+    <string name="import_mode_replace">Substitueix-ho tot</string>
+    <string name="import_select_all">Selecciona-ho tot</string>
+    <string name="import_select_none">No seleccionis res</string>
+    <string name="import_selected_count">%1$d de %2$d seleccionats</string>
+    <string name="import_duplicate_label">Ja existeix</string>
+    <string name="import_folder_checkbox_description">Importa la carpeta %1$s</string>
+    <string name="import_replace_title">Voleu substituir tots els comptes?</string>
+    <string name="import_replace_backup">Crea primer una còpia de seguretat</string>
+    <string name="import_replace_confirm">Substitueix</string>
+    <string name="support_github_star">Estrella a GitHub</string>
+    <string name="support_title">Doneu suport a OTP Valid</string>
+    <string name="more_options">Més opcions</string>
+    <string name="search_recent">Recents</string>
+    <string name="support_no_browser">No s\'ha trobat cap navegador</string>
+    <string name="pref_support_hint_title">Mostra l\'avís de suport</string>
+    <string name="pref_vault_logo_title">Mostra el logotip a la pantalla d\'inici</string>
+    <string name="assign_icons_prompt_assign">Assigna</string>
+    <string name="assign_icons_manually">Assigna les icones automàticament</string>
+    <string name="assign_icons_none_found">No s\'ha trobat cap icona coincident</string>
+    <string name="icon_pack_offer_title">Obtén un paquet d\'icones</string>
+    <string name="icon_pack_offer_download">Baixa aegis-icons</string>
+    <string name="icon_pack_downloading">S\'està baixant aegis-icons</string>
+    <string name="icon_pack_offer_choose">Tria un fitxer ZIP</string>
+    <string name="icon_pack_offer_not_now">Ara no</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d compte</item>
+        <item quantity="other">%d comptes</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d carpeta</item>
+        <item quantity="other">%d carpetes</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Importa %d compte</item>
+        <item quantity="other">Importa %d comptes</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">Se suprimirà %d compte existent.</item>
+        <item quantity="other">Se suprimiran %d comptes existents.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Voleu assignar una icona a %d compte?</item>
+        <item quantity="other">Voleu assignar icones a %d comptes?</item>
     </plurals>
 </resources>
