@@ -63,6 +63,7 @@ import com.beemdevelopment.aegis.helpers.FabMenuHelper;
 import com.beemdevelopment.aegis.helpers.FabScrollHelper;
 import com.beemdevelopment.aegis.helpers.PermissionHelper;
 import com.beemdevelopment.aegis.helpers.ViewHelper;
+import com.beemdevelopment.aegis.icons.IconAutoAssign;
 import com.beemdevelopment.aegis.icons.IconType;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfo;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfoException;
@@ -1208,6 +1209,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         if (entries.size() == 1) {
             startEditEntryActivityForNew(entries.get(0));
         } else if (entries.size() > 1) {
+            IconAutoAssign.assign(_iconPackManager.getIconPacks(), entries);
             for (VaultEntry entry: entries) {
                 assignToOpenFolder(entry);
                 _vaultManager.getVault().addEntry(entry);

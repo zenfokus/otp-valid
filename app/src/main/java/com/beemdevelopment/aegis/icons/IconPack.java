@@ -173,6 +173,19 @@ public class IconPack {
             return _category;
         }
 
+        /**
+         * Reports whether one of this icon's issuers is the given issuer, ignoring case,
+         * spaces and punctuation. The issuer must already be normalized.
+         */
+        boolean hasIssuer(String normalizedIssuer) {
+            for (String is : _issuers) {
+                if (IconAutoAssign.normalize(is).equals(normalizedIssuer)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private MatchType getMatchFor(String issuer) {
             String lowerEntryIssuer = issuer.toLowerCase();
 

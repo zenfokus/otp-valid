@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.helpers.BitmapHelper;
 import com.beemdevelopment.aegis.helpers.ViewHelper;
+import com.beemdevelopment.aegis.icons.IconAutoAssign;
 import com.beemdevelopment.aegis.icons.IconType;
 import com.beemdevelopment.aegis.importers.DatabaseImporter;
 import com.beemdevelopment.aegis.importers.DatabaseImporterEntryException;
@@ -337,6 +338,7 @@ public class ImportEntriesActivity extends AegisActivity implements ImportEntrie
         VaultRepository vault = _vaultManager.getVault();
         List<ImportEntry> selectedEntries = _selection.getCheckedEntries();
         List<VaultEntry> entries = selectedEntries.stream().map(ImportEntry::getEntry).collect(Collectors.toList());
+        IconAutoAssign.assign(_iconPackManager.getIconPacks(), entries);
         VaultImport.apply(vault, entries, _selection.getSelectedGroups(), _replaceContents);
 
         if (saveAndBackupVault()) {
@@ -345,10 +347,11 @@ public class ImportEntriesActivity extends AegisActivity implements ImportEntrie
 
             setResult(RESULT_OK, null);
 
-            if (_iconPackManager.hasIconPack()) {
+            List<VaultEntry> withoutIcon = entries.stream().filter(e -> !e.hasIcon()).collect(Collectors.toList());
+            if (_iconPackManager.hasIconPack() && !withoutIcon.isEmpty()) {
                 ArrayList<UUID> assignIconEntriesIds = new ArrayList<>();
                 Intent assignIconIntent = new Intent(getBaseContext(), AssignIconsActivity.class);
-                for (VaultEntry entry : entries) {
+                for (VaultEntry entry : withoutIcon) {
                     assignIconEntriesIds.add(entry.getUUID());
                 }
 
