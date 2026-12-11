@@ -27,8 +27,8 @@ For a custom domain: `SITE_URL=https://example.org CNAME=example.org python3 bui
 content/i18n/<lang>.json   UI strings per language (en is the fallback for missing keys)
 content/docs/<lang>/*.md   Docs (en and de). Front matter: title, nav, section, order,
                            description, summary (steps separated by |), image
-content/legal/<lang>/*.md  Optional privacy.md / imprint.md. Without them the pages
-                           show a placeholder and are set to noindex.
+content/legal/<lang>/*.md  privacy.md per language. Without it the page
+                           shows a placeholder and is set to noindex. No imprint page (private, non-commercial site).
 src/css, src/js, src/img, src/fonts   Copied to dist/ as they are
 build.py                   Generator
 ```

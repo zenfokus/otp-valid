@@ -259,7 +259,7 @@ def footer(code, t, depth):
 <div><h2>{e(t['ft_app'])}</h2><ul><li><a href="{LATEST}">{e(t['ft_download'])}</a></li><li><a href="{RELEASES}">{e(t['ft_releases'])}</a></li><li><a href="{REPO}">{e(t['ft_source'])}</a></li><li><a href="{RELEASES}">{e(t['ft_changelog'])}</a></li></ul></div>
 <div><h2>{e(t['ft_switch'])}</h2><ul><li><a href="{d}otp-auth/">{e(t['ft_from_otpauth'])}</a></li><li><a href="{d}aegis/">{e(t['ft_from_aegis'])}</a></li><li><a href="{d}google-authenticator/">{e(t['ft_from_google'])}</a></li><li><a href="{d}other-apps/">{e(t['ft_from_other'])}</a></li></ul></div>
 <div><h2>{e(t['ft_help'])}</h2><ul><li><a href="{d}">{e(t['ft_docs'])}</a></li><li><a href="{home}#faq">{e(t['ft_faq'])}</a></li><li><a href="{d}backups/">{e(t['ft_backups'])}</a></li><li><a href="{ISSUES}">{e(t['ft_bug'])}</a></li></ul></div>
-<div><h2>{e(t['ft_legal'])}</h2><ul><li><a href="{r}{prefix(dc)}privacy/">{e(t['ft_privacy'])}</a></li><li><a href="{r}{prefix(dc)}imprint/">{e(t['ft_imprint'])}</a></li><li><a href="{REPO}/blob/main/LICENSE">{e(t['ft_license'])}</a></li></ul></div>
+<div><h2>{e(t['ft_legal'])}</h2><ul><li><a href="{r}{prefix(dc)}privacy/">{e(t['ft_privacy'])}</a></li><li><a href="{REPO}/blob/main/LICENSE">{e(t['ft_license'])}</a></li></ul></div>
 </div>
 {note}
 <div class="ftr-bot"><span>{e(t['ft_trademark'])}</span><span>© 2026 OTP Valid · GPL-3.0</span></div>
@@ -593,7 +593,7 @@ def main():
             write(f"{prefix(code)}docs/{d['slug']}.md", f"# {d['title']}\n\n{d['description']}\n\n" +
                   "".join(f"{n+1}. {s}\n" for n, s in enumerate(d["steps"])) + "\n" + d["body"] + "\n")
             sitemap.append((f"docs/{d['slug']}/", [(dict((l[0], l[1]) for l in LANGS)[c], page_url(c, f"docs/{d['slug']}/")) for c in DOC_LANGS], code))
-        for slug, key in (("privacy", "ft_privacy"), ("imprint", "ft_imprint")):
+        for slug, key in (("privacy", "ft_privacy"),):
             write(f"{prefix(code)}{slug}/index.html", legal_page(code, t, slug, t[key]))
 
     # 404
