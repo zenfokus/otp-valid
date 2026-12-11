@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: the header of every bottom sheet: handle, title and a close button (see SheetChrome).
+     Without a title the close button moves up into the row of the handle. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/sheet_top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:id="@+id/sheet_handle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp"
+            android:minHeight="0dp" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/sheet_title_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/sheet_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="12dp"
+            android:fontFamily="@font/inter_semibold"
+            android:textSize="20sp"
+            android:textColor="?attr/colorOnSurface"
+            android:maxLines="3"
+            android:ellipsize="end" />
+
+        <ImageButton
+            android:id="@+id/sheet_close"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="9dp"
+            android:background="@drawable/bg_sheet_close"
+            android:contentDescription="@string/close"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_outline_close_24" />
+    </LinearLayout>
+</LinearLayout>

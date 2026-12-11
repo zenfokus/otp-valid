@@ -12,6 +12,7 @@ import android.text.method.PasswordTransformationMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -125,7 +126,8 @@ public class Dialogs {
     }
 
     public static void showSetPasswordDialog(ComponentActivity activity, PasswordSlotListener listener) {
-        View view = dialogInflater(activity).inflate(R.layout.dialog_password, null);
+        FormSheet sheet = new FormSheet(activity).setTitle(R.string.set_password);
+        View view = sheet.inflate(R.layout.dialog_password);
         EditText textPassword = view.findViewById(R.id.text_password);
         EditText textPasswordConfirm = view.findViewById(R.id.text_password_confirm);
         ProgressBar barPasswordStrength = view.findViewById(R.id.progressBar);
@@ -147,22 +149,7 @@ public class Dialogs {
             }
         });
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(activity)
-                .setTitle(R.string.set_password)
-                .setView(view)
-                .setPositiveButton(android.R.string.ok, null)
-                .setNegativeButton(android.R.string.cancel, null)
-                .create();
-        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
-
-        final AtomicReference<Button> buttonOK = new AtomicReference<>();
-        dialog.setOnShowListener(d -> {
-            Button button = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-            button.setEnabled(false);
-            buttonOK.set(button);
-
-            // replace the default listener
-            button.setOnClickListener(v -> {
+        sheet.setPrimary(R.string.save, () -> {
                 if (!EditTextHelper.areEditTextsEqual(textPassword, textPasswordConfirm)) {
                     return;
                 }
@@ -175,74 +162,59 @@ public class Dialogs {
                         cipher = Slot.createEncryptCipher(key);
                     } catch (SlotException e) {
                         listener.onException(e);
-                        dialog.cancel();
+                        sheet.cancel();
                         return;
                     }
                     listener.onSlotResult(slot, cipher);
-                    dialog.dismiss();
+                    sheet.dismiss();
                 });
                 KeyDerivationTask.Params params = new KeyDerivationTask.Params(slot, password);
                 task.execute(activity.getLifecycle(), params);
-            });
         });
+        Button buttonOK = sheet.getPrimaryButton();
+        buttonOK.setEnabled(false);
 
         TextWatcher watcher = new SimpleTextWatcher(text -> {
             boolean equal = EditTextHelper.areEditTextsEqual(textPassword, textPasswordConfirm);
-            buttonOK.get().setEnabled(equal);
+            buttonOK.setEnabled(equal);
             passStrength.measure(activity);
         });
         textPassword.addTextChangedListener(watcher);
         textPasswordConfirm.addTextChangedListener(watcher);
 
-        showSecureDialog(dialog);
+        sheet.showKeyboard(textPassword).show();
     }
 
     private static void showTextInputDialog(Context context, @StringRes int titleId, @StringRes int messageId, @StringRes int hintId, TextInputListener listener, DialogInterface.OnCancelListener cancelListener, boolean isSecret,@Nullable String hint) {
-        final AtomicReference<Button> buttonOK = new AtomicReference<>();
-        View view = dialogInflater(context).inflate(R.layout.dialog_text_input, null);
+        FormSheet sheet = new FormSheet(context).setTitle(titleId).setMessage(messageId);
+        View view = sheet.inflate(R.layout.dialog_text_input);
         TextInputEditText input = view.findViewById(R.id.text_input);
         if(hint != null) {
             input.setText(hint);
         }
-        input.addTextChangedListener(new SimpleTextWatcher(text -> {
-            if (buttonOK.get() != null) {
-                buttonOK.get().setEnabled(!text.toString().isEmpty());
-            }
-        }));
+        sheet.setPrimary(android.R.string.ok, () -> {
+            char[] text = EditTextHelper.getEditTextChars(input);
+            listener.onTextInputResult(text);
+            sheet.dismiss();
+        });
+        Button buttonOK = sheet.getPrimaryButton();
+        buttonOK.setEnabled(input.getText() != null && input.getText().length() > 0);
+        input.addTextChangedListener(new SimpleTextWatcher(text -> buttonOK.setEnabled(!text.toString().isEmpty())));
         TextInputLayout inputLayout = view.findViewById(R.id.text_input_layout);
         if (isSecret) {
             input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         }
         inputLayout.setHint(hintId);
-
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context)
-                .setTitle(titleId)
-                .setView(view)
-                .setPositiveButton(android.R.string.ok, null);
-
-        if (cancelListener != null) {
-            builder.setOnCancelListener(cancelListener);
-        }
-
-        if (messageId != 0) {
-            builder.setMessage(messageId);
-        }
-
-        AlertDialog dialog = builder.create();
-        dialog.setOnShowListener(d -> {
-            Button button = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-            button.setEnabled(false);
-            buttonOK.set(button);
-
-            button.setOnClickListener(v -> {
-                char[] text = EditTextHelper.getEditTextChars(input);
-                listener.onTextInputResult(text);
-                dialog.dismiss();
-            });
+        input.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE && buttonOK.isEnabled()) {
+                buttonOK.performClick();
+                return true;
+            }
+            return false;
         });
-        dialog.setCanceledOnTouchOutside(true);
-        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
-        showSecureDialog(dialog);
+
+        sheet.setOnCancel(cancelListener);
+        sheet.showKeyboard(input).show();
     }
 
     public static void showTextInputDialog(Context context, @StringRes int titleId, @StringRes int hintId, TextInputListener listener, String text) {
@@ -309,21 +281,18 @@ public class Dialogs {
     }
 
     public static void showTapToRevealTimeoutPickerDialog(Context context, int currentValue, NumberInputListener listener) {
-        View view = dialogInflater(context).inflate(R.layout.dialog_number_picker, null);
+        FormSheet sheet = new FormSheet(context).setTitle(R.string.set_number);
+        View view = sheet.inflate(R.layout.dialog_number_picker);
         NumberPicker numberPicker = view.findViewById(R.id.numberPicker);
         numberPicker.setMinValue(1);
         numberPicker.setMaxValue(60);
         numberPicker.setValue(currentValue);
         numberPicker.setWrapSelectorWheel(true);
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
-                .setTitle(R.string.set_number)
-                .setView(view)
-                .setPositiveButton(android.R.string.ok, (dialog1, which) ->
-                        listener.onNumberInputResult(numberPicker.getValue()))
-                .create();
-
-        showSecureDialog(dialog);
+        sheet.setPrimary(R.string.save, () -> {
+            listener.onNumberInputResult(numberPicker.getValue());
+            sheet.dismiss();
+        }).show();
     }
 
     public static void showBackupVersionsPickerDialog(Context context, int currentVersionCount, NumberInputListener listener) {
@@ -337,7 +306,8 @@ public class Dialogs {
             selectedIndex = currentVersionCount / 5 - 1;
         }
 
-        View view = dialogInflater(context).inflate(R.layout.dialog_number_picker, null);
+        FormSheet sheet = new FormSheet(context).setTitle(R.string.set_number);
+        View view = sheet.inflate(R.layout.dialog_number_picker);
         NumberPicker numberPicker = view.findViewById(R.id.numberPicker);
         numberPicker.setDisplayedValues(values);
         numberPicker.setMaxValue(values.length - 1);
@@ -345,17 +315,11 @@ public class Dialogs {
         numberPicker.setValue(selectedIndex);
         numberPicker.setWrapSelectorWheel(false);
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
-                .setTitle(R.string.set_number)
-                .setView(view)
-                .setPositiveButton(android.R.string.ok, (dialog1, which) -> {
-                    int index = numberPicker.getValue();
-                    int number = numbers[index];
-                    listener.onNumberInputResult(number);
-                })
-                .create();
-
-        showSecureDialog(dialog);
+        sheet.setPrimary(R.string.save, () -> {
+            int index = numberPicker.getValue();
+            listener.onNumberInputResult(numbers[index]);
+            sheet.dismiss();
+        }).show();
     }
 
     public static void showErrorDialog(Context context, @StringRes int message, Exception e) {
@@ -568,7 +532,8 @@ public class Dialogs {
     }
 
     public static void showBackupsVersioningStrategy(Context context, BackupsVersioningStrategy currentStrategy, BackupsVersioningStrategyListener listener) {
-        View view = dialogInflater(context).inflate(R.layout.dialog_backups_versioning_strategy, null);
+        FormSheet sheet = new FormSheet(context).setTitle(R.string.pref_backups_versioning_strategy_dialog_title);
+        View view = sheet.inflate(R.layout.dialog_backups_versioning_strategy);
         RadioGroup radioGroup = view.findViewById(R.id.radio_group);
         RadioButton keepXVersionsButton = view.findViewById(R.id.keep_x_versions_button);
         RadioButton singleBackupButton = view.findViewById(R.id.single_backup_button);
@@ -590,29 +555,22 @@ public class Dialogs {
                 positiveButton.setEnabled(isChecked);
             }
         });
-        AlertDialog alertDialog = new MaterialAlertDialogBuilder(context)
-                .setTitle(R.string.pref_backups_versioning_strategy_dialog_title)
-                .setView(view)
-                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                    int checkedId = radioGroup.getCheckedRadioButtonId();
-                    if (checkedId == keepXVersionsButton.getId()) {
-                        listener.onStrategySelectionResult(BackupsVersioningStrategy.MULTIPLE_BACKUPS);
-                    } else if (checkedId == singleBackupButton.getId()) {
-                        listener.onStrategySelectionResult(BackupsVersioningStrategy.SINGLE_BACKUP);
-                    }
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .create();
-        alertDialog.setOnShowListener(dialog -> {
-            Button positiveButton = alertDialog.getButton(AlertDialog.BUTTON_POSITIVE);
-            positiveButtonRef.set(positiveButton);
-            if (currentStrategy == BackupsVersioningStrategy.MULTIPLE_BACKUPS) {
-                radioGroup.check(keepXVersionsButton.getId());
-            } else if (currentStrategy == BackupsVersioningStrategy.SINGLE_BACKUP) {
-                radioGroup.check(singleBackupButton.getId());
+        sheet.setPrimary(R.string.save, () -> {
+            int checkedId = radioGroup.getCheckedRadioButtonId();
+            if (checkedId == keepXVersionsButton.getId()) {
+                listener.onStrategySelectionResult(BackupsVersioningStrategy.MULTIPLE_BACKUPS);
+            } else if (checkedId == singleBackupButton.getId()) {
+                listener.onStrategySelectionResult(BackupsVersioningStrategy.SINGLE_BACKUP);
             }
+            sheet.dismiss();
         });
-        showSecureDialog(alertDialog);
+        positiveButtonRef.set(sheet.getPrimaryButton());
+        if (currentStrategy == BackupsVersioningStrategy.MULTIPLE_BACKUPS) {
+            radioGroup.check(keepXVersionsButton.getId());
+        } else if (currentStrategy == BackupsVersioningStrategy.SINGLE_BACKUP) {
+            radioGroup.check(singleBackupButton.getId());
+        }
+        sheet.show();
     }
 
     public interface CheckboxInputListener {

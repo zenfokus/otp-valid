@@ -471,6 +471,20 @@
     <style name="ThemeOverlay.Aegis.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.Aegis.Sheet</item>
         <item name="bottomSheetDragHandleStyle">@style/Widget.Aegis.SheetHandle</item>
+        <item name="textInputStyle">@style/Widget.Aegis.TextInputLayout.Sheet</item>
+    </style>
+
+    <!-- OTP Valid: text fields in sheets sit on the card colour -->
+    <style name="Widget.Aegis.TextInputLayout.Sheet" parent="Widget.Aegis.TextInputLayout.Filled">
+        <item name="boxBackgroundColor">?attr/sheetCardColor</item>
+    </style>
+
+    <!-- OTP Valid: main button of a form sheet over the full width -->
+    <style name="Widget.Aegis.Button.Sheet" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/otp_dialog_button_background</item>
+        <item name="android:textColor">@color/otp_dialog_button_text</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">16sp</item>
     </style>
 
     <style name="Widget.Aegis.Sheet" parent="Widget.Material3.BottomSheet">

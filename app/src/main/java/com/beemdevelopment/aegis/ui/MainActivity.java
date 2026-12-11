@@ -58,6 +58,7 @@ import com.beemdevelopment.aegis.otp.GoogleAuthInfo;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfoException;
 import com.beemdevelopment.aegis.otp.OtpInfoException;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
 import com.beemdevelopment.aegis.ui.dialogs.EntrySheet;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.ui.dialogs.SearchSheet;
@@ -966,7 +967,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     }
 
     private void startAssignGroupsDialog() {
-        View view = LayoutInflater.from(this).inflate(R.layout.dialog_select_group, null);
+        FormSheet sheet = new FormSheet(this).setTitle(R.string.assign_groups);
+        View view = sheet.inflate(R.layout.dialog_select_group);
         TextInputLayout groupSelectionLayout = view.findViewById(R.id.group_selection_layout);
         AutoCompleteTextView groupsSelection = view.findViewById(R.id.group_selection_dropdown);
         TextInputLayout newGroupLayout = view.findViewById(R.id.text_group_name_layout);
@@ -993,16 +995,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             groupSelectionLayout.setError(null);
         });
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.assign_groups)
-                .setView(view)
-                .setPositiveButton(android.R.string.ok, null)
-                .setNegativeButton(android.R.string.cancel, null)
-                .create();
-
-        dialog.setOnShowListener(d -> {
-            Button btnPos = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-            btnPos.setOnClickListener(v -> {
+        sheet.setPrimary(R.string.save, () -> {
                 VaultGroupModel groupModel = groupModelRef.get();
                 if (groupModel == null) {
                     groupSelectionLayout.setError(getString(R.string.error_required_field));
@@ -1025,15 +1018,13 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                     selectedEntry.addGroup(groupModel.getUUID());
                 }
 
-                dialog.dismiss();
+                sheet.dismiss();
                 saveAndBackupVault();
                 _actionMode.finish();
                 setGroups(_vaultManager.getVault().getUsedGroups());
                 _entryListView.setEntries(_vaultManager.getVault().getEntries());
-            });
         });
-
-        Dialogs.showSecureDialog(dialog);
+        sheet.show();
     }
 
     private void startIntroActivity() {

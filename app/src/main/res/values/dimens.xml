@@ -6,5 +6,11 @@
     <dimen name="sheet_divider_inset">52dp</dimen>
     <dimen name="sheet_divider_inset_no_icon">16dp</dimen>
     <dimen name="sheet_tile_gap">10dp</dimen>
+    <dimen name="sheet_separated_gap">8dp</dimen>
+    <dimen name="sheet_support_gap">20dp</dimen>
+    <dimen name="sheet_close_size">40dp</dimen>
+    <dimen name="sheet_close_top">12dp</dimen>
+    <dimen name="sheet_close_bottom">8dp</dimen>
+    <dimen name="sheet_close_end">16dp</dimen>
     <dimen name="search_results_gap">12dp</dimen>
 </resources>

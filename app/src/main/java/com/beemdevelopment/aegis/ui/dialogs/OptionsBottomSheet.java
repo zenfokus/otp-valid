@@ -15,9 +15,12 @@ import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
 
 import com.beemdevelopment.aegis.R;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
@@ -38,6 +41,7 @@ public class OptionsBottomSheet {
     private CharSequence _title;
     private int _selectedIndex = -1;
     private boolean _tiles;
+    private boolean _separated;
     private BottomSheetDialog _dialog;
     private Runnable _cancelAction;
 
@@ -136,17 +140,18 @@ public class OptionsBottomSheet {
         void onChoice(int index);
     }
 
+    /**
+     * Shows every option on a card of its own instead of grouping them on one card.
+     */
+    public OptionsBottomSheet setSeparated(boolean separated) {
+        _separated = separated;
+        return this;
+    }
+
     public void show() {
         _dialog = new BottomSheetDialog(_context, R.style.ThemeOverlay_Aegis_OptionsSheet);
         View view = LayoutInflater.from(_dialog.getContext()).inflate(R.layout.dialog_options_sheet, null);
-        _dialog.setContentView(view);
-
-        TextView title = view.findViewById(R.id.options_title);
-        if (_title == null) {
-            title.setVisibility(View.GONE);
-        } else {
-            title.setText(_title);
-        }
+        SheetChrome.setContent(_dialog, view, _title);
 
         ViewGroup cards = view.findViewById(R.id.options_cards);
         if (_tiles) {
@@ -181,6 +186,15 @@ public class OptionsBottomSheet {
         ViewGroup card = (ViewGroup) cards.getChildAt(cards.getChildCount() - 1);
         ViewGroup rows = card.findViewById(R.id.sheet_card_rows);
         int color = MaterialColors.getColor(rows, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        if (_separated) {
+            // a card of its own, set apart from the actions and lightly tinted with the colour of the heart
+            int base = MaterialColors.getColor(card, R.attr.sheetCardColor);
+            int tint = ContextCompat.getColor(card.getContext(), R.color.otp_support_heart);
+            ((MaterialCardView) card).setCardBackgroundColor(ColorUtils.blendARGB(base, tint, 0.14f));
+            ((ViewGroup.MarginLayoutParams) card.getLayoutParams()).topMargin =
+                    card.getResources().getDimensionPixelSize(R.dimen.sheet_support_gap);
+            color = MaterialColors.getColor(rows, com.google.android.material.R.attr.colorOnSurface);
+        }
         for (int i = 0; i < rows.getChildCount(); i++) {
             TextView label = rows.getChildAt(i).findViewById(R.id.sheet_row_label);
             if (label != null) {
@@ -207,6 +221,11 @@ public class OptionsBottomSheet {
         ViewGroup rows = SheetViews.addCard(cards);
         for (int i = 0; i < options.size(); i++) {
             Option option = options.get(i);
+            if (_separated && i > 0) {
+                rows = SheetViews.addCard(cards);
+                ((ViewGroup.MarginLayoutParams) ((View) rows.getParent()).getLayoutParams()).topMargin =
+                        cards.getResources().getDimensionPixelSize(R.dimen.sheet_separated_gap);
+            }
             int end = i == selectedIndex ? SheetViews.END_CHECK : SheetViews.END_NONE;
             View row = SheetViews.addRow(rows, option.iconId, option.label, null, end, destructive, hasIcons);
             row.setOnClickListener(v -> {

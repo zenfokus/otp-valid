@@ -92,7 +92,7 @@ public class SearchSheet {
     private void show(boolean focus) {
         _dialog = new BottomSheetDialog(_activity, R.style.ThemeOverlay_Aegis_OptionsSheet);
         View view = LayoutInflater.from(_dialog.getContext()).inflate(R.layout.dialog_search_sheet, null);
-        _dialog.setContentView(view);
+        SheetChrome.setContent(_dialog, view, null, true);
 
         _field = view.findViewById(R.id.search_field);
         _clear = view.findViewById(R.id.search_clear);

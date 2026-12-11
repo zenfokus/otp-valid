@@ -8,6 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -27,6 +28,7 @@ import androidx.appcompat.widget.ActionMenuView;
 import androidx.appcompat.widget.Toolbar;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
+import com.beemdevelopment.aegis.ui.dialogs.SheetChrome;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
@@ -368,9 +370,9 @@ public class EditEntryActivity extends AegisActivity {
     }
 
     private void showGroupSelectionDialog() {
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
-        View view = getLayoutInflater().inflate(R.layout.dialog_select_groups, null);
-        dialog.setContentView(view);
+        BottomSheetDialog dialog = new BottomSheetDialog(this, R.style.ThemeOverlay_Aegis_OptionsSheet);
+        View view = LayoutInflater.from(dialog.getContext()).inflate(R.layout.dialog_select_groups, null);
+        SheetChrome.setContent(dialog, view, getString(R.string.groups));
 
         ChipGroup chipGroup = view.findViewById(R.id.groupChipGroup);
         TextView addGroupInfo = view.findViewById(R.id.addGroupInfo);
@@ -889,9 +891,10 @@ public class EditEntryActivity extends AegisActivity {
     }
 
     private void showDuplicateBottomSheet(VaultEntry newEntry) {
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
-        View view = getLayoutInflater().inflate(R.layout.dialog_duplicate_entry, null);
-        dialog.setContentView(view);
+        BottomSheetDialog dialog = new BottomSheetDialog(this, R.style.ThemeOverlay_Aegis_OptionsSheet);
+        View view = LayoutInflater.from(dialog.getContext()).inflate(R.layout.dialog_duplicate_entry, null);
+        SheetChrome.setContent(dialog, view, getString(R.string.dialog_duplicate_entry_title));
+        SheetChrome.hideClose(dialog);
 
         dialog.setCancelable(false);
 

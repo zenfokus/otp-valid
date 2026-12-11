@@ -87,7 +87,7 @@ public class EntrySheet {
     private void show() {
         _dialog = new BottomSheetDialog(_activity, R.style.ThemeOverlay_Aegis_EntrySheet);
         View view = LayoutInflater.from(_dialog.getContext()).inflate(R.layout.dialog_entry_sheet, null);
-        _dialog.setContentView(view);
+        SheetChrome.setContent(_dialog, view, null);
 
         ImageView icon = view.findViewById(R.id.sheet_icon);
         GlideHelper.loadEntryIcon(Glide.with(_activity), _entry, icon);
