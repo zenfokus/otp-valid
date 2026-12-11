@@ -665,4 +665,5 @@
         <item quantity="one">Ikont rendelsz %d fiókhoz?</item>
         <item quantity="other">Ikonokat rendelsz %d fiókhoz?</item>
     </plurals>
+    <string name="pref_lang_system">Rendszer nyelve</string>
 </resources>

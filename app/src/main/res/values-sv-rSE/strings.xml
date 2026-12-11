@@ -666,4 +666,5 @@
         <item quantity="one">Tilldela en ikon till %d konto?</item>
         <item quantity="other">Tilldela ikoner till %d konton?</item>
     </plurals>
+    <string name="pref_lang_system">Systemspråk</string>
 </resources>

@@ -414,4 +414,5 @@
         <item quantity="one">%d پوشه انتخاب شد</item>
         <item quantity="other">%d پوشه انتخاب شد</item>
     </plurals>
+    <string name="pref_lang_system">زبان سیستم</string>
 </resources>

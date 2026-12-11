@@ -666,4 +666,5 @@
         <item quantity="one">Een pictogram toewijzen aan %d account?</item>
         <item quantity="other">Pictogrammen toewijzen aan %d accounts?</item>
     </plurals>
+    <string name="pref_lang_system">Systeemtaal</string>
 </resources>

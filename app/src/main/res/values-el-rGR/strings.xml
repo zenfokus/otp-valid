@@ -665,4 +665,5 @@
         <item quantity="one">Ανάθεση εικονιδίου σε %d λογαριασμό;</item>
         <item quantity="other">Ανάθεση εικονιδίων σε %d λογαριασμούς;</item>
     </plurals>
+    <string name="pref_lang_system">Γλώσσα συστήματος</string>
 </resources>

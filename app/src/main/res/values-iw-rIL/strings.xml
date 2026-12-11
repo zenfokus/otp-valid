@@ -651,4 +651,5 @@
         <item quantity="two">להקצות סמלים לשני חשבונות?</item>
         <item quantity="other">להקצות סמלים ל-%d חשבונות?</item>
     </plurals>
+    <string name="pref_lang_system">שפת המערכת</string>
 </resources>

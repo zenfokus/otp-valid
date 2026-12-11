@@ -664,4 +664,5 @@ No s\'han desat els canvis    </string>
         <item quantity="one">Voleu assignar una icona a %d compte?</item>
         <item quantity="other">Voleu assignar icones a %d comptes?</item>
     </plurals>
+    <string name="pref_lang_system">Idioma del sistema</string>
 </resources>

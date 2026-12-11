@@ -711,4 +711,5 @@
         <item quantity="many">Призначити значки %d обліковим записам?</item>
         <item quantity="other">Призначити значки %d облікового запису?</item>
     </plurals>
+    <string name="pref_lang_system">Мова системи</string>
 </resources>

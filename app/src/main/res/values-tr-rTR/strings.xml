@@ -662,4 +662,5 @@
         <item quantity="one">%d hesaba simge atansın mı?</item>
         <item quantity="other">%d hesaba simge atansın mı?</item>
     </plurals>
+    <string name="pref_lang_system">Sistem dili</string>
 </resources>

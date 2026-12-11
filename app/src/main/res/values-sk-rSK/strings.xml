@@ -606,4 +606,5 @@
         <item quantity="many">Priradiť ikony %d účtu?</item>
         <item quantity="other">Priradiť ikony %d účtom?</item>
     </plurals>
+    <string name="pref_lang_system">Jazyk systému</string>
 </resources>

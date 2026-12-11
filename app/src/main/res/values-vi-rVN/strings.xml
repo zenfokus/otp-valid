@@ -643,4 +643,5 @@
     <plurals name="assign_icons_prompt_title">
         <item quantity="other">Gán biểu tượng cho %d tài khoản?</item>
     </plurals>
+    <string name="pref_lang_system">Ngôn ngữ hệ thống</string>
 </resources>

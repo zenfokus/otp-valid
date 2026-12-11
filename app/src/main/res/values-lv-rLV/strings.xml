@@ -689,4 +689,5 @@
         <item quantity="one">Piešķirt ikonu %d kontam?</item>
         <item quantity="other">Piešķirt ikonas %d kontiem?</item>
     </plurals>
+    <string name="pref_lang_system">Sistēmas valoda</string>
 </resources>

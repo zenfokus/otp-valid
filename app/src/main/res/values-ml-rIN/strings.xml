@@ -565,4 +565,5 @@
         <item quantity="one">%d അക്കൗണ്ടിന് ഐക്കൺ നൽകണോ?</item>
         <item quantity="other">%d അക്കൗണ്ടുകൾക്ക് ഐക്കണുകൾ നൽകണോ?</item>
     </plurals>
+    <string name="pref_lang_system">സിസ്റ്റം ഭാഷ</string>
 </resources>

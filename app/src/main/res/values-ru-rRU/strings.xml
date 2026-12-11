@@ -715,4 +715,5 @@
         <item quantity="many">Назначить значки %d аккаунтам?</item>
         <item quantity="other">Назначить значки %d аккаунта?</item>
     </plurals>
+    <string name="pref_lang_system">Язык системы</string>
 </resources>

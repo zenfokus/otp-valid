@@ -542,4 +542,5 @@
         <item quantity="many">Pasirinkta %d aplanko</item>
         <item quantity="other">Pasirinkta %d aplankų</item>
     </plurals>
+    <string name="pref_lang_system">Sistemos kalba</string>
 </resources>

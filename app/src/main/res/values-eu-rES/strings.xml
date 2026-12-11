@@ -659,4 +659,5 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
         <item quantity="one">Ikono bat esleitu kontu %d(e)ri?</item>
         <item quantity="other">Ikonoak esleitu %d konturi?</item>
     </plurals>
+    <string name="pref_lang_system">Sistemaren hizkuntza</string>
 </resources>

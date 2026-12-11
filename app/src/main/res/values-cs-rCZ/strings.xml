@@ -714,4 +714,5 @@
         <item quantity="many">Přiřadit ikony %d účtu?</item>
         <item quantity="other">Přiřadit ikony %d účtům?</item>
     </plurals>
+    <string name="pref_lang_system">Jazyk systému</string>
 </resources>

@@ -129,6 +129,11 @@ android {
         }
     }
 
+    androidResources {
+        // Lets Android 13+ offer the app languages in the system settings
+        generateLocaleConfig = true
+    }
+
     // Required to make the APK reproducible
     aaptOptions {
         cruncherEnabled = false

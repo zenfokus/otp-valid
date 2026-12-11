@@ -540,4 +540,5 @@
         <item quantity="one">%d खाते को आइकन असाइन करें?</item>
         <item quantity="other">%d खातों को आइकन असाइन करें?</item>
     </plurals>
+    <string name="pref_lang_system">सिस्टम की भाषा</string>
 </resources>

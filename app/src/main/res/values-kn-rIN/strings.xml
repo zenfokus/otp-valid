@@ -329,4 +329,5 @@
         <item quantity="one">%d ಖಾತೆಗೆ ಐಕಾನ್ ನಿಯೋಜಿಸುವುದೇ?</item>
         <item quantity="other">%d ಖಾತೆಗಳಿಗೆ ಐಕಾನ್‌ಗಳನ್ನು ನಿಯೋಜಿಸುವುದೇ?</item>
     </plurals>
+    <string name="pref_lang_system">ಸಿಸ್ಟಂ ಭಾಷೆ</string>
 </resources>

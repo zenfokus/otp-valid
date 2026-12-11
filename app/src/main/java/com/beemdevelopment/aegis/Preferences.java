@@ -397,6 +397,14 @@ public class Preferences {
         _prefs.edit().putString("pref_lang", lang).apply();
     }
 
+    public boolean isLanguageSynced() {
+        return _prefs.getBoolean("pref_lang_synced", false);
+    }
+
+    public void setLanguageSynced(boolean synced) {
+        _prefs.edit().putBoolean("pref_lang_synced", synced).apply();
+    }
+
     public Locale getLocale() {
         String lang = getLanguage();
 

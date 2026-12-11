@@ -641,4 +641,5 @@
     <plurals name="assign_icons_prompt_title">
         <item quantity="other">为 %d 个账户分配图标？</item>
     </plurals>
+    <string name="pref_lang_system">系统语言</string>
 </resources>

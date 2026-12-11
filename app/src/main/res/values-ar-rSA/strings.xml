@@ -761,4 +761,5 @@
         <item quantity="many">تعيين أيقونات لـ %d حسابًا؟</item>
         <item quantity="other">تعيين أيقونات لـ %d حساب؟</item>
     </plurals>
+    <string name="pref_lang_system">لغة النظام</string>
 </resources>

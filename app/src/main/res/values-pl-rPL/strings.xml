@@ -716,4 +716,5 @@ zlokalizowanego w wewnętrznym katalogu Steam.</string>
         <item quantity="many">Przypisać ikony do %d kont?</item>
         <item quantity="other">Przypisać ikony do %d konta?</item>
     </plurals>
+    <string name="pref_lang_system">Język systemu</string>
 </resources>

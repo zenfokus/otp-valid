@@ -706,4 +706,5 @@
     <string name="icon_pack_downloading">Downloading aegis-icons</string>
     <string name="icon_pack_offer_choose">Choose ZIP file</string>
     <string name="icon_pack_offer_not_now">Not now</string>
+    <string name="pref_lang_system">System language</string>
 </resources>

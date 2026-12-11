@@ -12,6 +12,7 @@ import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.Theme;
 import com.beemdevelopment.aegis.ViewMode;
+import com.beemdevelopment.aegis.helpers.AppLanguage;
 import com.beemdevelopment.aegis.ui.GroupManagerActivity;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
@@ -75,14 +76,20 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
             String[] langs = getResources().getStringArray(R.array.pref_lang_values);
             String[] langNames = getResources().getStringArray(R.array.pref_lang_entries);
             List<String> langList = Arrays.asList(langs);
-            int curLangIndex = langList.contains(_prefs.getLanguage()) ? langList.indexOf(_prefs.getLanguage()) : 0;
+            int curLangIndex = Math.max(0, langList.indexOf(AppLanguage.get(requireContext(), _prefs)));
             langPreference.setSummary(langNames[curLangIndex]);
             langPreference.setOnPreferenceClickListener(preference -> {
-                OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_lang_title, langNames, curLangIndex, newLangIndex -> {
-                    _prefs.setLanguage(langs[newLangIndex]);
+                int selectedIndex = Math.max(0, langList.indexOf(AppLanguage.get(requireContext(), _prefs)));
+                OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_lang_title, langNames, selectedIndex, newLangIndex -> {
+                    if (newLangIndex == selectedIndex) {
+                        return;
+                    }
+                    AppLanguage.set(requireContext(), _prefs, langs[newLangIndex]);
                     langPreference.setSummary(langNames[newLangIndex]);
 
-                    requireActivity().recreate();
+                    if (!AppLanguage.systemAppliesChange()) {
+                        requireActivity().recreate();
+                    }
                 });
                 return true;
             });

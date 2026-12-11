@@ -689,4 +689,5 @@
         <item quantity="few">Доделити иконице за %d налога?</item>
         <item quantity="other">Доделити иконице за %d налога?</item>
     </plurals>
+    <string name="pref_lang_system">Језик система</string>
 </resources>

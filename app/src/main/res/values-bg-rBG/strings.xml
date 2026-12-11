@@ -666,4 +666,5 @@
         <item quantity="one">Задаване на икона на %d акаунт?</item>
         <item quantity="other">Задаване на икони на %d акаунта?</item>
     </plurals>
+    <string name="pref_lang_system">Системен език</string>
 </resources>

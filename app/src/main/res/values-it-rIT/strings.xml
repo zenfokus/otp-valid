@@ -665,4 +665,5 @@
         <item quantity="one">Assegnare un\'icona a %d account?</item>
         <item quantity="other">Assegnare le icone a %d account?</item>
     </plurals>
+    <string name="pref_lang_system">Lingua di sistema</string>
 </resources>

@@ -654,4 +654,5 @@
         <item quantity="one">Määritetäänkö kuvake %d tilille?</item>
         <item quantity="other">Määritetäänkö kuvakkeet %d tilille?</item>
     </plurals>
+    <string name="pref_lang_system">Järjestelmän kieli</string>
 </resources>

@@ -565,4 +565,5 @@
     <plurals name="assign_icons_prompt_title">
         <item quantity="other">%d 件のアカウントにアイコンを割り当てますか？</item>
     </plurals>
+    <string name="pref_lang_system">システムの言語</string>
 </resources>

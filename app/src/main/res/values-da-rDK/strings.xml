@@ -666,4 +666,5 @@
         <item quantity="one">Tildel et ikon til %d konto?</item>
         <item quantity="other">Tildel ikoner til %d konti?</item>
     </plurals>
+    <string name="pref_lang_system">Systemsprog</string>
 </resources>

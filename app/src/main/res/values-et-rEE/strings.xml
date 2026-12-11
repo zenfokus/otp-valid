@@ -661,4 +661,5 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
         <item quantity="one">Kas määrata ikoon %d kontole?</item>
         <item quantity="other">Kas määrata ikoonid %d kontole?</item>
     </plurals>
+    <string name="pref_lang_system">Süsteemi keel</string>
 </resources>
