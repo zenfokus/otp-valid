@@ -1,0 +1,3 @@
+OTP Valid 1.1.0
+• APK from GitHub: updates from within the app, with a check of the signature. Automatic checks only if you agree
+• Fixed: rows became wider for a moment when opening or leaving a folder

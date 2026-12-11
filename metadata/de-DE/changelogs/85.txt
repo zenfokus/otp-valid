@@ -1,0 +1,3 @@
+OTP Valid 1.1.0
+• APK von GitHub: Updates direkt in der App, mit Prüfung der Signatur. Automatische Suche nur nach Zustimmung
+• Behoben: Einträge wurden beim Öffnen und Verlassen eines Ordners kurz breiter
