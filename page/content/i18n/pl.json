@@ -5,7 +5,6 @@
 "skip": "Przejdź do treści",
 "nav_views": "Ekrany", "nav_tour": "Przegląd", "nav_demo": "Wypróbuj", "nav_compare": "Porównanie", "nav_docs": "Dokumentacja", "nav_download": "Pobierz APK",
 "lang_label": "Wybierz język", "all_langs": "Wszystkie języki",
-"hero_badge": "Nowość: import z OTP Auth razem z folderami",
 "hero_h1a": "Setki kodów.", "hero_h1b": "Zero chaosu.",
 "hero_sub": "Otwartoźródłowy uwierzytelniacz na Androida, który zachowuje porządek: foldery, przypięte konta, wyszukiwanie we wszystkim i następny kod, zanim będzie potrzebny.",
 "cta_download": "Pobierz APK z GitHuba", "cta_try": "Wypróbuj w przeglądarce",

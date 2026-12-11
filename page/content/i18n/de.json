@@ -5,7 +5,6 @@
 "skip": "Zum Inhalt springen",
 "nav_views": "Ansichten", "nav_tour": "Tour", "nav_demo": "Ausprobieren", "nav_compare": "Vergleich", "nav_docs": "Docs", "nav_download": "APK laden",
 "lang_label": "Sprache wählen", "all_langs": "Alle Sprachen",
-"hero_badge": "Neu: Import aus OTP Auth mit Ordnern",
 "hero_h1a": "Hunderte Codes.", "hero_h1b": "Null Chaos.",
 "hero_sub": "Der Open-Source-Authenticator für Android, der übersichtlich bleibt: Ordner, angeheftete Konten, Suche über alles und der nächste Code, bevor du ihn brauchst.",
 "cta_download": "APK von GitHub laden", "cta_try": "Im Browser ausprobieren",

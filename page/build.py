@@ -354,7 +354,6 @@ def landing(code, t):
 <div class="hero-glow layer" aria-hidden="true" data-depth="-24"><div class="blob blob1"></div><div class="blob blob2"></div></div>
 <div class="hero-in">
 <div class="hero-copy">
-<p class="pill"><span class="dot"></span>{e(t['hero_badge'])}</p>
 <h1>{e(t['hero_h1a'])}<br><span class="shine">{e(t['hero_h1b'])}</span></h1>
 <p class="lead">{e(t['hero_sub'])}</p>
 <div class="ctas" id="download"><a class="btn btn-p" href="{LATEST}">{e(t['cta_download'])}</a><a class="btn btn-s" href="#demo">{e(t['cta_try'])}</a></div>

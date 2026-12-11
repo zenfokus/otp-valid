@@ -5,7 +5,6 @@
 "skip": "Saltar al contenido",
 "nav_views": "Vistas", "nav_tour": "Recorrido", "nav_demo": "Pruébalo", "nav_compare": "Comparativa", "nav_docs": "Docs", "nav_download": "Descargar APK",
 "lang_label": "Elegir idioma", "all_langs": "Todos los idiomas",
-"hero_badge": "Nuevo: importar desde OTP Auth, con carpetas",
 "hero_h1a": "Cientos de códigos.", "hero_h1b": "Cero caos.",
 "hero_sub": "El autenticador de código abierto para Android que se mantiene ordenado: carpetas, cuentas fijadas, búsqueda en todo y el siguiente código antes de que lo necesites.",
 "cta_download": "Descargar APK desde GitHub", "cta_try": "Pruébalo en el navegador",

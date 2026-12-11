@@ -5,7 +5,6 @@
 "skip": "本文へスキップ",
 "nav_views": "画面", "nav_tour": "ツアー", "nav_demo": "試す", "nav_compare": "比較", "nav_docs": "ドキュメント", "nav_download": "APK をダウンロード",
 "lang_label": "言語を選択", "all_langs": "すべての言語",
-"hero_badge": "新機能：OTP Auth からフォルダごとインポート",
 "hero_h1a": "数百のコードも。", "hero_h1b": "散らからない。",
 "hero_sub": "すっきり使えるオープンソースの Android 認証アプリ。フォルダ、ピン留め、全体検索、そして必要になる前に次のコードを表示。",
 "cta_download": "GitHub から APK をダウンロード", "cta_try": "ブラウザで試す",

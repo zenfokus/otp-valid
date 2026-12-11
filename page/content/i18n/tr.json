@@ -5,7 +5,6 @@
 "skip": "İçeriğe geç",
 "nav_views": "Ekranlar", "nav_tour": "Tur", "nav_demo": "Dene", "nav_compare": "Karşılaştırma", "nav_docs": "Belgeler", "nav_download": "APK indir",
 "lang_label": "Dil seç", "all_langs": "Tüm diller",
-"hero_badge": "Yeni: klasörleriyle birlikte OTP Auth’tan içe aktarma",
 "hero_h1a": "Yüzlerce kod.", "hero_h1b": "Sıfır karmaşa.",
 "hero_sub": "Düzenli kalan açık kaynak Android doğrulayıcı: klasörler, sabitlenmiş hesaplar, her şeyde arama ve ihtiyaç duymadan önce sonraki kod.",
 "cta_download": "APK’yı GitHub’dan indir", "cta_try": "Tarayıcıda dene",

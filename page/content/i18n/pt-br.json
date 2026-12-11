@@ -5,7 +5,6 @@
 "skip": "Pular para o conteúdo",
 "nav_views": "Telas", "nav_tour": "Tour", "nav_demo": "Experimente", "nav_compare": "Comparação", "nav_docs": "Docs", "nav_download": "Baixar APK",
 "lang_label": "Escolher idioma", "all_langs": "Todos os idiomas",
-"hero_badge": "Novo: importação do OTP Auth, com pastas",
 "hero_h1a": "Centenas de códigos.", "hero_h1b": "Zero bagunça.",
 "hero_sub": "O autenticador de código aberto para Android que continua organizado: pastas, contas fixadas, busca em tudo e o próximo código antes de você precisar.",
 "cta_download": "Baixar APK no GitHub", "cta_try": "Experimente no navegador",
