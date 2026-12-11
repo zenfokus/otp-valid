@@ -600,6 +600,15 @@
         <item name="android:background">@drawable/bg_header_circle_button</item>
     </style>
 
+    <!-- OTP Valid: plain back arrow without background, used in the settings -->
+    <style name="ThemeOverlay.Aegis.Toolbar.PlainBack" parent="">
+        <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.PlainNavigationButton</item>
+    </style>
+
+    <style name="Widget.Aegis.Toolbar.PlainNavigationButton" parent="Widget.AppCompat.Toolbar.Button.Navigation">
+        <item name="android:background">?attr/actionBarItemBackground</item>
+    </style>
+
     <!-- OTP Valid: rounded dark snackbar -->
     <style name="Widget.Aegis.Snackbar" parent="Widget.Material3.Snackbar">
         <item name="backgroundTint">@color/otp_snackbar_background</item>
