@@ -1274,8 +1274,10 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             return;
         }
         invalidateOptionsMenu();
-        AssignIconsPrompt.show(this, _iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries(),
-                this::onIconsAssigned, null);
+        if (!AssignIconsPrompt.show(this, _iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries(),
+                this::onIconsAssigned, null)) {
+            Toast.makeText(this, R.string.assign_icons_none_found, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void onIconsAssigned() {

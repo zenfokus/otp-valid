@@ -25,13 +25,14 @@ public final class AssignIconsPrompt {
     /**
      * @param onAssigned called after icons were assigned, to save the vault
      * @param onDone called when the prompt is done, whatever the answer, or right away without a match
+     * @return whether there was a match to ask about
      */
-    public static void show(@NonNull Context context, @NonNull List<IconPack> packs, @NonNull Collection<VaultEntry> entries,
+    public static boolean show(@NonNull Context context, @NonNull List<IconPack> packs, @NonNull Collection<VaultEntry> entries,
                             @NonNull Runnable onAssigned, @Nullable Runnable onDone) {
         int count = IconAutoAssign.countMatches(packs, entries);
         if (count == 0) {
             run(onDone);
-            return;
+            return false;
         }
 
         new OptionsBottomSheet(context)
@@ -45,6 +46,7 @@ public final class AssignIconsPrompt {
                 .addExtraOption(0, R.string.icon_pack_offer_not_now, () -> run(onDone))
                 .setOnCancel(() -> run(onDone))
                 .show();
+        return true;
     }
 
     private static void run(@Nullable Runnable action) {

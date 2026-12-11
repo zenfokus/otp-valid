@@ -656,6 +656,8 @@
         <item quantity="other">Icons für %d Konten zuweisen?</item>
     </plurals>
     <string name="assign_icons_prompt_assign">Zuweisen</string>
+    <string name="assign_icons_manually">Icons automatisch zuweisen</string>
+    <string name="assign_icons_none_found">Keine passenden Icons gefunden</string>
     <string name="icon_pack_offer_title">Icon-Pack holen</string>
     <string name="icon_pack_offer_download">aegis-icons herunterladen</string>
     <string name="icon_pack_downloading">aegis-icons wird geladen</string>

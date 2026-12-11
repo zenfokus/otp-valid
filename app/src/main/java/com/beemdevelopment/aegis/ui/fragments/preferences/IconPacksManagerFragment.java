@@ -10,6 +10,7 @@ import android.view.ViewGroup.MarginLayoutParams;
 import android.view.animation.Animation;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult;
@@ -54,6 +55,7 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
     private RecyclerView _iconPacksRecyclerView;
     private IconPackAdapter _adapter;
     private LinearLayout _noIconPacksView;
+    private View _contentView;
     private FabScrollHelper _fabScrollHelper;
 
     private final ActivityResultLauncher<Intent> importResultLauncher =
@@ -97,6 +99,8 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
         });
 
         _noIconPacksView = view.findViewById(R.id.vEmptyList);
+        _contentView = view.findViewById(R.id.icon_packs_content);
+        view.findViewById(R.id.button_assign_icons).setOnClickListener(v -> assignIcons());
         ((TextView) view.findViewById(R.id.txt_no_icon_packs)).setMovementMethod(LinkMovementMethod.getInstance());
         _adapter = new IconPackAdapter(this);
         _iconPacksRecyclerView = view.findViewById(R.id.list_icon_packs);
@@ -173,7 +177,7 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
         if (!_vaultManager.isVaultLoaded()) {
             return;
         }
-        AssignIconsPrompt.show(requireContext(), _iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries(), () -> {
+        boolean found = AssignIconsPrompt.show(requireContext(), _iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries(), () -> {
             try {
                 _vaultManager.saveAndBackup();
             } catch (VaultRepositoryException e) {
@@ -181,6 +185,9 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
                 Dialogs.showErrorDialog(requireContext(), R.string.saving_error, e);
             }
         }, null);
+        if (!found) {
+            Toast.makeText(requireContext(), R.string.assign_icons_none_found, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private boolean removeIconPack(IconPack pack) {
@@ -205,10 +212,10 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
 
     private void updateEmptyState() {
         if (_adapter.getItemCount() > 0) {
-            _iconPacksRecyclerView.setVisibility(View.VISIBLE);
+            _contentView.setVisibility(View.VISIBLE);
             _noIconPacksView.setVisibility(View.GONE);
         } else {
-            _iconPacksRecyclerView.setVisibility(View.GONE);
+            _contentView.setVisibility(View.GONE);
             _noIconPacksView.setVisibility(View.VISIBLE);
         }
     }
