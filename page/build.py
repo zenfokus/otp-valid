@@ -508,7 +508,7 @@ def doc_page(code, t, docs, i):
         toc_html = f'<aside class="toc" aria-labelledby="toc-h"><h2 id="toc-h">{e(t["docs_on_page"]).upper()}</h2><ul>' + "".join(f'<li><a href="#{h}">{e(x)}</a></li>' for h, x in toc) + "</ul></aside>"
     prev_ = f'<a href="{r}{prefix(code)}docs/{docs[i-1]["slug"]}/"><small>{e(t["docs_prev"])}</small>{e(docs[i-1]["nav"])}</a>' if i > 0 else ""
     next_ = f'<a class="nx" href="{r}{prefix(code)}docs/{docs[i+1]["slug"]}/"><small>{e(t["docs_next"])}</small>{e(docs[i+1]["nav"])}</a>' if i < len(docs) - 1 else ""
-    edit = f"{REPO}/edit/main/website/content/docs/{code}/{d['slug']}.md"
+    edit = f"{REPO}/edit/main/page/content/docs/{code}/{d['slug']}.md"
     out += f"""<main id="main" class="docs">
 <nav class="dside" aria-label="{e(t['docs_title'])}">{side}</nav>
 <article class="article">

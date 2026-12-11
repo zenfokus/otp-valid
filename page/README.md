@@ -7,7 +7,7 @@ no npm, no CI: one Python script (standard library only) turns `content/` and
 ## Build
 
 ```sh
-cd website
+cd page
 python3 build.py                 # writes dist/
 python3 -m http.server -d dist 8000   # preview at http://localhost:8000
 ```
@@ -52,7 +52,7 @@ The repository keeps the sources; the built site goes to a separate `gh-pages` b
 GitHub then serves it via "Deploy from a branch" (Settings › Pages › Source: `gh-pages`, `/`).
 
 ```sh
-cd website && python3 build.py
+cd page && python3 build.py
 cd dist
 git init -q && git checkout -q -b gh-pages
 git add -A && git commit -qm "Website build"
