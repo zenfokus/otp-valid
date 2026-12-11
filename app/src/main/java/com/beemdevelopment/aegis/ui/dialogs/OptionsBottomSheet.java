@@ -18,6 +18,7 @@ import androidx.annotation.StringRes;
 
 import com.beemdevelopment.aegis.R;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import java.util.ArrayList;
@@ -32,6 +33,7 @@ public class OptionsBottomSheet {
     private final Context _context;
     private final List<Option> _options = new ArrayList<>();
     private final List<Option> _extraOptions = new ArrayList<>();
+    private final List<Option> _quietOptions = new ArrayList<>();
     private final List<Option> _destructiveOptions = new ArrayList<>();
     private CharSequence _title;
     private int _selectedIndex = -1;
@@ -66,6 +68,14 @@ public class OptionsBottomSheet {
      */
     public OptionsBottomSheet addExtraOption(@DrawableRes int iconId, @StringRes int labelId, @NonNull Runnable action) {
         _extraOptions.add(new Option(iconId, _context.getString(labelId), action));
+        return this;
+    }
+
+    /**
+     * Adds a low-key action in a muted card of its own at the very bottom of the sheet.
+     */
+    public OptionsBottomSheet addQuietOption(@DrawableRes int iconId, @StringRes int labelId, @NonNull Runnable action) {
+        _quietOptions.add(new Option(iconId, _context.getString(labelId), action));
         return this;
     }
 
@@ -146,6 +156,8 @@ public class OptionsBottomSheet {
         }
         addCard(cards, _extraOptions, false, -1);
         addCard(cards, _destructiveOptions, true, -1);
+        addCard(cards, _quietOptions, false, -1);
+        tintQuietRows(cards);
 
         if (_cancelAction != null) {
             _dialog.setOnCancelListener(d -> _cancelAction.run());
@@ -159,6 +171,22 @@ public class OptionsBottomSheet {
             }
         });
         Dialogs.showSecureDialog(_dialog);
+    }
+
+    private void tintQuietRows(ViewGroup cards) {
+        if (_quietOptions.isEmpty()) {
+            return;
+        }
+
+        ViewGroup card = (ViewGroup) cards.getChildAt(cards.getChildCount() - 1);
+        ViewGroup rows = card.findViewById(R.id.sheet_card_rows);
+        int color = MaterialColors.getColor(rows, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        for (int i = 0; i < rows.getChildCount(); i++) {
+            TextView label = rows.getChildAt(i).findViewById(R.id.sheet_row_label);
+            if (label != null) {
+                label.setTextColor(color);
+            }
+        }
     }
 
     private void addCard(ViewGroup cards, List<Option> options, boolean destructive, int selectedIndex) {

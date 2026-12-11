@@ -351,19 +351,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(_openFolder != null);
         }
-        updateEditFoldersMenuItem();
         updateViewModeMenuItem();
-    }
-
-    private void updateEditFoldersMenuItem() {
-        if (_menu == null) {
-            return;
-        }
-
-        MenuItem item = _menu.findItem(R.id.action_edit_folders);
-        if (item != null) {
-            item.setVisible(_folderNavigation && _openFolder == null);
-        }
     }
 
     /**
@@ -1522,7 +1510,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         );
 
         handleIncomingIntent();
-        updateLockIcon();
         doShortcutActions();
         updateErrorCard();
         updateSupportHint();
@@ -1533,9 +1520,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _menu = menu;
         getMenuInflater().inflate(R.menu.menu_main, menu);
 
-        updateLockIcon();
-
-        updateEditFoldersMenuItem();
         updateViewModeMenuItem();
 
         // OTP Valid: put the toolbar buttons into one rounded pill
@@ -1633,16 +1617,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             closeFolder();
         } else if (itemId == R.id.action_toggle_view_mode) {
             toggleViewMode();
-        } else if (itemId == R.id.action_edit_folders) {
-            // Rename, delete and sort folders
-            manageFoldersResultLauncher.launch(new Intent(this, GroupManagerActivity.class));
-        } else if (itemId == R.id.action_settings) {
-            startPreferencesActivity();
-        } else if (itemId == R.id.action_about) {
-            Intent intent = new Intent(this, AboutActivity.class);
-            startActivity(intent);
-        } else if (itemId == R.id.action_lock) {
-            _vaultManager.lock(true);
+        } else if (itemId == R.id.action_more) {
+            showMoreSheet();
         } else if (itemId == R.id.action_sort) {
             showSortSheet();
         } else {
@@ -1758,12 +1734,25 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         }
     }
 
-    private void updateLockIcon() {
-        // hide the lock icon if the vault is not unlocked
-        if (_menu != null && _vaultManager.isVaultLoaded()) {
-            MenuItem item = _menu.findItem(R.id.action_lock);
-            item.setVisible(_vaultManager.getVault().isEncryptionEnabled());
+    /**
+     * OTP Valid: the overflow menu of the toolbar is a sheet. Editing folders only shows on
+     * the folder overview and locking only for an encrypted vault, as in the old menu.
+     */
+    private void showMoreSheet() {
+        OptionsBottomSheet sheet = new OptionsBottomSheet(this);
+        if (_folderNavigation && _openFolder == null) {
+            // Rename, delete and sort folders
+            sheet.addOption(R.drawable.ic_outline_edit_24, R.string.edit_folders,
+                    () -> manageFoldersResultLauncher.launch(new Intent(this, GroupManagerActivity.class)));
         }
+        if (_vaultManager.isVaultLoaded() && _vaultManager.getVault().isEncryptionEnabled()) {
+            sheet.addOption(R.drawable.ic_outline_lock_24, R.string.lock, () -> _vaultManager.lock(true));
+        }
+        sheet.addOption(R.drawable.ic_outline_settings_24, R.string.action_settings, this::startPreferencesActivity);
+        sheet.addOption(R.drawable.ic_outline_info_24, R.string.action_about,
+                () -> startActivity(new Intent(this, AboutActivity.class)));
+        sheet.addQuietOption(R.drawable.ic_otp_coffee, R.string.support_title, () -> SupportHint.openSupportPage(this));
+        sheet.show();
     }
 
    private void updateErrorCard() {
