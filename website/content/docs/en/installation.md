@@ -20,7 +20,7 @@ Each release comes with a `SHA256SUMS` file. Compare the checksum of your APK wi
 sha256sum otp-valid-*.apk
 ```
 
-If both values match, the file is unchanged. The signing certificate fingerprint is: `[certificate SHA-256]`.
+If both values match, the file is unchanged. The signing certificate fingerprint is: `fe:74:53:50:14:75:aa:15:8a:a2:07:c4:ba:91:97:90:a5:2f:25:8e:9a:55:d2:7e:ad:86:d0:5b:3f:83:61:67`.
 
 ## Install
 
@@ -28,4 +28,4 @@ Tap the APK in your downloads. The first time, Android asks whether your browser
 
 ## Updates
 
-OTP Valid does not check for updates itself, because it does not need the internet. Check the releases now and then, or let GitHub notify you about new releases.
+OTP Valid does not check for updates itself: the app only goes online to download an icon pack. Check the releases now and then, or let GitHub notify you about new releases.

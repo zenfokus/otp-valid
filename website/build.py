@@ -119,7 +119,10 @@ def md_to_html(text):
             tag = "ol" if re.match(r"\d+\. ", ln) else "ul"
             items = []
             while i < len(lines) and (re.match(r"[-*] ", lines[i]) or re.match(r"\d+\. ", lines[i])):
-                items.append("<li>" + md_inline(re.sub(r"^([-*]|\d+\.) ", "", lines[i])) + "</li>"); i += 1
+                item, i = re.sub(r"^([-*]|\d+\.) ", "", lines[i]), i + 1
+                while i < len(lines) and lines[i].startswith("  ") and lines[i].strip():
+                    item += " " + lines[i].strip(); i += 1   # indented continuation line
+                items.append("<li>" + md_inline(item) + "</li>")
             out.append(f"<{tag}>" + "".join(items) + f"</{tag}>")
             continue
         if ln.startswith("> "):

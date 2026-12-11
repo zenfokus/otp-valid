@@ -250,3 +250,4 @@ h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.04}
 :lang(ko) *{word-break:keep-all}
 @media (max-width:440px){.lang summary svg:last-child{display:none}.brand{font-size:17px}.nav{gap:8px 6px}}
 @media (max-width:440px){.nav-end{gap:4px}.lang summary{padding:9px 6px;gap:4px}.nav .btn{padding:9px 12px}.brand{gap:8px}}
+.prose code{overflow-wrap:anywhere}
