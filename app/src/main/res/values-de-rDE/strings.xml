@@ -650,6 +650,11 @@
     <string name="search_recent">Zuletzt</string>
     <string name="support_no_browser">Kein Browser gefunden</string>
     <string name="pref_support_hint_title">Support-Hinweis anzeigen</string>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Icon für %d Konto zuweisen?</item>
+        <item quantity="other">Icons für %d Konten zuweisen?</item>
+    </plurals>
+    <string name="assign_icons_prompt_assign">Zuweisen</string>
     <string name="icon_pack_offer_title">Icon-Pack holen</string>
     <string name="icon_pack_offer_download">aegis-icons herunterladen</string>
     <string name="icon_pack_downloading">aegis-icons wird geladen</string>

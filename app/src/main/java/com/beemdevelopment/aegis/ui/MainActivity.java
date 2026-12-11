@@ -52,11 +52,11 @@ import com.beemdevelopment.aegis.helpers.FabMenuHelper;
 import com.beemdevelopment.aegis.helpers.FabScrollHelper;
 import com.beemdevelopment.aegis.helpers.PermissionHelper;
 import com.beemdevelopment.aegis.helpers.ViewHelper;
-import com.beemdevelopment.aegis.icons.IconAutoAssign;
 import com.beemdevelopment.aegis.icons.IconType;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfo;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfoException;
 import com.beemdevelopment.aegis.otp.OtpInfoException;
+import com.beemdevelopment.aegis.ui.dialogs.AssignIconsPrompt;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
 import com.beemdevelopment.aegis.ui.dialogs.IconPackOfferSheet;
@@ -1173,7 +1173,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         if (entries.size() == 1) {
             startEditEntryActivityForNew(entries.get(0));
         } else if (entries.size() > 1) {
-            IconAutoAssign.assign(_iconPackManager.getIconPacks(), entries);
             for (VaultEntry entry: entries) {
                 assignToOpenFolder(entry);
                 _vaultManager.getVault().addEntry(entry);
@@ -1184,6 +1183,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             }
 
             _entryListView.setEntries(_vaultManager.getVault().getEntries());
+            AssignIconsPrompt.show(this, _iconPackManager.getIconPacks(), entries, this::onIconsAssigned, null);
         }
     }
 
@@ -1272,11 +1272,14 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         if (!_vaultManager.isVaultLoaded()) {
             return;
         }
-        if (IconAutoAssign.assign(_iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries()) > 0) {
-            saveAndBackupVault();
-            _entryListView.setEntries(_vaultManager.getVault().getEntries());
-        }
         invalidateOptionsMenu();
+        AssignIconsPrompt.show(this, _iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries(),
+                this::onIconsAssigned, null);
+    }
+
+    private void onIconsAssigned() {
+        saveAndBackupVault();
+        _entryListView.setEntries(_vaultManager.getVault().getEntries());
     }
 
     private void checkTimeSyncSetting() {

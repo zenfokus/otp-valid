@@ -691,6 +691,11 @@
     <string name="search_recent">Recent</string>
     <string name="support_no_browser">No browser found</string>
     <string name="pref_support_hint_title">Show support notice</string>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Assign an icon to %d account?</item>
+        <item quantity="other">Assign icons to %d accounts?</item>
+    </plurals>
+    <string name="assign_icons_prompt_assign">Assign</string>
     <string name="icon_pack_offer_title">Get icon pack</string>
     <string name="icon_pack_offer_download">Download aegis-icons</string>
     <string name="icon_pack_downloading">Downloading aegis-icons</string>

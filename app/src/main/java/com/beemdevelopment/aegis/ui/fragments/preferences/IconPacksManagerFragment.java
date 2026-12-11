@@ -28,8 +28,8 @@ import com.beemdevelopment.aegis.helpers.FabScrollHelper;
 import com.beemdevelopment.aegis.icons.IconPack;
 import com.beemdevelopment.aegis.icons.IconPackException;
 import com.beemdevelopment.aegis.icons.IconPackExistsException;
-import com.beemdevelopment.aegis.icons.IconAutoAssign;
 import com.beemdevelopment.aegis.icons.IconPackManager;
+import com.beemdevelopment.aegis.ui.dialogs.AssignIconsPrompt;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.vault.VaultRepositoryException;
 import com.beemdevelopment.aegis.ui.dialogs.IconPackOfferSheet;
@@ -173,14 +173,14 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
         if (!_vaultManager.isVaultLoaded()) {
             return;
         }
-        if (IconAutoAssign.assign(_iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries()) > 0) {
+        AssignIconsPrompt.show(requireContext(), _iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries(), () -> {
             try {
                 _vaultManager.saveAndBackup();
             } catch (VaultRepositoryException e) {
                 e.printStackTrace();
                 Dialogs.showErrorDialog(requireContext(), R.string.saving_error, e);
             }
-        }
+        }, null);
     }
 
     private boolean removeIconPack(IconPack pack) {

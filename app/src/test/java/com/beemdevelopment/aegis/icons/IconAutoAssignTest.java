@@ -70,6 +70,9 @@ public class IconAutoAssignTest {
         withIcon.setIcon(existing);
         VaultEntry unknown = entry("Tailspin Toys");
 
+        assertEquals(1, IconAutoAssign.countMatches(Collections.singletonList(pack), Arrays.asList(plain, withIcon, unknown)));
+        assertFalse(plain.hasIcon());
+
         int count = IconAutoAssign.assign(Collections.singletonList(pack), Arrays.asList(plain, withIcon, unknown));
 
         assertEquals(1, count);
@@ -83,6 +86,7 @@ public class IconAutoAssignTest {
     @Test
     public void nothingHappensWithoutIconPacks() throws Exception {
         VaultEntry plain = entry("Acme Cloud");
+        assertEquals(0, IconAutoAssign.countMatches(Collections.emptyList(), Collections.singletonList(plain)));
         assertEquals(0, IconAutoAssign.assign(Collections.emptyList(), Collections.singletonList(plain)));
         assertFalse(plain.hasIcon());
     }

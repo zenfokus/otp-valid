@@ -62,6 +62,23 @@ public final class IconAutoAssign {
     }
 
     /**
+     * Returns how many of the entries without an icon have exactly one matching icon.
+     */
+    public static int countMatches(List<IconPack> packs, Collection<VaultEntry> entries) {
+        if (packs.isEmpty()) {
+            return 0;
+        }
+
+        int count = 0;
+        for (VaultEntry entry : entries) {
+            if (!entry.hasIcon() && findIcon(packs, entry.getIssuer()) != null) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /**
      * Assigns icons to the entries that have none and returns how many got one.
      */
     public static int assign(List<IconPack> packs, Collection<VaultEntry> entries) {
