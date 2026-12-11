@@ -575,7 +575,6 @@
     <string name="folder_favorites">고정됨</string>
     <string name="folder_collapsed">접힘</string>
     <string name="folder_expanded">펼쳐짐</string>
-    <string name="folder_header_description">폴더 %1$s, 항목 %2$d개, %3$s</string>
     <string name="pref_folder_view_title">폴더 보기</string>
     <string name="pref_folder_view_summary">폴더 개요에서 시작하고 폴더를 열어 계정을 확인합니다</string>
     <string name="folder_section_system">시스템</string>
@@ -589,7 +588,6 @@
     <string name="add_account">계정 추가</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">새 폴더</string>
-    <string name="folder_link_description">%1$s, 계정 %2$d개</string>
     <string name="add_scan_qr">QR 코드 스캔</string>
     <string name="add_scan_image">이미지 스캔</string>
     <string name="add_enter_manually">직접 입력</string>
@@ -644,4 +642,7 @@
     </plurals>
     <string name="pref_lang_system">시스템 언어</string>
     <string name="about_privacy">개인정보 보호</string>
+    <string name="refresh_code">다음 코드</string>
+    <string name="reset_icon">아이콘 초기화</string>
+    <string name="import_icon_pack">아이콘 팩 가져오기</string>
 </resources>

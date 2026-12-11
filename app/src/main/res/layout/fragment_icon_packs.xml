@@ -20,6 +20,7 @@
             android:paddingBottom="150dp">
 
             <ImageView
+                android:importantForAccessibility="no"
                 android:id="@+id/imageView"
                 android:layout_width="75dp"
                 android:layout_height="75dp"
@@ -101,6 +102,7 @@
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:contentDescription="@string/import_icon_pack"
         android:id="@+id/fab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

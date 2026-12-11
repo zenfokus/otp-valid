@@ -632,7 +632,6 @@
     <string name="folder_favorites">Připnuté</string>
     <string name="folder_collapsed">sbaleno</string>
     <string name="folder_expanded">rozbaleno</string>
-    <string name="folder_header_description">Složka %1$s, položek: %2$d, %3$s</string>
     <string name="pref_folder_view_title">Zobrazení složek</string>
     <string name="pref_folder_view_summary">Začínat přehledem složek a otevřít složku pro zobrazení jejích účtů</string>
     <string name="folder_section_system">Systém</string>
@@ -646,7 +645,6 @@
     <string name="add_account">Přidat účet</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Nová složka</string>
-    <string name="folder_link_description">%1$s, účtů: %2$d</string>
     <string name="add_scan_qr">Naskenovat QR kód</string>
     <string name="add_scan_image">Naskenovat obrázek</string>
     <string name="add_enter_manually">Zadat ručně</string>
@@ -716,4 +714,7 @@
     </plurals>
     <string name="pref_lang_system">Jazyk systému</string>
     <string name="about_privacy">Ochrana soukromí</string>
+    <string name="refresh_code">Další kód</string>
+    <string name="reset_icon">Obnovit ikonu</string>
+    <string name="import_icon_pack">Importovat balíček ikon</string>
 </resources>

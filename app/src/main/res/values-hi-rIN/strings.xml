@@ -456,7 +456,6 @@
     <string name="folder_favorites">पिन किए गए</string>
     <string name="folder_collapsed">छोटा किया गया</string>
     <string name="folder_expanded">बड़ा किया गया</string>
-    <string name="folder_header_description">फ़ोल्डर %1$s, %2$d प्रविष्टियां, %3$s</string>
     <string name="pref_folder_view_title">फ़ोल्डर व्यू</string>
     <string name="pref_folder_view_summary">फ़ोल्डरों के अवलोकन से शुरू करें और खाते देखने के लिए कोई फ़ोल्डर खोलें</string>
     <string name="folder_section_system">सिस्टम</string>
@@ -470,7 +469,6 @@
     <string name="add_account">खाता जोड़ें</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">नया फ़ोल्डर</string>
-    <string name="folder_link_description">%1$s, %2$d खाते</string>
     <string name="add_scan_qr">QR कोड स्कैन करें</string>
     <string name="add_scan_image">इमेज स्कैन करें</string>
     <string name="add_enter_manually">मैन्युअल रूप से डालें</string>
@@ -542,4 +540,7 @@
     </plurals>
     <string name="pref_lang_system">सिस्टम की भाषा</string>
     <string name="about_privacy">गोपनीयता</string>
+    <string name="refresh_code">अगला कोड</string>
+    <string name="reset_icon">आइकन रीसेट करें</string>
+    <string name="import_icon_pack">आइकन पैक आयात करें</string>
 </resources>

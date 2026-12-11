@@ -571,7 +571,6 @@
     <string name="folder_favorites">Disematkan</string>
     <string name="folder_collapsed">diciutkan</string>
     <string name="folder_expanded">diluaskan</string>
-    <string name="folder_header_description">Folder %1$s, %2$d entri, %3$s</string>
     <string name="pref_folder_view_title">Tampilan folder</string>
     <string name="pref_folder_view_summary">Mulai dengan ringkasan folder dan buka folder untuk melihat akunnya</string>
     <string name="folder_section_system">Sistem</string>
@@ -585,7 +584,6 @@
     <string name="add_account">Tambah akun</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Folder baru</string>
-    <string name="folder_link_description">%1$s, %2$d akun</string>
     <string name="add_scan_qr">Pindai kode QR</string>
     <string name="add_scan_image">Pindai gambar</string>
     <string name="add_enter_manually">Masukkan manual</string>
@@ -640,4 +638,7 @@
     </plurals>
     <string name="pref_lang_system">Bahasa sistem</string>
     <string name="about_privacy">Privasi</string>
+    <string name="refresh_code">Kode berikutnya</string>
+    <string name="reset_icon">Atur ulang ikon</string>
+    <string name="import_icon_pack">Impor paket ikon</string>
 </resources>

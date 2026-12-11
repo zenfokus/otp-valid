@@ -238,7 +238,6 @@
     <string name="folder_favorites">ಪಿನ್ ಮಾಡಿದವು</string>
     <string name="folder_collapsed">ಕುಗ್ಗಿಸಲಾಗಿದೆ</string>
     <string name="folder_expanded">ವಿಸ್ತರಿಸಲಾಗಿದೆ</string>
-    <string name="folder_header_description">ಫೋಲ್ಡರ್ %1$s, %2$d ನಮೂದುಗಳು, %3$s</string>
     <string name="pref_folder_view_title">ಫೋಲ್ಡರ್ ವೀಕ್ಷಣೆ</string>
     <string name="pref_folder_view_summary">ಫೋಲ್ಡರ್‌ಗಳ ಅವಲೋಕನದಿಂದ ಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಖಾತೆಗಳನ್ನು ನೋಡಲು ಫೋಲ್ಡರ್ ತೆರೆಯಿರಿ</string>
     <string name="folder_section_system">ಸಿಸ್ಟಮ್</string>
@@ -252,7 +251,6 @@
     <string name="add_account">ಖಾತೆ ಸೇರಿಸಿ</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">ಹೊಸ ಫೋಲ್ಡರ್</string>
-    <string name="folder_link_description">%1$s, %2$d ಖಾತೆಗಳು</string>
     <string name="add_scan_qr">QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
     <string name="add_scan_image">ಚಿತ್ರ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
     <string name="add_enter_manually">ಹಸ್ತಚಾಲಿತವಾಗಿ ನಮೂದಿಸಿ</string>
@@ -331,4 +329,7 @@
     </plurals>
     <string name="pref_lang_system">ಸಿಸ್ಟಂ ಭಾಷೆ</string>
     <string name="about_privacy">ಗೌಪ್ಯತೆ</string>
+    <string name="refresh_code">ಮುಂದಿನ ಕೋಡ್</string>
+    <string name="reset_icon">ಐಕಾನ್ ಮರುಹೊಂದಿಸಿ</string>
+    <string name="import_icon_pack">ಐಕಾನ್ ಪ್ಯಾಕ್ ಆಮದು ಮಾಡಿ</string>
 </resources>

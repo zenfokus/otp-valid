@@ -2,7 +2,11 @@
 <!-- OTP Valid: round grey background of the close button in sheet headers -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
     android:color="?attr/colorControlHighlight">
-    <item>
+    <item
+        android:top="4dp"
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp">
         <shape android:shape="oval">
             <solid android:color="?attr/sheetCardColor" />
         </shape>

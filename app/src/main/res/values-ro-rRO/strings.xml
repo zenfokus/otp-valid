@@ -588,7 +588,6 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
     <string name="folder_favorites">Fixate</string>
     <string name="folder_collapsed">restrâns</string>
     <string name="folder_expanded">extins</string>
-    <string name="folder_header_description">Dosar %1$s, %2$d intrări, %3$s</string>
     <string name="pref_folder_view_title">Vizualizare dosare</string>
     <string name="pref_folder_view_summary">Începe cu o prezentare a dosarelor și deschide un dosar pentru a vedea conturile sale</string>
     <string name="folder_section_system">Sistem</string>
@@ -602,7 +601,6 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
     <string name="add_account">Adaugă cont</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Dosar nou</string>
-    <string name="folder_link_description">%1$s, %2$d conturi</string>
     <string name="add_scan_qr">Scanează cod QR</string>
     <string name="add_scan_image">Scanează imagine</string>
     <string name="add_enter_manually">Introdu manual</string>
@@ -668,4 +666,7 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
     </plurals>
     <string name="pref_lang_system">Limba sistemului</string>
     <string name="about_privacy">Confidențialitate</string>
+    <string name="refresh_code">Codul următor</string>
+    <string name="reset_icon">Resetează pictograma</string>
+    <string name="import_icon_pack">Importă un pachet de pictograme</string>
 </resources>

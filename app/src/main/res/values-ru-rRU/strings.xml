@@ -633,7 +633,6 @@
     <string name="folder_favorites">Закреплённые</string>
     <string name="folder_collapsed">свёрнута</string>
     <string name="folder_expanded">развёрнута</string>
-    <string name="folder_header_description">Папка %1$s, записей: %2$d, %3$s</string>
     <string name="pref_folder_view_title">Вид папок</string>
     <string name="pref_folder_view_summary">Начинать с обзора папок и открывать папку, чтобы увидеть её аккаунты</string>
     <string name="folder_section_system">Система</string>
@@ -647,7 +646,6 @@
     <string name="add_account">Добавить аккаунт</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Новая папка</string>
-    <string name="folder_link_description">%1$s, аккаунтов: %2$d</string>
     <string name="add_scan_qr">Сканировать QR-код</string>
     <string name="add_scan_image">Сканировать изображение</string>
     <string name="add_enter_manually">Ввести вручную</string>
@@ -717,4 +715,7 @@
     </plurals>
     <string name="pref_lang_system">Язык системы</string>
     <string name="about_privacy">Конфиденциальность</string>
+    <string name="refresh_code">Следующий код</string>
+    <string name="reset_icon">Сбросить значок</string>
+    <string name="import_icon_pack">Импортировать набор значков</string>
 </resources>

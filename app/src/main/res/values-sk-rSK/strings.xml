@@ -523,7 +523,6 @@
     <string name="folder_favorites">Pripnuté</string>
     <string name="folder_collapsed">zbalené</string>
     <string name="folder_expanded">rozbalené</string>
-    <string name="folder_header_description">Priečinok %1$s, položiek: %2$d, %3$s</string>
     <string name="pref_folder_view_title">Zobrazenie priečinkov</string>
     <string name="pref_folder_view_summary">Začínať prehľadom priečinkov a otvoriť priečinok na zobrazenie jeho účtov</string>
     <string name="folder_section_system">Systém</string>
@@ -537,7 +536,6 @@
     <string name="add_account">Pridať účet</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Nový priečinok</string>
-    <string name="folder_link_description">%1$s, účtov: %2$d</string>
     <string name="add_scan_qr">Naskenovať QR kód</string>
     <string name="add_scan_image">Naskenovať obrázok</string>
     <string name="add_enter_manually">Zadať ručne</string>
@@ -608,4 +606,7 @@
     </plurals>
     <string name="pref_lang_system">Jazyk systému</string>
     <string name="about_privacy">Ochrana súkromia</string>
+    <string name="refresh_code">Ďalší kód</string>
+    <string name="reset_icon">Obnoviť ikonu</string>
+    <string name="import_icon_pack">Importovať balík ikon</string>
 </resources>

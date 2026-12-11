@@ -612,7 +612,6 @@
     <string name="folder_favorites">Piespraustie</string>
     <string name="folder_collapsed">sakļauta</string>
     <string name="folder_expanded">izvērsta</string>
-    <string name="folder_header_description">Mape %1$s, ieraksti: %2$d, %3$s</string>
     <string name="pref_folder_view_title">Mapju skats</string>
     <string name="pref_folder_view_summary">Sākt ar mapju pārskatu un atvērt mapi, lai redzētu tās kontus</string>
     <string name="folder_section_system">Sistēma</string>
@@ -626,7 +625,6 @@
     <string name="add_account">Pievienot kontu</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Jauna mape</string>
-    <string name="folder_link_description">%1$s, konti: %2$d</string>
     <string name="add_scan_qr">Skenēt QR kodu</string>
     <string name="add_scan_image">Skenēt attēlu</string>
     <string name="add_enter_manually">Ievadīt manuāli</string>
@@ -691,4 +689,7 @@
     </plurals>
     <string name="pref_lang_system">Sistēmas valoda</string>
     <string name="about_privacy">Privātums</string>
+    <string name="refresh_code">Nākamais kods</string>
+    <string name="reset_icon">Atiestatīt ikonu</string>
+    <string name="import_icon_pack">Importēt ikonu pakotni</string>
 </resources>

@@ -594,7 +594,6 @@
     <string name="folder_favorites">Fastgjort</string>
     <string name="folder_collapsed">skjult</string>
     <string name="folder_expanded">udvidet</string>
-    <string name="folder_header_description">Mappe %1$s, %2$d poster, %3$s</string>
     <string name="pref_folder_view_title">Mappevisning</string>
     <string name="pref_folder_view_summary">Start med en oversigt over mapper, og åbn en mappe for at se dens konti</string>
     <string name="folder_section_system">System</string>
@@ -608,7 +607,6 @@
     <string name="add_account">Tilføj konto</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Ny mappe</string>
-    <string name="folder_link_description">%1$s, %2$d konti</string>
     <string name="add_scan_qr">Scan QR-kode</string>
     <string name="add_scan_image">Scan billede</string>
     <string name="add_enter_manually">Indtast manuelt</string>
@@ -668,4 +666,7 @@
     </plurals>
     <string name="pref_lang_system">Systemsprog</string>
     <string name="about_privacy">Privatliv</string>
+    <string name="refresh_code">Næste kode</string>
+    <string name="reset_icon">Nulstil ikon</string>
+    <string name="import_icon_pack">Importér ikonpakke</string>
 </resources>

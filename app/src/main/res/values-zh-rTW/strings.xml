@@ -574,7 +574,6 @@
     <string name="folder_favorites">已釘選</string>
     <string name="folder_collapsed">已收合</string>
     <string name="folder_expanded">已展開</string>
-    <string name="folder_header_description">資料夾 %1$s，%2$d 個項目，%3$s</string>
     <string name="pref_folder_view_title">資料夾檢視</string>
     <string name="pref_folder_view_summary">從資料夾總覽開始，開啟資料夾即可查看其中的帳戶</string>
     <string name="folder_section_system">系統</string>
@@ -588,7 +587,6 @@
     <string name="add_account">新增帳戶</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">新增資料夾</string>
-    <string name="folder_link_description">%1$s，%2$d 個帳戶</string>
     <string name="add_scan_qr">掃描 QR 碼</string>
     <string name="add_scan_image">掃描圖片</string>
     <string name="add_enter_manually">手動輸入</string>
@@ -643,4 +641,7 @@
     </plurals>
     <string name="pref_lang_system">系統語言</string>
     <string name="about_privacy">隱私權</string>
+    <string name="refresh_code">下一個驗證碼</string>
+    <string name="reset_icon">重設圖示</string>
+    <string name="import_icon_pack">匯入圖示包</string>
 </resources>

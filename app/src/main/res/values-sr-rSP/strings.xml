@@ -612,7 +612,6 @@
     <string name="folder_favorites">Закачено</string>
     <string name="folder_collapsed">скупљено</string>
     <string name="folder_expanded">проширено</string>
-    <string name="folder_header_description">Фасцикла %1$s, ставки: %2$d, %3$s</string>
     <string name="pref_folder_view_title">Приказ фасцикли</string>
     <string name="pref_folder_view_summary">Почни прегледом фасцикли и отвори фасциклу да видиш њене налоге</string>
     <string name="folder_section_system">Систем</string>
@@ -626,7 +625,6 @@
     <string name="add_account">Додај налог</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Нова фасцикла</string>
-    <string name="folder_link_description">%1$s, налога: %2$d</string>
     <string name="add_scan_qr">Скенирај QR кôд</string>
     <string name="add_scan_image">Скенирај слику</string>
     <string name="add_enter_manually">Унеси ручно</string>
@@ -691,4 +689,7 @@
     </plurals>
     <string name="pref_lang_system">Језик система</string>
     <string name="about_privacy">Приватност</string>
+    <string name="refresh_code">Следећи кôд</string>
+    <string name="reset_icon">Ресетуј иконицу</string>
+    <string name="import_icon_pack">Увези пакет иконица</string>
 </resources>

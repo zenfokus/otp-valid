@@ -669,7 +669,6 @@
     <string name="folder_favorites">المثبّتة</string>
     <string name="folder_collapsed">مطويّ</string>
     <string name="folder_expanded">موسَّع</string>
-    <string name="folder_header_description">المجلد %1$s، %2$d إدخالات، %3$s</string>
     <string name="pref_folder_view_title">عرض المجلدات</string>
     <string name="pref_folder_view_summary">البدء بنظرة عامة على المجلدات وفتح مجلد لعرض حساباته</string>
     <string name="folder_section_system">النظام</string>
@@ -683,7 +682,6 @@
     <string name="add_account">إضافة حساب</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">مجلد جديد</string>
-    <string name="folder_link_description">%1$s، %2$d حسابات</string>
     <string name="add_scan_qr">مسح رمز QR</string>
     <string name="add_scan_image">مسح صورة</string>
     <string name="add_enter_manually">إدخال يدوي</string>
@@ -763,4 +761,7 @@
     </plurals>
     <string name="pref_lang_system">لغة النظام</string>
     <string name="about_privacy">الخصوصية</string>
+    <string name="refresh_code">الرمز التالي</string>
+    <string name="reset_icon">إعادة تعيين الأيقونة</string>
+    <string name="import_icon_pack">استيراد حزمة أيقونات</string>
 </resources>

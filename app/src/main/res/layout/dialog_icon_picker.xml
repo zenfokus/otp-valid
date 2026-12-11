@@ -28,6 +28,7 @@
                 android:textAppearance="@style/TextAppearance.AppCompat.Caption" />
         </LinearLayout>
         <ImageButton
+            android:contentDescription="@string/pref_section_icon_packs"
             android:id="@+id/btn_icon_pack"
             android:layout_width="48dp"
             android:layout_height="48dp"

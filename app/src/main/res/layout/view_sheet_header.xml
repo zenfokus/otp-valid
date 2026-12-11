@@ -47,9 +47,12 @@
 
         <ImageButton
             android:id="@+id/sheet_close"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:padding="9dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="-4dp"
+            android:layout_marginBottom="-4dp"
+            android:layout_marginEnd="-4dp"
+            android:padding="13dp"
             android:background="@drawable/bg_sheet_close"
             android:contentDescription="@string/close"
             android:scaleType="fitCenter"

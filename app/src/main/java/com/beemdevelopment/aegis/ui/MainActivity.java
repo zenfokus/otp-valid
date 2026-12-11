@@ -1552,6 +1552,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                 View child = toolbar.getChildAt(i);
                 if (child instanceof ActionMenuView) {
                     child.setBackgroundResource(R.drawable.bg_header_pill);
+                    // The pill is drawn inset, but the buttons keep the full toolbar height as touch area
+                    child.setPadding(child.getPaddingLeft(), 0, child.getPaddingRight(), 0);
                 }
             }
         });

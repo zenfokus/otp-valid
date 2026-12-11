@@ -445,7 +445,6 @@
     <string name="folder_favorites">Prisegti</string>
     <string name="folder_collapsed">suskleistas</string>
     <string name="folder_expanded">išskleistas</string>
-    <string name="folder_header_description">Aplankas %1$s, įrašų: %2$d, %3$s</string>
     <string name="pref_folder_view_title">Aplankų rodinys</string>
     <string name="pref_folder_view_summary">Pradėti nuo aplankų apžvalgos ir atidaryti aplanką, kad matytumėte jo paskyras</string>
     <string name="folder_section_system">Sistema</string>
@@ -459,7 +458,6 @@
     <string name="add_account">Pridėti paskyrą</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Naujas aplankas</string>
-    <string name="folder_link_description">%1$s, paskyrų: %2$d</string>
     <string name="add_scan_qr">Nuskaityti QR kodą</string>
     <string name="add_scan_image">Nuskaityti vaizdą</string>
     <string name="add_enter_manually">Įvesti rankiniu būdu</string>
@@ -544,4 +542,7 @@
     </plurals>
     <string name="pref_lang_system">Sistemos kalba</string>
     <string name="about_privacy">Privatumas</string>
+    <string name="refresh_code">Kitas kodas</string>
+    <string name="reset_icon">Atkurti piktogramą</string>
+    <string name="import_icon_pack">Importuoti piktogramų paketą</string>
 </resources>

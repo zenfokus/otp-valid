@@ -38,6 +38,7 @@
                 android:paddingHorizontal="16dp">
 
                 <ImageView
+                    android:importantForAccessibility="no"
                     android:layout_width="@dimen/fab_menu_item_image_size"
                     android:layout_height="@dimen/fab_menu_item_image_size"
                     android:src="@drawable/ic_qrcode_scan" />
@@ -74,6 +75,7 @@
                 android:paddingHorizontal="16dp">
 
                 <ImageView
+                    android:importantForAccessibility="no"
                     android:layout_width="@dimen/fab_menu_item_image_size"
                     android:layout_height="@dimen/fab_menu_item_image_size"
                     android:src="@drawable/ic_outline_add_photo_alternate_24" />
@@ -110,6 +112,7 @@
                 android:paddingHorizontal="16dp">
 
                 <ImageView
+                    android:importantForAccessibility="no"
                     android:layout_width="@dimen/fab_menu_item_image_size"
                     android:layout_height="@dimen/fab_menu_item_image_size"
                     android:src="@drawable/ic_outline_edit_24" />

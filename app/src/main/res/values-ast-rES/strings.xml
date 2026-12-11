@@ -486,7 +486,6 @@
     <string name="folder_favorites">Fixaes</string>
     <string name="folder_collapsed">recoyida</string>
     <string name="folder_expanded">espandida</string>
-    <string name="folder_header_description">Carpeta %1$s, %2$d entraes, %3$s</string>
     <string name="pref_folder_view_title">Vista de carpetes</string>
     <string name="pref_folder_view_summary">Aniciar con una vista xeneral de carpetes y abrir una carpeta pa ver les sos cuentes</string>
     <string name="folder_section_system">Sistema</string>
@@ -500,7 +499,6 @@
     <string name="add_account">Amestar una cuenta</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Carpeta nueva</string>
-    <string name="folder_link_description">%1$s, %2$d cuentes</string>
     <string name="add_scan_qr">Escaniar un códigu QR</string>
     <string name="add_scan_image">Escaniar una imaxe</string>
     <string name="add_enter_manually">Introducir a mano</string>
@@ -570,4 +568,7 @@
     </plurals>
     <string name="pref_lang_system">Llingua del sistema</string>
     <string name="about_privacy">Privacidá</string>
+    <string name="refresh_code">Códigu siguiente</string>
+    <string name="reset_icon">Reaniciar l\'iconu</string>
+    <string name="import_icon_pack">Importar un paquete d\'iconos</string>
 </resources>

@@ -569,7 +569,6 @@
     <string name="folder_favorites">מוצמדים</string>
     <string name="folder_collapsed">מכווצת</string>
     <string name="folder_expanded">מורחבת</string>
-    <string name="folder_header_description">תיקייה %1$s, %2$d רשומות, %3$s</string>
     <string name="pref_folder_view_title">תצוגת תיקיות</string>
     <string name="pref_folder_view_summary">להתחיל בסקירת תיקיות ולפתוח תיקייה כדי לראות את החשבונות שבה</string>
     <string name="folder_section_system">מערכת</string>
@@ -583,7 +582,6 @@
     <string name="add_account">הוספת חשבון</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">תיקייה חדשה</string>
-    <string name="folder_link_description">%1$s, %2$d חשבונות</string>
     <string name="add_scan_qr">סריקת קוד QR</string>
     <string name="add_scan_image">סריקת תמונה</string>
     <string name="add_enter_manually">הזנה ידנית</string>
@@ -653,4 +651,7 @@
     </plurals>
     <string name="pref_lang_system">שפת המערכת</string>
     <string name="about_privacy">פרטיות</string>
+    <string name="refresh_code">הקוד הבא</string>
+    <string name="reset_icon">איפוס הסמל</string>
+    <string name="import_icon_pack">ייבוא חבילת סמלים</string>
 </resources>

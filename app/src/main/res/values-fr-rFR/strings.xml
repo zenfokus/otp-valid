@@ -594,7 +594,6 @@
     <string name="folder_favorites">Épinglés</string>
     <string name="folder_collapsed">réduit</string>
     <string name="folder_expanded">développé</string>
-    <string name="folder_header_description">Dossier %1$s, %2$d entrées, %3$s</string>
     <string name="pref_folder_view_title">Vue par dossiers</string>
     <string name="pref_folder_view_summary">Commencer par un aperçu des dossiers et ouvrir un dossier pour voir ses comptes</string>
     <string name="folder_section_system">Système</string>
@@ -608,7 +607,6 @@
     <string name="add_account">Ajouter un compte</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Nouveau dossier</string>
-    <string name="folder_link_description">%1$s, %2$d comptes</string>
     <string name="add_scan_qr">Scanner un code QR</string>
     <string name="add_scan_image">Scanner une image</string>
     <string name="add_enter_manually">Saisir manuellement</string>
@@ -668,4 +666,7 @@
     </plurals>
     <string name="pref_lang_system">Langue du système</string>
     <string name="about_privacy">Confidentialité</string>
+    <string name="refresh_code">Code suivant</string>
+    <string name="reset_icon">Réinitialiser l\'icône</string>
+    <string name="import_icon_pack">Importer un pack d\'icônes</string>
 </resources>

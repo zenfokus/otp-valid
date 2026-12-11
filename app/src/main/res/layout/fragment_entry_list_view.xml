@@ -67,6 +67,7 @@
             android:paddingBottom="150dp">
 
             <ImageView
+                android:importantForAccessibility="no"
                 android:id="@+id/imageView"
                 android:layout_width="50dp"
                 android:layout_height="50dp"

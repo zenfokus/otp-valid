@@ -594,7 +594,6 @@
     <string name="folder_favorites">Fästa</string>
     <string name="folder_collapsed">hopfälld</string>
     <string name="folder_expanded">utfälld</string>
-    <string name="folder_header_description">Mapp %1$s, %2$d poster, %3$s</string>
     <string name="pref_folder_view_title">Mappvy</string>
     <string name="pref_folder_view_summary">Börja med en översikt över mappar och öppna en mapp för att se dess konton</string>
     <string name="folder_section_system">System</string>
@@ -608,7 +607,6 @@
     <string name="add_account">Lägg till konto</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Ny mapp</string>
-    <string name="folder_link_description">%1$s, %2$d konton</string>
     <string name="add_scan_qr">Skanna QR-kod</string>
     <string name="add_scan_image">Skanna bild</string>
     <string name="add_enter_manually">Ange manuellt</string>
@@ -668,4 +666,7 @@
     </plurals>
     <string name="pref_lang_system">Systemspråk</string>
     <string name="about_privacy">Integritet</string>
+    <string name="refresh_code">Nästa kod</string>
+    <string name="reset_icon">Återställ ikon</string>
+    <string name="import_icon_pack">Importera ikonpaket</string>
 </resources>

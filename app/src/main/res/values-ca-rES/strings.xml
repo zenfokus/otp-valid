@@ -592,7 +592,6 @@ No s\'han desat els canvis    </string>
     <string name="folder_favorites">Fixats</string>
     <string name="folder_collapsed">plegada</string>
     <string name="folder_expanded">desplegada</string>
-    <string name="folder_header_description">Carpeta %1$s, %2$d entrades, %3$s</string>
     <string name="pref_folder_view_title">Vista de carpetes</string>
     <string name="pref_folder_view_summary">Comença amb una visió general de les carpetes i obre una carpeta per veure\'n els comptes</string>
     <string name="folder_section_system">Sistema</string>
@@ -606,7 +605,6 @@ No s\'han desat els canvis    </string>
     <string name="add_account">Afegeix un compte</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Carpeta nova</string>
-    <string name="folder_link_description">%1$s, %2$d comptes</string>
     <string name="add_scan_qr">Escaneja un codi QR</string>
     <string name="add_scan_image">Escaneja una imatge</string>
     <string name="add_enter_manually">Introdueix manualment</string>
@@ -666,4 +664,7 @@ No s\'han desat els canvis    </string>
     </plurals>
     <string name="pref_lang_system">Idioma del sistema</string>
     <string name="about_privacy">Privadesa</string>
+    <string name="refresh_code">Codi següent</string>
+    <string name="reset_icon">Restableix la icona</string>
+    <string name="import_icon_pack">Importa un paquet d\'icones</string>
 </resources>

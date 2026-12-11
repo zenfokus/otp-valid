@@ -593,7 +593,6 @@
     <string name="folder_favorites">Rögzítettek</string>
     <string name="folder_collapsed">összecsukva</string>
     <string name="folder_expanded">kibontva</string>
-    <string name="folder_header_description">Mappa: %1$s, %2$d bejegyzés, %3$s</string>
     <string name="pref_folder_view_title">Mappanézet</string>
     <string name="pref_folder_view_summary">Indítás mappaáttekintéssel, egy mappát megnyitva láthatók a fiókjai</string>
     <string name="folder_section_system">Rendszer</string>
@@ -607,7 +606,6 @@
     <string name="add_account">Fiók hozzáadása</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Új mappa</string>
-    <string name="folder_link_description">%1$s, %2$d fiók</string>
     <string name="add_scan_qr">QR-kód beolvasása</string>
     <string name="add_scan_image">Kép beolvasása</string>
     <string name="add_enter_manually">Kézi megadás</string>
@@ -667,4 +665,7 @@
     </plurals>
     <string name="pref_lang_system">Rendszer nyelve</string>
     <string name="about_privacy">Adatvédelem</string>
+    <string name="refresh_code">Következő kód</string>
+    <string name="reset_icon">Ikon visszaállítása</string>
+    <string name="import_icon_pack">Ikoncsomag importálása</string>
 </resources>

@@ -594,7 +594,6 @@
     <string name="folder_favorites">Fixadas</string>
     <string name="folder_collapsed">recolhida</string>
     <string name="folder_expanded">expandida</string>
-    <string name="folder_header_description">Pasta %1$s, %2$d entradas, %3$s</string>
     <string name="pref_folder_view_title">Visualização por pastas</string>
     <string name="pref_folder_view_summary">Começar com uma visão geral das pastas e abrir uma pasta para ver suas contas</string>
     <string name="folder_section_system">Sistema</string>
@@ -608,7 +607,6 @@
     <string name="add_account">Adicionar conta</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Nova pasta</string>
-    <string name="folder_link_description">%1$s, %2$d contas</string>
     <string name="add_scan_qr">Escanear código QR</string>
     <string name="add_scan_image">Escanear imagem</string>
     <string name="add_enter_manually">Inserir manualmente</string>
@@ -668,4 +666,7 @@
     </plurals>
     <string name="pref_lang_system">Idioma do sistema</string>
     <string name="about_privacy">Privacidade</string>
+    <string name="refresh_code">Próximo código</string>
+    <string name="reset_icon">Redefinir ícone</string>
+    <string name="import_icon_pack">Importar pacote de ícones</string>
 </resources>

@@ -590,7 +590,6 @@
     <string name="folder_favorites">Sabitlenenler</string>
     <string name="folder_collapsed">daraltıldı</string>
     <string name="folder_expanded">genişletildi</string>
-    <string name="folder_header_description">Klasör %1$s, %2$d kayıt, %3$s</string>
     <string name="pref_folder_view_title">Klasör görünümü</string>
     <string name="pref_folder_view_summary">Klasörlere genel bakışla başla ve hesaplarını görmek için bir klasör aç</string>
     <string name="folder_section_system">Sistem</string>
@@ -604,7 +603,6 @@
     <string name="add_account">Hesap ekle</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Yeni klasör</string>
-    <string name="folder_link_description">%1$s, %2$d hesap</string>
     <string name="add_scan_qr">QR kodu tara</string>
     <string name="add_scan_image">Görsel tara</string>
     <string name="add_enter_manually">Elle gir</string>
@@ -664,4 +662,7 @@
     </plurals>
     <string name="pref_lang_system">Sistem dili</string>
     <string name="about_privacy">Gizlilik</string>
+    <string name="refresh_code">Sonraki kod</string>
+    <string name="reset_icon">Simgeyi sıfırla</string>
+    <string name="import_icon_pack">Simge paketini içe aktar</string>
 </resources>
