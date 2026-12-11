@@ -7,10 +7,10 @@
     <dimen name="sheet_separated_gap">8dp</dimen>
     <dimen name="sheet_support_gap">20dp</dimen>
     <dimen name="sheet_close_size">40dp</dimen>
-    <dimen name="vault_watermark_width">220dp</dimen>
-    <dimen name="vault_watermark_height">268dp</dimen>
-    <dimen name="vault_watermark_offset_x">-73dp</dimen>
-    <dimen name="vault_watermark_offset_y">-71dp</dimen>
+    <dimen name="vault_watermark_width">187dp</dimen>
+    <dimen name="vault_watermark_height">228dp</dimen>
+    <dimen name="vault_watermark_offset_x">-62dp</dimen>
+    <dimen name="vault_watermark_offset_y">-74dp</dimen>
     <dimen name="vault_watermark_z">16dp</dimen>
     <dimen name="sheet_close_top">12dp</dimen>
     <dimen name="sheet_close_bottom">8dp</dimen>
