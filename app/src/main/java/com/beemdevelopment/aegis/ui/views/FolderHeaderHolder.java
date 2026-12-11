@@ -73,7 +73,7 @@ public class FolderHeaderHolder extends RecyclerView.ViewHolder {
 
         if (section.isCollapsible()) {
             String state = context.getString(section.isCollapsed() ? R.string.folder_collapsed : R.string.folder_expanded);
-            itemView.setContentDescription(context.getString(R.string.folder_header_description, name, section.getCount(), state));
+            itemView.setContentDescription(name + ", " + context.getResources().getQuantityString(R.plurals.folder_account_count, section.getCount(), section.getCount()) + ", " + state);
         } else {
             itemView.setContentDescription(null);
         }

@@ -585,7 +585,6 @@
 
     <string name="importer_encrypted_exception_google_authenticator">Encrypted entry was skipped: %s</string>
 
-    <string name="importer_help_direct">Import entries directly from %s. This requires the app to be installed on this device and for root access to be granted to OTP Valid.</string>
     <string name="groups">Folders</string>
     <string name="pref_focus_search">Focus search on app start</string>
     <string name="pref_focus_search_summary">Focus the search immediately after opening the app.</string>
@@ -632,7 +631,6 @@
     <string name="folder_favorites">Pinned</string>
     <string name="folder_collapsed">collapsed</string>
     <string name="folder_expanded">expanded</string>
-    <string name="folder_header_description">Folder %1$s, %2$d entries, %3$s</string>
     <string name="pref_folder_view_title">Folder view</string>
     <string name="pref_folder_view_summary">Start with a folder overview and open a folder to see its accounts</string>
     <string name="folder_section_system">System</string>
@@ -646,7 +644,6 @@
     <string name="add_account">Add account</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">New folder</string>
-    <string name="folder_link_description">%1$s, %2$d accounts</string>
     <string name="add_scan_qr">Scan QR code</string>
     <string name="add_scan_image">Scan image</string>
     <string name="add_enter_manually">Enter manually</string>
@@ -687,7 +684,41 @@
     <string name="import_replace_confirm">Replace</string>
     <string name="kofi_url" translatable="false">https://ko-fi.com/otpvalid</string>
     <string name="kofi_name" translatable="false">Ko-fi</string>
+    <string name="github_url" translatable="false">https://github.com/zenfokus/otp-valid</string>
+    <string name="support_github_star">Star on GitHub</string>
     <string name="support_title">Support OTP Valid</string>
+    <string name="more_options">More options</string>
+    <string name="search_recent">Recent</string>
     <string name="support_no_browser">No browser found</string>
     <string name="pref_support_hint_title">Show support notice</string>
+    <string name="pref_vault_logo_title">Show logo on home screen</string>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Assign an icon to %d account?</item>
+        <item quantity="other">Assign icons to %d accounts?</item>
+    </plurals>
+    <string name="assign_icons_prompt_assign">Assign</string>
+    <string name="assign_icons_manually">Assign icons automatically</string>
+    <string name="assign_icons_none_found">No matching icons found</string>
+    <string name="icon_pack_offer_title">Get icon pack</string>
+    <string name="icon_pack_offer_download">Download aegis-icons</string>
+    <string name="icon_pack_downloading">Downloading aegis-icons</string>
+    <string name="icon_pack_offer_choose">Choose ZIP file</string>
+    <string name="icon_pack_offer_not_now">Not now</string>
+    <string name="pref_lang_system">System language</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="privacy_url" translatable="false">https://github.com/zenfokus/otp-valid/blob/main/PRIVACY.md</string>
+    <string name="refresh_code">Next code</string>
+    <string name="reset_icon">Reset icon</string>
+    <string name="import_icon_pack">Import icon pack</string>
+    <string name="widget_name">Pinned accounts</string>
+    <string name="widget_description">Your pinned accounts. Tap one to unlock and copy its code.</string>
+    <string name="widget_open_vault">Open vault</string>
+    <string name="widget_unnamed_account">Account</string>
+    <string name="pref_widget_account_names_title">Show account names in the widget</string>
+    <string name="widget_preview_mail" translatable="false">Mail</string>
+    <string name="widget_preview_mail_letter" translatable="false">M</string>
+    <string name="widget_preview_cloud" translatable="false">Cloud</string>
+    <string name="widget_preview_cloud_letter" translatable="false">C</string>
+    <string name="widget_preview_bank" translatable="false">Bank</string>
+    <string name="widget_preview_bank_letter" translatable="false">B</string>
 </resources>

@@ -62,7 +62,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:includeFontPadding="false"
-                    android:textSize="13sp"
+                    android:textSize="14sp"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     tools:text="user@example.com" />
             </LinearLayout>
@@ -145,7 +145,7 @@
                             android:importantForAccessibility="no"
                             android:includeFontPadding="false"
                             android:fontFamily="@font/inter_medium"
-                            android:textSize="11sp"
+                            android:textSize="12sp"
                             android:textAllCaps="true"
                             android:letterSpacing="0.08"
                             android:textColor="?attr/colorOnSurfaceVariant"
@@ -206,7 +206,7 @@
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:fontFamily="@font/inter_medium"
-            android:textSize="15sp"
+            android:textSize="16sp"
             android:text="@string/sheet_share_qr"
             android:textColor="?attr/colorOnSurface"
             app:cornerRadius="14dp"

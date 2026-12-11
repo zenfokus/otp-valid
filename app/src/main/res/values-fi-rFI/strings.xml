@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Turvallisuus</string>
     <string name="pref_section_security_summary">Määritä salaus, biometrinen avaus, automaattilukitus ja muita suojausasetuksia.</string>
     <string name="pref_section_import_export_title">Tuonti ja vienti</string>
-    <string name="pref_section_import_export_summary">Tuo varmuuskopioita OTP Validista tai muista todennussovelluksista. Luo OTP Valid-holvisi varmuuskopioita manuaalisesti.</string>
+    <string name="pref_section_import_export_summary">Tuo varmuuskopioita Aegisista, OTP Validista tai muista todennussovelluksista. Luo manuaalisia vientejä OTP Valid -holvistasi.</string>
     <string name="pref_section_audit_log_title">Tilintarkastusloki</string>
     <string name="pref_section_audit_log_summary">Löydät listan kaikista sovelluksessa tapahtuneista tärkeistä tapahtumista.</string>
     <string name="pref_section_backups_title">Varmuuskopiot</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Vaihda koodien väriä, kun ne ovat vanhentumassa</string>
     <string name="pref_shared_issuer_account_name_title">Näytä tilin nimi vain tarvittaessa</string>
     <string name="pref_shared_issuer_account_name_summary">Näytä tilien nimet vain silloin, kun niillä on sama myöntäjä. Muiden tilien nimet piilotetaan.</string>
-    <string name="pref_account_name_position_summary_override">Tämä asetus ohitetaan laatat-näkymätilassa. Tilin nimi näytetään myöntäjän alapuolella.</string>
+    <string name="pref_account_name_position_summary_override">Valittu näkymätila (ruudut tai luettelo) ohittaa tämän asetuksen. Tilin nimi näytetään myöntäjän alapuolella.</string>
     <string name="pref_import_file_title">Tuo tiedostosta</string>
     <string name="pref_import_file_summary">Tuo todennuskoodit tiedostosta</string>
     <string name="pref_android_backups_title">Androidin pilvivarmuuskopiot</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Nimi</string>
     <string name="pref_search_behavior_type_issuer">Myöntäjä</string>
     <string name="pref_search_behavior_type_note">Muistiinpano</string>
-    <string name="pref_search_behavior_type_groups">Ryhmät</string>
+    <string name="pref_search_behavior_type_groups">Kansiot</string>
     <string name="pref_set_password_title">Vaihda salasana</string>
     <string name="pref_set_password_summary">Aseta uusi holvin avaamiseen tarvittava salasana</string>
     <string name="no_events_title">Ei raportoituja tapahtumia</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Tekstitiedosto (.TXT)</string>
     <string name="export_format_html">Verkkosivu (.HTML)</string>
     <string name="export_format_hint">Vientimuoto</string>
-    <string name="export_all_groups">Vie kaikki ryhmät</string>
-    <string name="export_choose_groups">Valitse vietävät ryhmät</string>
+    <string name="export_all_groups">Vie kaikki kansiot</string>
+    <string name="export_choose_groups">Valitse vietävät kansiot</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d ryhmä valittu</item>
-        <item quantity="other">%d ryhmää valittu</item>
+        <item quantity="one">%d kansio valittu</item>
+        <item quantity="other">%d kansiota valittu</item>
     </plurals>
-    <string name="export_no_groups_selected">Yhtään ryhmää ei ole valittu vietäväksi</string>
-    <string name="export_html_title" comment="The title of an HTML export document">OTP Valid Todennustiedoston Vienti</string>
+    <string name="export_no_groups_selected">Vietäviä kansioita ei ole valittu</string>
+    <string name="export_html_title">OTP Valid -vienti</string>
     <string name="choose_authentication_method">Turvallisuus</string>
     <string name="authentication_method_explanation">OTP Valid on turvallisuuteen keskittyvä 2FA-sovellus. Todennuskoodit talletetaan holviin, joka voidaan salata valitsemallasi salasanalla. Vaikka hyökkääjä kaappaisi salatun holvitiedostosi, hän ei pääse käsiksi sen sisältöön tietämättä salasanaasi.\n\nOlemme valinneet valmiiksi vaihtoehdon, joka sopii parhaiten laitteellesi.</string>
     <string name="authentication_method_none">Ei mitään</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Avaa\nholvi</string>
     <string name="auth_use_biometrics">Tai napauta tästä käyttääksesi <font fgcolor="#FF0D86C1">biometriaa</font></string>
     <string name="set_password">Anna salasana</string>
-    <string name="set_group">Anna ryhmän nimi</string>
+    <string name="set_group">Anna kansion nimi</string>
     <string name="set_number">Anna numero</string>
     <string name="set_password_confirm">Vahvista salasana</string>
     <string name="invalid_password">Salasana on virheellinen</string>
@@ -208,9 +208,9 @@
     <string name="edit">Muokkaa</string>
     <string name="select_all">Valitse kaikki</string>
     <string name="assign_icons">Määritä kuvakkeet</string>
-    <string name="assign_groups">Lisää ryhmään</string>
-    <string name="assign_groups_dialog_summary">Valitse ryhmä, johon haluat lisätä valitut kohteet.</string>
-    <string name="assign_groups_dialog_dropdown">Valitse ryhmä</string>
+    <string name="assign_groups">Määritä kansioon</string>
+    <string name="assign_groups_dialog_summary">Valitse kansio, johon valitut kohteet määritetään.</string>
+    <string name="assign_groups_dialog_dropdown">Valitse kansio</string>
     <string name="favorite" comment="Verb">Lisää suosikiksi</string>
     <string name="unfavorite" comment="Verb">Poista suosikeista</string>
     <string name="error_all_caps">VIRHE</string>
@@ -328,19 +328,19 @@
     <string name="unrelated_google_auth_batches_error">Vienti sisältää tietoa liittymättömästä erästä. Yritä tuoda 1 erä kerrallaan.</string>
     <string name="no_tokens_can_be_imported">Tämän seurauksena yhtäkään todennuskoodia ei voitu tuoda</string>
     <string name="unlocking_vault">Holvia avataan</string>
-    <string name="rename_group">Nimeä ryhmä uudelleen</string>
-    <string name="no_group_selection">Jos kohde ei kuulu mihinkään ryhmään, se löytyy osion ”Ei ryhmää” alta.</string>
-    <string name="remove_group">Poista ryhmä</string>
-    <string name="remove_group_description">Poistetaanko tämä ryhmä? Ryhmässä olevat kohteet merkitään automaattisesti ryhmättömiksi.</string>
-    <string name="remove_unused_groups">Poista käyttämättömät ryhmät</string>
-    <string name="remove_unused_groups_description">Haluatko varmasti poistaa kaikki ryhmät, joille ei ole määritetty kohteita?</string>
+    <string name="rename_group">Nimeä kansio uudelleen</string>
+    <string name="no_group_selection">Jos kohde ei kuulu mihinkään kansioon, se löytyy kohdasta ”Ei kansiota”.</string>
+    <string name="remove_group">Poista kansio</string>
+    <string name="remove_group_description">Haluatko varmasti poistaa tämän kansion? Sen kohteet siirtyvät automaattisesti kohtaan ”Ei kansiota”.</string>
+    <string name="remove_unused_groups">Poista käyttämättömät kansiot</string>
+    <string name="remove_unused_groups_description">Haluatko varmasti poistaa kaikki kansiot, joita ei ole määritetty millekään kohteelle?</string>
     <string name="remove_icon_pack">Poista kuvakepaketti</string>
     <string name="remove_icon_pack_description">Haluatko varmasti poistaa tämän kuvakepaketin? Tämä ei vaikuta kohteisiin, jotka käyttävät kuvakkeita tästä paketista.</string>
     <string name="details">Tiedot</string>
     <string name="show_error_details">Näytä virheen tiedot</string>
     <string name="lock">Lukitse</string>
     <string name="name">Nimi</string>
-    <string name="no_group">Ei ryhmää</string>
+    <string name="no_group">Ei kansiota</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Järjestä</string>
     <string name="sort_alphabetically">Myöntäjä (A - Ö)</string>
     <string name="sort_alphabetically_reverse">Myöntäjä (Ö - A)</string>
@@ -351,11 +351,11 @@
     <string name="sort_custom">Mukautettu</string>
     <string name="last_used">Viimeksi käytetyt</string>
     <string name="last_used_never">ei koskaan</string>
-    <string name="new_group">Uusi ryhmä…</string>
-    <string name="group">Ryhmä</string>
-    <string name="group_name_hint">Ryhmän nimi</string>
-    <string name="preference_manage_groups">Muokkaa ryhmiä</string>
-    <string name="preference_manage_groups_summary">Hallitse ja poista ryhmiäsi täällä</string>
+    <string name="new_group">Uusi kansio…</string>
+    <string name="group">Kansio</string>
+    <string name="group_name_hint">Kansion nimi</string>
+    <string name="preference_manage_groups">Muokkaa kansioita</string>
+    <string name="preference_manage_groups_summary">Hallitse ja poista kansioitasi täällä</string>
     <string name="preference_reset_usage_count">Nollaa käyttömäärä</string>
     <string name="preference_reset_usage_count_summary">Nollaa kaikkien holvisi kohteiden käyttömäärä</string>
     <string name="preference_reset_usage_count_dialog">Haluatko varmasti nollata kaikkien holvisi kohteiden käyttömäärän?</string>
@@ -366,12 +366,12 @@
     <string name="dialog_duplicate_entry_suffix_title">Lisää pääte</string>
     <string name="dialog_duplicate_entry_cancel_title">Peruuta tallennus</string>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Vahvista poisto</string>
-    <string name="pref_haptic_feedback_summary">Laitteesi värisee, kun koodit päivittyvät</string>
+    <string name="pref_haptic_feedback_summary">Värisytä laitetta, kun koodit päivittyvät tai koodi kopioidaan</string>
     <string name="pref_haptic_feedback_title">Haptinen palaute</string>
     <string name="pref_highlight_entry_title">Korosta todennuskoodit napauttamalla</string>
     <string name="pref_highlight_entry_summary">Tee todennuskoodeista helpompi erottaa toisistaan korostamalla niitä tilapäisesti napauttamalla</string>
-    <string name="pref_groups_multiselect_title">Valitse useita ryhmiä</string>
-    <string name="pref_groups_multiselect_summary">Salli useiden ryhmien valitseminen samanaikaisesti</string>
+    <string name="pref_groups_multiselect_title">Useiden kansioiden valinta</string>
+    <string name="pref_groups_multiselect_summary">Salli useiden kansioiden valitseminen samanaikaisesti</string>
     <string name="pref_minimize_on_copy_title">Pienennä kopioidessa</string>
     <string name="pref_minimize_on_copy_summary">Pienennä sovellus todennuskoodin kopioinnin jälkeen</string>
     <string name="pref_copy_behavior_title">Kopioi todennuskoodit leikepöydälle</string>
@@ -415,7 +415,7 @@
     <string name="whats_new">Mitä uutta</string>
     <string name="github_description">Lähdekoodi, ongelmat ja tietoa</string>
     <string name="license">Lisenssi</string>
-    <string name="license_description">OTP Validilla on GPLv3-lisenssi</string>
+    <string name="license_description">OTP Valid perustuu Aegis Authenticatoriin ja on lisensoitu GPLv3-lisenssillä</string>
     <string name="third_party_licenses">Kolmannen osapuolen lisenssit</string>
     <string name="third_party_licenses_description">OTP Validin käyttämien kolmannen osapuolen kirjastojen lisenssit</string>
     <string name="country_netherlands">Alankomaat</string>
@@ -461,7 +461,7 @@
     <string name="switch_camera">Vaihda kameraa</string>
     <string name="empty_list">Ei näytettäviä koodeja. Aloita kohteiden lisääminen napauttamalla plusmerkkiä oikeassa alakulmassa</string>
     <string name="empty_list_title">Ei kohteita</string>
-    <string name="empty_group_list_title">Ei ryhmiä</string>
+    <string name="empty_group_list_title">Kansioita ei löytynyt</string>
     <string name="no_icon_packs">Kuvakepaketteja ei ole vielä tuotu. Tuo yksi napauttamalla plus-merkkiä. Vihje: kokeile <a href="https://aegis-icons.github.io">aegis-iconseja</a>.</string>
     <string name="no_icon_packs_title">Ei kuvakepaketteja</string>
     <string name="pick_icon">Valitse kuvake</string>
@@ -488,7 +488,7 @@
     <string name="pref_pin_keyboard_title">Käytä PIN-näppäimistöä lukitusnäytöllä</string>
     <string name="pref_pin_keyboard_summary">Ota tämä käyttöön, jos haluat käyttää PIN-näppäimistöä lukitusnäytöllä. Tämä toimii vain numeerisilla salasanoilla</string>
     <string name="title_activity_preferences">Asetukset</string>
-    <string name="title_activity_manage_groups">Hallitse ryhmiä</string>
+    <string name="title_activity_manage_groups">Hallitse kansioita</string>
     <string name="title_activity_transfer">Siirrä kohteita</string>
     <string name="title_activity_about">Tietoja</string>
     <string name="title_activity_edit_entry">Muokkaa kohdetta</string>
@@ -524,8 +524,7 @@
     <string name="import_assign_icons_dialog_title">Määritä kuvakkeet</string>
     <string name="import_assign_icons_dialog_text">Haluatko määrittää kuvakkeet tuoduille kohteille?</string>
     <string name="importer_encrypted_exception_google_authenticator">Salattu kohde ohitettiin: %s</string>
-    <string name="importer_help_direct">Tuo %s -kohteet. Tämä edellyttää, että sovellus on asennettu laitteeseen, ja pääkäyttäjän oikeuksien myöntämistä OTP Validille.</string>
-    <string name="groups">Ryhmät</string>
+    <string name="groups">Kansiot</string>
     <string name="pref_focus_search">Keskitä haku sovelluksen avautuessa</string>
     <string name="pref_focus_search_summary">Keskitä hakukenttä heti kun sovellus avataan.</string>
     <string name="pref_grouping_halves">Puolikkaat</string>
@@ -563,4 +562,104 @@
         <item quantity="one">%d kohde valittu</item>
         <item quantity="other">%d kohdetta valittu</item>
     </plurals>
+    <string name="enter_password_otpauth_message">Tämä OTP Auth -varmuuskopio näyttää olevan salattu. Anna salasana alle.</string>
+    <string name="list_mode_title">Luettelo</string>
+    <string name="grid_mode_title">Ruudukko</string>
+    <string name="grid_view">Ruudukkonäkymä</string>
+    <string name="list_view">Luettelonäkymä</string>
+    <string name="sheet_pin">Kiinnitä</string>
+    <string name="sheet_unpin">Irrota</string>
+    <string name="sheet_share_qr">Jaa QR-koodi</string>
+    <string name="sheet_select">Valitse</string>
+    <string name="close">Sulje</string>
+    <string name="hide_notice">Piilota ilmoitus</string>
+    <string name="hide_until_next_launch">Seuraavaan käynnistykseen asti</string>
+    <string name="hide_permanently">Pysyvästi</string>
+    <string name="pref_backup_error_card_title">Näytä varmuuskopiointivirheet</string>
+    <string name="next_code_label">seuraava %1$s</string>
+    <string name="next_code_title">seuraava</string>
+    <string name="importer_help_otpauth">Valitse OTP Auth -varmuuskopiotiedosto (.otpauthdb) tai viety tili (.otpauth).</string>
+    <string name="folder_favorites">Kiinnitetyt</string>
+    <string name="folder_collapsed">suljettu</string>
+    <string name="folder_expanded">avattu</string>
+    <string name="pref_folder_view_title">Kansionäkymä</string>
+    <string name="pref_folder_view_summary">Aloita kansioiden yleiskatsauksesta ja avaa kansio nähdäksesi sen tilit</string>
+    <string name="folder_section_system">Järjestelmä</string>
+    <string name="folder_section_own">Omat kansiot</string>
+    <string name="folder_all_accounts">Kaikki tilit</string>
+    <string name="folder_no_folder">Ei kansiota</string>
+    <string name="move_to_folder">Siirrä kansioon</string>
+    <string name="edit_folders">Muokkaa kansioita</string>
+    <string name="folder_empty">Tässä kansiossa ei ole vielä tilejä</string>
+    <string name="add_folder_or_account">Lisää kansio tai tili</string>
+    <string name="add_account">Lisää tili</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Uusi kansio</string>
+    <string name="add_scan_qr">Skannaa QR-koodi</string>
+    <string name="add_scan_image">Skannaa kuva</string>
+    <string name="add_enter_manually">Syötä käsin</string>
+    <string name="rename_folder">Nimeä kansio uudelleen</string>
+    <string name="delete_folder">Poista kansio</string>
+    <string name="delete_folder_message">Kansio poistetaan. Sen tilit jäävät holviin.</string>
+    <string name="reorder_folder">Järjestä kansio</string>
+    <string name="search_no_results">Ei tuloksia</string>
+    <string name="editor_section_account">Tili</string>
+    <string name="editor_section_key">Avain</string>
+    <string name="editor_section_advanced">Lisäasetukset</string>
+    <string name="editor_section_stats">Tilastot</string>
+    <string name="import_mode_add">Lisää</string>
+    <string name="import_mode_replace">Korvaa kaikki</string>
+    <string name="import_select_all">Valitse kaikki</string>
+    <string name="import_select_none">Poista valinnat</string>
+    <string name="import_selected_count">%1$d/%2$d valittu</string>
+    <string name="import_duplicate_label">On jo olemassa</string>
+    <string name="import_folder_checkbox_description">Tuo kansio %1$s</string>
+    <string name="import_replace_title">Korvataanko kaikki tilit?</string>
+    <string name="import_replace_backup">Luo ensin varmuuskopio</string>
+    <string name="import_replace_confirm">Korvaa</string>
+    <string name="support_github_star">Tähti GitHubissa</string>
+    <string name="support_title">Tue OTP Validia</string>
+    <string name="more_options">Lisää vaihtoehtoja</string>
+    <string name="search_recent">Viimeisimmät</string>
+    <string name="support_no_browser">Selainta ei löytynyt</string>
+    <string name="pref_support_hint_title">Näytä tukiviesti</string>
+    <string name="pref_vault_logo_title">Näytä logo aloitusnäytöllä</string>
+    <string name="assign_icons_prompt_assign">Määritä</string>
+    <string name="assign_icons_manually">Määritä kuvakkeet automaattisesti</string>
+    <string name="assign_icons_none_found">Sopivia kuvakkeita ei löytynyt</string>
+    <string name="icon_pack_offer_title">Hae kuvakepaketti</string>
+    <string name="icon_pack_offer_download">Lataa aegis-icons</string>
+    <string name="icon_pack_downloading">Ladataan aegis-icons</string>
+    <string name="icon_pack_offer_choose">Valitse ZIP-tiedosto</string>
+    <string name="icon_pack_offer_not_now">Ei nyt</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d tili</item>
+        <item quantity="other">%d tiliä</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d kansio</item>
+        <item quantity="other">%d kansiota</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Tuo %d tili</item>
+        <item quantity="other">Tuo %d tiliä</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d nykyinen tili poistetaan.</item>
+        <item quantity="other">%d nykyistä tiliä poistetaan.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Määritetäänkö kuvake %d tilille?</item>
+        <item quantity="other">Määritetäänkö kuvakkeet %d tilille?</item>
+    </plurals>
+    <string name="pref_lang_system">Järjestelmän kieli</string>
+    <string name="about_privacy">Tietosuoja</string>
+    <string name="refresh_code">Seuraava koodi</string>
+    <string name="reset_icon">Palauta kuvake</string>
+    <string name="import_icon_pack">Tuo kuvakepaketti</string>
+    <string name="widget_name">Kiinnitetyt tilit</string>
+    <string name="widget_description">Kiinnitetyt tilisi. Napauta tiliä avataksesi lukituksen ja kopioidaksesi sen koodin.</string>
+    <string name="widget_open_vault">Avaa Vault</string>
+    <string name="widget_unnamed_account">Tili</string>
+    <string name="pref_widget_account_names_title">Näytä tilien nimet widgetissä</string>
 </resources>

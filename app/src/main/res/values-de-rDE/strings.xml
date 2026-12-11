@@ -551,7 +551,6 @@
     <string name="import_assign_icons_dialog_title">Symbole zuweisen</string>
     <string name="import_assign_icons_dialog_text">Möchtest du den importierten Einträgen Symbole zuweisen?</string>
     <string name="importer_encrypted_exception_google_authenticator">Verschlüsselter Eintrag wurde übersprungen: %s</string>
-    <string name="importer_help_direct">Importiere Einträge direkt aus %s. Dazu muss die App auf diesem Gerät installiert sein und OTP Valid muss Root-Zugriff gewährt werden.</string>
     <string name="groups">Ordner</string>
     <string name="pref_focus_search">Suche beim App-Start öffnen</string>
     <string name="pref_focus_search_summary">Die Suche wird sofort nach dem Öffnen der App ausgewählt.</string>
@@ -593,7 +592,6 @@
     <string name="folder_favorites">Angeheftet</string>
     <string name="folder_collapsed">eingeklappt</string>
     <string name="folder_expanded">ausgeklappt</string>
-    <string name="folder_header_description">Ordner %1$s, %2$d Einträge, %3$s</string>
     <string name="pref_folder_view_title">Ordneransicht</string>
     <string name="pref_folder_view_summary">Mit einer Ordnerübersicht starten und Ordner zum Anzeigen ihrer Konten öffnen</string>
     <string name="folder_section_system">System</string>
@@ -607,7 +605,6 @@
     <string name="add_account">Konto hinzufügen</string>
     <string name="folder_overview_title">Vault</string>
     <string name="new_folder">Neuer Ordner</string>
-    <string name="folder_link_description">%1$s, %2$d Konten</string>
     <string name="add_scan_qr">QR-Code scannen</string>
     <string name="add_scan_image">Bild scannen</string>
     <string name="add_enter_manually">Manuell eingeben</string>
@@ -647,6 +644,32 @@
     <string name="import_replace_backup">Vorher Backup erstellen</string>
     <string name="import_replace_confirm">Ersetzen</string>
     <string name="support_title">OTP Valid unterstützen</string>
+    <string name="support_github_star">Star auf GitHub</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="search_recent">Zuletzt</string>
     <string name="support_no_browser">Kein Browser gefunden</string>
     <string name="pref_support_hint_title">Support-Hinweis anzeigen</string>
+    <string name="pref_vault_logo_title">Logo auf der Startseite anzeigen</string>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Icon für %d Konto zuweisen?</item>
+        <item quantity="other">Icons für %d Konten zuweisen?</item>
+    </plurals>
+    <string name="assign_icons_prompt_assign">Zuweisen</string>
+    <string name="assign_icons_manually">Icons automatisch zuweisen</string>
+    <string name="assign_icons_none_found">Keine passenden Icons gefunden</string>
+    <string name="icon_pack_offer_title">Icon-Pack holen</string>
+    <string name="icon_pack_offer_download">aegis-icons herunterladen</string>
+    <string name="icon_pack_downloading">aegis-icons wird geladen</string>
+    <string name="icon_pack_offer_choose">ZIP-Datei auswählen</string>
+    <string name="icon_pack_offer_not_now">Nicht jetzt</string>
+    <string name="pref_lang_system">Systemsprache</string>
+    <string name="about_privacy">Datenschutz</string>
+    <string name="refresh_code">Nächster Code</string>
+    <string name="reset_icon">Icon zurücksetzen</string>
+    <string name="import_icon_pack">Icon-Paket importieren</string>
+    <string name="widget_name">Angeheftete Konten</string>
+    <string name="widget_description">Deine angehefteten Konten. Tippe auf eines, um zu entsperren und den Code zu kopieren.</string>
+    <string name="widget_open_vault">Vault öffnen</string>
+    <string name="widget_unnamed_account">Konto</string>
+    <string name="pref_widget_account_names_title">Kontonamen im Widget anzeigen</string>
 </resources>

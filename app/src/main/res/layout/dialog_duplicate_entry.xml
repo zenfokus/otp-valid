@@ -5,15 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="20dp">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:paddingTop="16dp"
-        android:text="@string/dialog_duplicate_entry_title"
-        android:textSize="20sp" />
 
     <TextView
         android:id="@+id/duplicate_warning_text"
@@ -22,8 +17,7 @@
         android:text="@string/dialog_duplicate_entry_message"
         android:textSize="16sp"
         android:textColor="?android:attr/textColorPrimary"
-        android:paddingTop="10dp"
-        android:paddingBottom="20dp" />
+        android:paddingBottom="16dp" />
 
     <LinearLayout
         android:id="@+id/overwrite_entry"
@@ -37,6 +31,7 @@
         android:focusable="true">
 
         <ImageView
+            android:importantForAccessibility="no"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="center_vertical"
@@ -78,6 +73,7 @@
         android:focusable="true">
 
         <ImageView
+            android:importantForAccessibility="no"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="center_vertical"
@@ -120,6 +116,7 @@
         android:focusable="true">
 
         <ImageView
+            android:importantForAccessibility="no"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="center_vertical"

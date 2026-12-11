@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: colours of the home screen widget, light -->
+<resources>
+    <color name="widget_background">@color/md_theme_light_surfaceContainer</color>
+    <color name="widget_text">@color/md_theme_light_onSurface</color>
+    <color name="widget_muted">@color/md_theme_light_onSurfaceVariant</color>
+    <color name="widget_divider">#DCDAE0</color>
+    <color name="widget_monogram">@color/md_theme_light_surfaceContainerHighest</color>
+    <color name="widget_on_monogram">@color/md_theme_light_onSurfaceVariant</color>
+</resources>

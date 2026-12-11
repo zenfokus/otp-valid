@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Bảo mật</string>
     <string name="pref_section_security_summary">Mã hóa, mở khóa vân tay, tự động khóa và nhiều hơn.</string>
     <string name="pref_section_import_export_title">Nhập &amp; xuất</string>
-    <string name="pref_section_import_export_summary">Nhập hoặc xuất các bản sao lưu kho.</string>
+    <string name="pref_section_import_export_summary">Nhập bản sao lưu từ Aegis, OTP Valid hoặc ứng dụng xác thực khác. Tạo bản xuất thủ công cho kho OTP Valid của bạn.</string>
     <string name="pref_section_audit_log_title">Nhật ký</string>
     <string name="pref_section_audit_log_summary">Tất cả sự kiện diễn ra trong ứng dụng.</string>
     <string name="pref_section_backups_title">Sao lưu</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Thay đổi màu sắc của mã khi mã sắp hết hạn</string>
     <string name="pref_shared_issuer_account_name_title">Hiện tên tài khoản khi cần</string>
     <string name="pref_shared_issuer_account_name_summary">Khi một dịch vụ có nhiều tài khoản. Những tên tài khoản khác sẽ ẩn.</string>
-    <string name="pref_account_name_position_summary_override">Cài đặt này bị ghi đè bởi chế độ xem theo ô. Tên tài khoản sẽ hiển thị bên dưới dịch vụ.</string>
+    <string name="pref_account_name_position_summary_override">Cài đặt này bị ghi đè bởi chế độ hiển thị đã chọn (ô hoặc danh sách). Tên tài khoản sẽ hiển thị bên dưới nhà phát hành.</string>
     <string name="pref_import_file_title">Nhập từ tệp</string>
     <string name="pref_import_file_summary">Nhập mã từ tệp</string>
     <string name="pref_android_backups_title">Sao lưu trên mây Android</string>
@@ -119,7 +119,7 @@
     <string name="pref_search_behavior_type_name">Tài khoản</string>
     <string name="pref_search_behavior_type_issuer">Dịch vụ</string>
     <string name="pref_search_behavior_type_note">Ghi chú</string>
-    <string name="pref_search_behavior_type_groups">Nhóm</string>
+    <string name="pref_search_behavior_type_groups">Thư mục</string>
     <string name="pref_set_password_title">Đổi mật khẩu</string>
     <string name="pref_set_password_summary">Đặt mật khẩu mở khóa kho mới</string>
     <string name="no_events_title">Chưa có</string>
@@ -151,13 +151,13 @@
     <string name="export_format_google_auth_uri">Văn bản thuần (.TXT)</string>
     <string name="export_format_html">Web thuần (.HTML)</string>
     <string name="export_format_hint">Định dạng xuất</string>
-    <string name="export_all_groups">Xuất tất cả nhóm</string>
-    <string name="export_choose_groups">Chọn nhóm để xuất</string>
+    <string name="export_all_groups">Xuất tất cả thư mục</string>
+    <string name="export_choose_groups">Chọn thư mục cần xuất</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="other">%d nhóm đã chọn</item>
+        <item quantity="other">Đã chọn %d thư mục</item>
     </plurals>
-    <string name="export_no_groups_selected">Chưa chọn nhóm để xuất</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Xuất OTP Valid</string>
+    <string name="export_no_groups_selected">Chưa chọn thư mục nào để xuất</string>
+    <string name="export_html_title">Bản xuất OTP Valid</string>
     <string name="choose_authentication_method">Bảo mật</string>
     <string name="authentication_method_explanation">OTP Valid là ứng dụng xác thực 2 bước chú trọng vào bảo mật. Mã xác thực được lưu trong kho mã hóa bằng mật khẩu do bạn nhập. Trường hợp kẻ tấn công lấy được tệp chứa kho này, y không thể truy cập nội dung trong kho nếu không biết mật khẩu.\n\nChúng tôi đã đề xuất tùy chọn phù hợp nhất với thiết bị của bạn.</string>
     <string name="authentication_method_none">Không</string>
@@ -172,7 +172,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Mở khóa\nkho</string>
     <string name="auth_use_biometrics">Đổi thành <font fgcolor="#FF0D86C1">vân tay</font></string>
     <string name="set_password">Vui lòng nhập mật khẩu</string>
-    <string name="set_group">Vui lòng nhập tên nhóm</string>
+    <string name="set_group">Vui lòng nhập tên thư mục</string>
     <string name="set_number">Chọn một số</string>
     <string name="set_password_confirm">Xác nhận lại mật khẩu</string>
     <string name="invalid_password">Mật khẩu không đúng</string>
@@ -207,9 +207,9 @@
     <string name="edit">Sửa</string>
     <string name="select_all">Chọn tất cả</string>
     <string name="assign_icons">Gán biểu tượng</string>
-    <string name="assign_groups">Xếp nhóm</string>
-    <string name="assign_groups_dialog_summary">Chọn nhóm muốn xếp cho các mục đã chọn.</string>
-    <string name="assign_groups_dialog_dropdown">Chọn nhóm</string>
+    <string name="assign_groups">Gán vào thư mục</string>
+    <string name="assign_groups_dialog_summary">Chọn thư mục để gán các mục đã chọn.</string>
+    <string name="assign_groups_dialog_dropdown">Chọn thư mục</string>
     <string name="favorite" comment="Verb">Thích</string>
     <string name="unfavorite" comment="Verb">Bỏ thích</string>
     <string name="error_all_caps">LỖI</string>
@@ -321,19 +321,19 @@
     <string name="unrelated_google_auth_batches_error">Bản xuất chứa thông tin về một batch không liên quan. Hãy thử nhập 1 batch mỗi lần.</string>
     <string name="no_tokens_can_be_imported">Do đó, không thể nhập mã nào</string>
     <string name="unlocking_vault">Đang mở khóa kho</string>
-    <string name="rename_group">Đổi tên nhóm</string>
-    <string name="no_group_selection">Nếu một mục không thuộc bất kỳ nhóm nào, nó sẽ ở trong \"Chưa có nhóm\".</string>
-    <string name="remove_group">Xoá nhóm</string>
-    <string name="remove_group_description">Bạn có chắc muốn xóa nhóm này? Các mục trong nhóm này sẽ tự động chuyển thành \"Chưa có nhóm\".</string>
-    <string name="remove_unused_groups">Xóa nhóm không dùng</string>
-    <string name="remove_unused_groups_description">Bạn có chắc muốn xóa tất cả nhóm trống không?</string>
+    <string name="rename_group">Đổi tên thư mục</string>
+    <string name="no_group_selection">Mục không thuộc thư mục nào sẽ nằm trong \"Không có thư mục\".</string>
+    <string name="remove_group">Xóa thư mục</string>
+    <string name="remove_group_description">Bạn có chắc muốn xóa thư mục này? Các mục trong đó sẽ tự động chuyển sang \"Không có thư mục\".</string>
+    <string name="remove_unused_groups">Xóa thư mục không dùng</string>
+    <string name="remove_unused_groups_description">Bạn có chắc muốn xóa tất cả thư mục không được gán cho mục nào?</string>
     <string name="remove_icon_pack">Xóa gói biểu tượng</string>
     <string name="remove_icon_pack_description">Bạn có chắc muốn xóa gói biểu tượng này? Các mục sử dụng biểu tượng trong gói này sẽ không bị ảnh hưởng.</string>
     <string name="details">Chi tiết</string>
     <string name="show_error_details">Xem thông tin lỗi</string>
     <string name="lock">Khóa</string>
     <string name="name">Tài khoản</string>
-    <string name="no_group">Chưa có nhóm</string>
+    <string name="no_group">Không có thư mục</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Sắp xếp</string>
     <string name="sort_alphabetically">Dịch vụ (A-Z)</string>
     <string name="sort_alphabetically_reverse">Dịch vụ (Z-A)</string>
@@ -344,11 +344,11 @@
     <string name="sort_custom">Tùy chỉnh</string>
     <string name="last_used">Dùng lần cuối</string>
     <string name="last_used_never">chưa từng</string>
-    <string name="new_group">Nhóm mới</string>
-    <string name="group">Nhóm</string>
-    <string name="group_name_hint">Tên nhóm</string>
-    <string name="preference_manage_groups">Chỉnh sửa nhóm</string>
-    <string name="preference_manage_groups_summary">Chỉnh sửa hoặc xóa nhóm</string>
+    <string name="new_group">Thư mục mới…</string>
+    <string name="group">Thư mục</string>
+    <string name="group_name_hint">Tên thư mục</string>
+    <string name="preference_manage_groups">Sửa thư mục</string>
+    <string name="preference_manage_groups_summary">Quản lý và xóa thư mục của bạn tại đây</string>
     <string name="preference_reset_usage_count">Đặt lại số lần sử dụng</string>
     <string name="preference_reset_usage_count_summary">Đối với mọi mục trong kho</string>
     <string name="preference_reset_usage_count_dialog">Bạn có chắc muốn đặt số lần sử dụng của mọi mục trong kho về 0 không?</string>
@@ -366,12 +366,12 @@
         <item quantity="other">Bạn có chắc muốn xóa %d mục có tên sau:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Xác nhận xóa</string>
-    <string name="pref_haptic_feedback_summary">Khi mã sắp được làm mới</string>
+    <string name="pref_haptic_feedback_summary">Rung thiết bị khi mã được làm mới hoặc khi sao chép mã</string>
     <string name="pref_haptic_feedback_title">Rung thiết bị</string>
     <string name="pref_highlight_entry_title">Làm nổi bật mã khi nhấn vào</string>
     <string name="pref_highlight_entry_summary">Giúp phân biệt các mã dễ hơn</string>
-    <string name="pref_groups_multiselect_title">Chọn nhiều nhóm</string>
-    <string name="pref_groups_multiselect_summary">Cho phép chọn nhiều nhóm cùng lúc</string>
+    <string name="pref_groups_multiselect_title">Chọn nhiều thư mục</string>
+    <string name="pref_groups_multiselect_summary">Cho phép chọn nhiều thư mục cùng lúc</string>
     <string name="pref_minimize_on_copy_title">Thu nhỏ ứng dụng</string>
     <string name="pref_minimize_on_copy_summary">Sau khi sao chép mã</string>
     <string name="pref_copy_behavior_title">Sao chép mã vào bộ nhớ tạm</string>
@@ -414,7 +414,7 @@
     <string name="whats_new">Có gì mới</string>
     <string name="github_description">Mã nguồn và báo lỗi</string>
     <string name="license">Giấy phép</string>
-    <string name="license_description">OTP Valid sử dụng giấy phép GPLv3</string>
+    <string name="license_description">OTP Valid dựa trên Aegis Authenticator và được cấp phép theo GPLv3</string>
     <string name="third_party_licenses">Giấy phép bên thứ ba</string>
     <string name="third_party_licenses_description">Các thư viện nguồn mở mà OTP Valid sử dụng</string>
     <string name="country_netherlands">Hà Lan</string>
@@ -459,7 +459,7 @@
     <string name="switch_camera">Đổi camera</string>
     <string name="empty_list">Chưa có mã nào. Thêm mã mới bằng cách nhấn vào dấu cộng ở góc dưới bên phải</string>
     <string name="empty_list_title">Chưa có mục nào</string>
-    <string name="empty_group_list_title">Chưa có nhóm nào</string>
+    <string name="empty_group_list_title">Không tìm thấy thư mục</string>
     <string name="no_icon_packs">Chưa nhập gói biểu tượng nào. Hãy nhấn vào ký hiệu dấu cộng để nhập một gói. Mẹo: thử <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Chưa có gói biểu tượng</string>
     <string name="pick_icon">Chọn biểu tượng</string>
@@ -485,7 +485,7 @@
     <string name="pref_pin_keyboard_title">Dùng mã PIN trên màn hình khóa</string>
     <string name="pref_pin_keyboard_summary">Chỉ áp dụng với mật khẩu là số</string>
     <string name="title_activity_preferences">Cài đặt</string>
-    <string name="title_activity_manage_groups">Quản lý nhóm</string>
+    <string name="title_activity_manage_groups">Quản lý thư mục</string>
     <string name="title_activity_transfer">Truyền các mục</string>
     <string name="title_activity_about">Giới thiệu</string>
     <string name="title_activity_edit_entry">Chỉnh sửa mục</string>
@@ -524,8 +524,7 @@
     <string name="import_assign_icons_dialog_title">Gán biểu tượng</string>
     <string name="import_assign_icons_dialog_text">Bạn có chắc muốn gán biểu tượng vào những mục đã nhập?</string>
     <string name="importer_encrypted_exception_google_authenticator">Đã bỏ qua mục mã hoá: %s</string>
-    <string name="importer_help_direct">Nhập trực tiếp các mục từ %s. Yêu cầu ứng dụng được cài đặt trên thiết bị này và OTP Valid được cấp quyền truy cập root.</string>
-    <string name="groups">Nhóm</string>
+    <string name="groups">Thư mục</string>
     <string name="pref_focus_search">Mở ngay tìm kiếm</string>
     <string name="pref_focus_search_summary">Sau khi mở ứng dụng</string>
     <string name="pref_grouping_halves">Một nửa</string>
@@ -557,4 +556,99 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="other">%d mục đã chọn</item>
     </plurals>
+    <string name="enter_password_otpauth_message">Có vẻ bản sao lưu OTP Auth này đã được mã hóa. Vui lòng nhập mật khẩu bên dưới.</string>
+    <string name="list_mode_title">Danh sách</string>
+    <string name="grid_mode_title">Lưới</string>
+    <string name="grid_view">Dạng lưới</string>
+    <string name="list_view">Dạng danh sách</string>
+    <string name="sheet_pin">Ghim</string>
+    <string name="sheet_unpin">Bỏ ghim</string>
+    <string name="sheet_share_qr">Chia sẻ mã QR</string>
+    <string name="sheet_select">Chọn</string>
+    <string name="close">Đóng</string>
+    <string name="hide_notice">Ẩn thông báo</string>
+    <string name="hide_until_next_launch">Đến lần mở tiếp theo</string>
+    <string name="hide_permanently">Vĩnh viễn</string>
+    <string name="pref_backup_error_card_title">Hiển thị lỗi sao lưu</string>
+    <string name="next_code_label">tiếp theo %1$s</string>
+    <string name="next_code_title">tiếp theo</string>
+    <string name="importer_help_otpauth">Chọn tệp sao lưu OTP Auth (.otpauthdb) hoặc tài khoản đã xuất (.otpauth).</string>
+    <string name="folder_favorites">Đã ghim</string>
+    <string name="folder_collapsed">đã thu gọn</string>
+    <string name="folder_expanded">đã mở rộng</string>
+    <string name="pref_folder_view_title">Chế độ thư mục</string>
+    <string name="pref_folder_view_summary">Bắt đầu với tổng quan thư mục và mở một thư mục để xem các tài khoản trong đó</string>
+    <string name="folder_section_system">Hệ thống</string>
+    <string name="folder_section_own">Thư mục của tôi</string>
+    <string name="folder_all_accounts">Tất cả tài khoản</string>
+    <string name="folder_no_folder">Không có thư mục</string>
+    <string name="move_to_folder">Chuyển vào thư mục</string>
+    <string name="edit_folders">Sửa thư mục</string>
+    <string name="folder_empty">Chưa có tài khoản nào trong thư mục này</string>
+    <string name="add_folder_or_account">Thêm thư mục hoặc tài khoản</string>
+    <string name="add_account">Thêm tài khoản</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Thư mục mới</string>
+    <string name="add_scan_qr">Quét mã QR</string>
+    <string name="add_scan_image">Quét hình ảnh</string>
+    <string name="add_enter_manually">Nhập thủ công</string>
+    <string name="rename_folder">Đổi tên thư mục</string>
+    <string name="delete_folder">Xóa thư mục</string>
+    <string name="delete_folder_message">Thư mục sẽ bị xóa. Các tài khoản của nó vẫn ở trong kho.</string>
+    <string name="reorder_folder">Sắp xếp lại thư mục</string>
+    <string name="search_no_results">Không có kết quả</string>
+    <string name="editor_section_account">Tài khoản</string>
+    <string name="editor_section_key">Khóa</string>
+    <string name="editor_section_advanced">Nâng cao</string>
+    <string name="editor_section_stats">Thống kê</string>
+    <string name="import_mode_add">Thêm</string>
+    <string name="import_mode_replace">Thay thế tất cả</string>
+    <string name="import_select_all">Chọn tất cả</string>
+    <string name="import_select_none">Bỏ chọn tất cả</string>
+    <string name="import_selected_count">Đã chọn %1$d/%2$d</string>
+    <string name="import_duplicate_label">Đã tồn tại</string>
+    <string name="import_folder_checkbox_description">Nhập thư mục %1$s</string>
+    <string name="import_replace_title">Thay thế tất cả tài khoản?</string>
+    <string name="import_replace_backup">Tạo bản sao lưu trước</string>
+    <string name="import_replace_confirm">Thay thế</string>
+    <string name="support_github_star">Gắn sao trên GitHub</string>
+    <string name="support_title">Ủng hộ OTP Valid</string>
+    <string name="more_options">Tùy chọn khác</string>
+    <string name="search_recent">Gần đây</string>
+    <string name="support_no_browser">Không tìm thấy trình duyệt</string>
+    <string name="pref_support_hint_title">Hiển thị lời mời ủng hộ</string>
+    <string name="pref_vault_logo_title">Hiển thị logo trên màn hình chính</string>
+    <string name="assign_icons_prompt_assign">Gán</string>
+    <string name="assign_icons_manually">Tự động gán biểu tượng</string>
+    <string name="assign_icons_none_found">Không tìm thấy biểu tượng phù hợp</string>
+    <string name="icon_pack_offer_title">Tải gói biểu tượng</string>
+    <string name="icon_pack_offer_download">Tải xuống aegis-icons</string>
+    <string name="icon_pack_downloading">Đang tải xuống aegis-icons</string>
+    <string name="icon_pack_offer_choose">Chọn tệp ZIP</string>
+    <string name="icon_pack_offer_not_now">Để sau</string>
+    <plurals name="folder_account_count">
+        <item quantity="other">%d tài khoản</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="other">%d thư mục</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="other">Nhập %d tài khoản</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="other">%d tài khoản hiện có sẽ bị xóa.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="other">Gán biểu tượng cho %d tài khoản?</item>
+    </plurals>
+    <string name="pref_lang_system">Ngôn ngữ hệ thống</string>
+    <string name="about_privacy">Quyền riêng tư</string>
+    <string name="refresh_code">Mã tiếp theo</string>
+    <string name="reset_icon">Đặt lại biểu tượng</string>
+    <string name="import_icon_pack">Nhập gói biểu tượng</string>
+    <string name="widget_name">Tài khoản đã ghim</string>
+    <string name="widget_description">Các tài khoản bạn đã ghim. Nhấn vào một tài khoản để mở khóa và sao chép mã.</string>
+    <string name="widget_open_vault">Mở Vault</string>
+    <string name="widget_unnamed_account">Tài khoản</string>
+    <string name="pref_widget_account_names_title">Hiện tên tài khoản trong tiện ích</string>
 </resources>

@@ -44,7 +44,7 @@ public class FolderLinkHolder extends RecyclerView.ViewHolder {
 
         _name.setText(name);
         _count.setText(String.valueOf(link.getCount()));
-        itemView.setContentDescription(context.getString(R.string.folder_link_description, name, link.getCount()));
+        itemView.setContentDescription(name + ", " + context.getResources().getQuantityString(R.plurals.folder_account_count, link.getCount(), link.getCount()));
     }
 
     @NonNull

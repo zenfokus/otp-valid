@@ -33,6 +33,10 @@ public class IconPackAdapter extends RecyclerView.Adapter<IconPackHolder> {
         }
     }
 
+    public boolean hasIconPack(IconPack pack) {
+        return _iconPacks.contains(pack);
+    }
+
     public void removeIconPack(IconPack pack) {
         int position = _iconPacks.indexOf(pack);
         if (position >= 0) {

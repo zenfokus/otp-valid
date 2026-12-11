@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">安全</string>
     <string name="pref_section_security_summary">配置加密、生物识别解锁、自动锁定和其他安全设置。</string>
     <string name="pref_section_import_export_title">导入 &amp; 导出</string>
-    <string name="pref_section_import_export_summary">导入 OTP Valid 或其他身份验证程序的备份。创建您的 OTP Valid 数据库的手动导出。</string>
+    <string name="pref_section_import_export_summary">导入 Aegis、OTP Valid 或其他身份验证器应用的备份。手动导出您的 OTP Valid 保险库。</string>
     <string name="pref_section_audit_log_title">审计日志</string>
     <string name="pref_section_audit_log_summary">查找应用内发生的所有报告的重要事件列表。</string>
     <string name="pref_section_backups_title">备份</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">当代码即将过期时，更改代码的颜色</string>
     <string name="pref_shared_issuer_account_name_title">仅在必要时显示账户名</string>
     <string name="pref_shared_issuer_account_name_summary">仅在多项具有相同颁发者时显示账户名。隐藏其他账户名。</string>
-    <string name="pref_account_name_position_summary_override">此设置被瓷贴视图模式覆盖。账户名将显示在发行者下方。</string>
+    <string name="pref_account_name_position_summary_override">此设置会被所选视图模式（磁贴或列表）覆盖。账户名称将显示在发行方下方。</string>
     <string name="pref_import_file_title">从文件导入</string>
     <string name="pref_import_file_summary">从文件导入令牌</string>
     <string name="pref_android_backups_title">Android 云备份</string>
@@ -119,7 +119,7 @@
     <string name="pref_search_behavior_type_name">名称</string>
     <string name="pref_search_behavior_type_issuer">颁发者</string>
     <string name="pref_search_behavior_type_note">备注</string>
-    <string name="pref_search_behavior_type_groups">分组</string>
+    <string name="pref_search_behavior_type_groups">文件夹</string>
     <string name="pref_set_password_title">更改密码</string>
     <string name="pref_set_password_summary">设置解锁数据库所需的新密码</string>
     <string name="no_events_title">没有报告的事件</string>
@@ -151,13 +151,13 @@
     <string name="export_format_google_auth_uri">文本文件 (.TXT)</string>
     <string name="export_format_html">网页 (.HTML)</string>
     <string name="export_format_hint">导出格式</string>
-    <string name="export_all_groups">导出所有组</string>
-    <string name="export_choose_groups">选择要导出的组</string>
+    <string name="export_all_groups">导出所有文件夹</string>
+    <string name="export_choose_groups">选择要导出的文件夹</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="other">已选择 %d 个群组</item>
+        <item quantity="other">已选择 %d 个文件夹</item>
     </plurals>
-    <string name="export_no_groups_selected">没有选择要导出的组</string>
-    <string name="export_html_title" comment="The title of an HTML export document">OTP Valid 身份验证器导出</string>
+    <string name="export_no_groups_selected">未选择要导出的文件夹</string>
+    <string name="export_html_title">OTP Valid 导出</string>
     <string name="choose_authentication_method">安全</string>
     <string name="authentication_method_explanation">OTP Valid 是一款专注于安全性的双重认证（2FA）应用。令牌存储在数据库中，可以选择使用您选择的密码进行加密。如果攻击者获得了加密的数据库文件，他们将无法在不知道密码的情况下访问内容。\n\n我们已预先选择了我们认为最适合您的设备的选项。</string>
     <string name="authentication_method_none">无</string>
@@ -171,7 +171,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">解锁\n数据库</string>
     <string name="auth_use_biometrics">或者点击此处以使用 <font fgcolor="#FF0D86C1">生物识别</font></string>
     <string name="set_password">请输入密码</string>
-    <string name="set_group">请输入分组名称</string>
+    <string name="set_group">请输入文件夹名称</string>
     <string name="set_number">请选择时长</string>
     <string name="set_password_confirm">请确认密码</string>
     <string name="invalid_password">密码错误</string>
@@ -206,9 +206,9 @@
     <string name="edit">编辑</string>
     <string name="select_all">全选</string>
     <string name="assign_icons">分配图标</string>
-    <string name="assign_groups">分配给组</string>
-    <string name="assign_groups_dialog_summary">选择您想要将选中条目分配到的组。</string>
-    <string name="assign_groups_dialog_dropdown">选择组</string>
+    <string name="assign_groups">分配到文件夹</string>
+    <string name="assign_groups_dialog_summary">选择要将所选条目分配到的文件夹。</string>
+    <string name="assign_groups_dialog_dropdown">选择文件夹</string>
     <string name="favorite" comment="Verb">加入收藏</string>
     <string name="unfavorite" comment="Verb">取消收藏</string>
     <string name="error_all_caps">错误</string>
@@ -320,19 +320,19 @@
     <string name="unrelated_google_auth_batches_error">导出文件包含多个批次的内容。请一次只导入一个批次。</string>
     <string name="no_tokens_can_be_imported">没有可导入的令牌</string>
     <string name="unlocking_vault">解锁数据库</string>
-    <string name="rename_group">重命名组</string>
-    <string name="no_group_selection">不在任何组中的条目会出现在“无分组”中。</string>
-    <string name="remove_group">删除分组</string>
-    <string name="remove_group_description">您确定要删除这个分组吗？此分组内的条目将自动移动到“无分组”。</string>
-    <string name="remove_unused_groups">删除未使用的组</string>
-    <string name="remove_unused_groups_description">您确定要删除所有未分配条目的组吗？</string>
+    <string name="rename_group">重命名文件夹</string>
+    <string name="no_group_selection">不属于任何文件夹的条目可在“无文件夹”中找到。</string>
+    <string name="remove_group">移除文件夹</string>
+    <string name="remove_group_description">确定要移除此文件夹吗？其中的条目将自动移至“无文件夹”。</string>
+    <string name="remove_unused_groups">删除未使用的文件夹</string>
+    <string name="remove_unused_groups_description">确定要删除所有未分配给任何条目的文件夹吗？</string>
     <string name="remove_icon_pack">删除图标包</string>
     <string name="remove_icon_pack_description">您确定要删除此图标包吗？使用此包图标的条目不会受到影响。</string>
     <string name="details">详细信息</string>
     <string name="show_error_details">显示错误详情</string>
     <string name="lock">锁定</string>
     <string name="name">名称</string>
-    <string name="no_group">无分组</string>
+    <string name="no_group">无文件夹</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">排序</string>
     <string name="sort_alphabetically">服务商（从 A 到 Z）</string>
     <string name="sort_alphabetically_reverse">服务商（从 Z 到 A）</string>
@@ -343,11 +343,11 @@
     <string name="sort_custom">自定义</string>
     <string name="last_used">上次使用</string>
     <string name="last_used_never">从不</string>
-    <string name="new_group">新建分组…</string>
-    <string name="group">分组</string>
-    <string name="group_name_hint">分组名称</string>
-    <string name="preference_manage_groups">编辑分组</string>
-    <string name="preference_manage_groups_summary">管理和删除您的分组</string>
+    <string name="new_group">新建文件夹…</string>
+    <string name="group">文件夹</string>
+    <string name="group_name_hint">文件夹名称</string>
+    <string name="preference_manage_groups">编辑文件夹</string>
+    <string name="preference_manage_groups_summary">在此管理和删除您的文件夹</string>
     <string name="preference_reset_usage_count">重置使用计数</string>
     <string name="preference_reset_usage_count_summary">重置数据库中每个条目的使用计数</string>
     <string name="preference_reset_usage_count_dialog">您确定要将数据库中所有条目的使用计数设置为 0？</string>
@@ -365,12 +365,12 @@
         <item quantity="other">您确定要删除以下名称的 %d 条记录：\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">确认删除</string>
-    <string name="pref_haptic_feedback_summary">代码刷新时使您的设备振动</string>
+    <string name="pref_haptic_feedback_summary">验证码刷新或复制验证码时让设备振动</string>
     <string name="pref_haptic_feedback_title">触觉反馈</string>
     <string name="pref_highlight_entry_title">点击时高亮令牌</string>
     <string name="pref_highlight_entry_summary">使令牌在点击后暂时高亮显示以便区分</string>
-    <string name="pref_groups_multiselect_title">多选分组</string>
-    <string name="pref_groups_multiselect_summary">允许同时选中多个分组</string>
+    <string name="pref_groups_multiselect_title">多选文件夹</string>
+    <string name="pref_groups_multiselect_summary">允许同时选择多个文件夹</string>
     <string name="pref_minimize_on_copy_title">复制时最小化</string>
     <string name="pref_minimize_on_copy_summary">复制令牌后最小化应用</string>
     <string name="pref_copy_behavior_title">复制令牌到剪贴板</string>
@@ -413,7 +413,7 @@
     <string name="whats_new">新增功能</string>
     <string name="github_description">源代码，问题和信息</string>
     <string name="license">代码许可</string>
-    <string name="license_description">OTP Valid 身份验证器在 GPLv3 下授权</string>
+    <string name="license_description">OTP Valid 基于 Aegis Authenticator，采用 GPLv3 许可证</string>
     <string name="third_party_licenses">第三方许可</string>
     <string name="third_party_licenses_description">OTP Valid 用到的第三方库的许可</string>
     <string name="country_netherlands">荷兰</string>
@@ -457,7 +457,7 @@
     <string name="switch_camera">切换摄像头</string>
     <string name="empty_list">没有可显示的验证码。点击右下角的加号，开始添加条目</string>
     <string name="empty_list_title">未找到条目</string>
-    <string name="empty_group_list_title">未找到分组</string>
+    <string name="empty_group_list_title">未找到文件夹</string>
     <string name="no_icon_packs">尚未导入图标包。点击加号标记来导入一个。提示：尝试 <a href="https://aegis-icons.github.io">aegis-icons</a>。</string>
     <string name="no_icon_packs_title">没有图标包</string>
     <string name="pick_icon">选择一个图标</string>
@@ -483,7 +483,7 @@
     <string name="pref_pin_keyboard_title">在锁屏界面上使用 PIN 键盘</string>
     <string name="pref_pin_keyboard_summary">如果您想要在锁屏界面启用 PIN 键盘，请启用此选项。这只适用于数字密码</string>
     <string name="title_activity_preferences">设置</string>
-    <string name="title_activity_manage_groups">管理分组</string>
+    <string name="title_activity_manage_groups">管理文件夹</string>
     <string name="title_activity_transfer">转移条目</string>
     <string name="title_activity_about">关于</string>
     <string name="title_activity_edit_entry">编辑条目</string>
@@ -522,8 +522,7 @@
     <string name="import_assign_icons_dialog_title">分配图标</string>
     <string name="import_assign_icons_dialog_text">您想给导入的条目分配图标吗？</string>
     <string name="importer_encrypted_exception_google_authenticator">加密条目已跳过：%s</string>
-    <string name="importer_help_direct">直接导入来自 %s 的条目。这要求将应用程序安装在此设备上，并授予 OTP Valid root 权限。</string>
-    <string name="groups">分组</string>
+    <string name="groups">文件夹</string>
     <string name="pref_focus_search">应用启动后聚焦搜索</string>
     <string name="pref_focus_search_summary">打开应用程序后立即聚焦搜索</string>
     <string name="pref_grouping_halves">均分</string>
@@ -555,4 +554,99 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="other">已选择 %d 个项目</item>
     </plurals>
+    <string name="enter_password_otpauth_message">此 OTP Auth 备份似乎已加密。请在下方输入密码。</string>
+    <string name="list_mode_title">列表</string>
+    <string name="grid_mode_title">网格</string>
+    <string name="grid_view">网格视图</string>
+    <string name="list_view">列表视图</string>
+    <string name="sheet_pin">置顶</string>
+    <string name="sheet_unpin">取消置顶</string>
+    <string name="sheet_share_qr">分享二维码</string>
+    <string name="sheet_select">选择</string>
+    <string name="close">关闭</string>
+    <string name="hide_notice">隐藏提示</string>
+    <string name="hide_until_next_launch">直到下次启动</string>
+    <string name="hide_permanently">永久</string>
+    <string name="pref_backup_error_card_title">显示备份错误</string>
+    <string name="next_code_label">下一个 %1$s</string>
+    <string name="next_code_title">下一个</string>
+    <string name="importer_help_otpauth">请提供 OTP Auth 备份文件 (.otpauthdb) 或导出的账户 (.otpauth)。</string>
+    <string name="folder_favorites">已置顶</string>
+    <string name="folder_collapsed">已折叠</string>
+    <string name="folder_expanded">已展开</string>
+    <string name="pref_folder_view_title">文件夹视图</string>
+    <string name="pref_folder_view_summary">从文件夹概览开始，打开文件夹查看其中的账户</string>
+    <string name="folder_section_system">系统</string>
+    <string name="folder_section_own">我的文件夹</string>
+    <string name="folder_all_accounts">所有账户</string>
+    <string name="folder_no_folder">无文件夹</string>
+    <string name="move_to_folder">移至文件夹</string>
+    <string name="edit_folders">编辑文件夹</string>
+    <string name="folder_empty">此文件夹中还没有账户</string>
+    <string name="add_folder_or_account">添加文件夹或账户</string>
+    <string name="add_account">添加账户</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">新建文件夹</string>
+    <string name="add_scan_qr">扫描二维码</string>
+    <string name="add_scan_image">扫描图片</string>
+    <string name="add_enter_manually">手动输入</string>
+    <string name="rename_folder">重命名文件夹</string>
+    <string name="delete_folder">删除文件夹</string>
+    <string name="delete_folder_message">文件夹将被删除，其中的账户会保留在保险库中。</string>
+    <string name="reorder_folder">调整文件夹顺序</string>
+    <string name="search_no_results">无结果</string>
+    <string name="editor_section_account">账户</string>
+    <string name="editor_section_key">密钥</string>
+    <string name="editor_section_advanced">高级</string>
+    <string name="editor_section_stats">统计</string>
+    <string name="import_mode_add">添加</string>
+    <string name="import_mode_replace">全部替换</string>
+    <string name="import_select_all">全选</string>
+    <string name="import_select_none">全不选</string>
+    <string name="import_selected_count">已选择 %1$d / %2$d</string>
+    <string name="import_duplicate_label">已存在</string>
+    <string name="import_folder_checkbox_description">导入文件夹 %1$s</string>
+    <string name="import_replace_title">替换所有账户？</string>
+    <string name="import_replace_backup">先创建备份</string>
+    <string name="import_replace_confirm">替换</string>
+    <string name="support_github_star">在 GitHub 上加星</string>
+    <string name="support_title">支持 OTP Valid</string>
+    <string name="more_options">更多选项</string>
+    <string name="search_recent">最近</string>
+    <string name="support_no_browser">未找到浏览器</string>
+    <string name="pref_support_hint_title">显示支持提示</string>
+    <string name="pref_vault_logo_title">在主屏幕显示徽标</string>
+    <string name="assign_icons_prompt_assign">分配</string>
+    <string name="assign_icons_manually">自动分配图标</string>
+    <string name="assign_icons_none_found">未找到匹配的图标</string>
+    <string name="icon_pack_offer_title">获取图标包</string>
+    <string name="icon_pack_offer_download">下载 aegis-icons</string>
+    <string name="icon_pack_downloading">正在下载 aegis-icons</string>
+    <string name="icon_pack_offer_choose">选择 ZIP 文件</string>
+    <string name="icon_pack_offer_not_now">以后再说</string>
+    <plurals name="folder_account_count">
+        <item quantity="other">%d 个账户</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="other">%d 个文件夹</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="other">导入 %d 个账户</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="other">将删除 %d 个现有账户。</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="other">为 %d 个账户分配图标？</item>
+    </plurals>
+    <string name="pref_lang_system">系统语言</string>
+    <string name="about_privacy">隐私</string>
+    <string name="refresh_code">下一个验证码</string>
+    <string name="reset_icon">重置图标</string>
+    <string name="import_icon_pack">导入图标包</string>
+    <string name="widget_name">已置顶的账户</string>
+    <string name="widget_description">你置顶的账户。点按一个账户即可解锁并复制其验证码。</string>
+    <string name="widget_open_vault">打开 Vault</string>
+    <string name="widget_unnamed_account">账户</string>
+    <string name="pref_widget_account_names_title">在小部件中显示账户名称</string>
 </resources>

@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Seguranza</string>
     <string name="pref_section_security_summary">Configura\'l cifráu, el bloquéu biométricu, el bloquéu automáticu ya otros valores de seguranza.</string>
     <string name="pref_section_import_export_title">Importación ya esportación</string>
-    <string name="pref_section_import_export_summary">Importa les copies de seguranza d\'Aeguis o d\'otres aplicaciones del mesmu tipu. Crea ficheros d\'esportación manuales de l\'arca d\'Aeguis.</string>
+    <string name="pref_section_import_export_summary">Importa copies de seguranza d\'Aegis, OTP Valid o otres aplicaciones d\'autenticación. Fai esportaciones manuales de la to caxa fuerte d\'OTP Valid.</string>
     <string name="pref_section_audit_log_title">Rexistros d\'auditoría</string>
     <string name="pref_section_backups_title">Copies de seguranza</string>
     <string name="pref_section_backups_summary">Configura\'l llugar onde s\'atroxen les copies de seguranza o activa la participación nel sistema de copies de seguranza na ñube d\'Android.</string>
@@ -107,7 +107,7 @@
     <string name="pref_search_behavior_type_name">Nome</string>
     <string name="pref_search_behavior_type_issuer">Emisor</string>
     <string name="pref_search_behavior_type_note">Nota</string>
-    <string name="pref_search_behavior_type_groups">Grupos</string>
+    <string name="pref_search_behavior_type_groups">Carpetes</string>
     <string name="pref_set_password_title">Camudar la contraseña</string>
     <string name="pref_set_password_summary">Configura la contraseña que vas precisar pa desbloquiar l\'arca</string>
     <string name="no_events_title">Nun s\'informó de nengún eventu</string>
@@ -138,12 +138,12 @@
     <string name="export_format_google_auth_uri">Ficheru de testu (.TXT)</string>
     <string name="export_format_html">Páxina web (.HTML)</string>
     <string name="export_format_hint">Formatu de la esportación</string>
-    <string name="export_all_groups">Esportar tolos grupos</string>
+    <string name="export_all_groups">Esportar toles carpetes</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">Seleicionóse %d grupu</item>
-        <item quantity="other">Seleicionáronse %d grupos</item>
+        <item quantity="one">%d carpeta seleicionada</item>
+        <item quantity="other">%d carpetes seleicionaes</item>
     </plurals>
-    <string name="export_html_title" comment="The title of an HTML export document">Esportación d\'Aeguis Authenticator</string>
+    <string name="export_html_title">Esportación d\'OTP Valid</string>
     <string name="choose_authentication_method">Seguranza</string>
     <string name="authentication_method_explanation">OTP Valid ye una aplicación enfocada na seguranza p\'autenticase en dos pasos. Los pases atróxense nuna arca que se pue cifrar cola contraseña qu\'escueyas, polo que si un atacante consigue\'l ficheru cifráu de l\'arca, nun va ser a acceder al so conteníu si nun sabe la contraseña.\n\nSeleicionemos por ti la opción que nos paez más afayadiza pal preséu.</string>
     <string name="authentication_method_none">Nada</string>
@@ -157,7 +157,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Desbloquéu\nde l\'arca</string>
     <string name="auth_use_biometrics">O toca equí pa usar la <font fgcolor="#FF0D86C1">biometría</font></string>
     <string name="set_password">Introduz una contraseña</string>
-    <string name="set_group">Introduz un nome pal grupu</string>
+    <string name="set_group">Introduz un nome pa la carpeta</string>
     <string name="set_number">Introduz un númberu</string>
     <string name="set_password_confirm">Confirma la contraseña</string>
     <string name="invalid_password">La contraseña ye incorreuta</string>
@@ -186,7 +186,7 @@
     <string name="set_up_biometric">Configuración del desbloquéu biométricu</string>
     <string name="copy">Copiar</string>
     <string name="edit">Editar</string>
-    <string name="assign_groups_dialog_dropdown">Seleiciona un grupu</string>
+    <string name="assign_groups_dialog_dropdown">Seleicionar una carpeta</string>
     <string name="favorite" comment="Verb">Meter en Favoritos</string>
     <string name="unfavorite" comment="Verb">Quitar en Favoritos</string>
     <string name="error_all_caps">ERROR</string>
@@ -294,17 +294,17 @@
     <string name="unrelated_google_auth_batches_error">La esportación contién información d\'un llote que nun tien rellación. Prueba a importar llotes d\'unu nunu.</string>
     <string name="no_tokens_can_be_imported">Como resultáu, nun se pue importar nengún pase</string>
     <string name="unlocking_vault">Desbloquiando l\'arca</string>
-    <string name="rename_group">Renomar grupu</string>
-    <string name="remove_group">Desaniciu d\'un grupu</string>
-    <string name="remove_group_description">¿De xuru que quies quitar esti grupu? Les entraes d\'esti grupu cambien automáticamente al grupu «Ensin grupu».</string>
-    <string name="remove_unused_groups">Desaniciar grupos ensin usu</string>
+    <string name="rename_group">Renomar la carpeta</string>
+    <string name="remove_group">Quitar la carpeta</string>
+    <string name="remove_group_description">¿De xuru que quies quitar esta carpeta? Les sos entraes van pasar automáticamente a «Ensin carpeta».</string>
+    <string name="remove_unused_groups">Desaniciar les carpetes ensin usar</string>
     <string name="remove_icon_pack">Desaniciu d\'un paquete d\'iconos</string>
     <string name="remove_icon_pack_description">¿De xuru que quies quitar esti paquete d\'iconos? Esta aición nun va tener nengún efeutu sobre les entraes qu\'usen iconos d\'esti paquete.</string>
     <string name="details">Detalles</string>
     <string name="show_error_details">Amosar los detalles del error</string>
     <string name="lock">Bloquiar</string>
     <string name="name">Nome</string>
-    <string name="no_group">Ensin grupu</string>
+    <string name="no_group">Ensin carpeta</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Ordenar</string>
     <string name="sort_alphabetically">Emisor (de l\'A a la Z)</string>
     <string name="sort_alphabetically_reverse">Emisor (de la Z a l\'A)</string>
@@ -314,11 +314,11 @@
     <string name="sort_last_used">Últimu usu</string>
     <string name="sort_custom">Orde personalizáu</string>
     <string name="last_used">Últimu usu</string>
-    <string name="new_group">Grupu nuevu…</string>
-    <string name="group">Grupu</string>
-    <string name="group_name_hint">Nome del grupu</string>
-    <string name="preference_manage_groups">Editar los grupos</string>
-    <string name="preference_manage_groups_summary">Xestiona ya desanicia los grupos equí</string>
+    <string name="new_group">Carpeta nueva…</string>
+    <string name="group">Carpeta</string>
+    <string name="group_name_hint">Nome de la carpeta</string>
+    <string name="preference_manage_groups">Editar les carpetes</string>
+    <string name="preference_manage_groups_summary">Xestiona y desanicia equí les tos carpetes</string>
     <string name="preference_reset_usage_count">Reafitar el númberu d\'usos</string>
     <string name="preference_reset_usage_count_summary">Reafita\'l númberu d\'usos de toles entraes de l\'arca</string>
     <string name="preference_reset_usage_count_dialog">¿De xuru que quies reafitar el númberu d\'usos de toles entraes de l\'arca?</string>
@@ -363,7 +363,7 @@
     <string name="whats_new">Les novedaes</string>
     <string name="github_description">El códigu fonte, los problemes ya más información</string>
     <string name="license">Llicencia</string>
-    <string name="license_description">OTP Valid llicénciase baxo la GPLv3</string>
+    <string name="license_description">OTP Valid básase n\'Aegis Authenticator y tien la llicencia GPLv3</string>
     <string name="third_party_licenses">Llicencies de terceros</string>
     <string name="third_party_licenses_description">Les llicencies de les biblioteques de terceros qu\'usa OTP Valid</string>
     <string name="country_netherlands">Países Baxos</string>
@@ -391,7 +391,7 @@
     <string name="switch_camera">Cambiar de cámara</string>
     <string name="empty_list">Nun hai nengún códigu p\'amosar. Comienza a amestar entraes pente\'l botón «+» de la esquina baxera derecha</string>
     <string name="empty_list_title">Nun s\'atopó nenguna entrada</string>
-    <string name="empty_group_list_title">Nun s\'atopó nengún grupu</string>
+    <string name="empty_group_list_title">Nun s\'atoparon carpetes</string>
     <string name="no_icon_packs">Entá nun s\'importó nengún paquete d\'iconos. Toca\'l botón «+» pa importar unu. Conseyu: prueba <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nun hai nengún paquete d\'iconos</string>
     <string name="pick_icon">Escoyeta d\'un iconu</string>
@@ -416,7 +416,7 @@
     <string name="pref_pin_keyboard_title">Tecláu numbéricu na pantalla de bloquéu</string>
     <string name="pref_pin_keyboard_summary">Activa esta opción si quies tener el tecláu númbericu na pantalla de bloquéu. Esta opción namás funciona coles contraseñes numbériques</string>
     <string name="title_activity_preferences">Configuración</string>
-    <string name="title_activity_manage_groups">Xestión de grupos</string>
+    <string name="title_activity_manage_groups">Xestionar les carpetes</string>
     <string name="title_activity_transfer">Tresferencia d\'entraes</string>
     <string name="title_activity_about">Tocante a</string>
     <string name="title_activity_edit_entry">Edición d\'una entrada</string>
@@ -445,8 +445,7 @@
     <string name="importer_help_totp_authenticator">Forni un ficheru d\'esportación de TOTP Authenticator.</string>
     <string name="importer_help_winauth">Forni un ficheru d\'esportación de WinAuth.</string>
     <string name="importer_encrypted_exception_google_authenticator">Entrada cifrada que se saltó: %s</string>
-    <string name="importer_help_direct">Importa les entraes direutamente de: %s. Esta opción rique que l\'aplicación tea instalada nel preséu ya qu\'OTP Valid tenga condedíu l\'accesu de root.</string>
-    <string name="groups">Grupos</string>
+    <string name="groups">Carpetes</string>
     <string name="pref_focus_search">Enfocar la busca al aniciar l\'aplicación</string>
     <string name="pref_focus_search_summary">Enfoca la busca namás abrir l\'aplicación.</string>
     <string name="pref_grouping_halves">Metaes</string>
@@ -467,4 +466,114 @@
         <item quantity="one">Seleicionóse %d elementu</item>
         <item quantity="other">Seleicionáronse %d elementos</item>
     </plurals>
+    <string name="enter_password_otpauth_message">Paez qu\'esta copia de seguranza d\'OTP Auth ta cifrada. Introduz la contraseña darréu.</string>
+    <string name="list_mode_title">Llista</string>
+    <string name="grid_mode_title">Rexáu</string>
+    <string name="grid_view">Vista en rexáu</string>
+    <string name="list_view">Vista en llista</string>
+    <string name="sheet_pin">Fixar</string>
+    <string name="sheet_unpin">Desfixar</string>
+    <string name="sheet_share_qr">Compartir el códigu QR</string>
+    <string name="sheet_select">Seleicionar</string>
+    <string name="close">Zarrar</string>
+    <string name="hide_notice">Anubrir l\'avisu</string>
+    <string name="hide_until_next_launch">Hasta\'l próximu aniciu</string>
+    <string name="hide_permanently">Dafechu</string>
+    <string name="pref_backup_error_card_title">Amosar los errores de la copia de seguranza</string>
+    <string name="next_code_label">siguiente %1$s</string>
+    <string name="next_code_title">siguiente</string>
+    <string name="importer_help_otpauth">Fornez un ficheru de copia de seguranza d\'OTP Auth (.otpauthdb) o una cuenta esportada (.otpauth).</string>
+    <string name="folder_favorites">Fixaes</string>
+    <string name="folder_collapsed">recoyida</string>
+    <string name="folder_expanded">espandida</string>
+    <string name="pref_folder_view_title">Vista de carpetes</string>
+    <string name="pref_folder_view_summary">Aniciar con una vista xeneral de carpetes y abrir una carpeta pa ver les sos cuentes</string>
+    <string name="folder_section_system">Sistema</string>
+    <string name="folder_section_own">Les mios carpetes</string>
+    <string name="folder_all_accounts">Toles cuentes</string>
+    <string name="folder_no_folder">Ensin carpeta</string>
+    <string name="move_to_folder">Mover a una carpeta</string>
+    <string name="edit_folders">Editar les carpetes</string>
+    <string name="folder_empty">Entá nun hai cuentes nesta carpeta</string>
+    <string name="add_folder_or_account">Amestar una carpeta o una cuenta</string>
+    <string name="add_account">Amestar una cuenta</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Carpeta nueva</string>
+    <string name="add_scan_qr">Escaniar un códigu QR</string>
+    <string name="add_scan_image">Escaniar una imaxe</string>
+    <string name="add_enter_manually">Introducir a mano</string>
+    <string name="rename_folder">Renomar la carpeta</string>
+    <string name="delete_folder">Desaniciar la carpeta</string>
+    <string name="delete_folder_message">Desaníciase la carpeta. Les sos cuentes queden na caxa fuerte.</string>
+    <string name="reorder_folder">Reordenar la carpeta</string>
+    <string name="search_no_results">Nun hai resultaos</string>
+    <string name="editor_section_account">Cuenta</string>
+    <string name="editor_section_key">Clave</string>
+    <string name="editor_section_advanced">Avanzao</string>
+    <string name="editor_section_stats">Estadístiques</string>
+    <string name="import_mode_add">Amestar</string>
+    <string name="import_mode_replace">Trocar too</string>
+    <string name="import_select_all">Seleicionar too</string>
+    <string name="import_select_none">Nun seleicionar nada</string>
+    <string name="import_selected_count">%1$d de %2$d seleicionaes</string>
+    <string name="import_duplicate_label">Yá esiste</string>
+    <string name="import_folder_checkbox_description">Importar la carpeta %1$s</string>
+    <string name="import_replace_title">¿Trocar toles cuentes?</string>
+    <string name="import_replace_backup">Facer primero una copia de seguranza</string>
+    <string name="import_replace_confirm">Trocar</string>
+    <string name="support_github_star">Estrella en GitHub</string>
+    <string name="support_title">Sofitar OTP Valid</string>
+    <string name="more_options">Más opciones</string>
+    <string name="search_recent">Recientes</string>
+    <string name="support_no_browser">Nun s\'atopó nengún restolador</string>
+    <string name="pref_support_hint_title">Amosar l\'avisu de sofitu</string>
+    <string name="pref_vault_logo_title">Amosar el logotipu na pantalla d\'aniciu</string>
+    <string name="assign_icons_prompt_assign">Asignar</string>
+    <string name="assign_icons_manually">Asignar los iconos automáticamente</string>
+    <string name="assign_icons_none_found">Nun s\'atoparon iconos que concasen</string>
+    <string name="icon_pack_offer_title">Consiguir un paquete d\'iconos</string>
+    <string name="icon_pack_offer_download">Baxar aegis-icons</string>
+    <string name="icon_pack_downloading">Baxando aegis-icons</string>
+    <string name="icon_pack_offer_choose">Escoyer un ficheru ZIP</string>
+    <string name="icon_pack_offer_not_now">Agora non</string>
+    <string name="pref_account_name_position_summary_override">Esta opción anúlala\'l mou de vista escoyíu (mosaicos o llista). El nome de la cuenta va amosase debaxo del emisor.</string>
+    <string name="export_choose_groups">Seleiciona les carpetes qu\'esportar</string>
+    <string name="export_no_groups_selected">Nun hai carpetes seleicionaes pa esportar</string>
+    <string name="assign_groups">Asignar a una carpeta</string>
+    <string name="assign_groups_dialog_summary">Seleiciona la carpeta a la que quies asignar les entraes seleicionaes.</string>
+    <string name="no_group_selection">Si una entrada nun pertenez a nenguna carpeta, ta en «Ensin carpeta».</string>
+    <string name="remove_unused_groups_description">¿De xuru que quies desaniciar toles carpetes que nun tán asignaes a nenguna entrada?</string>
+    <string name="pref_haptic_feedback_summary">Facer vibrar el preséu cuando se refresquen los códigos o se copia un códigu</string>
+    <string name="pref_groups_multiselect_title">Seleición múltiple de carpetes</string>
+    <string name="pref_groups_multiselect_summary">Permitir seleicionar delles carpetes al empar</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d cuenta</item>
+        <item quantity="other">%d cuentes</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d carpeta</item>
+        <item quantity="other">%d carpetes</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Importar %d cuenta</item>
+        <item quantity="other">Importar %d cuentes</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">Va desaniciase %d cuenta esistente.</item>
+        <item quantity="other">Van desaniciase %d cuentes esistentes.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">¿Asignar un iconu a %d cuenta?</item>
+        <item quantity="other">¿Asignar iconos a %d cuentes?</item>
+    </plurals>
+    <string name="pref_lang_system">Llingua del sistema</string>
+    <string name="about_privacy">Privacidá</string>
+    <string name="refresh_code">Códigu siguiente</string>
+    <string name="reset_icon">Reaniciar l\'iconu</string>
+    <string name="import_icon_pack">Importar un paquete d\'iconos</string>
+    <string name="widget_name">Cuentes fixaes</string>
+    <string name="widget_description">Les tos cuentes fixaes. Toca una pa desbloquiar y copiar el so códigu.</string>
+    <string name="widget_open_vault">Abrir el Vault</string>
+    <string name="widget_unnamed_account">Cuenta</string>
+    <string name="pref_widget_account_names_title">Amosar los nomes de les cuentes nel widget</string>
 </resources>

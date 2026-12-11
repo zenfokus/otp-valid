@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Ασφάλεια</string>
     <string name="pref_section_security_summary">Ρύθμιση κρυπτογράφησης, βιομετρικού ξεκλειδώματος, αυτόματου κλειδώματος και άλλων ρυθμίσεων ασφαλείας.</string>
     <string name="pref_section_import_export_title">Εισαγωγή &amp; Εξαγωγή</string>
-    <string name="pref_section_import_export_summary">Εισαγωγή αντιγράφων ασφαλείας OTP Valid ή άλλων εφαρμογών ελέγχου ταυτότητας. Δημιουργήστε χειροκίνητες εξαγωγές της κρύπτης OTP Valid.</string>
+    <string name="pref_section_import_export_summary">Εισαγωγή αντιγράφων ασφαλείας από Aegis, OTP Valid ή άλλες εφαρμογές ελέγχου ταυτότητας. Δημιουργία χειροκίνητων εξαγωγών του θησαυροφυλακίου OTP Valid.</string>
     <string name="pref_section_audit_log_title">Αρχείο καταγραφής ελέγχου</string>
     <string name="pref_section_audit_log_summary">Βρείτε μια λίστα με όλα τα αναφερόμενα σημαντικά γεγονότα που συνέβησαν στην εφαρμογή.</string>
     <string name="pref_section_backups_title">Αντίγραφα Ασφαλείας</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Αλλάζει το χρώμα των κωδικών όταν πρόκειται να λήξουν</string>
     <string name="pref_shared_issuer_account_name_title">Προβολή ονόματος λογαριασμού μόνο αν είναι απαραίτητο</string>
     <string name="pref_shared_issuer_account_name_summary">Εμφάνιση ονομάτων λογαριασμών μόνο όταν μοιράζονται τον ίδιο εκδότη. Άλλα ονόματα λογαριασμών θα αποκρύπτονται.</string>
-    <string name="pref_account_name_position_summary_override">Αυτή η ρύθμιση αντικαθίσταται από τη λειτουργία προβολής πλακιδίων. Το όνομα λογαριασμού θα εμφανίζεται κάτω από τον εκδότη.</string>
+    <string name="pref_account_name_position_summary_override">Αυτή η ρύθμιση παρακάμπτεται από την επιλεγμένη λειτουργία προβολής (πλακίδια ή λίστα). Το όνομα λογαριασμού θα εμφανίζεται κάτω από τον εκδότη.</string>
     <string name="pref_import_file_title">Εισαγωγή από αρχείο</string>
     <string name="pref_import_file_summary">Εισαγωγή αναγνωριστικών από αρχείο</string>
     <string name="pref_android_backups_title">Αντίγραφα ασφαλείας cloud Android</string>
@@ -121,7 +121,7 @@
     <string name="pref_search_behavior_type_name">Όνομα</string>
     <string name="pref_search_behavior_type_issuer">Εκδότης</string>
     <string name="pref_search_behavior_type_note">Σημείωση</string>
-    <string name="pref_search_behavior_type_groups">Ομάδες</string>
+    <string name="pref_search_behavior_type_groups">Φάκελοι</string>
     <string name="pref_set_password_title">Αλλαγή κωδικού</string>
     <string name="pref_set_password_summary">Ορισμός νέου κωδικού που θα χρειαστεί για να ξεκλειδώσετε την κρύπτης σας</string>
     <string name="no_events_title">Δεν έχουν αναφερθεί συμβάντα</string>
@@ -153,14 +153,14 @@
     <string name="export_format_google_auth_uri">Αρχείο κειμένου (*.TXT)</string>
     <string name="export_format_html">Ιστοσελίδα (.HTML)</string>
     <string name="export_format_hint">Μορφή εξαγωγής</string>
-    <string name="export_all_groups">Εξαγωγή όλων των ομάδων</string>
-    <string name="export_choose_groups">Επιλέξτε ποιες ομάδες θα εξαχθούν</string>
+    <string name="export_all_groups">Εξαγωγή όλων των φακέλων</string>
+    <string name="export_choose_groups">Επιλέξτε ποιους φακέλους θα εξαγάγετε</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d ομάδα επιλέχθηκε</item>
-        <item quantity="other">%d ομάδες επιλέχθηκαν</item>
+        <item quantity="one">Επιλέχθηκε %d φάκελος</item>
+        <item quantity="other">Επιλέχθηκαν %d φάκελοι</item>
     </plurals>
-    <string name="export_no_groups_selected">Δεν επιλέχθηκαν ομάδες για εξαγωγή</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Εξαγωγή OTP Valid</string>
+    <string name="export_no_groups_selected">Δεν επιλέχθηκαν φάκελοι για εξαγωγή</string>
+    <string name="export_html_title">Εξαγωγή OTP Valid</string>
     <string name="choose_authentication_method">Ασφάλεια</string>
     <string name="authentication_method_explanation">Το OTP Valid είναι μια εφαρμογή 2FA επικεντρωμένη στην ασφάλεια. Τα αναγνωριστικά αποθηκεύονται σε μία κρύπτη, η οποία μπορεί προαιρετικά να κρυπτογραφηθεί με έναν κωδικό της επιλογής σας. Αν κάποιος εισβολέας αποκτήσει το κρυπτογραφημένο αρχείο της κρύπτης σας, δεν θα έχει πρόσβαση στα περιεχόμενα χωρίς να γνωρίζει τον κωδικό.\n\nΈχουμε προεπιλέξει την επιλογή που νομίζουμε ότι θα ταιριάζει καλύτερα στη συσκευή σας.</string>
     <string name="authentication_method_none">Καμία</string>
@@ -174,7 +174,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Ξεκλείδωμα\nτης κρύπτης</string>
     <string name="auth_use_biometrics">Ή πατήστε εδώ για να χρησιμοποιήσετε <font fgcolor="#FF0D86C1">βιομετρία</font></string>
     <string name="set_password">Παρακαλώ εισάγετε έναν κωδικό πρόσβασης</string>
-    <string name="set_group">Παρακαλώ εισάγετε όνομα ομάδας</string>
+    <string name="set_group">Εισαγάγετε όνομα φακέλου</string>
     <string name="set_number">Παρακαλώ εισάγετε αριθμό</string>
     <string name="set_password_confirm">Παρακαλώ επιβεβαιώστε τον κωδικό</string>
     <string name="invalid_password">Ο κωδικός πρόσβασης είναι λάθος</string>
@@ -209,9 +209,9 @@
     <string name="edit">Επεξεργασία</string>
     <string name="select_all">Επιλογή όλων</string>
     <string name="assign_icons">Αντιστοίχιση εικονιδίων</string>
-    <string name="assign_groups">Αντιστοίχιση σε ομάδα</string>
-    <string name="assign_groups_dialog_summary">Επιλέξτε μια ομάδα στην οποία θέλετε να αντιστοιχίσετε τις επιλεγμένες καταχωρήσεις.</string>
-    <string name="assign_groups_dialog_dropdown">Επιλογή ομάδας</string>
+    <string name="assign_groups">Ανάθεση σε φάκελο</string>
+    <string name="assign_groups_dialog_summary">Επιλέξτε τον φάκελο στον οποίο θέλετε να αναθέσετε τις επιλεγμένες καταχωρίσεις.</string>
+    <string name="assign_groups_dialog_dropdown">Επιλογή φακέλου</string>
     <string name="favorite" comment="Verb">Προσθήκη στα αγαπημένα</string>
     <string name="unfavorite" comment="Verb">Αφαίρεση από αγαπημένα</string>
     <string name="error_all_caps">ΣΦΑΛΜΑ</string>
@@ -329,19 +329,19 @@
     <string name="unrelated_google_auth_batches_error">Η εξαγωγή περιέχει πληροφορίες για μια άσχετη παρτίδα. Δοκιμάστε να εισαγάγετε 1 παρτίδα τη φορά.</string>
     <string name="no_tokens_can_be_imported">Ως αποτέλεσμα, δεν μπορούν να εισαχθούν αναγνωστικά</string>
     <string name="unlocking_vault">Ξεκλείδωμα κρύπτης</string>
-    <string name="rename_group">Μετονομασία Ομάδας</string>
-    <string name="no_group_selection">Εάν μια καταχώρηση δεν αποτελεί μέρος οποιασδήποτε ομάδας, μπορεί να βρεθεί στο \"Χωρίς ομάδα\".</string>
-    <string name="remove_group">Κατάργηση ομάδας</string>
-    <string name="remove_group_description">Είστε βέβαιοι ότι θέλετε να καταργήσετε αυτήν την ομάδα; Οι καταχωρίσεις σε αυτήν θα μεταβούν αυτόματα στο \"Χωρίς ομάδα\".</string>
-    <string name="remove_unused_groups">Διαγραφή αχρησιμοποίητων ομάδων</string>
-    <string name="remove_unused_groups_description">Είστε βέβαιοι ότι θέλετε να διαγράψετε όλες τις ομάδες που δεν έχουν αντιστοιχιστεί σε μια καταχώρηση;</string>
+    <string name="rename_group">Μετονομασία φακέλου</string>
+    <string name="no_group_selection">Αν μια καταχώριση δεν ανήκει σε κανέναν φάκελο, βρίσκεται στο «Χωρίς φάκελο».</string>
+    <string name="remove_group">Αφαίρεση φακέλου</string>
+    <string name="remove_group_description">Θέλετε σίγουρα να αφαιρέσετε αυτόν τον φάκελο; Οι καταχωρίσεις του θα μεταφερθούν αυτόματα στο «Χωρίς φάκελο».</string>
+    <string name="remove_unused_groups">Διαγραφή αχρησιμοποίητων φακέλων</string>
+    <string name="remove_unused_groups_description">Θέλετε σίγουρα να διαγράψετε όλους τους φακέλους που δεν έχουν ανατεθεί σε καμία καταχώριση;</string>
     <string name="remove_icon_pack">Αφαίρεση πακέτου εικονιδίων</string>
     <string name="remove_icon_pack_description">Είστε βέβαιοι ότι θέλετε να καταργήσετε αυτό το πακέτο εικονιδίων; Καταχωρήσεις που χρησιμοποιούν εικονίδια από αυτό το πακέτο δεν θα επηρεαστούν.</string>
     <string name="details">Λεπτομέρειες</string>
     <string name="show_error_details">Εμφάνιση λεπτομερειών σφάλματος</string>
     <string name="lock">Κλείδωμα</string>
     <string name="name">Όνομα</string>
-    <string name="no_group">Χωρίς ομάδα</string>
+    <string name="no_group">Χωρίς φάκελο</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Ταξινόμηση</string>
     <string name="sort_alphabetically">Εκδότης (Α προς Ζ)</string>
     <string name="sort_alphabetically_reverse">Εκδότης (Ζ προς Α)</string>
@@ -352,11 +352,11 @@
     <string name="sort_custom">Προσαρμογή</string>
     <string name="last_used">Τελευταία χρήση</string>
     <string name="last_used_never">ποτέ</string>
-    <string name="new_group">Νέα ομάδα…</string>
-    <string name="group">Ομάδα</string>
-    <string name="group_name_hint">Όνομα ομάδας</string>
-    <string name="preference_manage_groups">Επεξεργασία ομάδων</string>
-    <string name="preference_manage_groups_summary">Διαχειριστείτε και διαγράψτε τις ομάδες σας εδώ</string>
+    <string name="new_group">Νέος φάκελος…</string>
+    <string name="group">Φάκελος</string>
+    <string name="group_name_hint">Όνομα φακέλου</string>
+    <string name="preference_manage_groups">Επεξεργασία φακέλων</string>
+    <string name="preference_manage_groups_summary">Διαχειριστείτε και διαγράψτε τους φακέλους σας εδώ</string>
     <string name="preference_reset_usage_count">Επαναφορά αριθμού χρήσης</string>
     <string name="preference_reset_usage_count_summary">Επαναφορά του αριθμού χρήσης κάθε καταχώρησης στην κρύπτη σας</string>
     <string name="preference_reset_usage_count_dialog">Είστε βέβαιοι ότι θέλετε να ορίσετε τον αριθμό χρήσης κάθε εισόδου στην κρύπτη σας στο 0;</string>
@@ -375,12 +375,12 @@
         <item quantity="other">Είστε βέβαιοι ότι θέλετε να διαγράψετε καταχωρήσεις %d με το ακόλουθο όνομα:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Επιβεβαίωση διαγραφής</string>
-    <string name="pref_haptic_feedback_summary">Κάντε τη συσκευή σας να δονείται όταν ανανεώνονται οι κωδικοί</string>
+    <string name="pref_haptic_feedback_summary">Δόνηση της συσκευής όταν ανανεώνονται οι κωδικοί ή αντιγράφεται ένας κωδικός</string>
     <string name="pref_haptic_feedback_title">Απτική ανάδραση</string>
     <string name="pref_highlight_entry_title">Επισήμανση διακριτικών στο πάτημα</string>
     <string name="pref_highlight_entry_summary">Κάνετε τα αναγνωριστικά να ξεχωρίζουν ευκολότερα το ένα από το άλλο, επισημαίνοντας τα προσωρινά όταν τα πατήσετε</string>
-    <string name="pref_groups_multiselect_title">Πολλαπλή επιλογή ομάδων</string>
-    <string name="pref_groups_multiselect_summary">Να επιτρέπεται η επιλογή πολλαπλών ομάδων ταυτόχρονα</string>
+    <string name="pref_groups_multiselect_title">Πολλαπλή επιλογή φακέλων</string>
+    <string name="pref_groups_multiselect_summary">Να επιτρέπεται η επιλογή πολλών φακέλων ταυτόχρονα</string>
     <string name="pref_minimize_on_copy_title">Ελαχιστοποίηση κατά την αντιγραφή</string>
     <string name="pref_minimize_on_copy_summary">Ελαχιστοποίηση της εφαρμογής μετά την αντιγραφή ενός αναγνωριστικού</string>
     <string name="pref_copy_behavior_title">Αντιγραφή αναγνωριστικών στο πρόχειρο</string>
@@ -424,7 +424,7 @@
     <string name="whats_new">Τι νέο υπάρχει</string>
     <string name="github_description">Πηγαίος κώδικας, προβλήματα και πληροφορίες</string>
     <string name="license">Άδεια Χρήσης</string>
-    <string name="license_description">Το OTP Valid έχει αδειοδοτηθεί βάσει του GPLv3</string>
+    <string name="license_description">Το OTP Valid βασίζεται στο Aegis Authenticator και διατίθεται με άδεια GPLv3</string>
     <string name="third_party_licenses">Άδειες χρήσης τρίτων</string>
     <string name="third_party_licenses_description">Άδειες χρήσης βιβλιοθηκών τρίτων που χρησιμοποιεί το OTP Valid</string>
     <string name="country_netherlands">Ολλανδία</string>
@@ -469,7 +469,7 @@
     <string name="switch_camera">Εναλλαγή κάμερας</string>
     <string name="empty_list">Δεν υπάρχουν κωδικοί προς εμφάνιση. Ξεκινήστε να προσθέτετε καταχωρήσεις πατώντας το σύμβολο συν στην κάτω δεξιά γωνία</string>
     <string name="empty_list_title">Δεν βρέθηκαν καταχωρήσεις</string>
-    <string name="empty_group_list_title">Δεν βρέθηκαν ομάδες</string>
+    <string name="empty_group_list_title">Δεν βρέθηκαν φάκελοι</string>
     <string name="no_icon_packs">Δεν έχουν εισαχθεί ακόμα πακέτα εικονιδίων. Πατήστε το σύμβολο + για να εισάγετε ένα. Συμβουλή: δοκιμάστε τα <a href="https://aegis-icons.github.io">εικονίδια-aegis</a>.</string>
     <string name="no_icon_packs_title">Χωρίς πακέτα εικονιδίων</string>
     <string name="pick_icon">Επιλέξτε ένα εικονίδιο</string>
@@ -496,7 +496,7 @@
     <string name="pref_pin_keyboard_title">Χρήση πληκτρολογίου PIN σε οθόνη κλειδώματος</string>
     <string name="pref_pin_keyboard_summary">Ενεργοποιήστε αυτό εάν θέλετε να ενεργοποιήσετε το πληκτρολόγιο PIN στην οθόνη κλειδώματος. Αυτό λειτουργεί μόνο για αριθμητικούς κωδικούς πρόσβασης</string>
     <string name="title_activity_preferences">Ρυθμίσεις</string>
-    <string name="title_activity_manage_groups">Διαχείριση Ομάδων</string>
+    <string name="title_activity_manage_groups">Διαχείριση φακέλων</string>
     <string name="title_activity_transfer">Μεταφορά καταχωρήσεων</string>
     <string name="title_activity_about">Σχετικά</string>
     <string name="title_activity_edit_entry">Επεξεργασία καταχώρησης</string>
@@ -535,8 +535,7 @@
     <string name="import_assign_icons_dialog_title">Αντιστοίχιση εικονιδίων</string>
     <string name="import_assign_icons_dialog_text">Θέλετε να αντιστοιχίσετε εικονίδια στις εισαγόμενες καταχωρήσεις;</string>
     <string name="importer_encrypted_exception_google_authenticator">Η κρυπτογραφημένη καταχώρηση παραλείφθηκε: %s</string>
-    <string name="importer_help_direct">Εισαγάγετε καταχωρήσεις απευθείας από το %s. Αυτό απαιτεί την εγκατάσταση της εφαρμογής σε αυτήν τη συσκευή και την πρόσβαση root στο OTP Valid.</string>
-    <string name="groups">Ομάδες</string>
+    <string name="groups">Φάκελοι</string>
     <string name="pref_focus_search">Εστίαση αναζήτησης στο άνοιγμα της εφαρμογής</string>
     <string name="pref_focus_search_summary">Εστίαση της αναζήτησης αμέσως μετά το άνοιγμα της εφαρμογής.</string>
     <string name="pref_grouping_halves">Μισά</string>
@@ -574,4 +573,104 @@
         <item quantity="one">%d επιλεγμένο στοιχείο</item>
         <item quantity="other">%d επιλεγμένα στοιχεία</item>
     </plurals>
+    <string name="enter_password_otpauth_message">Αυτό το αντίγραφο ασφαλείας του OTP Auth φαίνεται κρυπτογραφημένο. Εισαγάγετε τον κωδικό πρόσβασης παρακάτω.</string>
+    <string name="list_mode_title">Λίστα</string>
+    <string name="grid_mode_title">Πλέγμα</string>
+    <string name="grid_view">Προβολή πλέγματος</string>
+    <string name="list_view">Προβολή λίστας</string>
+    <string name="sheet_pin">Καρφίτσωμα</string>
+    <string name="sheet_unpin">Ξεκαρφίτσωμα</string>
+    <string name="sheet_share_qr">Κοινοποίηση κωδικού QR</string>
+    <string name="sheet_select">Επιλογή</string>
+    <string name="close">Κλείσιμο</string>
+    <string name="hide_notice">Απόκρυψη ειδοποίησης</string>
+    <string name="hide_until_next_launch">Μέχρι την επόμενη εκκίνηση</string>
+    <string name="hide_permanently">Μόνιμα</string>
+    <string name="pref_backup_error_card_title">Εμφάνιση σφαλμάτων αντιγράφων ασφαλείας</string>
+    <string name="next_code_label">επόμενος %1$s</string>
+    <string name="next_code_title">επόμενος</string>
+    <string name="importer_help_otpauth">Δώστε ένα αρχείο αντιγράφου ασφαλείας του OTP Auth (.otpauthdb) ή έναν εξαγόμενο λογαριασμό (.otpauth).</string>
+    <string name="folder_favorites">Καρφιτσωμένα</string>
+    <string name="folder_collapsed">συμπτυγμένος</string>
+    <string name="folder_expanded">αναπτυγμένος</string>
+    <string name="pref_folder_view_title">Προβολή φακέλων</string>
+    <string name="pref_folder_view_summary">Έναρξη με επισκόπηση φακέλων και άνοιγμα φακέλου για προβολή των λογαριασμών του</string>
+    <string name="folder_section_system">Σύστημα</string>
+    <string name="folder_section_own">Οι φάκελοί μου</string>
+    <string name="folder_all_accounts">Όλοι οι λογαριασμοί</string>
+    <string name="folder_no_folder">Χωρίς φάκελο</string>
+    <string name="move_to_folder">Μετακίνηση σε φάκελο</string>
+    <string name="edit_folders">Επεξεργασία φακέλων</string>
+    <string name="folder_empty">Δεν υπάρχουν ακόμη λογαριασμοί σε αυτόν τον φάκελο</string>
+    <string name="add_folder_or_account">Προσθήκη φακέλου ή λογαριασμού</string>
+    <string name="add_account">Προσθήκη λογαριασμού</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Νέος φάκελος</string>
+    <string name="add_scan_qr">Σάρωση κωδικού QR</string>
+    <string name="add_scan_image">Σάρωση εικόνας</string>
+    <string name="add_enter_manually">Χειροκίνητη εισαγωγή</string>
+    <string name="rename_folder">Μετονομασία φακέλου</string>
+    <string name="delete_folder">Διαγραφή φακέλου</string>
+    <string name="delete_folder_message">Ο φάκελος αφαιρείται. Οι λογαριασμοί του παραμένουν στο θησαυροφυλάκιο.</string>
+    <string name="reorder_folder">Αναδιάταξη φακέλου</string>
+    <string name="search_no_results">Κανένα αποτέλεσμα</string>
+    <string name="editor_section_account">Λογαριασμός</string>
+    <string name="editor_section_key">Κλειδί</string>
+    <string name="editor_section_advanced">Για προχωρημένους</string>
+    <string name="editor_section_stats">Στατιστικά</string>
+    <string name="import_mode_add">Προσθήκη</string>
+    <string name="import_mode_replace">Αντικατάσταση όλων</string>
+    <string name="import_select_all">Επιλογή όλων</string>
+    <string name="import_select_none">Καμία επιλογή</string>
+    <string name="import_selected_count">Επιλέχθηκαν %1$d από %2$d</string>
+    <string name="import_duplicate_label">Υπάρχει ήδη</string>
+    <string name="import_folder_checkbox_description">Εισαγωγή φακέλου %1$s</string>
+    <string name="import_replace_title">Αντικατάσταση όλων των λογαριασμών;</string>
+    <string name="import_replace_backup">Δημιουργία αντιγράφου ασφαλείας πρώτα</string>
+    <string name="import_replace_confirm">Αντικατάσταση</string>
+    <string name="support_github_star">Αστέρι στο GitHub</string>
+    <string name="support_title">Υποστήριξη του OTP Valid</string>
+    <string name="more_options">Περισσότερες επιλογές</string>
+    <string name="search_recent">Πρόσφατα</string>
+    <string name="support_no_browser">Δεν βρέθηκε πρόγραμμα περιήγησης</string>
+    <string name="pref_support_hint_title">Εμφάνιση ειδοποίησης υποστήριξης</string>
+    <string name="pref_vault_logo_title">Εμφάνιση λογότυπου στην αρχική οθόνη</string>
+    <string name="assign_icons_prompt_assign">Ανάθεση</string>
+    <string name="assign_icons_manually">Αυτόματη ανάθεση εικονιδίων</string>
+    <string name="assign_icons_none_found">Δεν βρέθηκαν αντίστοιχα εικονίδια</string>
+    <string name="icon_pack_offer_title">Λήψη πακέτου εικονιδίων</string>
+    <string name="icon_pack_offer_download">Λήψη aegis-icons</string>
+    <string name="icon_pack_downloading">Γίνεται λήψη aegis-icons</string>
+    <string name="icon_pack_offer_choose">Επιλογή αρχείου ZIP</string>
+    <string name="icon_pack_offer_not_now">Όχι τώρα</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d λογαριασμός</item>
+        <item quantity="other">%d λογαριασμοί</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d φάκελος</item>
+        <item quantity="other">%d φάκελοι</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Εισαγωγή %d λογαριασμού</item>
+        <item quantity="other">Εισαγωγή %d λογαριασμών</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">Θα διαγραφεί %d υπάρχων λογαριασμός.</item>
+        <item quantity="other">Θα διαγραφούν %d υπάρχοντες λογαριασμοί.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Ανάθεση εικονιδίου σε %d λογαριασμό;</item>
+        <item quantity="other">Ανάθεση εικονιδίων σε %d λογαριασμούς;</item>
+    </plurals>
+    <string name="pref_lang_system">Γλώσσα συστήματος</string>
+    <string name="about_privacy">Απόρρητο</string>
+    <string name="refresh_code">Επόμενος κωδικός</string>
+    <string name="reset_icon">Επαναφορά εικονιδίου</string>
+    <string name="import_icon_pack">Εισαγωγή πακέτου εικονιδίων</string>
+    <string name="widget_name">Καρφιτσωμένοι λογαριασμοί</string>
+    <string name="widget_description">Οι καρφιτσωμένοι λογαριασμοί σας. Πατήστε έναν για ξεκλείδωμα και αντιγραφή του κωδικού του.</string>
+    <string name="widget_open_vault">Άνοιγμα Vault</string>
+    <string name="widget_unnamed_account">Λογαριασμός</string>
+    <string name="pref_widget_account_names_title">Εμφάνιση ονομάτων λογαριασμών στο widget</string>
 </resources>

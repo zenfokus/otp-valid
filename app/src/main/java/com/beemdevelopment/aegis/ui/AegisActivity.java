@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.ActionMode;
 import androidx.core.view.ViewPropertyAnimatorCompat;
 
+import com.beemdevelopment.aegis.helpers.AppLanguage;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.ThemeMap;
@@ -63,7 +64,10 @@ public abstract class AegisActivity extends AppCompatActivity implements VaultMa
         _prefs = EarlyEntryPoints.get(getApplicationContext(), PrefEntryPoint.class).getPreferences();
         _themeHelper = new ThemeHelper(this, _prefs);
         onSetTheme();
-        setLocale(_prefs.getLocale());
+        Locale locale = AppLanguage.localeToApply(this, _prefs);
+        if (locale != null) {
+            setLocale(locale);
+        }
         super.onCreate(savedInstanceState);
 
         _statusGuardHack = new ActionModeStatusGuardHack();

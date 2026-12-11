@@ -20,6 +20,7 @@ import com.beemdevelopment.aegis.crypto.KeyStoreHandleException;
 import com.beemdevelopment.aegis.database.AuditLogRepository;
 import com.beemdevelopment.aegis.services.NotificationService;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.widgets.PinnedWidget;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -83,6 +84,9 @@ public class VaultManager {
         }
 
         _repo = VaultRepository.fromFile(_context, vaultFile, creds);
+
+        // OTP Valid: refresh the widget cache, for example after the app was updated
+        PinnedWidget.update(_context, _repo.getEntries());
 
         if (getVault().isEncryptionEnabled()) {
             startNotificationService();

@@ -31,96 +31,98 @@
         <item>@string/grid_mode_title</item>
     </string-array>
 
-    <string-array name="pref_lang_entries">
-        <item>System default</item>
-        <item>Arabic</item>
-        <item>Asturian</item>
-        <item>Basque</item>
-        <item>Bulgarian</item>
-        <item>Catalan</item>
-        <item>Chinese (Simplified Han, China)</item>
-        <item>Chinese (Traditional Han, Taiwan)</item>
-        <item>Czech</item>
-        <item>Danish</item>
-        <item>Dutch</item>
-        <item>Dutch (Frysian)</item>
+    <string-array name="pref_lang_entries" translatable="false">
+        <item>@string/pref_lang_system</item>
+        <item>Asturianu</item>
+        <item>Bahasa Indonesia</item>
+        <item>Català</item>
+        <item>Čeština</item>
+        <item>Dansk</item>
+        <item>Deutsch</item>
+        <item>Eesti</item>
         <item>English</item>
-        <item>Estonian</item>
-        <item>Finnish</item>
-        <item>French</item>
-        <item>Galician</item>
-        <item>German</item>
-        <item>Greek</item>
-        <item>Hebrew</item>
-        <item>Hindi</item>
-        <item>Hungarian</item>
-        <item>Italian</item>
-        <item>Indonesian</item>
-        <item>Japanese</item>
-        <item>Kannada</item>
-        <item>Korean</item>
-        <item>Latvian</item>
-        <item>Lithuanian</item>
-        <item>Norwegian (Bokmål)</item>
-        <item>Malayalam</item>
-        <item>Persian</item>
-        <item>Polish</item>
-        <item>Portuguese</item>
-        <item>Portuguese (Brazilian)</item>
-        <item>Romanian</item>
-        <item>Russian</item>
-        <item>Serbian</item>
-        <item>Slovak</item>
-        <item>Spanish</item>
-        <item>Swedish</item>
-        <item>Turkish</item>
-        <item>Ukrainian</item>
+        <item>Español</item>
+        <item>Euskara</item>
+        <item>Français</item>
+        <item>Frysk</item>
+        <item>Galego</item>
+        <item>Italiano</item>
+        <item>Latviešu</item>
+        <item>Lietuvių</item>
+        <item>Magyar</item>
+        <item>Nederlands</item>
+        <item>Norsk bokmål</item>
+        <item>Polski</item>
+        <item>Português (Brasil)</item>
+        <item>Português (Portugal)</item>
+        <item>Română</item>
+        <item>Slovenčina</item>
+        <item>Suomi</item>
+        <item>Svenska</item>
+        <item>Tiếng Việt</item>
+        <item>Türkçe</item>
+        <item>Ελληνικά</item>
+        <item>Български</item>
+        <item>Русский</item>
+        <item>Српски</item>
+        <item>Українська</item>
+        <item>עברית</item>
+        <item>العربية</item>
+        <item>فارسی</item>
+        <item>हिन्दी</item>
+        <item>ಕನ್ನಡ</item>
+        <item>മലയാളം</item>
+        <item>日本語</item>
+        <item>简体中文</item>
+        <item>繁體中文</item>
+        <item>한국어</item>
     </string-array>
 
     <string-array name="pref_lang_values" translatable="false">
         <item>system</item>
-        <item>ar</item>
         <item>ast</item>
-        <item>eu</item>
-        <item>bg</item>
+        <item>in</item>
         <item>ca</item>
-        <item>zh_CN</item>
-        <item>zh_TW</item>
         <item>cs</item>
         <item>da</item>
-        <item>nl</item>
-        <item>fy_NL</item>
-        <item>en</item>
-        <item>et</item>
-        <item>fi</item>
-        <item>fr</item>
-        <item>gl</item>
         <item>de</item>
-        <item>el</item>
-        <item>iw</item>
-        <item>hi</item>
-        <item>hu</item>
+        <item>et</item>
+        <item>en</item>
+        <item>es</item>
+        <item>eu</item>
+        <item>fr</item>
+        <item>fy_NL</item>
+        <item>gl</item>
         <item>it</item>
-        <item>in</item>
-        <item>ja</item>
-        <item>kn</item>
-        <item>ko</item>
         <item>lv</item>
         <item>lt</item>
+        <item>hu</item>
+        <item>nl</item>
         <item>nb</item>
-        <item>ml</item>
-        <item>fa</item>
         <item>pl</item>
-        <item>pt_PT</item>
         <item>pt_BR</item>
+        <item>pt_PT</item>
         <item>ro</item>
+        <item>sk</item>
+        <item>fi</item>
+        <item>sv</item>
+        <item>vi</item>
+        <item>tr</item>
+        <item>el</item>
+        <item>bg</item>
         <item>ru</item>
         <item>sr</item>
-        <item>sk</item>
-        <item>es</item>
-        <item>sv</item>
-        <item>tr</item>
         <item>uk</item>
+        <item>iw</item>
+        <item>ar</item>
+        <item>fa</item>
+        <item>hi</item>
+        <item>kn</item>
+        <item>ml</item>
+        <item>ja</item>
+        <item>zh_CN</item>
+        <item>zh_TW</item>
+        <item>ko</item>
     </string-array>
 
     <string-array name="password_strength">

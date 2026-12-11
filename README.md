@@ -16,7 +16,7 @@
 <br>
 
 <p align="center">
-<img src="docs/brand/features.png" width="100%" alt="Folders, pinned accounts, next code, bottom sheets, swipe gestures, search, themes, encryption, backups, import from many apps, no internet permission, open source">
+<img src="docs/brand/features.png" width="100%" alt="Folders, pinned accounts, next code, bottom sheets, swipe gestures, search, themes, encryption, backups, import from many apps, offline first, open source">
 </p>
 
 <br>
@@ -100,11 +100,17 @@ keyPassword=...
 Without it, `assembleRelease` produces an unsigned APK. Never commit the
 keystore or its passwords.
 
+## Privacy
+
+OTP Valid sends no analytics and makes no connections in the background. The
+internet permission is used only when you tap to download the optional
+[aegis-icons](https://github.com/aegis-icons/aegis-icons) pack: over HTTPS, from
+GitHub only. Details are in [PRIVACY.md](PRIVACY.md).
+
 ## Support
 
 OTP Valid is free and has no ads. If it is useful to you, you can buy me a
-coffee on Ko-fi. The app itself has no internet access; the link opens in your
-browser.
+coffee on Ko-fi. The link opens in your browser.
 
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20OTP%20Valid-6FA3D8?style=flat-square)](https://ko-fi.com/otpvalid)
 
@@ -123,6 +129,11 @@ don't report issues with this app to them.
 
 `FAQ.md`, `CONTRIBUTING.md` and the files in `docs/` (except the screenshots and
 the icon) come from Aegis and still describe Aegis.
+
+The optional aegis-icons pack is not part of this app. It is downloaded from the
+aegis-icons project on request; its icons are licensed by their sources as listed
+there, logos are trademarks of their owners, and the project is not affiliated
+with OTP Valid.
 
 This project is licensed under the GNU General Public License v3.0, the same
 license as Aegis. See the [LICENSE](LICENSE) file for details. Copyright notices

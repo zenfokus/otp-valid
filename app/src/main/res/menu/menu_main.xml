@@ -4,9 +4,9 @@
     tools:context="com.beemdevelopment.aegis.ui.MainActivity">
     <item
         android:id="@+id/mi_search"
+        android:icon="@drawable/ic_otp_search"
         android:title="@string/search"
-        app:showAsAction="always"
-        app:actionViewClass="androidx.appcompat.widget.SearchView"/>
+        app:showAsAction="always" />
     <item
         android:id="@+id/action_toggle_view_mode"
         android:icon="@drawable/ic_otp_grid"
@@ -14,29 +14,13 @@
         android:visible="false"
         android:title="@string/grid_view"/>
     <item
-        android:id="@+id/action_edit_folders"
-        android:icon="@drawable/ic_outline_edit_24"
-        app:showAsAction="ifRoom"
-        android:visible="false"
-        android:title="@string/edit_folders"/>
-    <item
-        android:id="@+id/action_lock"
-        android:icon="@drawable/ic_outline_lock_24"
-        app:showAsAction="ifRoom"
-        android:title="@string/lock"/>
-    <item
         android:id="@+id/action_sort"
         android:icon="@drawable/ic_outline_sort_24"
         app:showAsAction="always"
         android:title="@string/sort" />
     <item
-        android:id="@+id/action_settings"
-        android:orderInCategory="100"
-        android:title="@string/action_settings"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/action_about"
-        android:orderInCategory="110"
-        android:title="@string/action_about"
-        app:showAsAction="never" />
+        android:id="@+id/action_more"
+        android:icon="@drawable/ic_outline_more_vert_24"
+        app:showAsAction="always"
+        android:title="@string/more_options" />
 </menu>

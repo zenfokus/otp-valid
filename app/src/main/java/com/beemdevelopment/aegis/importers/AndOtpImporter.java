@@ -18,10 +18,10 @@ import com.beemdevelopment.aegis.otp.OtpInfoException;
 import com.beemdevelopment.aegis.otp.SteamInfo;
 import com.beemdevelopment.aegis.otp.TotpInfo;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.ui.tasks.PBKDFTask;
 import com.beemdevelopment.aegis.util.IOUtils;
 import com.beemdevelopment.aegis.vault.VaultEntry;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.topjohnwu.superuser.io.SuFile;
 
 import org.json.JSONArray;
@@ -178,25 +178,22 @@ public class AndOtpImporter extends DatabaseImporter {
 
         @Override
         public void decrypt(Context context, DecryptListener listener) {
-            String[] choices = new String[]{
-                    context.getResources().getString(R.string.andotp_new_format),
-                    context.getResources().getString(R.string.andotp_old_format)
-            };
-
-            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(context)
+            boolean[] oldFormat = {false, true};
+            OptionsBottomSheet sheet = new OptionsBottomSheet(context)
                     .setTitle(R.string.choose_andotp_importer)
-                    .setSingleChoiceItems(choices, 0, null)
-                    .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                        int i = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
-                        Dialogs.showPasswordInputDialog(context, password -> {
-                            try {
-                                decrypt(context, password, i != 0, listener);
-                            } catch (DatabaseImporterException e) {
-                                listener.onError(e);
-                            }
-                        }, dialog1 -> listener.onCanceled());
-                    })
-                    .create());
+                    .setOnCancel(listener::onCanceled);
+            int[] labels = {R.string.andotp_new_format, R.string.andotp_old_format};
+            for (int i = 0; i < labels.length; i++) {
+                boolean old = oldFormat[i];
+                sheet.addOption(0, labels[i], () -> Dialogs.showPasswordInputDialog(context, password -> {
+                    try {
+                        decrypt(context, password, old, listener);
+                    } catch (DatabaseImporterException e) {
+                        listener.onError(e);
+                    }
+                }, dialog -> listener.onCanceled()));
+            }
+            sheet.show();
         }
     }
 

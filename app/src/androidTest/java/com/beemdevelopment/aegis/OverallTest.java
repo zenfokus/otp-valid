@@ -147,13 +147,13 @@ public class OverallTest extends AegisTest {
         onView(withText(R.string.action_delete)).perform(click());
         onView(withId(android.R.id.button1)).perform(click());
 
-        openContextualActionModeOverflowMenu();
+        onView(withId(R.id.action_more)).perform(click());
         onView(withText(R.string.lock)).perform(click());
         onView(withId(R.id.text_password)).perform(typeText(VAULT_PASSWORD), closeSoftKeyboard());
         onView(withId(R.id.button_decrypt)).perform(click());
         vault = _vaultManager.getVault();
 
-        openContextualActionModeOverflowMenu();
+        onView(withId(R.id.action_more)).perform(click());
         onView(withText(R.string.action_settings)).perform(click());
         onView(withId(androidx.preference.R.id.recycler_view)).perform(RecyclerViewActions.actionOnItem(hasDescendant(withText(R.string.pref_section_security_title)), click()));
         onView(withId(androidx.preference.R.id.recycler_view)).perform(RecyclerViewActions.actionOnItemAtPosition(1, click()));

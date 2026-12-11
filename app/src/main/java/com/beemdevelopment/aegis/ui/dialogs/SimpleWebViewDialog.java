@@ -8,15 +8,18 @@ import android.os.Bundle;
 import android.view.InflateException;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.webkit.WebView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.Theme;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.common.io.CharStreams;
@@ -40,9 +43,10 @@ public abstract class SimpleWebViewDialog extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
+        BottomSheetDialog dialog = new BottomSheetDialog(requireContext(), R.style.ThemeOverlay_Aegis_OptionsSheet);
         final View view;
         try {
-            view = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_web_view, null);
+            view = LayoutInflater.from(dialog.getContext()).inflate(R.layout.dialog_web_view, null);
         } catch (InflateException e) {
             e.printStackTrace();
             return new MaterialAlertDialogBuilder(requireContext())
@@ -52,11 +56,16 @@ public abstract class SimpleWebViewDialog extends DialogFragment {
                     .show();
         }
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(_title)
-                .setView(view)
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
+        SheetChrome.setContent(dialog, view, getString(_title), true);
+        dialog.setOnShowListener(d -> {
+            FrameLayout sheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if (sheet != null) {
+                sheet.getLayoutParams().height = ViewGroup.LayoutParams.MATCH_PARENT;
+                BottomSheetBehavior<FrameLayout> behavior = BottomSheetBehavior.from(sheet);
+                behavior.setSkipCollapsed(true);
+                behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+            }
+        });
 
         String content = getContent(requireContext());
         final WebView webView = view.findViewById(R.id.web_view);
@@ -72,7 +81,7 @@ public abstract class SimpleWebViewDialog extends DialogFragment {
     protected String getBackgroundColor() {
         int color = MaterialColors.getColor(
                 requireContext(),
-                com.google.android.material.R.attr.colorSurfaceContainerHigh,
+                R.attr.sheetSurfaceColor,
                 getClass().getCanonicalName()
         );
         return colorToCSS(color);

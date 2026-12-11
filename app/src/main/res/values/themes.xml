@@ -80,6 +80,7 @@
         <item name="snackbarStyle">@style/Widget.Aegis.Snackbar</item>
         <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.NavigationButton</item>
         <item name="sheetSurfaceColor">?attr/colorSurfaceContainerLow</item>
+        <item name="vaultWatermarkAlpha">0.05</item>
         <item name="sheetCardColor">?attr/colorSurfaceContainerHigh</item>
         <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
         <item name="sheetHandleColor">?attr/colorOutline</item>
@@ -171,6 +172,7 @@
         <item name="snackbarStyle">@style/Widget.Aegis.Snackbar</item>
         <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.NavigationButton</item>
         <item name="sheetSurfaceColor">?attr/colorSurfaceContainerLow</item>
+        <item name="vaultWatermarkAlpha">0.08</item>
         <item name="sheetCardColor">?attr/colorSurfaceContainerHigh</item>
         <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
         <item name="sheetHandleColor">?attr/colorOutline</item>
@@ -225,9 +227,10 @@
         <item name="dialogSurfaceColor">@color/otp_amoled_dialog</item>
         <item name="dialogPrimaryButtonColor">@color/otp_amoled_text</item>
         <item name="dialogOnPrimaryButtonColor">@color/otp_amoled_background</item>
-        <!-- OTP Valid: bottom sheets with lighter cards -->
-        <item name="sheetSurfaceColor">@color/otp_amoled_card</item>
-        <item name="sheetCardColor">@color/otp_amoled_button</item>
+        <!-- OTP Valid: bottom sheets in deep black, their cards like the lists -->
+        <item name="sheetSurfaceColor">@color/otp_amoled_background</item>
+        <item name="sheetCardColor">@color/otp_amoled_card</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Aegis.Sheet</item>
         <item name="sheetDividerColor">@color/otp_amoled_sheet_divider</item>
         <item name="sheetHandleColor">@color/otp_amoled_sheet_handle</item>
         <item name="sheetAccentColor">@color/otp_amoled_accent</item>
@@ -289,7 +292,7 @@
         <item name="android:layout_marginBottom">8dp</item>
         <item name="android:paddingStart">4dp</item>
         <item name="android:fontFamily">@font/inter_semibold</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">13sp</item>
         <item name="android:letterSpacing">0.05</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
@@ -321,7 +324,7 @@
     <style name="Widget.Aegis.EditorLabel" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
@@ -377,7 +380,7 @@
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
@@ -394,7 +397,7 @@
         <item name="android:focusable">false</item>
         <item name="android:clickable">false</item>
         <item name="android:cursorVisible">false</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
@@ -470,6 +473,20 @@
     <style name="ThemeOverlay.Aegis.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.Aegis.Sheet</item>
         <item name="bottomSheetDragHandleStyle">@style/Widget.Aegis.SheetHandle</item>
+        <item name="textInputStyle">@style/Widget.Aegis.TextInputLayout.Sheet</item>
+    </style>
+
+    <!-- OTP Valid: text fields in sheets sit on the card colour -->
+    <style name="Widget.Aegis.TextInputLayout.Sheet" parent="Widget.Aegis.TextInputLayout.Filled">
+        <item name="boxBackgroundColor">?attr/sheetCardColor</item>
+    </style>
+
+    <!-- OTP Valid: main button of a form sheet over the full width -->
+    <style name="Widget.Aegis.Button.Sheet" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/otp_dialog_button_background</item>
+        <item name="android:textColor">@color/otp_dialog_button_text</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">16sp</item>
     </style>
 
     <style name="Widget.Aegis.Sheet" parent="Widget.Material3.BottomSheet">
@@ -539,7 +556,7 @@
     </style>
 
     <style name="MaterialAlertDialog.Aegis.Body.Text" parent="MaterialAlertDialog.Material3.Body.Text">
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
         <item name="android:lineSpacingMultiplier">1.15</item>
     </style>
@@ -597,6 +614,15 @@
     <!-- OTP Valid: round grey back button in every toolbar -->
     <style name="Widget.Aegis.Toolbar.NavigationButton" parent="Widget.AppCompat.Toolbar.Button.Navigation">
         <item name="android:background">@drawable/bg_header_circle_button</item>
+    </style>
+
+    <!-- OTP Valid: plain back arrow without background, used in the settings -->
+    <style name="ThemeOverlay.Aegis.Toolbar.PlainBack" parent="">
+        <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.PlainNavigationButton</item>
+    </style>
+
+    <style name="Widget.Aegis.Toolbar.PlainNavigationButton" parent="Widget.AppCompat.Toolbar.Button.Navigation">
+        <item name="android:background">?attr/actionBarItemBackground</item>
     </style>
 
     <!-- OTP Valid: rounded dark snackbar -->

@@ -46,7 +46,7 @@
                 android:maxLines="1"
                 android:includeFontPadding="false"
                 android:fontFamily="@font/inter_medium"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textColor="?attr/colorOnSurface"
                 tools:text="Issuer" />
 
@@ -58,7 +58,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:includeFontPadding="false"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 tools:text="AccountName" />
 
@@ -69,7 +69,7 @@
                 android:layout_marginTop="4dp"
                 android:includeFontPadding="false"
                 android:text="@string/import_duplicate_label"
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:fontFamily="@font/inter_medium"
                 android:textColor="?attr/colorTertiary"
                 android:visibility="gone" />

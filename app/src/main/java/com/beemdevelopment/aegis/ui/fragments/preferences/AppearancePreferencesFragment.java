@@ -12,9 +12,11 @@ import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.Theme;
 import com.beemdevelopment.aegis.ViewMode;
+import com.beemdevelopment.aegis.helpers.AppLanguage;
 import com.beemdevelopment.aegis.ui.GroupManagerActivity;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
+import com.beemdevelopment.aegis.widgets.PinnedWidget;
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -70,19 +72,33 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
             return true;
         });
 
+        // OTP Valid: rewrite the widget cache with or without the account names
+        requirePreference("pref_widget_account_names").setOnPreferenceChangeListener((preference, newValue) -> {
+            if (_vaultManager.isVaultLoaded()) {
+                PinnedWidget.update(requireContext(), _vaultManager.getVault().getEntries(), (Boolean) newValue);
+            }
+            return true;
+        });
+
         Preference langPreference = requirePreference("pref_lang");
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.M) {
             String[] langs = getResources().getStringArray(R.array.pref_lang_values);
             String[] langNames = getResources().getStringArray(R.array.pref_lang_entries);
             List<String> langList = Arrays.asList(langs);
-            int curLangIndex = langList.contains(_prefs.getLanguage()) ? langList.indexOf(_prefs.getLanguage()) : 0;
+            int curLangIndex = Math.max(0, langList.indexOf(AppLanguage.get(requireContext(), _prefs)));
             langPreference.setSummary(langNames[curLangIndex]);
             langPreference.setOnPreferenceClickListener(preference -> {
-                OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_lang_title, langNames, curLangIndex, newLangIndex -> {
-                    _prefs.setLanguage(langs[newLangIndex]);
+                int selectedIndex = Math.max(0, langList.indexOf(AppLanguage.get(requireContext(), _prefs)));
+                OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_lang_title, langNames, selectedIndex, newLangIndex -> {
+                    if (newLangIndex == selectedIndex) {
+                        return;
+                    }
+                    AppLanguage.set(requireContext(), _prefs, langs[newLangIndex]);
                     langPreference.setSummary(langNames[newLangIndex]);
 
-                    requireActivity().recreate();
+                    if (!AppLanguage.systemAppliesChange()) {
+                        requireActivity().recreate();
+                    }
                 });
                 return true;
             });

@@ -13,7 +13,6 @@ def getCmdOutput = { cmd ->
 }
 
 def getGitHash = { -> return getCmdOutput(["git", "rev-parse", "--short", "HEAD"]) }
-def getGitBranch = { -> return getCmdOutput(["git", "rev-parse", "--abbrev-ref", "HEAD"]) }
 
 // The Java/Kotlin namespace stays "com.beemdevelopment.aegis" to keep merging
 // upstream Aegis changes easy. The applicationId (the package ID users and app
@@ -51,11 +50,10 @@ android {
         applicationId "${appId}"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode 83
-        versionName "0.1.1"
+        versionCode 84
+        versionName "1.0.0"
         multiDexEnabled true
         buildConfigField "String", "GIT_HASH", "\"${getGitHash()}\""
-        buildConfigField "String", "GIT_BRANCH", "\"${getGitBranch()}\""
         buildConfigField "java.util.concurrent.atomic.AtomicBoolean", "TEST", "new java.util.concurrent.atomic.AtomicBoolean(false)"
 
         javaCompileOptions {
@@ -129,6 +127,11 @@ android {
                 signingConfig signingConfigs.release
             }
         }
+    }
+
+    androidResources {
+        // Lets Android 13+ offer the app languages in the system settings
+        generateLocaleConfig = true
     }
 
     // Required to make the APK reproducible

@@ -25,14 +25,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.util.TypedValue;
-import android.content.res.ColorStateList;
-import android.graphics.drawable.Drawable;
-import android.transition.AutoTransition;
-import android.transition.TransitionManager;
-import android.widget.ImageView;
-import android.widget.TextView;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -46,10 +38,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.view.ActionMode;
 import androidx.appcompat.widget.ActionMenuView;
-import androidx.appcompat.widget.SearchView;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.beemdevelopment.aegis.GroupPlaceholderType;
 import com.beemdevelopment.aegis.Preferences;
@@ -67,9 +56,15 @@ import com.beemdevelopment.aegis.icons.IconType;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfo;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfoException;
 import com.beemdevelopment.aegis.otp.OtpInfoException;
+import com.beemdevelopment.aegis.ui.dialogs.AssignIconsPrompt;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
+import com.beemdevelopment.aegis.ui.dialogs.IconPackOfferSheet;
+import com.beemdevelopment.aegis.ui.tasks.ImportIconPackTask;
 import com.beemdevelopment.aegis.ui.dialogs.EntrySheet;
+import com.beemdevelopment.aegis.widgets.PinnedWidgetProvider;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
+import com.beemdevelopment.aegis.ui.dialogs.SearchSheet;
 import com.beemdevelopment.aegis.ui.fragments.preferences.BackupsPreferencesFragment;
 import com.beemdevelopment.aegis.ui.fragments.preferences.PreferencesFragment;
 import com.beemdevelopment.aegis.ui.models.ErrorCardInfo;
@@ -91,14 +86,11 @@ import com.beemdevelopment.aegis.vault.VaultRepositoryException;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.color.MaterialColors;
-import androidx.core.content.ContextCompat;
-import com.beemdevelopment.aegis.helpers.MetricsHelper;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.google.common.base.Strings;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -126,13 +118,11 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     private boolean _isDoingIntro;
     private boolean _isAuthenticating;
 
-    private String _submittedSearchQuery;
-    private String _pendingSearchQuery;
 
     private List<VaultEntry> _selectedEntries;
 
     private Menu _menu;
-    private SearchView _searchView;
+    private SearchSheet _searchSheet;
     private EntryListView _entryListView;
 
     private Collection<VaultGroup> _groups;
@@ -147,7 +137,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     private ActionMode.Callback _actionModeCallbacks = new ActionModeCallbacks();
 
     private LockBackPressHandler _lockBackPressHandler;
-    private SearchViewBackPressHandler _searchViewBackPressHandler;
     private ActionModeBackPressHandler _actionModeBackPressHandler;
     private FabMenuBackPressHandler _fabMenuBackPressHandler;
 
@@ -193,6 +182,14 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                     return;
                 }
                 onAssignIconsResult();
+            });
+
+    private final ActivityResultLauncher<Intent> iconPackResultLauncher =
+            registerForActivityResult(new StartActivityForResult(), activityResult -> {
+                Intent data = activityResult.getData();
+                if (activityResult.getResultCode() == RESULT_OK && data != null && data.getData() != null) {
+                    importIconPack(data.getData());
+                }
             });
 
     private final ActivityResultLauncher<Intent> preferenceResultLauncher =
@@ -241,8 +238,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _isAuthenticating = false;
         if (savedInstanceState != null) {
             _isRecreated = true;
-            _pendingSearchQuery = savedInstanceState.getString("pendingSearchQuery");
-            _submittedSearchQuery = savedInstanceState.getString("submittedSearchQuery");
             _isDoingIntro = savedInstanceState.getBoolean("isDoingIntro");
             _isAuthenticating = savedInstanceState.getBoolean("isAuthenticating");
             _pendingOpenFolderKey = savedInstanceState.getString("openFolderKey");
@@ -256,8 +251,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         // add menu are closed first, and going back to the overview comes before locking
         _folderBackPressHandler = new FolderBackPressHandler();
         getOnBackPressedDispatcher().addCallback(this, _folderBackPressHandler);
-        _searchViewBackPressHandler = new SearchViewBackPressHandler();
-        getOnBackPressedDispatcher().addCallback(this, _searchViewBackPressHandler);
         _actionModeBackPressHandler = new ActionModeBackPressHandler();
         getOnBackPressedDispatcher().addCallback(this, _actionModeBackPressHandler);
         _fabMenuBackPressHandler = new FabMenuBackPressHandler();
@@ -330,6 +323,13 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     }
 
     private void updateFolderTitle() {
+        // OTP Valid: the faint logo only shows on the vault home screen
+        View watermark = findViewById(R.id.vault_watermark);
+        if (watermark != null) {
+            watermark.setVisibility(_folderNavigation && _openFolder == null && _prefs.isVaultLogoEnabled()
+                    ? View.VISIBLE : View.GONE);
+        }
+
         if (!_folderNavigation) {
             setTitle(R.string.app_name);
             return;
@@ -350,19 +350,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(_openFolder != null);
         }
-        updateEditFoldersMenuItem();
         updateViewModeMenuItem();
-    }
-
-    private void updateEditFoldersMenuItem() {
-        if (_menu == null) {
-            return;
-        }
-
-        MenuItem item = _menu.findItem(R.id.action_edit_folders);
-        if (item != null) {
-            item.setVisible(_folderNavigation && _openFolder == null);
-        }
     }
 
     /**
@@ -878,8 +866,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     @Override
     protected void onSaveInstanceState(@NonNull Bundle instance) {
         super.onSaveInstanceState(instance);
-        instance.putString("pendingSearchQuery", _pendingSearchQuery);
-        instance.putString("submittedSearchQuery", _submittedSearchQuery);
         instance.putBoolean("isDoingIntro", _isDoingIntro);
         instance.putBoolean("isAuthenticating", _isAuthenticating);
         if (_openFolder != null) {
@@ -918,15 +904,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     @Override
     public void onEntryListTouch() {
         _isDPadPressed = false;
-
-        if (_searchView != null && !_searchView.isIconified()) {
-            if (ViewCompat.getRootWindowInsets(findViewById(android.R.id.content).getRootView()).isVisible(WindowInsetsCompat.Type.ime())) {
-                InputMethodManager inputMethodManager = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                if (inputMethodManager != null && getCurrentFocus() != null) {
-                    inputMethodManager.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0);
-                }
-            }
-        }
     }
 
     private void onPreferencesResult() {
@@ -1008,7 +985,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     }
 
     private void startAssignGroupsDialog() {
-        View view = LayoutInflater.from(this).inflate(R.layout.dialog_select_group, null);
+        FormSheet sheet = new FormSheet(this).setTitle(R.string.assign_groups);
+        View view = sheet.inflate(R.layout.dialog_select_group);
         TextInputLayout groupSelectionLayout = view.findViewById(R.id.group_selection_layout);
         AutoCompleteTextView groupsSelection = view.findViewById(R.id.group_selection_dropdown);
         TextInputLayout newGroupLayout = view.findViewById(R.id.text_group_name_layout);
@@ -1035,16 +1013,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             groupSelectionLayout.setError(null);
         });
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.assign_groups)
-                .setView(view)
-                .setPositiveButton(android.R.string.ok, null)
-                .setNegativeButton(android.R.string.cancel, null)
-                .create();
-
-        dialog.setOnShowListener(d -> {
-            Button btnPos = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-            btnPos.setOnClickListener(v -> {
+        sheet.setPrimary(R.string.save, () -> {
                 VaultGroupModel groupModel = groupModelRef.get();
                 if (groupModel == null) {
                     groupSelectionLayout.setError(getString(R.string.error_required_field));
@@ -1067,15 +1036,13 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                     selectedEntry.addGroup(groupModel.getUUID());
                 }
 
-                dialog.dismiss();
+                sheet.dismiss();
                 saveAndBackupVault();
                 _actionMode.finish();
                 setGroups(_vaultManager.getVault().getUsedGroups());
                 _entryListView.setEntries(_vaultManager.getVault().getEntries());
-            });
         });
-
-        Dialogs.showSecureDialog(dialog);
+        sheet.show();
     }
 
     private void startIntroActivity() {
@@ -1218,6 +1185,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             }
 
             _entryListView.setEntries(_vaultManager.getVault().getEntries());
+            AssignIconsPrompt.show(this, _iconPackManager.getIconPacks(), entries, this::onIconsAssigned, null);
         }
     }
 
@@ -1270,6 +1238,52 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
     private void onIntroResult() {
         loadEntries();
+        offerIconPack();
+    }
+
+    /**
+     * OTP Valid: offers an icon pack while none is installed, until the user turns it down.
+     */
+    private void offerIconPack() {
+        if (_iconPackManager.hasIconPack() || _prefs.isIconPackOfferDismissed()) {
+            return;
+        }
+        IconPackOfferSheet.show(this, _iconPackManager, pack -> onIconPackInstalled(),
+                this::startImportIconPack, () -> _prefs.setIconPackOfferDismissed(true));
+    }
+
+    private void startImportIconPack() {
+        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        intent.setType("*/*");
+        _vaultManager.fireIntentLauncher(this, intent, iconPackResultLauncher);
+    }
+
+    private void importIconPack(Uri uri) {
+        ImportIconPackTask task = new ImportIconPackTask(this, result -> {
+            Exception e = result.getException();
+            if (e != null) {
+                Dialogs.showErrorDialog(this, R.string.icon_pack_import_error, e);
+                return;
+            }
+            onIconPackInstalled();
+        });
+        task.execute(getLifecycle(), new ImportIconPackTask.Params(_iconPackManager, uri));
+    }
+
+    private void onIconPackInstalled() {
+        if (!_vaultManager.isVaultLoaded()) {
+            return;
+        }
+        invalidateOptionsMenu();
+        if (!AssignIconsPrompt.show(this, _iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries(),
+                this::onIconsAssigned, null)) {
+            Toast.makeText(this, R.string.assign_icons_none_found, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void onIconsAssigned() {
+        saveAndBackupVault();
+        _entryListView.setEntries(_vaultManager.getVault().getEntries());
     }
 
     private void checkTimeSyncSetting() {
@@ -1351,6 +1365,46 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         intent.putExtra("fragment", fragmentType);
         intent.putExtra("pref", preference);
         preferenceResultLauncher.launch(intent);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        // OTP Valid: the widget reuses this activity; onResume picks up the new intent
+        if (intent.hasExtra(PinnedWidgetProvider.EXTRA_ENTRY_UUID)) {
+            setIntent(intent);
+        }
+    }
+
+    /**
+     * OTP Valid: an account was tapped in the home screen widget. Once the vault is unlocked,
+     * copy its code and show the account sheet.
+     */
+    private void handleWidgetEntry() {
+        Intent intent = getIntent();
+        String uuid = intent.getStringExtra(PinnedWidgetProvider.EXTRA_ENTRY_UUID);
+        if (uuid == null || !_vaultManager.isVaultLoaded()) {
+            return;
+        }
+        intent.removeExtra(PinnedWidgetProvider.EXTRA_ENTRY_UUID);
+
+        UUID entryUuid;
+        try {
+            entryUuid = UUID.fromString(uuid);
+        } catch (IllegalArgumentException e) {
+            return;
+        }
+        // The account may have been removed since the widget was drawn
+        if (!_vaultManager.getVault().hasEntryByUUID(entryUuid)) {
+            return;
+        }
+        VaultEntry entry = _vaultManager.getVault().getEntryByUUID(entryUuid);
+
+        if (_openFolder != null) {
+            closeFolder();
+        }
+        onEntrySheet(entry);
+        copyEntryCode(entry);
     }
 
     private void doShortcutActions() {
@@ -1520,8 +1574,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         );
 
         handleIncomingIntent();
-        updateLockIcon();
         doShortcutActions();
+        handleWidgetEntry();
         updateErrorCard();
         updateSupportHint();
     }
@@ -1531,9 +1585,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         _menu = menu;
         getMenuInflater().inflate(R.menu.menu_main, menu);
 
-        updateLockIcon();
-
-        updateEditFoldersMenuItem();
         updateViewModeMenuItem();
 
         // OTP Valid: put the toolbar buttons into one rounded pill
@@ -1543,80 +1594,11 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                 View child = toolbar.getChildAt(i);
                 if (child instanceof ActionMenuView) {
                     child.setBackgroundResource(R.drawable.bg_header_pill);
+                    // The pill is drawn inset, but the buttons keep the full toolbar height as touch area
+                    child.setPadding(child.getPaddingLeft(), 0, child.getPaddingRight(), 0);
                 }
             }
         });
-
-        MenuItem searchViewMenuItem = menu.findItem(R.id.mi_search);
-        _searchView = (SearchView) searchViewMenuItem.getActionView();
-        _searchView.setMaxWidth(Integer.MAX_VALUE);
-        _searchView.setOnQueryTextFocusChangeListener((v, hasFocus) -> {
-            boolean enabled = _submittedSearchQuery != null || hasFocus;
-            _searchViewBackPressHandler.setEnabled(enabled);
-        });
-        _searchView.setOnCloseListener(() -> {
-            boolean enabled = _submittedSearchQuery != null;
-            _searchViewBackPressHandler.setEnabled(enabled);
-            updateGroupChipVisibility();
-            onSearchExpandedChanged(false);
-            return false;
-        });
-
-        _searchView.setQueryHint(getString(R.string.search));
-        styleSearchView();
-        _searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            @Override
-            public boolean onQueryTextSubmit(String s) {
-                setTitle(getString(R.string.search));
-                getSupportActionBar().setSubtitle(s);
-                _entryListView.setSearchFilter(s);
-                _pendingSearchQuery = null;
-                _submittedSearchQuery = s;
-                collapseSearchView();
-                _searchViewBackPressHandler.setEnabled(true);
-                return false;
-            }
-
-            @Override
-            public boolean onQueryTextChange(String s) {
-                if (_submittedSearchQuery == null) {
-                    _entryListView.setSearchFilter(s);
-                }
-
-                _pendingSearchQuery = Strings.isNullOrEmpty(s) && !_searchView.isIconified() ? null : s;
-                if (_pendingSearchQuery != null) {
-                    _entryListView.setSearchFilter(_pendingSearchQuery);
-                }
-
-                updateSearchClearButton(s);
-
-                return false;
-            }
-        });
-        _searchView.setOnSearchClickListener(v -> {
-            String query = _submittedSearchQuery != null ? _submittedSearchQuery : _pendingSearchQuery;
-            _groupChip.setVisibility(View.GONE);
-            _searchView.setQuery(query, false);
-            onSearchExpandedChanged(true);
-        });
-
-        if (_pendingSearchQuery != null) {
-            _searchView.setIconified(false);
-            _searchView.setQuery(_pendingSearchQuery, false);
-            onSearchExpandedChanged(true);
-            _searchViewBackPressHandler.setEnabled(true);
-        } else if (_submittedSearchQuery != null) {
-            setTitle(getString(R.string.search));
-            getSupportActionBar().setSubtitle(_submittedSearchQuery);
-            _entryListView.setSearchFilter(_submittedSearchQuery);
-            _searchViewBackPressHandler.setEnabled(true);
-        } else if (_prefs.getFocusSearchEnabled() && !_isRecreated) {
-            _searchView.setIconified(false);
-            onSearchExpandedChanged(true);
-            _searchView.setFocusable(true);
-            _searchView.requestFocus();
-            _searchView.requestFocusFromTouch();
-        }
 
         return true;
     }
@@ -1624,23 +1606,14 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
-        if (itemId == android.R.id.home && _searchView != null && !_searchView.isIconified()) {
-            // OTP Valid: the back button next to the search field closes the search
-            _searchViewBackPressHandler.handleOnBackPressed();
+        if (itemId == R.id.mi_search) {
+            showSearchSheet(false);
         } else if (itemId == android.R.id.home && _openFolder != null) {
             closeFolder();
         } else if (itemId == R.id.action_toggle_view_mode) {
             toggleViewMode();
-        } else if (itemId == R.id.action_edit_folders) {
-            // Rename, delete and sort folders
-            manageFoldersResultLauncher.launch(new Intent(this, GroupManagerActivity.class));
-        } else if (itemId == R.id.action_settings) {
-            startPreferencesActivity();
-        } else if (itemId == R.id.action_about) {
-            Intent intent = new Intent(this, AboutActivity.class);
-            startActivity(intent);
-        } else if (itemId == R.id.action_lock) {
-            _vaultManager.lock(true);
+        } else if (itemId == R.id.action_more) {
+            showMoreSheet();
         } else if (itemId == R.id.action_sort) {
             showSortSheet();
         } else {
@@ -1648,90 +1621,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         }
 
         return true;
-    }
-
-    private void collapseSearchView() {
-        updateGroupChipVisibility();
-        _searchView.setQuery(null, false);
-        _searchView.setIconified(true);
-        onSearchExpandedChanged(false);
-    }
-
-    /**
-     * OTP Valid: gives the search field the look of the app: a pill without underline, a
-     * magnifier in front of the text and a small round button to clear the text.
-     */
-    private void styleSearchView() {
-        View plate = _searchView.findViewById(androidx.appcompat.R.id.search_plate);
-        if (plate != null) {
-            plate.setBackground(null);
-        }
-        View submitArea = _searchView.findViewById(androidx.appcompat.R.id.submit_area);
-        if (submitArea != null) {
-            submitArea.setBackground(null);
-        }
-
-        int muted = MaterialColors.getColor(_searchView, com.google.android.material.R.attr.colorOnSurfaceVariant);
-        TextView text = _searchView.findViewById(androidx.appcompat.R.id.search_src_text);
-        if (text != null) {
-            text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            text.setTextColor(MaterialColors.getColor(_searchView, com.google.android.material.R.attr.colorOnSurface));
-            text.setHintTextColor(muted);
-            // A plain hint: the magnifier stays in front of the text, also while typing
-            text.setHint(getString(R.string.search));
-
-            Drawable icon = ContextCompat.getDrawable(this, R.drawable.ic_otp_search);
-            if (icon != null) {
-                icon = icon.mutate();
-                icon.setTint(muted);
-                int size = MetricsHelper.convertDpToPixels(this, 20);
-                icon.setBounds(0, 0, size, size);
-                text.setCompoundDrawablesRelative(icon, null, null, null);
-                text.setCompoundDrawablePadding(MetricsHelper.convertDpToPixels(this, 10));
-            }
-        }
-
-        ImageView clear = _searchView.findViewById(androidx.appcompat.R.id.search_close_btn);
-        if (clear != null) {
-            int size = MetricsHelper.convertDpToPixels(this, 28);
-            ViewGroup.LayoutParams params = clear.getLayoutParams();
-            params.width = size;
-            params.height = size;
-            if (params instanceof ViewGroup.MarginLayoutParams) {
-                ((ViewGroup.MarginLayoutParams) params).setMarginEnd(MetricsHelper.convertDpToPixels(this, 6));
-            }
-            clear.setLayoutParams(params);
-            int padding = MetricsHelper.convertDpToPixels(this, 6);
-            clear.setPadding(padding, padding, padding, padding);
-            clear.setBackgroundResource(R.drawable.bg_search_clear);
-            clear.setImageResource(R.drawable.ic_outline_close_24);
-            clear.setImageTintList(ColorStateList.valueOf(MaterialColors.getColor(_searchView,
-                    com.google.android.material.R.attr.colorOnSurface)));
-        }
-    }
-
-    /**
-     * OTP Valid: the clear button is only shown while there is text to clear. Closing the
-     * search is done with the back button next to the field.
-     */
-    private void updateSearchClearButton(@Nullable CharSequence query) {
-        View clear = _searchView.findViewById(androidx.appcompat.R.id.search_close_btn);
-        if (clear != null) {
-            clear.setVisibility(Strings.isNullOrEmpty(query == null ? null : query.toString()) ? View.GONE : View.VISIBLE);
-        }
-    }
-
-    private void onSearchExpandedChanged(boolean expanded) {
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        if (toolbar != null) {
-            TransitionManager.beginDelayedTransition(toolbar, new AutoTransition().setDuration(180));
-        }
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(expanded || _openFolder != null);
-        }
-        if (expanded) {
-            updateSearchClearButton(_searchView.getQuery());
-        }
     }
 
     private void loadEntries() {
@@ -1742,8 +1631,16 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             _entryListView.setEntries(_vaultManager.getVault().getEntries());
             if (!_isRecreated) {
                 _entryListView.runEntriesAnimation();
+                if (_prefs.getFocusSearchEnabled()) {
+                    showSearchSheet(true);
+                }
             }
             _loaded = true;
+
+            if (_prefs.isIconPackOfferPending()) {
+                _prefs.setIconPackOfferPending(false);
+                offerIconPack();
+            }
         }
     }
 
@@ -1756,12 +1653,36 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         }
     }
 
-    private void updateLockIcon() {
-        // hide the lock icon if the vault is not unlocked
-        if (_menu != null && _vaultManager.isVaultLoaded()) {
-            MenuItem item = _menu.findItem(R.id.action_lock);
-            item.setVisible(_vaultManager.getVault().isEncryptionEnabled());
+    /**
+     * OTP Valid: the search opens in a sheet that also lists the accounts last opened from it.
+     */
+    private void showSearchSheet(boolean focus) {
+        if (!_vaultManager.isVaultLoaded()) {
+            return;
         }
+        _searchSheet = SearchSheet.show(this, _prefs, _vaultManager.getVault().getEntries(),
+                _vaultManager.getVault().getGroups(), focus, this::onEntrySheet);
+    }
+
+    /**
+     * OTP Valid: the overflow menu of the toolbar is a sheet. Editing folders only shows on
+     * the folder overview and locking only for an encrypted vault, as in the old menu.
+     */
+    private void showMoreSheet() {
+        OptionsBottomSheet sheet = new OptionsBottomSheet(this);
+        if (_folderNavigation && _openFolder == null) {
+            // Rename, delete and sort folders
+            sheet.addOption(R.drawable.ic_outline_edit_24, R.string.edit_folders,
+                    () -> manageFoldersResultLauncher.launch(new Intent(this, GroupManagerActivity.class)));
+        }
+        if (_vaultManager.isVaultLoaded() && _vaultManager.getVault().isEncryptionEnabled()) {
+            sheet.addOption(R.drawable.ic_outline_lock_24, R.string.lock, () -> _vaultManager.lock(true));
+        }
+        sheet.addOption(R.drawable.ic_outline_settings_24, R.string.action_settings, this::startPreferencesActivity);
+        sheet.addOption(R.drawable.ic_outline_info_24, R.string.action_about,
+                () -> startActivity(new Intent(this, AboutActivity.class)));
+        sheet.addQuietOption(R.drawable.ic_otp_heart, R.string.support_title, () -> SupportHint.openSupportPage(this));
+        sheet.show();
     }
 
    private void updateErrorCard() {
@@ -1987,8 +1908,9 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         if (_actionMode != null) {
             _actionMode.finish();
         }
-        if (_searchView != null && !_searchView.isIconified()) {
-            collapseSearchView();
+        if (_searchSheet != null) {
+            _searchSheet.dismiss();
+            _searchSheet = null;
         }
         if (_fabMenuHelper != null && _fabMenuHelper.isOpen()) {
             _fabMenuHelper.close();
@@ -2030,25 +1952,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         clipboard.setPrimaryClip(clip);
         if (_prefs.isMinimizeOnCopyEnabled()) {
             moveTaskToBack(true);
-        }
-    }
-
-    private class SearchViewBackPressHandler extends OnBackPressedCallback {
-        public SearchViewBackPressHandler() {
-            super(false);
-        }
-
-        @Override
-        public void handleOnBackPressed() {
-            if (!_searchView.isIconified() || _submittedSearchQuery != null) {
-                _submittedSearchQuery = null;
-                _pendingSearchQuery = null;
-                _entryListView.setSearchFilter(null);
-
-                collapseSearchView();
-                updateFolderTitle();
-                getSupportActionBar().setSubtitle(null);
-            }
         }
     }
 

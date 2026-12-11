@@ -48,7 +48,7 @@
             android:layout_height="56dp"
             android:enabled="false"
             android:fontFamily="@font/inter_semibold"
-            android:textSize="15sp"
+            android:textSize="16sp"
             app:icon="@drawable/ic_outline_check_24"
             app:iconGravity="textStart"
             tools:text="Import 4 accounts" />

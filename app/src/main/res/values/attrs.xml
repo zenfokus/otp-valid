@@ -17,6 +17,7 @@
     <!-- OTP Valid: colors shared by all bottom sheets -->
     <attr name="sheetSurfaceColor" format="color" />
     <attr name="sheetCardColor" format="color" />
+    <attr name="vaultWatermarkAlpha" format="float" />
     <attr name="sheetDividerColor" format="color" />
     <attr name="sheetHandleColor" format="color" />
     <attr name="sheetAccentColor" format="color" />

@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Безопасность</string>
     <string name="pref_section_security_summary">Настройка шифрования, биометрической разблокировки, автоматической блокировки и других параметров безопасности.</string>
     <string name="pref_section_import_export_title">Импорт и экспорт</string>
-    <string name="pref_section_import_export_summary">Импорт резервных копий OTP Valid или других приложений для аутентификации. Экспорт хранилища OTP Valid вручную.</string>
+    <string name="pref_section_import_export_summary">Импорт резервных копий из Aegis, OTP Valid или других приложений-аутентификаторов. Ручной экспорт хранилища OTP Valid.</string>
     <string name="pref_section_audit_log_title">Журнал событий</string>
     <string name="pref_section_audit_log_summary">Просмотр всех зарегистрированных важных событий, произошедших в приложении.</string>
     <string name="pref_section_backups_title">Резервные копии</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Изменять цвет кодов, когда срок их действия истекает</string>
     <string name="pref_shared_issuer_account_name_title">Показывать учётную запись только при необходимости</string>
     <string name="pref_shared_issuer_account_name_summary">Показывать названия учётных записей только в случае, если у них один эмитент. Названия других учётных записей не будут отображаться.</string>
-    <string name="pref_account_name_position_summary_override">Эта настройка переопределяется плиточным режимом просмотра. Название учётной записи будет отображаться под эмитентом.</string>
+    <string name="pref_account_name_position_summary_override">Этот параметр переопределяется выбранным режимом отображения (плитки или список). Имя аккаунта будет показано под издателем.</string>
     <string name="pref_import_file_title">Импорт из файла</string>
     <string name="pref_import_file_summary">Импорт ключей из файла</string>
     <string name="pref_android_backups_title">Облачное резервирование Android</string>
@@ -125,7 +125,7 @@
     <string name="pref_search_behavior_type_name">Имя</string>
     <string name="pref_search_behavior_type_issuer">Эмитент</string>
     <string name="pref_search_behavior_type_note">Заметка</string>
-    <string name="pref_search_behavior_type_groups">Группы</string>
+    <string name="pref_search_behavior_type_groups">Папки</string>
     <string name="pref_set_password_title">Изменить пароль</string>
     <string name="pref_set_password_summary">Установить новый пароль, который вам понадобится, чтобы разблокировать хранилище</string>
     <string name="no_events_title">Нет записей о событиях</string>
@@ -157,16 +157,16 @@
     <string name="export_format_google_auth_uri">Текстовый файл (.TXT)</string>
     <string name="export_format_html">Веб-страница (.HTML)</string>
     <string name="export_format_hint">Формат экспорта</string>
-    <string name="export_all_groups">Экспорт всех групп</string>
-    <string name="export_choose_groups">Выберите группы для экспорта</string>
+    <string name="export_all_groups">Экспортировать все папки</string>
+    <string name="export_choose_groups">Выберите папки для экспорта</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d группа выбрана</item>
-        <item quantity="few">%d группы выбраны</item>
-        <item quantity="many">%d групп выбрано</item>
-        <item quantity="other">%d групп выбрано</item>
+        <item quantity="one">Выбрана %d папка</item>
+        <item quantity="few">Выбрано %d папки</item>
+        <item quantity="many">Выбрано %d папок</item>
+        <item quantity="other">Выбрано %d папки</item>
     </plurals>
-    <string name="export_no_groups_selected">Не выбрано групп для экспорта</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Экспорт OTP Valid</string>
+    <string name="export_no_groups_selected">Не выбраны папки для экспорта</string>
+    <string name="export_html_title">Экспорт OTP Valid</string>
     <string name="choose_authentication_method">Безопасность</string>
     <string name="authentication_method_explanation">OTP Valid — приложение двухфакторной аутентификации (2FA), ориентированное на безопасность. Ключи хранятся в хранилище, которое по желанию можно зашифровать с помощью пароля. Если злоумышленник получит зашифрованный файл хранилища, он не сможет получить доступ к содержимому без указания пароля.\n\nВыбран наиболее подходящий вариант для вашего устройства.</string>
     <string name="authentication_method_none">Нет</string>
@@ -180,7 +180,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Открыть\nхранилище</string>
     <string name="auth_use_biometrics">Или нажмите здесь, чтобы использовать <font fgcolor="#FF0D86C1">биометрию</font>.</string>
     <string name="set_password">Введите пароль</string>
-    <string name="set_group">Введите название группы</string>
+    <string name="set_group">Введите название папки</string>
     <string name="set_number">Введите число</string>
     <string name="set_password_confirm">Подтвердите пароль</string>
     <string name="invalid_password">Неверный пароль</string>
@@ -215,9 +215,9 @@
     <string name="edit">Изменить</string>
     <string name="select_all">Выбрать все</string>
     <string name="assign_icons">Назначить значки</string>
-    <string name="assign_groups">Назначить группу</string>
-    <string name="assign_groups_dialog_summary">Выберите группу, в которую вы хотите отнести выбранные записи.</string>
-    <string name="assign_groups_dialog_dropdown">Выберите группу</string>
+    <string name="assign_groups">Назначить папку</string>
+    <string name="assign_groups_dialog_summary">Выберите папку, в которую нужно поместить выбранные записи.</string>
+    <string name="assign_groups_dialog_dropdown">Выберите папку</string>
     <string name="favorite" comment="Verb">В избранное</string>
     <string name="unfavorite" comment="Verb">Убрать из избранного</string>
     <string name="error_all_caps">ОШИБКА</string>
@@ -347,19 +347,19 @@
     <string name="unrelated_google_auth_batches_error">Экспорт содержит информацию для несвязанного пакета. Попробуйте импортировать по 1 пакету за раз.</string>
     <string name="no_tokens_can_be_imported">В результате ни один ключ не может быть импортирован</string>
     <string name="unlocking_vault">Разблокировка хранилища</string>
-    <string name="rename_group">Переименовать группу</string>
-    <string name="no_group_selection">Если запись не входит ни в одну группу, её можно найти в разделе «Нет группы».</string>
-    <string name="remove_group">Удалить группу</string>
-    <string name="remove_group_description">Удалить группу? Записи из этой группы будут автоматически перемещены в «Нет группы».</string>
-    <string name="remove_unused_groups">Удалить неиспользуемые группы</string>
-    <string name="remove_unused_groups_description">Удалить все группы, к которым не привязаны записи?</string>
+    <string name="rename_group">Переименовать папку</string>
+    <string name="no_group_selection">Если запись не входит ни в одну папку, её можно найти в разделе «Без папки».</string>
+    <string name="remove_group">Удалить папку</string>
+    <string name="remove_group_description">Удалить эту папку? Записи из неё автоматически перейдут в «Без папки».</string>
+    <string name="remove_unused_groups">Удалить неиспользуемые папки</string>
+    <string name="remove_unused_groups_description">Удалить все папки, которые не назначены ни одной записи?</string>
     <string name="remove_icon_pack">Удалить набор значков</string>
     <string name="remove_icon_pack_description">Удалить этот набор значков? Сами записи, использующие значки из данного набора, не будут затронуты.</string>
     <string name="details">Подробнее</string>
     <string name="show_error_details">Показать подробности ошибки</string>
     <string name="lock">Заблокировать</string>
     <string name="name">Имя</string>
-    <string name="no_group">Нет группы</string>
+    <string name="no_group">Без папки</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Сортировка</string>
     <string name="sort_alphabetically">Эмитент (А→Я)</string>
     <string name="sort_alphabetically_reverse">Эмитент (Я→А)</string>
@@ -370,11 +370,11 @@
     <string name="sort_custom">Произвольно</string>
     <string name="last_used">Последнее использование</string>
     <string name="last_used_never">никогда</string>
-    <string name="new_group">Новая группа…</string>
-    <string name="group">Группа</string>
-    <string name="group_name_hint">Название группы</string>
-    <string name="preference_manage_groups">Управление группами</string>
-    <string name="preference_manage_groups_summary">Редактирование и удаление ваших групп</string>
+    <string name="new_group">Новая папка…</string>
+    <string name="group">Папка</string>
+    <string name="group_name_hint">Название папки</string>
+    <string name="preference_manage_groups">Изменить папки</string>
+    <string name="preference_manage_groups_summary">Управление папками и их удаление</string>
     <string name="preference_reset_usage_count">Сброс счётчика использований</string>
     <string name="preference_reset_usage_count_summary">Сброс количества использований каждой записи в хранилище</string>
     <string name="preference_reset_usage_count_dialog">Установить количество использований для каждой записи в хранилище на 0?</string>
@@ -395,12 +395,12 @@
         <item quantity="other">Удалить %d записей с именем:\n\n%s — %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Подтвердить удаление</string>
-    <string name="pref_haptic_feedback_summary">Включать вибрацию устройства при обновлении кодов</string>
+    <string name="pref_haptic_feedback_summary">Вибрировать при обновлении кодов или копировании кода</string>
     <string name="pref_haptic_feedback_title">Виброотклик</string>
     <string name="pref_highlight_entry_title">Выделять ключи при нажатии</string>
     <string name="pref_highlight_entry_summary">Сделать ключи более различимыми, временно выделяя их при нажатии</string>
-    <string name="pref_groups_multiselect_title">Мультивыбор групп</string>
-    <string name="pref_groups_multiselect_summary">Разрешить одновременный выбор нескольких групп</string>
+    <string name="pref_groups_multiselect_title">Выбор нескольких папок</string>
+    <string name="pref_groups_multiselect_summary">Разрешить выбирать несколько папок одновременно</string>
     <string name="pref_minimize_on_copy_title">Сворачивать при копировании</string>
     <string name="pref_minimize_on_copy_summary">Сворачивать приложение после копирования ключа</string>
     <string name="pref_copy_behavior_title">Копировать ключи в буфер обмена</string>
@@ -446,7 +446,7 @@
     <string name="whats_new">Что нового</string>
     <string name="github_description">Исходный код, замечания и информация</string>
     <string name="license">Лицензия</string>
-    <string name="license_description">OTP Valid выпускается под лицензией GPLv3</string>
+    <string name="license_description">OTP Valid основан на Aegis Authenticator и распространяется по лицензии GPLv3</string>
     <string name="third_party_licenses">Лицензии третьих сторон</string>
     <string name="third_party_licenses_description">Лицензии сторонних библиотек, используемых в OTP Valid</string>
     <string name="country_netherlands">Нидерланды</string>
@@ -494,7 +494,7 @@
     <string name="switch_camera">Переключить камеру</string>
     <string name="empty_list">Коды для отображения отсутствуют. Начните добавление записей, нажав на знак плюса в правом нижнем углу.</string>
     <string name="empty_list_title">Не найдено записей</string>
-    <string name="empty_group_list_title">Группы не найдены</string>
+    <string name="empty_group_list_title">Папки не найдены</string>
     <string name="no_icon_packs">Наборы значков ещё не импортированы. Нажмите кнопку «+» для импортирования. Совет: попробуйте набор <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Нет наборов значков</string>
     <string name="pick_icon">Выбрать значок</string>
@@ -523,7 +523,7 @@
     <string name="pref_pin_keyboard_title">PIN-клавиатура на экране блокировки</string>
     <string name="pref_pin_keyboard_summary">Включите, если хотите использовать PIN-клавиатуру на экране блокировки. Работает только для паролей из цифр.</string>
     <string name="title_activity_preferences">Настройки</string>
-    <string name="title_activity_manage_groups">Управление группами</string>
+    <string name="title_activity_manage_groups">Управление папками</string>
     <string name="title_activity_transfer">Передача записей</string>
     <string name="title_activity_about">О программе</string>
     <string name="title_activity_edit_entry">Редактировать запись</string>
@@ -563,8 +563,7 @@
     <string name="import_assign_icons_dialog_title">Назначить значки</string>
     <string name="import_assign_icons_dialog_text">Назначить значки для импортированных записей?</string>
     <string name="importer_encrypted_exception_google_authenticator">Была пропущена зашифрованная запись: %s</string>
-    <string name="importer_help_direct">Импорт записей напрямую из %s. Для этого необходимо, чтобы приложение было установлено на этом устройстве и чтобы OTP Valid были предоставлены права суперпользователя.</string>
-    <string name="groups">Группы</string>
+    <string name="groups">Папки</string>
     <string name="pref_focus_search">Поиск при запуске</string>
     <string name="pref_focus_search_summary">Начинать поиск сразу после запуска приложения.</string>
     <string name="pref_grouping_halves">Пополам</string>
@@ -614,4 +613,114 @@
         <item quantity="many">%d элементов выбрано</item>
         <item quantity="other">%d элементов выбрано</item>
     </plurals>
+    <string name="enter_password_otpauth_message">Похоже, эта резервная копия OTP Auth зашифрована. Введите пароль ниже.</string>
+    <string name="list_mode_title">Список</string>
+    <string name="grid_mode_title">Сетка</string>
+    <string name="grid_view">Вид сеткой</string>
+    <string name="list_view">Вид списком</string>
+    <string name="sheet_pin">Закрепить</string>
+    <string name="sheet_unpin">Открепить</string>
+    <string name="sheet_share_qr">Поделиться QR-кодом</string>
+    <string name="sheet_select">Выбрать</string>
+    <string name="close">Закрыть</string>
+    <string name="hide_notice">Скрыть уведомление</string>
+    <string name="hide_until_next_launch">До следующего запуска</string>
+    <string name="hide_permanently">Навсегда</string>
+    <string name="pref_backup_error_card_title">Показывать ошибки резервного копирования</string>
+    <string name="next_code_label">следующий %1$s</string>
+    <string name="next_code_title">следующий</string>
+    <string name="importer_help_otpauth">Укажите файл резервной копии OTP Auth (.otpauthdb) или экспортированный аккаунт (.otpauth).</string>
+    <string name="folder_favorites">Закреплённые</string>
+    <string name="folder_collapsed">свёрнута</string>
+    <string name="folder_expanded">развёрнута</string>
+    <string name="pref_folder_view_title">Вид папок</string>
+    <string name="pref_folder_view_summary">Начинать с обзора папок и открывать папку, чтобы увидеть её аккаунты</string>
+    <string name="folder_section_system">Система</string>
+    <string name="folder_section_own">Мои папки</string>
+    <string name="folder_all_accounts">Все аккаунты</string>
+    <string name="folder_no_folder">Без папки</string>
+    <string name="move_to_folder">Переместить в папку</string>
+    <string name="edit_folders">Изменить папки</string>
+    <string name="folder_empty">В этой папке пока нет аккаунтов</string>
+    <string name="add_folder_or_account">Добавить папку или аккаунт</string>
+    <string name="add_account">Добавить аккаунт</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Новая папка</string>
+    <string name="add_scan_qr">Сканировать QR-код</string>
+    <string name="add_scan_image">Сканировать изображение</string>
+    <string name="add_enter_manually">Ввести вручную</string>
+    <string name="rename_folder">Переименовать папку</string>
+    <string name="delete_folder">Удалить папку</string>
+    <string name="delete_folder_message">Папка будет удалена. Её аккаунты останутся в хранилище.</string>
+    <string name="reorder_folder">Изменить порядок папки</string>
+    <string name="search_no_results">Нет результатов</string>
+    <string name="editor_section_account">Аккаунт</string>
+    <string name="editor_section_key">Ключ</string>
+    <string name="editor_section_advanced">Дополнительно</string>
+    <string name="editor_section_stats">Статистика</string>
+    <string name="import_mode_add">Добавить</string>
+    <string name="import_mode_replace">Заменить всё</string>
+    <string name="import_select_all">Выбрать все</string>
+    <string name="import_select_none">Снять выбор</string>
+    <string name="import_selected_count">Выбрано %1$d из %2$d</string>
+    <string name="import_duplicate_label">Уже существует</string>
+    <string name="import_folder_checkbox_description">Импортировать папку %1$s</string>
+    <string name="import_replace_title">Заменить все аккаунты?</string>
+    <string name="import_replace_backup">Сначала создать резервную копию</string>
+    <string name="import_replace_confirm">Заменить</string>
+    <string name="support_github_star">Звезда на GitHub</string>
+    <string name="support_title">Поддержать OTP Valid</string>
+    <string name="more_options">Другие параметры</string>
+    <string name="search_recent">Недавние</string>
+    <string name="support_no_browser">Браузер не найден</string>
+    <string name="pref_support_hint_title">Показывать предложение поддержать</string>
+    <string name="pref_vault_logo_title">Показывать логотип на главном экране</string>
+    <string name="assign_icons_prompt_assign">Назначить</string>
+    <string name="assign_icons_manually">Назначить значки автоматически</string>
+    <string name="assign_icons_none_found">Подходящие значки не найдены</string>
+    <string name="icon_pack_offer_title">Получить набор значков</string>
+    <string name="icon_pack_offer_download">Скачать aegis-icons</string>
+    <string name="icon_pack_downloading">Загрузка aegis-icons</string>
+    <string name="icon_pack_offer_choose">Выбрать ZIP-файл</string>
+    <string name="icon_pack_offer_not_now">Не сейчас</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d аккаунт</item>
+        <item quantity="few">%d аккаунта</item>
+        <item quantity="many">%d аккаунтов</item>
+        <item quantity="other">%d аккаунта</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d папка</item>
+        <item quantity="few">%d папки</item>
+        <item quantity="many">%d папок</item>
+        <item quantity="other">%d папки</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Импортировать %d аккаунт</item>
+        <item quantity="few">Импортировать %d аккаунта</item>
+        <item quantity="many">Импортировать %d аккаунтов</item>
+        <item quantity="other">Импортировать %d аккаунта</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d существующий аккаунт будет удалён.</item>
+        <item quantity="few">%d существующих аккаунта будут удалены.</item>
+        <item quantity="many">%d существующих аккаунтов будут удалены.</item>
+        <item quantity="other">%d существующего аккаунта будут удалены.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Назначить значок %d аккаунту?</item>
+        <item quantity="few">Назначить значки %d аккаунтам?</item>
+        <item quantity="many">Назначить значки %d аккаунтам?</item>
+        <item quantity="other">Назначить значки %d аккаунта?</item>
+    </plurals>
+    <string name="pref_lang_system">Язык системы</string>
+    <string name="about_privacy">Конфиденциальность</string>
+    <string name="refresh_code">Следующий код</string>
+    <string name="reset_icon">Сбросить значок</string>
+    <string name="import_icon_pack">Импортировать набор значков</string>
+    <string name="widget_name">Закреплённые аккаунты</string>
+    <string name="widget_description">Ваши закреплённые аккаунты. Нажмите на аккаунт, чтобы разблокировать приложение и скопировать код.</string>
+    <string name="widget_open_vault">Открыть Vault</string>
+    <string name="widget_unnamed_account">Аккаунт</string>
+    <string name="pref_widget_account_names_title">Показывать имена аккаунтов в виджете</string>
 </resources>

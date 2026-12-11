@@ -27,7 +27,7 @@
     <string name="pref_section_security_title">സുരക്ഷ</string>
     <string name="pref_section_security_summary">എൻക്രിപ്ഷൻ, ബയോമെട്രിക് അൺലോക്ക്, ഓട്ടോ ലോക്ക്, മറ്റ് സുരക്ഷാ ക്രമീകരണങ്ങൾ എന്നിവ കോൺഫിഗർ ചെയ്യുക.</string>
     <string name="pref_section_import_export_title">ഇറക്കുമതി &amp; കയറ്റുമതി</string>
-    <string name="pref_section_import_export_summary">ഏജിസ് അല്ലെങ്കിൽ മറ്റ് ഓതൻ്റിക്കേറ്റർ ആപ്പുകളുടെ ബാക്കപ്പുകൾ ഇറക്കുമതി ചെയ്യുക. നിങ്ങളുടെ ഏജിസ് നിലവറയുടെ മാനുവൽ എക്‌സ്‌പോർട്ടുകൾ സൃഷ്‌ടിക്കുക.</string>
+    <string name="pref_section_import_export_summary">Aegis, OTP Valid അല്ലെങ്കിൽ മറ്റ് ഓതന്റിക്കേറ്റർ ആപ്പുകളിൽ നിന്നുള്ള ബാക്കപ്പുകൾ ഇമ്പോർട്ട് ചെയ്യുക. നിങ്ങളുടെ OTP Valid വോൾട്ടിന്റെ എക്സ്പോർട്ടുകൾ സ്വയം സൃഷ്ടിക്കുക.</string>
     <string name="pref_section_backups_title">ബാക്കപ്പുകൾ</string>
     <string name="pref_section_backups_summary">നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന സ്ഥലത്തേക്ക് സ്വയമേവയുള്ള ബാക്കപ്പുകൾ സജ്ജീകരിക്കുക അല്ലെങ്കിൽ Android-ൻ്റെ ക്ലൗഡ് ബാക്കപ്പ് സിസ്റ്റത്തിൽ പങ്കാളിത്തം പ്രവർത്തനക്ഷമമാക്കുക.</string>
     <string name="pref_section_icon_packs">ഐക്കൺ പായ്ക്കുകൾ</string>
@@ -109,14 +109,14 @@
     <string name="export_format_google_auth_uri">Text file (.TXT)</string>
     <string name="export_format_html">Web page (.HTML)</string>
     <string name="export_format_hint">കയറ്റുമതി ഫോർമാറ്റ്</string>
-    <string name="export_all_groups">എല്ലാ ഗ്രൂപ്പുകളും കയറ്റുമതി ചെയ്യുക</string>
-    <string name="export_choose_groups">കയറ്റുമതി ചെയ്യേണ്ട ഗ്രൂപ്പുകൾ തിരഞ്ഞെടുക്കുക</string>
+    <string name="export_all_groups">എല്ലാ ഫോൾഡറുകളും എക്സ്പോർട്ട് ചെയ്യുക</string>
+    <string name="export_choose_groups">എക്സ്പോർട്ട് ചെയ്യേണ്ട ഫോൾഡറുകൾ തിരഞ്ഞെടുക്കുക</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d തിരഞ്ഞെടുത്ത ഗ്രൂപ്പ്</item>
-        <item quantity="other">%d തിരഞ്ഞെടുത്ത ഗ്രൂപ്പുകൾ</item>
+        <item quantity="one">%d ഫോൾഡർ തിരഞ്ഞെടുത്തു</item>
+        <item quantity="other">%d ഫോൾഡറുകൾ തിരഞ്ഞെടുത്തു</item>
     </plurals>
-    <string name="export_no_groups_selected">കയറ്റുമതി ചെയ്യാൻ ഗ്രൂപ്പുകളൊന്നും തിരഞ്ഞെടുത്തിട്ടില്ല</string>
-    <string name="export_html_title" comment="The title of an HTML export document">ഏജിസ് ഓതൻ്റിക്കേറ്റർ കയറ്റുമതി</string>
+    <string name="export_no_groups_selected">എക്സ്പോർട്ടിനായി ഫോൾഡറുകളൊന്നും തിരഞ്ഞെടുത്തിട്ടില്ല</string>
+    <string name="export_html_title">OTP Valid എക്സ്പോർട്ട്</string>
     <string name="choose_authentication_method">സുരക്ഷ</string>
     <string name="authentication_method_explanation">സുരക്ഷാ കേന്ദ്രീകൃതമായ 2FA ആപ്പാണ് ഏജിസ്. ടോക്കണുകൾ ഒരു നിലവറയിൽ സംഭരിച്ചിരിക്കുന്നു, അത് നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന പാസ്‌വേഡ് ഉപയോഗിച്ച് ഓപ്ഷണലായി എൻക്രിപ്റ്റ് ചെയ്യാവുന്നതാണ്. ഒരു ആക്രമണകാരിക്ക് നിങ്ങളുടെ എൻക്രിപ്റ്റ് ചെയ്ത വോൾട്ട് ഫയൽ ലഭിച്ചാൽ, പാസ്‌വേഡ് അറിയാതെ അവർക്ക് ഉള്ളടക്കം ആക്‌സസ് ചെയ്യാൻ കഴിയില്ല.\n\nനിങ്ങളുടെ ഉപകരണത്തിന് ഏറ്റവും അനുയോജ്യമെന്ന് ഞങ്ങൾ കരുതുന്ന ഓപ്ഷൻ ഞങ്ങൾ മുൻകൂട്ടി തിരഞ്ഞെടുത്തു.</string>
     <string name="authentication_method_none">ഒന്നുമില്ല</string>
@@ -130,7 +130,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">നിലവറ\nഅൺലോക്ക് ചെയ്യുക</string>
     <string name="auth_use_biometrics">അല്ലെങ്കിൽ <font fgcolor="#FF0D86C1">ബയോമെട്രിക്‌സ്</font> ഉപയോഗിക്കാൻ ഇവിടെ ടാപ്പ് ചെയ്യുക</string>
     <string name="set_password">ദയവായി ഒരു പാസ്‌വേഡ് നൽകുക</string>
-    <string name="set_group">ദയവായി ഒരു ഗ്രൂപ്പിൻ്റെ പേര് നൽകുക</string>
+    <string name="set_group">ദയവായി ഫോൾഡറിന്റെ പേര് നൽകുക</string>
     <string name="set_number">ദയവായി ഒരു അക്കം നൽകുക</string>
     <string name="set_password_confirm">ദയവായി പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക</string>
     <string name="invalid_password">പാസ്‌വേഡ് തെറ്റാണ്</string>
@@ -269,17 +269,17 @@
     <string name="unrelated_google_auth_batches_error">കയറ്റുമതിയിൽ ബന്ധമില്ലാത്ത ഒരു ബാച്ചിനുള്ള വിവരങ്ങൾ അടങ്ങിയിരിക്കുന്നു. ഒരു സമയം 1 ബാച്ച് ഇറക്കുമതി ചെയ്യാൻ ശ്രമിക്കുക.</string>
     <string name="no_tokens_can_be_imported">തൽഫലമായി ടോക്കണുകളൊന്നും ഇറക്കുമതി ചെയ്യാൻ കഴിയില്ല</string>
     <string name="unlocking_vault">നിലവറ അൺലോക്ക് ചെയ്യുന്നു</string>
-    <string name="remove_group">ഗ്രൂപ്പ് നീക്കം ചെയ്യുക</string>
-    <string name="remove_group_description">ഈ ഗ്രൂപ്പ് നീക്കം ചെയ്യണമെന്ന് തീർച്ചയാണോ? ഈ ഗ്രൂപ്പിലെ എൻട്രികൾ സ്വയമേവ \'ഗ്രൂപ്പില്ല\' എന്നതിലേക്ക് മാറും.</string>
-    <string name="remove_unused_groups">ഉപയോഗിക്കാത്ത ഗ്രൂപ്പുകൾ ഇല്ലാതാക്കുക</string>
-    <string name="remove_unused_groups_description">ഒരു എൻട്രിയിൽ അസൈൻ ചെയ്യാത്ത എല്ലാ ഗ്രൂപ്പുകളും ഇല്ലാതാക്കണമെന്ന് തീർച്ചയാണോ?</string>
+    <string name="remove_group">ഫോൾഡർ നീക്കം ചെയ്യുക</string>
+    <string name="remove_group_description">ഈ ഫോൾഡർ നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ? ഇതിലെ എൻട്രികൾ സ്വയമേവ \"ഫോൾഡർ ഇല്ല\" എന്നതിലേക്ക് മാറും.</string>
+    <string name="remove_unused_groups">ഉപയോഗിക്കാത്ത ഫോൾഡറുകൾ ഇല്ലാതാക്കുക</string>
+    <string name="remove_unused_groups_description">ഒരു എൻട്രിക്കും നൽകാത്ത എല്ലാ ഫോൾഡറുകളും ഇല്ലാതാക്കണമെന്ന് ഉറപ്പാണോ?</string>
     <string name="remove_icon_pack">ഐക്കൺ പായ്ക്ക് നീക്കം ചെയ്യുക</string>
     <string name="remove_icon_pack_description">ഈ ഐക്കൺ പായ്ക്ക് നീക്കം ചെയ്യണമെന്ന് തീർച്ചയാണോ? ഈ പാക്കിൽ നിന്നുള്ള ഐക്കണുകൾ ഉപയോഗിക്കുന്ന എൻട്രികളെ ബാധിക്കില്ല.</string>
     <string name="details">വിശദാംശങ്ങൾ</string>
     <string name="show_error_details">പിശക് വിശദാംശങ്ങൾ കാണിക്കുക</string>
     <string name="lock">പൂട്ടുക</string>
     <string name="name">പേര്</string>
-    <string name="no_group">ഗ്രൂപ്പില്ല</string>
+    <string name="no_group">ഫോൾഡർ ഇല്ല</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">അടുക്കുക</string>
     <string name="sort_alphabetically">പ്രസാധകർ (A മുതൽ Z വരെ)</string>
     <string name="sort_alphabetically_reverse">പ്രസാധകർ (Z മുതൽ A വരെ)</string>
@@ -290,11 +290,11 @@
     <string name="sort_custom">നിർദ്ദേശാനുസരണം</string>
     <string name="last_used">അവസാനം ഉപയോഗിച്ചത്</string>
     <string name="last_used_never">ഒരിക്കലും</string>
-    <string name="new_group">പുതിയ ഗ്രൂപ്പ്…</string>
-    <string name="group">ഗ്രൂപ്പ്</string>
-    <string name="group_name_hint">ഗ്രൂപ്പിന്റെ പേര്</string>
-    <string name="preference_manage_groups">ഗ്രൂപ്പ് എഡിറ്റ് ചെയ്യുക</string>
-    <string name="preference_manage_groups_summary">ഇവിടെ നിങ്ങളുടെ ഗ്രൂപ്പുകൾ മാനേജ് ചെയ്യുക, ഇല്ലാതാക്കുക</string>
+    <string name="new_group">പുതിയ ഫോൾഡർ…</string>
+    <string name="group">ഫോൾഡർ</string>
+    <string name="group_name_hint">ഫോൾഡറിന്റെ പേര്</string>
+    <string name="preference_manage_groups">ഫോൾഡറുകൾ എഡിറ്റ് ചെയ്യുക</string>
+    <string name="preference_manage_groups_summary">നിങ്ങളുടെ ഫോൾഡറുകൾ ഇവിടെ നിയന്ത്രിക്കുകയും ഇല്ലാതാക്കുകയും ചെയ്യുക</string>
     <string name="preference_reset_usage_count">ഉപയോഗ എണ്ണം പുനഃസജ്ജമാക്കുക</string>
     <string name="preference_reset_usage_count_summary">നിങ്ങളുടെ നിലവറയിലെ ഓരോ എൻട്രിയുടെയും ഉപയോഗ എണ്ണം പുനഃസജ്ജമാക്കുക</string>
     <string name="preference_reset_usage_count_dialog">നിങ്ങളുടെ നിലവറയിലെ എല്ലാ എൻട്രികളുടെയും ഉപയോഗ എണ്ണം 0 ആയി സജ്ജീകരിക്കണമെന്ന് തീർച്ചയാണോ?</string>
@@ -343,7 +343,7 @@
     <string name="whats_new">പുതിയതെന്താണ്</string>
     <string name="github_description">കോഡ്, പ്രശ്നങ്ങൾ, വിവരങ്ങൾ</string>
     <string name="license">ലൈസൻസ്</string>
-    <string name="license_description">GPLv3 പ്രകാരം OTP Valid ലൈസൻസ് ചെയ്തിട്ടുണ്ട്</string>
+    <string name="license_description">OTP Valid, Aegis Authenticator അടിസ്ഥാനമാക്കിയുള്ളതും GPLv3 ലൈസൻസിന് കീഴിലുള്ളതുമാണ്</string>
     <string name="third_party_licenses">മൂന്നാം കക്ഷി ലൈസൻസുകൾ</string>
     <string name="third_party_licenses_description">ഏജിസ് ഉപയോഗിക്കുന്ന മൂന്നാം കക്ഷി ലൈബ്രറികളുടെ ലൈസൻസുകൾ</string>
     <string name="country_netherlands">നെതർലാൻഡ്സ്</string>
@@ -377,7 +377,7 @@
     <string name="switch_camera">ക്യാമറ മാറുക</string>
     <string name="empty_list">കാണിക്കാൻ കോഡുകളൊന്നുമില്ല. ചുവടെ വലത് കോണിലുള്ള പ്ലസ് ചിഹ്നത്തിൽ ടാപ്പുചെയ്‌ത് എൻട്രികൾ ചേർക്കുന്നത് ആരംഭിക്കുക</string>
     <string name="empty_list_title">എൻട്രികളൊന്നും കണ്ടെത്തിയില്ല</string>
-    <string name="empty_group_list_title">ഗ്രൂപ്പുകളൊന്നും കണ്ടെത്തിയില്ല</string>
+    <string name="empty_group_list_title">ഫോൾഡറുകളൊന്നും കണ്ടെത്തിയില്ല</string>
     <string name="no_icon_packs">ഐക്കൺ പാക്കുകളൊന്നും ഇതുവരെ ഇറക്കുമതി ചെയ്തിട്ടില്ല. ഒരെണ്ണം ഇറക്കുമതി ചെയ്യാൻ പ്ലസ് ചിഹ്നത്തിൽ ടാപ്പ് ചെയ്യുക. നുറുങ്ങ്: <a href="https://aegis-icons.github.io">aegis-icons</a> പരീക്ഷിക്കുക.</string>
     <string name="no_icon_packs_title">ഐക്കൺ പായ്ക്കുകളൊന്നുമില്ല</string>
     <string name="pick_icon">ഒരു ഐക്കൺ തിരഞ്ഞെടുക്കുക</string>
@@ -402,7 +402,7 @@
     <string name="pref_pin_keyboard_title">ലോക്ക് സ്ക്രീനിൽ പിൻ കീബോർഡ് ഉപയോഗിക്കുക</string>
     <string name="pref_pin_keyboard_summary">ലോക്ക് സ്‌ക്രീനിൽ പിൻ കീബോർഡ് പ്രവർത്തനക്ഷമമാക്കണമെങ്കിൽ ഇത് പ്രവർത്തനക്ഷമമാക്കുക. ഇത് സംഖ്യാ പാസ്വേഡുകൾക്ക് മാത്രമേ പ്രവർത്തിക്കൂ</string>
     <string name="title_activity_preferences">ക്രമീകരണങ്ങള്‍</string>
-    <string name="title_activity_manage_groups">ഗ്രൂപ്പുകൾ നിയന്ത്രിക്കുക</string>
+    <string name="title_activity_manage_groups">ഫോൾഡറുകൾ നിയന്ത്രിക്കുക</string>
     <string name="title_activity_transfer">ഗ്രൂപ്പുകൾ നിയന്ത്രിക്കുക</string>
     <string name="title_activity_about">കുറിച്ച്‌</string>
     <string name="title_activity_edit_entry">എൻട്രി എഡിറ്റ് ചെയ്യുക</string>
@@ -425,8 +425,7 @@
     <string name="import_assign_icons_dialog_title">ഐക്കണുകൾ അസൈൻ ചെയ്യുക</string>
     <string name="import_assign_icons_dialog_text">ഇറക്കുമതി ചെയ്ത എൻട്രികൾക്ക് ഐക്കണുകൾ നൽകണോ?</string>
     <string name="importer_encrypted_exception_google_authenticator">എൻക്രിപ്റ്റ് ചെയ്ത എൻട്രി ഒഴിവാക്കി: %s</string>
-    <string name="importer_help_direct">%s-ൽ നിന്ന് നേരിട്ട് എൻട്രികൾ ഇറക്കുമതി ചെയ്യുക. ഇതിന് ഈ ഉപകരണത്തിൽ ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുകയും റൂട്ട് ആക്‌സസ്സ് OTP Valid-ന് നൽകുകയും വേണം.</string>
-    <string name="groups">ഗ്രൂപ്പുകൾ</string>
+    <string name="groups">ഫോൾഡറുകൾ</string>
     <string name="pref_focus_search">ആപ്പ് ആരംഭത്തിൽ സെർച്ച് ഫോക്കസ് ചെയ്യുക</string>
     <string name="pref_focus_search_summary">ആപ്പ് തുറന്ന ഉടനെ സെർച്ചിൽ ഫോക്കസ് ചെയ്യുക.</string>
     <string name="pref_grouping_halves">പകുതി</string>
@@ -464,4 +463,114 @@
         <item quantity="one">%d തിരഞ്ഞെടുത്ത ഇനം</item>
         <item quantity="other">%d തിരഞ്ഞെടുത്ത ഇനങ്ങൾ</item>
     </plurals>
+    <string name="enter_password_otpauth_message">ഈ OTP Auth ബാക്കപ്പ് എൻക്രിപ്റ്റ് ചെയ്തതായി തോന്നുന്നു. താഴെ പാസ്‌വേഡ് നൽകുക.</string>
+    <string name="list_mode_title">ലിസ്റ്റ്</string>
+    <string name="grid_mode_title">ഗ്രിഡ്</string>
+    <string name="grid_view">ഗ്രിഡ് കാഴ്ച</string>
+    <string name="list_view">ലിസ്റ്റ് കാഴ്ച</string>
+    <string name="sheet_pin">പിൻ ചെയ്യുക</string>
+    <string name="sheet_unpin">അൺപിൻ ചെയ്യുക</string>
+    <string name="sheet_share_qr">QR കോഡ് പങ്കിടുക</string>
+    <string name="sheet_select">തിരഞ്ഞെടുക്കുക</string>
+    <string name="close">അടയ്ക്കുക</string>
+    <string name="hide_notice">അറിയിപ്പ് മറയ്ക്കുക</string>
+    <string name="hide_until_next_launch">അടുത്ത തവണ തുറക്കുന്നതുവരെ</string>
+    <string name="hide_permanently">സ്ഥിരമായി</string>
+    <string name="pref_backup_error_card_title">ബാക്കപ്പ് പിശകുകൾ കാണിക്കുക</string>
+    <string name="next_code_label">അടുത്തത് %1$s</string>
+    <string name="next_code_title">അടുത്തത്</string>
+    <string name="importer_help_otpauth">ഒരു OTP Auth ബാക്കപ്പ് ഫയൽ (.otpauthdb) അല്ലെങ്കിൽ എക്സ്പോർട്ട് ചെയ്ത അക്കൗണ്ട് (.otpauth) നൽകുക.</string>
+    <string name="folder_favorites">പിൻ ചെയ്തവ</string>
+    <string name="folder_collapsed">ചുരുക്കി</string>
+    <string name="folder_expanded">വികസിപ്പിച്ചു</string>
+    <string name="pref_folder_view_title">ഫോൾഡർ കാഴ്ച</string>
+    <string name="pref_folder_view_summary">ഫോൾഡറുകളുടെ അവലോകനത്തോടെ ആരംഭിച്ച് അക്കൗണ്ടുകൾ കാണാൻ ഒരു ഫോൾഡർ തുറക്കുക</string>
+    <string name="folder_section_system">സിസ്റ്റം</string>
+    <string name="folder_section_own">എന്റെ ഫോൾഡറുകൾ</string>
+    <string name="folder_all_accounts">എല്ലാ അക്കൗണ്ടുകളും</string>
+    <string name="folder_no_folder">ഫോൾഡർ ഇല്ല</string>
+    <string name="move_to_folder">ഫോൾഡറിലേക്ക് നീക്കുക</string>
+    <string name="edit_folders">ഫോൾഡറുകൾ എഡിറ്റ് ചെയ്യുക</string>
+    <string name="folder_empty">ഈ ഫോൾഡറിൽ ഇതുവരെ അക്കൗണ്ടുകളില്ല</string>
+    <string name="add_folder_or_account">ഫോൾഡറോ അക്കൗണ്ടോ ചേർക്കുക</string>
+    <string name="add_account">അക്കൗണ്ട് ചേർക്കുക</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">പുതിയ ഫോൾഡർ</string>
+    <string name="add_scan_qr">QR കോഡ് സ്കാൻ ചെയ്യുക</string>
+    <string name="add_scan_image">ചിത്രം സ്കാൻ ചെയ്യുക</string>
+    <string name="add_enter_manually">സ്വയം നൽകുക</string>
+    <string name="rename_folder">ഫോൾഡറിന്റെ പേര് മാറ്റുക</string>
+    <string name="delete_folder">ഫോൾഡർ ഇല്ലാതാക്കുക</string>
+    <string name="delete_folder_message">ഫോൾഡർ നീക്കം ചെയ്യും. അതിലെ അക്കൗണ്ടുകൾ വോൾട്ടിൽ തന്നെ തുടരും.</string>
+    <string name="reorder_folder">ഫോൾഡർ പുനഃക്രമീകരിക്കുക</string>
+    <string name="search_no_results">ഫലങ്ങളൊന്നുമില്ല</string>
+    <string name="editor_section_account">അക്കൗണ്ട്</string>
+    <string name="editor_section_key">കീ</string>
+    <string name="editor_section_advanced">വിപുലമായത്</string>
+    <string name="editor_section_stats">സ്ഥിതിവിവരക്കണക്കുകൾ</string>
+    <string name="import_mode_add">ചേർക്കുക</string>
+    <string name="import_mode_replace">എല്ലാം മാറ്റിസ്ഥാപിക്കുക</string>
+    <string name="import_select_all">എല്ലാം തിരഞ്ഞെടുക്കുക</string>
+    <string name="import_select_none">ഒന്നും തിരഞ്ഞെടുക്കരുത്</string>
+    <string name="import_selected_count">%2$d ൽ %1$d തിരഞ്ഞെടുത്തു</string>
+    <string name="import_duplicate_label">ഇതിനകം നിലവിലുണ്ട്</string>
+    <string name="import_folder_checkbox_description">%1$s ഫോൾഡർ ഇമ്പോർട്ട് ചെയ്യുക</string>
+    <string name="import_replace_title">എല്ലാ അക്കൗണ്ടുകളും മാറ്റിസ്ഥാപിക്കണോ?</string>
+    <string name="import_replace_backup">ആദ്യം ബാക്കപ്പ് സൃഷ്ടിക്കുക</string>
+    <string name="import_replace_confirm">മാറ്റിസ്ഥാപിക്കുക</string>
+    <string name="support_github_star">GitHub-ൽ സ്റ്റാർ നൽകുക</string>
+    <string name="support_title">OTP Valid-നെ പിന്തുണയ്ക്കുക</string>
+    <string name="more_options">കൂടുതൽ ഓപ്ഷനുകൾ</string>
+    <string name="search_recent">സമീപകാലം</string>
+    <string name="support_no_browser">ബ്രൗസർ കണ്ടെത്തിയില്ല</string>
+    <string name="pref_support_hint_title">പിന്തുണ അറിയിപ്പ് കാണിക്കുക</string>
+    <string name="pref_vault_logo_title">ഹോം സ്ക്രീനിൽ ലോഗോ കാണിക്കുക</string>
+    <string name="assign_icons_prompt_assign">നൽകുക</string>
+    <string name="assign_icons_manually">ഐക്കണുകൾ സ്വയമേവ നൽകുക</string>
+    <string name="assign_icons_none_found">പൊരുത്തപ്പെടുന്ന ഐക്കണുകൾ കണ്ടെത്തിയില്ല</string>
+    <string name="icon_pack_offer_title">ഐക്കൺ പായ്ക്ക് നേടുക</string>
+    <string name="icon_pack_offer_download">aegis-icons ഡൗൺലോഡ് ചെയ്യുക</string>
+    <string name="icon_pack_downloading">aegis-icons ഡൗൺലോഡ് ചെയ്യുന്നു</string>
+    <string name="icon_pack_offer_choose">ZIP ഫയൽ തിരഞ്ഞെടുക്കുക</string>
+    <string name="icon_pack_offer_not_now">ഇപ്പോൾ വേണ്ട</string>
+    <string name="pref_account_name_position_summary_override">തിരഞ്ഞെടുത്ത കാഴ്ച മോഡ് (ടൈലുകൾ അല്ലെങ്കിൽ ലിസ്റ്റ്) ഈ ക്രമീകരണത്തെ മറികടക്കുന്നു. അക്കൗണ്ടിന്റെ പേര് ഇഷ്യൂ ചെയ്യുന്നയാളുടെ താഴെ കാണിക്കും.</string>
+    <string name="pref_search_behavior_type_groups">ഫോൾഡറുകൾ</string>
+    <string name="assign_groups">ഫോൾഡറിലേക്ക് നൽകുക</string>
+    <string name="assign_groups_dialog_summary">തിരഞ്ഞെടുത്ത എൻട്രികൾ നൽകേണ്ട ഫോൾഡർ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="assign_groups_dialog_dropdown">ഫോൾഡർ തിരഞ്ഞെടുക്കുക</string>
+    <string name="rename_group">ഫോൾഡറിന്റെ പേര് മാറ്റുക</string>
+    <string name="no_group_selection">ഒരു ഫോൾഡറിലും ഉൾപ്പെടാത്ത എൻട്രി \"ഫോൾഡർ ഇല്ല\" എന്നതിൽ കാണാം.</string>
+    <string name="pref_haptic_feedback_summary">കോഡുകൾ പുതുക്കുമ്പോഴോ കോഡ് പകർത്തുമ്പോഴോ ഉപകരണം വൈബ്രേറ്റ് ചെയ്യുക</string>
+    <string name="pref_groups_multiselect_title">ഒന്നിലധികം ഫോൾഡറുകൾ തിരഞ്ഞെടുക്കുക</string>
+    <string name="pref_groups_multiselect_summary">ഒരേസമയം ഒന്നിലധികം ഫോൾഡറുകൾ തിരഞ്ഞെടുക്കാൻ അനുവദിക്കുക</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d അക്കൗണ്ട്</item>
+        <item quantity="other">%d അക്കൗണ്ടുകൾ</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d ഫോൾഡർ</item>
+        <item quantity="other">%d ഫോൾഡറുകൾ</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">%d അക്കൗണ്ട് ഇമ്പോർട്ട് ചെയ്യുക</item>
+        <item quantity="other">%d അക്കൗണ്ടുകൾ ഇമ്പോർട്ട് ചെയ്യുക</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">നിലവിലുള്ള %d അക്കൗണ്ട് ഇല്ലാതാക്കും.</item>
+        <item quantity="other">നിലവിലുള്ള %d അക്കൗണ്ടുകൾ ഇല്ലാതാക്കും.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">%d അക്കൗണ്ടിന് ഐക്കൺ നൽകണോ?</item>
+        <item quantity="other">%d അക്കൗണ്ടുകൾക്ക് ഐക്കണുകൾ നൽകണോ?</item>
+    </plurals>
+    <string name="pref_lang_system">സിസ്റ്റം ഭാഷ</string>
+    <string name="about_privacy">സ്വകാര്യത</string>
+    <string name="refresh_code">അടുത്ത കോഡ്</string>
+    <string name="reset_icon">ഐക്കൺ പുനഃസജ്ജമാക്കുക</string>
+    <string name="import_icon_pack">ഐക്കൺ പായ്ക്ക് ഇമ്പോർട്ട് ചെയ്യുക</string>
+    <string name="widget_name">പിൻ ചെയ്ത അക്കൗണ്ടുകൾ</string>
+    <string name="widget_description">നിങ്ങൾ പിൻ ചെയ്ത അക്കൗണ്ടുകൾ. അൺലോക്ക് ചെയ്ത് കോഡ് പകർത്താൻ ഒന്നിൽ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="widget_open_vault">Vault തുറക്കുക</string>
+    <string name="widget_unnamed_account">അക്കൗണ്ട്</string>
+    <string name="pref_widget_account_names_title">വിജറ്റിൽ അക്കൗണ്ട് പേരുകൾ കാണിക്കുക</string>
 </resources>

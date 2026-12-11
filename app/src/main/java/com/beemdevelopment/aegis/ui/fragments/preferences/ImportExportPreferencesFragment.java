@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
@@ -17,7 +16,6 @@ import androidx.activity.result.contract.ActivityResultContracts.StartActivityFo
 import androidx.annotation.ArrayRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.FileProvider;
 import androidx.preference.Preference;
 
@@ -34,6 +32,7 @@ import com.beemdevelopment.aegis.ui.ImportEntriesActivity;
 import com.beemdevelopment.aegis.ui.TransferEntriesActivity;
 import com.beemdevelopment.aegis.ui.components.DropdownCheckBoxes;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
 import com.beemdevelopment.aegis.ui.models.VaultGroupModel;
 import com.beemdevelopment.aegis.ui.tasks.ExportTask;
 import com.beemdevelopment.aegis.ui.tasks.ImportFileTask;
@@ -46,7 +45,6 @@ import com.beemdevelopment.aegis.vault.VaultRepository;
 import com.beemdevelopment.aegis.vault.VaultRepositoryException;
 import com.beemdevelopment.aegis.vault.slots.PasswordSlot;
 import com.beemdevelopment.aegis.vault.slots.SlotException;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.File;
@@ -167,7 +165,8 @@ public class ImportExportPreferencesFragment extends PreferencesFragment {
 
     private void startExport() {
         boolean isBackupPasswordSet = _vaultManager.getVault().isBackupPasswordSet();
-        View view = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_export, null);
+        FormSheet sheet = new FormSheet(requireContext()).setTitle(R.string.pref_export_summary);
+        View view = sheet.inflate(R.layout.dialog_export);
         TextView warningText = view.findViewById(R.id.text_export_warning);
         CheckBox checkBoxEncrypt = view.findViewById(R.id.checkbox_export_encrypt);
         CheckBox checkBoxAccept = view.findViewById(R.id.checkbox_accept);
@@ -198,17 +197,12 @@ public class ImportExportPreferencesFragment extends PreferencesFragment {
             groupsSelection.addItems(groupsArray, false);
         }
 
-        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.pref_export_summary)
-                .setView(view)
-                .setNeutralButton(R.string.share, null)
-                .setPositiveButton(android.R.string.ok, null)
-                .setNegativeButton(android.R.string.cancel, null)
-                .create();
-
-        dialog.setOnShowListener(d -> {
-            Button btnPos = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-            Button btnNeutral = dialog.getButton(AlertDialog.BUTTON_NEUTRAL);
+        // the buttons get their actions below
+        sheet.setPrimary(R.string.pref_export_title, () -> { });
+        sheet.setSecondary(R.string.share, () -> { });
+        {
+            Button btnPos = sheet.getPrimaryButton();
+            Button btnNeutral = sheet.getSecondaryButton();
 
             DialogStateValidator stateValidator = () -> {
                 boolean noGroupsSelected = groupsSelection.getCheckedItems().isEmpty();
@@ -250,7 +244,7 @@ public class ImportExportPreferencesFragment extends PreferencesFragment {
             groupsSelection.setOnDismissListener(stateValidator::enableIfValid);
 
             btnPos.setOnClickListener(v -> {
-                dialog.dismiss();
+                sheet.dismiss();
 
                 if (!checkBoxEncrypt.isChecked() && !checkBoxAccept.isChecked()) {
                     return;
@@ -278,7 +272,7 @@ public class ImportExportPreferencesFragment extends PreferencesFragment {
             });
 
             btnNeutral.setOnClickListener(v -> {
-                dialog.dismiss();
+                sheet.dismiss();
 
                 int pos = getStringResourceIndex(R.array.export_formats, dropdown.getText().toString());
                 if (!checkBoxEncrypt.isChecked() && !checkBoxAccept.isChecked()) {
@@ -327,9 +321,9 @@ public class ImportExportPreferencesFragment extends PreferencesFragment {
                 }, _exportFilter);
                 _exportFilter = null;
             });
-        });
+        }
 
-        Dialogs.showSecureDialog(dialog);
+        sheet.show();
     }
 
     private Vault.EntryFilter getVaultEntryFilter(DropdownCheckBoxes<VaultGroupModel> dropdownCheckBoxes) {

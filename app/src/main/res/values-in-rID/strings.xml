@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Keamanan</string>
     <string name="pref_section_security_summary">Menyesuaikan enkripsi, buka kunci dengan biometrik, penguncian otomatis, dan pengaturan keamanan lainnya.</string>
     <string name="pref_section_import_export_title">Impor &amp; Ekspor</string>
-    <string name="pref_section_import_export_summary">Impor cadangan dari OTP Valid atau aplikasi autentikasi lainnya. Buat ekspor manual dari brankas OTP Valid.</string>
+    <string name="pref_section_import_export_summary">Impor cadangan dari Aegis, OTP Valid, atau aplikasi autentikator lain. Buat ekspor manual brankas OTP Valid Anda.</string>
     <string name="pref_section_audit_log_title">Log audit</string>
     <string name="pref_section_audit_log_summary">Temukan daftar semua peristiwa penting yang dilaporkan yang terjadi di dalam aplikasi.</string>
     <string name="pref_section_backups_title">Cadangan</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Ubah warna kode saat kode akan kedaluwarsa</string>
     <string name="pref_shared_issuer_account_name_title">Hanya tampilkan nama akun jika diperlukan</string>
     <string name="pref_shared_issuer_account_name_summary">Hanya tampilkan nama akun ketika mereka memiliki penerbit yang sama. Nama akun lain akan disembunyikan.</string>
-    <string name="pref_account_name_position_summary_override">Pengaturan ini digantikan oleh mode tampilan kotak. Nama akun akan ditampilkan di bawah penerbit.</string>
+    <string name="pref_account_name_position_summary_override">Setelan ini ditimpa oleh mode tampilan yang dipilih (ubin atau daftar). Nama akun akan ditampilkan di bawah penerbit.</string>
     <string name="pref_import_file_title">Impor dari berkas</string>
     <string name="pref_import_file_summary">Impor token dari berkas</string>
     <string name="pref_android_backups_title">Pencadangan awan Android</string>
@@ -119,7 +119,7 @@
     <string name="pref_search_behavior_type_name">Nama</string>
     <string name="pref_search_behavior_type_issuer">Penerbit</string>
     <string name="pref_search_behavior_type_note">Catatan</string>
-    <string name="pref_search_behavior_type_groups">Grup</string>
+    <string name="pref_search_behavior_type_groups">Folder</string>
     <string name="pref_set_password_title">Ganti kata sandi</string>
     <string name="pref_set_password_summary">Atur kata sandi baru untuk digunkan membuka brankas Anda</string>
     <string name="no_events_title">Tidak ada kejadian yang dilaporkan</string>
@@ -151,13 +151,13 @@
     <string name="export_format_google_auth_uri">File teks (*.txt)</string>
     <string name="export_format_html">Halaman web (.HTML)</string>
     <string name="export_format_hint">Format ekspor</string>
-    <string name="export_all_groups">Ekspor semua grup</string>
-    <string name="export_choose_groups">Pilih grup mana yang akan diekspor</string>
+    <string name="export_all_groups">Ekspor semua folder</string>
+    <string name="export_choose_groups">Pilih folder yang akan diekspor</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="other">%d kelompok yang dipilih</item>
+        <item quantity="other">%d folder dipilih</item>
     </plurals>
-    <string name="export_no_groups_selected">Tidak ada grup yang dipilih untuk diekspor</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Ekspor OTP Valid</string>
+    <string name="export_no_groups_selected">Tidak ada folder yang dipilih untuk diekspor</string>
+    <string name="export_html_title">Ekspor OTP Valid</string>
     <string name="choose_authentication_method">Keamanan</string>
     <string name="authentication_method_explanation">OTP Valid adalah aplikasi 2FA yang berfokus pada keamanan. Token disimpan dalam brankas, yang secara opsional dapat dienkripsi dengan kata sandi pilihan Anda. Jika penyerang mendapatkan file brankas terenkripsi Anda, mereka tidak akan dapat mengakses konten tanpa mengetahui kata sandinya.\n\nKami telah memilih opsi yang menurut kami paling sesuai untuk perangkat Anda.</string>
     <string name="authentication_method_none">Tidak ada</string>
@@ -171,7 +171,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Buka\nbrankas</string>
     <string name="auth_use_biometrics">Atau sentuh di sini untuk menggunakan <font fgcolor="#FF0D86C1">biometrik</font></string>
     <string name="set_password">Masukkan kata sandi</string>
-    <string name="set_group">Masukkan nama grup</string>
+    <string name="set_group">Masukkan nama folder</string>
     <string name="set_number">Masukkan nomor</string>
     <string name="set_password_confirm">Konfirmasi kata sandi</string>
     <string name="invalid_password">Kata sandi salah</string>
@@ -205,9 +205,9 @@
     <string name="edit">Ubah</string>
     <string name="select_all">Pilih semua</string>
     <string name="assign_icons">Tetapkan ikon</string>
-    <string name="assign_groups">Tetapkan ke grup</string>
-    <string name="assign_groups_dialog_summary">Pilih grup yang ingin Anda tetapkan untuk menetapkan entri yang dipilih.</string>
-    <string name="assign_groups_dialog_dropdown">Pilih grup</string>
+    <string name="assign_groups">Tetapkan ke folder</string>
+    <string name="assign_groups_dialog_summary">Pilih folder untuk entri yang dipilih.</string>
+    <string name="assign_groups_dialog_dropdown">Pilih folder</string>
     <string name="favorite" comment="Verb">Favorit</string>
     <string name="unfavorite" comment="Verb">Hapus dari favorit</string>
     <string name="error_all_caps">ERROR</string>
@@ -319,19 +319,19 @@
     <string name="unrelated_google_auth_batches_error">Ekspor berisi informasi untuk batch yang tidak terkait. Coba impor 1 batch dalam satu waktu.</string>
     <string name="no_tokens_can_be_imported">Tidak ada token yang dapat diimpor sebagai hasilnya</string>
     <string name="unlocking_vault">Buka brankas</string>
-    <string name="rename_group">Ganti Nama Grup</string>
-    <string name="no_group_selection">Jika sebuah entri bukan merupakan bagian dari grup mana pun, entri tersebut dapat ditemukan di bawah “Tidak ada grup”.</string>
-    <string name="remove_group">Hapus kelompok</string>
-    <string name="remove_group_description">Apakah Anda yakin ingin menghapus kelompok ini? Catatan dalam kelompok ini akan secara otomatis beralih ke \'Tidak ada kelompok\'.</string>
-    <string name="remove_unused_groups">Menghapus grup yang tidak digunakan</string>
-    <string name="remove_unused_groups_description">Apakah Anda yakin ingin menghapus semua grup yang tidak ditetapkan ke entri?</string>
+    <string name="rename_group">Ganti nama folder</string>
+    <string name="no_group_selection">Entri yang tidak termasuk folder mana pun ada di \"Tanpa folder\".</string>
+    <string name="remove_group">Hapus folder</string>
+    <string name="remove_group_description">Yakin ingin menghapus folder ini? Entrinya akan otomatis dipindahkan ke \"Tanpa folder\".</string>
+    <string name="remove_unused_groups">Hapus folder yang tidak dipakai</string>
+    <string name="remove_unused_groups_description">Yakin ingin menghapus semua folder yang tidak ditetapkan ke entri mana pun?</string>
     <string name="remove_icon_pack">Hapus Paket Ikon</string>
     <string name="remove_icon_pack_description">Apakah Anda yakin ingin menghapus paket ikon ini? Entri yang menggunakan ikon dari paket ini tidak akan terpengaruh.</string>
     <string name="details">Rincian</string>
     <string name="show_error_details">Tampilkan detil eror</string>
     <string name="lock">Kunci</string>
     <string name="name">Nama</string>
-    <string name="no_group">Tidak ada kelompok</string>
+    <string name="no_group">Tanpa folder</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Sortir</string>
     <string name="sort_alphabetically">Penerbit (A ke Z)</string>
     <string name="sort_alphabetically_reverse">Penerbit (Z ke A)</string>
@@ -342,11 +342,11 @@
     <string name="sort_custom">Kustom</string>
     <string name="last_used">Terakhir digunakan</string>
     <string name="last_used_never">tidak pernah</string>
-    <string name="new_group">Kelompok baru…</string>
-    <string name="group">Kelompok</string>
-    <string name="group_name_hint">Nama kelompok</string>
-    <string name="preference_manage_groups">Ubah kelompok</string>
-    <string name="preference_manage_groups_summary">Kelola dan hapus kelompok Anda di sini</string>
+    <string name="new_group">Folder baru…</string>
+    <string name="group">Folder</string>
+    <string name="group_name_hint">Nama folder</string>
+    <string name="preference_manage_groups">Edit folder</string>
+    <string name="preference_manage_groups_summary">Kelola dan hapus folder Anda di sini</string>
     <string name="preference_reset_usage_count">Atur ulang jumlah penggunaan</string>
     <string name="preference_reset_usage_count_summary">Atur ulang jumlah penggunaan setiap entri di brankas Anda</string>
     <string name="preference_reset_usage_count_dialog">Apakah Anda yakin ingin mengatur ulang jumlah penggunaan semua entri di brankas Anda menjadi 0?</string>
@@ -364,12 +364,12 @@
         <item quantity="other">Apakah Anda yakin ingin menghapus %d entri dengan nama berikut:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Konfirmasi penghapusan</string>
-    <string name="pref_haptic_feedback_summary">Buat perangkat Anda bergetar saat kode sedang diperbarui</string>
+    <string name="pref_haptic_feedback_summary">Getarkan perangkat saat kode diperbarui atau kode disalin</string>
     <string name="pref_haptic_feedback_title">Umpan balik haptic</string>
     <string name="pref_highlight_entry_title">Sorot token saat disentuh</string>
     <string name="pref_highlight_entry_summary">Jadikan token untuk lebih mudah dibedakan satu sama lain dengan menyorotnya saat disentuh</string>
-    <string name="pref_groups_multiselect_title">Pilih berganda grup</string>
-    <string name="pref_groups_multiselect_summary">Mengizinkan memilih beberapa grup pada saat yang sama</string>
+    <string name="pref_groups_multiselect_title">Pilih banyak folder</string>
+    <string name="pref_groups_multiselect_summary">Izinkan memilih beberapa folder sekaligus</string>
     <string name="pref_minimize_on_copy_title">Meminimalkan penyalinan</string>
     <string name="pref_minimize_on_copy_summary">Meminimalkan aplikasi setelah menyalin token</string>
     <string name="pref_copy_behavior_title">Menyalin token ke papan klip</string>
@@ -412,7 +412,7 @@
     <string name="whats_new">Apa yang baru</string>
     <string name="github_description">Kode sumber, masalah dan informasi</string>
     <string name="license">Lisensi</string>
-    <string name="license_description">OTP Valid dilisensikan dengan GPLv3</string>
+    <string name="license_description">OTP Valid didasarkan pada Aegis Authenticator dan berlisensi GPLv3</string>
     <string name="third_party_licenses">Lisensi pihak ketiga</string>
     <string name="third_party_licenses_description">Lisensi pustaka pihak ketiga yang digunakan OTP Valid</string>
     <string name="country_netherlands">Belanda</string>
@@ -453,7 +453,7 @@
     <string name="switch_camera">Beralih ke Kamera</string>
     <string name="empty_list">Tidak ada kode untuk ditampilkan. Mulai tambahkan catatan dengan menekan tanda plus di pojok kanan bawah</string>
     <string name="empty_list_title">Tidak ada catatan yang ditemukan</string>
-    <string name="empty_group_list_title">Kelompok tidak ditemukan</string>
+    <string name="empty_group_list_title">Tidak ada folder</string>
     <string name="no_icon_packs">Belum ada paket ikon yang diimpor. Sentuh tanda plus untuk mulai mengimpor. Tip: coba <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Tidak ada paket ikon</string>
     <string name="pick_icon">Pilih sebuah ikon</string>
@@ -479,7 +479,7 @@
     <string name="pref_pin_keyboard_title">Gunakan keyboard PIN di layar kunci</string>
     <string name="pref_pin_keyboard_summary">Aktifkan ini jika Anda ingin mengaktifkan keyboard PIN di layar kunci. Ini hanya berfungsi untuk kata sandi numerik</string>
     <string name="title_activity_preferences">Pengaturan</string>
-    <string name="title_activity_manage_groups">Kelola kelompok</string>
+    <string name="title_activity_manage_groups">Kelola folder</string>
     <string name="title_activity_transfer">Pindahkan catatan</string>
     <string name="title_activity_about">Tentang</string>
     <string name="title_activity_edit_entry">Sunting entri</string>
@@ -519,8 +519,7 @@
     <string name="import_assign_icons_dialog_title">Tetapkan ikon</string>
     <string name="import_assign_icons_dialog_text">Apakah Anda ingin menetapkan ikon ke entri yang diimpor?</string>
     <string name="importer_encrypted_exception_google_authenticator">Entri terenkripsi dilewati: %s</string>
-    <string name="importer_help_direct">Impor entri langsung dari %s. Ini membutuhkan aplikasi untuk diinstal pada perangkat ini dan untuk akses root diberikan ke OTP Valid.</string>
-    <string name="groups">Kelompok-kelompok</string>
+    <string name="groups">Folder</string>
     <string name="pref_focus_search">Fokuskan pencarian saat aplikasi dimulai</string>
     <string name="pref_focus_search_summary">Fokuskan pencarian langsung setelah membuka aplikasi.</string>
     <string name="pref_grouping_halves">Dibelah dua</string>
@@ -552,4 +551,99 @@
     <plurals name="dropdown_checkboxes_default_count">
         <item quantity="other">%d item terpilih</item>
     </plurals>
+    <string name="enter_password_otpauth_message">Sepertinya cadangan OTP Auth ini terenkripsi. Masukkan kata sandi di bawah.</string>
+    <string name="list_mode_title">Daftar</string>
+    <string name="grid_mode_title">Kisi</string>
+    <string name="grid_view">Tampilan kisi</string>
+    <string name="list_view">Tampilan daftar</string>
+    <string name="sheet_pin">Sematkan</string>
+    <string name="sheet_unpin">Lepas sematan</string>
+    <string name="sheet_share_qr">Bagikan kode QR</string>
+    <string name="sheet_select">Pilih</string>
+    <string name="close">Tutup</string>
+    <string name="hide_notice">Sembunyikan pemberitahuan</string>
+    <string name="hide_until_next_launch">Sampai dibuka lagi</string>
+    <string name="hide_permanently">Selamanya</string>
+    <string name="pref_backup_error_card_title">Tampilkan kesalahan cadangan</string>
+    <string name="next_code_label">berikutnya %1$s</string>
+    <string name="next_code_title">berikutnya</string>
+    <string name="importer_help_otpauth">Pilih file cadangan OTP Auth (.otpauthdb) atau akun yang diekspor (.otpauth).</string>
+    <string name="folder_favorites">Disematkan</string>
+    <string name="folder_collapsed">diciutkan</string>
+    <string name="folder_expanded">diluaskan</string>
+    <string name="pref_folder_view_title">Tampilan folder</string>
+    <string name="pref_folder_view_summary">Mulai dengan ringkasan folder dan buka folder untuk melihat akunnya</string>
+    <string name="folder_section_system">Sistem</string>
+    <string name="folder_section_own">Folder saya</string>
+    <string name="folder_all_accounts">Semua akun</string>
+    <string name="folder_no_folder">Tanpa folder</string>
+    <string name="move_to_folder">Pindahkan ke folder</string>
+    <string name="edit_folders">Edit folder</string>
+    <string name="folder_empty">Belum ada akun di folder ini</string>
+    <string name="add_folder_or_account">Tambah folder atau akun</string>
+    <string name="add_account">Tambah akun</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Folder baru</string>
+    <string name="add_scan_qr">Pindai kode QR</string>
+    <string name="add_scan_image">Pindai gambar</string>
+    <string name="add_enter_manually">Masukkan manual</string>
+    <string name="rename_folder">Ganti nama folder</string>
+    <string name="delete_folder">Hapus folder</string>
+    <string name="delete_folder_message">Folder akan dihapus. Akunnya tetap ada di brankas.</string>
+    <string name="reorder_folder">Urutkan ulang folder</string>
+    <string name="search_no_results">Tidak ada hasil</string>
+    <string name="editor_section_account">Akun</string>
+    <string name="editor_section_key">Kunci</string>
+    <string name="editor_section_advanced">Lanjutan</string>
+    <string name="editor_section_stats">Statistik</string>
+    <string name="import_mode_add">Tambah</string>
+    <string name="import_mode_replace">Ganti semua</string>
+    <string name="import_select_all">Pilih semua</string>
+    <string name="import_select_none">Batalkan semua pilihan</string>
+    <string name="import_selected_count">%1$d dari %2$d dipilih</string>
+    <string name="import_duplicate_label">Sudah ada</string>
+    <string name="import_folder_checkbox_description">Impor folder %1$s</string>
+    <string name="import_replace_title">Ganti semua akun?</string>
+    <string name="import_replace_backup">Buat cadangan dulu</string>
+    <string name="import_replace_confirm">Ganti</string>
+    <string name="support_github_star">Beri bintang di GitHub</string>
+    <string name="support_title">Dukung OTP Valid</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="search_recent">Terbaru</string>
+    <string name="support_no_browser">Browser tidak ditemukan</string>
+    <string name="pref_support_hint_title">Tampilkan pemberitahuan dukungan</string>
+    <string name="pref_vault_logo_title">Tampilkan logo di layar utama</string>
+    <string name="assign_icons_prompt_assign">Tetapkan</string>
+    <string name="assign_icons_manually">Tetapkan ikon otomatis</string>
+    <string name="assign_icons_none_found">Tidak ada ikon yang cocok</string>
+    <string name="icon_pack_offer_title">Dapatkan paket ikon</string>
+    <string name="icon_pack_offer_download">Unduh aegis-icons</string>
+    <string name="icon_pack_downloading">Mengunduh aegis-icons</string>
+    <string name="icon_pack_offer_choose">Pilih file ZIP</string>
+    <string name="icon_pack_offer_not_now">Lain kali</string>
+    <plurals name="folder_account_count">
+        <item quantity="other">%d akun</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="other">%d folder</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="other">Impor %d akun</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="other">%d akun yang ada akan dihapus.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="other">Tetapkan ikon ke %d akun?</item>
+    </plurals>
+    <string name="pref_lang_system">Bahasa sistem</string>
+    <string name="about_privacy">Privasi</string>
+    <string name="refresh_code">Kode berikutnya</string>
+    <string name="reset_icon">Atur ulang ikon</string>
+    <string name="import_icon_pack">Impor paket ikon</string>
+    <string name="widget_name">Akun yang disematkan</string>
+    <string name="widget_description">Akun yang Anda sematkan. Ketuk salah satu untuk membuka kunci dan menyalin kodenya.</string>
+    <string name="widget_open_vault">Buka Vault</string>
+    <string name="widget_unnamed_account">Akun</string>
+    <string name="pref_widget_account_names_title">Tampilkan nama akun di widget</string>
 </resources>

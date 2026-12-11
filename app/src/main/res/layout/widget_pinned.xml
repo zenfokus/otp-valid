@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: home screen widget with the pinned accounts -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget"
+    android:padding="4dp">
+
+    <ListView
+        android:id="@+id/widget_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:scrollbars="none" />
+
+    <!-- The launcher inflates widgets without AppCompat, so drawableStartCompat would not work here -->
+    <FrameLayout
+        android:id="@+id/widget_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:drawableStart="@mipmap/ic_launcher"
+            android:drawablePadding="12dp"
+            android:fontFamily="@font/inter_medium"
+            android:text="@string/widget_open_vault"
+            android:textColor="@color/widget_text"
+            android:textSize="16sp"
+            tools:ignore="UseCompatTextViewDrawableXml" />
+    </FrameLayout>
+</FrameLayout>

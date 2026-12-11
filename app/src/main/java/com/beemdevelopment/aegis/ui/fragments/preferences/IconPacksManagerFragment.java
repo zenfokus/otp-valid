@@ -10,6 +10,7 @@ import android.view.ViewGroup.MarginLayoutParams;
 import android.view.animation.Animation;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult;
@@ -29,7 +30,10 @@ import com.beemdevelopment.aegis.icons.IconPack;
 import com.beemdevelopment.aegis.icons.IconPackException;
 import com.beemdevelopment.aegis.icons.IconPackExistsException;
 import com.beemdevelopment.aegis.icons.IconPackManager;
+import com.beemdevelopment.aegis.ui.dialogs.AssignIconsPrompt;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.vault.VaultRepositoryException;
+import com.beemdevelopment.aegis.ui.dialogs.IconPackOfferSheet;
 import com.beemdevelopment.aegis.ui.tasks.ImportIconPackTask;
 import com.beemdevelopment.aegis.ui.views.IconPackAdapter;
 import com.beemdevelopment.aegis.vault.VaultManager;
@@ -51,6 +55,7 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
     private RecyclerView _iconPacksRecyclerView;
     private IconPackAdapter _adapter;
     private LinearLayout _noIconPacksView;
+    private View _contentView;
     private FabScrollHelper _fabScrollHelper;
 
     private final ActivityResultLauncher<Intent> importResultLauncher =
@@ -68,7 +73,16 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         FloatingActionButton fab = view.findViewById(R.id.fab);
-        fab.setOnClickListener(v -> startImportIconPack());
+        fab.setOnClickListener(v -> IconPackOfferSheet.show(requireContext(), _iconPackManager, pack -> {
+            if (!isAdded()) {
+                return;
+            }
+            if (!_adapter.hasIconPack(pack)) {
+                _adapter.addIconPack(pack);
+            }
+            updateEmptyState();
+            assignIcons();
+        }, this::startImportIconPack, null));
         _fabScrollHelper = new FabScrollHelper(fab);
 
         final MarginLayoutParams fabInitialMargin = (MarginLayoutParams) fab.getLayoutParams();
@@ -85,6 +99,8 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
         });
 
         _noIconPacksView = view.findViewById(R.id.vEmptyList);
+        _contentView = view.findViewById(R.id.icon_packs_content);
+        view.findViewById(R.id.button_assign_icons).setOnClickListener(v -> assignIcons());
         ((TextView) view.findViewById(R.id.txt_no_icon_packs)).setMovementMethod(LinkMovementMethod.getInstance());
         _adapter = new IconPackAdapter(this);
         _iconPacksRecyclerView = view.findViewById(R.id.list_icon_packs);
@@ -150,9 +166,28 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
             } else {
                 _adapter.addIconPack(result.getIconPack());
                 updateEmptyState();
+                assignIcons();
             }
         });
         task.execute(getLifecycle(), new ImportIconPackTask.Params(_iconPackManager, uri));
+    }
+
+    // OTP Valid: give the accounts without an icon the ones the new pack has for them
+    private void assignIcons() {
+        if (!_vaultManager.isVaultLoaded()) {
+            return;
+        }
+        boolean found = AssignIconsPrompt.show(requireContext(), _iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries(), () -> {
+            try {
+                _vaultManager.saveAndBackup();
+            } catch (VaultRepositoryException e) {
+                e.printStackTrace();
+                Dialogs.showErrorDialog(requireContext(), R.string.saving_error, e);
+            }
+        }, null);
+        if (!found) {
+            Toast.makeText(requireContext(), R.string.assign_icons_none_found, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private boolean removeIconPack(IconPack pack) {
@@ -177,10 +212,10 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
 
     private void updateEmptyState() {
         if (_adapter.getItemCount() > 0) {
-            _iconPacksRecyclerView.setVisibility(View.VISIBLE);
+            _contentView.setVisibility(View.VISIBLE);
             _noIconPacksView.setVisibility(View.GONE);
         } else {
-            _iconPacksRecyclerView.setVisibility(View.GONE);
+            _contentView.setVisibility(View.GONE);
             _noIconPacksView.setVisibility(View.VISIBLE);
         }
     }

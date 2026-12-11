@@ -8,7 +8,6 @@ import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.biometric.BiometricPrompt;
 import androidx.preference.Preference;
 import androidx.preference.SwitchPreferenceCompat;
@@ -21,6 +20,7 @@ import com.beemdevelopment.aegis.crypto.KeyStoreHandleException;
 import com.beemdevelopment.aegis.helpers.BiometricSlotInitializer;
 import com.beemdevelopment.aegis.helpers.BiometricsHelper;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.ui.preferences.SwitchPreference;
 import com.beemdevelopment.aegis.ui.tasks.PasswordSlotDecryptTask;
@@ -187,22 +187,17 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
                 checkedItems[i] = _prefs.isAutoLockTypeEnabled(items[i]);
             }
 
-            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.pref_auto_lock_prompt)
-                    .setMultiChoiceItems(textItems, checkedItems, (dialog, index, isChecked) -> checkedItems[index] = isChecked)
-                    .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                        int autoLock = Preferences.AUTO_LOCK_OFF;
-                        for (int i = 0; i < checkedItems.length; i++) {
-                            if (checkedItems[i]) {
-                                autoLock |= items[i];
-                            }
-                        }
+            FormSheet.showMultiChoice(requireContext(), R.string.pref_auto_lock_prompt, textItems, checkedItems, false, checked -> {
+                int autoLock = Preferences.AUTO_LOCK_OFF;
+                for (int i = 0; i < checked.length; i++) {
+                    if (checked[i]) {
+                        autoLock |= items[i];
+                    }
+                }
 
-                        _prefs.setAutoLockMask(autoLock);
-                        _autoLockPreference.setSummary(getAutoLockSummary());
-                    })
-                    .setNegativeButton(android.R.string.cancel, null);
-            Dialogs.showSecureDialog(builder.create());
+                _prefs.setAutoLockMask(autoLock);
+                _autoLockPreference.setSummary(getAutoLockSummary());
+            });
 
             return false;
         });

@@ -39,19 +39,32 @@ public final class SheetViews {
         return card.findViewById(R.id.sheet_card_rows);
     }
 
+    private static ViewGroup addSeparatedCard(@NonNull ViewGroup container) {
+        ViewGroup rows = addCard(container);
+        View card = (View) rows.getParent();
+        ((ViewGroup.MarginLayoutParams) card.getLayoutParams()).topMargin =
+                container.getResources().getDimensionPixelSize(R.dimen.sheet_separated_gap);
+        return rows;
+    }
+
     /**
-     * Adds a row to a card. A hairline is added above every row but the first one.
+     * Sets a card apart from the cards above it, like the one for deleting.
+     */
+    public static void setApart(@NonNull ViewGroup rows) {
+        View card = (View) rows.getParent();
+        ((ViewGroup.MarginLayoutParams) card.getLayoutParams()).topMargin =
+                card.getResources().getDimensionPixelSize(R.dimen.sheet_support_gap);
+    }
+
+    /**
+     * Adds a row to a card. Every row but the first one goes on a new card below.
      */
     public static View addRow(@NonNull ViewGroup rows, @DrawableRes int iconId, @NonNull CharSequence label,
-                              @Nullable CharSequence value, int end, boolean destructive, boolean insetDivider) {
+                              @Nullable CharSequence value, int end, boolean destructive) {
         LayoutInflater inflater = LayoutInflater.from(rows.getContext());
         if (rows.getChildCount() > 0) {
-            View divider = inflater.inflate(R.layout.item_sheet_divider, rows, false);
-            if (!insetDivider) {
-                ((ViewGroup.MarginLayoutParams) divider.getLayoutParams()).setMarginStart(
-                        rows.getResources().getDimensionPixelSize(R.dimen.sheet_divider_inset_no_icon));
-            }
-            rows.addView(divider);
+            // every row is a button of its own: the next rows go on new cards below
+            rows = addSeparatedCard((ViewGroup) rows.getParent().getParent());
         }
 
         View row = inflater.inflate(R.layout.item_sheet_row, rows, false);

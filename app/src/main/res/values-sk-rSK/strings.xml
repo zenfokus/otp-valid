@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Zabezpečenie</string>
     <string name="pref_section_security_summary">Nakonfigurujte šifrovanie, biometrické odomknutie, automatické uzamknutie a ďalšie nastavenia zabezpečenia.</string>
     <string name="pref_section_import_export_title">Import &amp; export dát</string>
-    <string name="pref_section_import_export_summary">Importujte zálohy OTP Valid alebo iných autentifikačných aplikácií. Vytvorte manuálne exporty svojho trezoru OTP Valid.</string>
+    <string name="pref_section_import_export_summary">Importujte zálohy z Aegis, OTP Valid alebo iných overovacích aplikácií. Vytvárajte ručné exporty trezoru OTP Valid.</string>
     <string name="pref_section_audit_log_title">Denník záznamov</string>
     <string name="pref_section_audit_log_summary">Nájdite zoznam všetkých nahlásených dôležitých udalosti, ktoré sa stali v aplikácii.</string>
     <string name="pref_section_backups_title">Zálohy</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Farba kódov sa zmení, keď sa blíži koniec ich platnosti</string>
     <string name="pref_shared_issuer_account_name_title">Zobraziť názov účtu iba pokiaľ to je potrebné</string>
     <string name="pref_shared_issuer_account_name_summary">Zobraziť názvy účtov len v prípade, že majú rovnakého vydavateľa. Ostatné názvy účtov budú skryté.</string>
-    <string name="pref_account_name_position_summary_override">Toto nastavenie je prepísané režimom zobrazenia Dlaždice. Názov účtu bude viditeľný pod vydavateľom.</string>
+    <string name="pref_account_name_position_summary_override">Toto nastavenie je prepísané zvoleným režimom zobrazenia (dlaždice alebo zoznam). Názov účtu sa zobrazí pod vydavateľom.</string>
     <string name="pref_import_file_title">Importovať zo súboru</string>
     <string name="pref_import_file_summary">Importovať tokeny zo súboru</string>
     <string name="pref_android_backups_title">Zálohy na Android cloude</string>
@@ -119,7 +119,7 @@
     <string name="pref_search_behavior_type_name">Meno</string>
     <string name="pref_search_behavior_type_issuer">Vydavateľ</string>
     <string name="pref_search_behavior_type_note">Poznámka</string>
-    <string name="pref_search_behavior_type_groups">Skupiny</string>
+    <string name="pref_search_behavior_type_groups">Priečinky</string>
     <string name="pref_set_password_title">Zmeniť heslo</string>
     <string name="pref_set_password_summary">Zadajte nové heslo, ktoré budete potrebovať na odomknutie trezoru</string>
     <string name="no_events_title">Žiadne nahlásené udalosti</string>
@@ -150,16 +150,16 @@
     <string name="export_format_google_auth_uri">Textový súbor (.TXT)</string>
     <string name="export_format_html">Webová stránka (.HTML)</string>
     <string name="export_format_hint">Formát exportu</string>
-    <string name="export_all_groups">Exportovať všetky skupiny</string>
-    <string name="export_choose_groups">Vyberte, ktoré skupiny sa majú exportovať</string>
+    <string name="export_all_groups">Exportovať všetky priečinky</string>
+    <string name="export_choose_groups">Vyberte priečinky na export</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="one">%d vybraná skupina</item>
-        <item quantity="few">%d vybrané skupiny</item>
-        <item quantity="many">%d vybraných skupín</item>
-        <item quantity="other">%d vybraných skupín</item>
+        <item quantity="one">Vybratý %d priečinok</item>
+        <item quantity="few">Vybraté %d priečinky</item>
+        <item quantity="many">Vybratých %d priečinka</item>
+        <item quantity="other">Vybratých %d priečinkov</item>
     </plurals>
-    <string name="export_no_groups_selected">Nie sú vybrané žiadne skupiny na exportovanie</string>
-    <string name="export_html_title" comment="The title of an HTML export document">Export OTP Valid</string>
+    <string name="export_no_groups_selected">Nie sú vybraté žiadne priečinky na export</string>
+    <string name="export_html_title">Export OTP Valid</string>
     <string name="choose_authentication_method">Zabezpečenie</string>
     <string name="authentication_method_none">Žiadne</string>
     <string name="authentication_method_none_description">Na odomknutie trezoru nie je potrebné žiadne heslo a nebude šifrovaný. <b> Táto možnosť sa neodporúča </b>.</string>
@@ -172,7 +172,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Odomknúť \n trezor</string>
     <string name="auth_use_biometrics">Alebo kliknite sem pre použitie <font fgcolor="#FF0D86C1">biometrie</font></string>
     <string name="set_password">Prosím, zadajte heslo</string>
-    <string name="set_group">Zadajte názov skupiny</string>
+    <string name="set_group">Zadajte názov priečinka</string>
     <string name="set_number">Prosím zadajte číslo</string>
     <string name="set_password_confirm">Prosím potvrďte heslo</string>
     <string name="invalid_password">Heslo je nesprávne</string>
@@ -202,9 +202,9 @@
     <string name="edit">Upraviť</string>
     <string name="select_all">Vybrať všetko</string>
     <string name="assign_icons">Priradiť ikonky</string>
-    <string name="assign_groups">Priraď do skupiny</string>
-    <string name="assign_groups_dialog_summary">Vyberte skupinu, do ktorej chcete priradiť vybrané položky.</string>
-    <string name="assign_groups_dialog_dropdown">Vyber skupinu</string>
+    <string name="assign_groups">Priradiť do priečinka</string>
+    <string name="assign_groups_dialog_summary">Vyberte priečinok, do ktorého chcete priradiť vybraté položky.</string>
+    <string name="assign_groups_dialog_dropdown">Vybrať priečinok</string>
     <string name="favorite" comment="Verb">Obľúbené</string>
     <string name="unfavorite" comment="Verb">Odobrať z obľúbených</string>
     <string name="error_all_caps">CHYBA</string>
@@ -309,18 +309,18 @@
     <string name="missing_qr_code_descriptor">• QR kód %d</string>
     <string name="import_google_auth_failure">Importovanie exportu služby Google Authenticator zlyhalo</string>
     <string name="unlocking_vault">Odomykanie trezoru</string>
-    <string name="rename_group">Premenovať Skupinu</string>
-    <string name="remove_group">Odstránenie skupiny</string>
-    <string name="remove_group_description">Ste si istí, že chcete odstrániť túto skupinu? Záznamy v tejto skupine budú automaticky prehodené na \'Žiadna skupina\'.</string>
-    <string name="remove_unused_groups">Odstrániť nepoužité skupiny</string>
-    <string name="remove_unused_groups_description">Ste si istí, že chcete odstrániť všetky skupiny, ktoré nie sú priradené k záznamu?</string>
+    <string name="rename_group">Premenovať priečinok</string>
+    <string name="remove_group">Odstrániť priečinok</string>
+    <string name="remove_group_description">Naozaj chcete odstrániť tento priečinok? Jeho položky sa automaticky presunú do „Bez priečinka“.</string>
+    <string name="remove_unused_groups">Odstrániť nepoužívané priečinky</string>
+    <string name="remove_unused_groups_description">Naozaj chcete odstrániť všetky priečinky, ktoré nie sú priradené žiadnej položke?</string>
     <string name="remove_icon_pack">Odstrániť balíček ikon</string>
     <string name="remove_icon_pack_description">Ste si istí, že chcete odstrániť tento balíček ikon? Záznamy, ktoré používajú ikony z tohto balíka, nebudú ovplyvnené.</string>
     <string name="details">Podrobnosti</string>
     <string name="show_error_details">Zobraziť podrobnosti o chybe</string>
     <string name="lock">Uzamknúť</string>
     <string name="name">Meno</string>
-    <string name="no_group">Žiadna skupina</string>
+    <string name="no_group">Bez priečinka</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Zoradiť</string>
     <string name="sort_alphabetically">Vydavateľ (od A po Z)</string>
     <string name="sort_alphabetically_reverse">Vydavateľ (od Z po A)</string>
@@ -331,21 +331,21 @@
     <string name="sort_custom">Vlastné</string>
     <string name="last_used">Naposledy použité</string>
     <string name="last_used_never">nikdy</string>
-    <string name="new_group">Nová skupina…</string>
-    <string name="group">Skupina</string>
-    <string name="group_name_hint">Názov skupiny</string>
-    <string name="preference_manage_groups">Upraviť skupiny</string>
-    <string name="preference_manage_groups_summary">Tu môžete spravovať a odstraňovať svoje skupiny</string>
+    <string name="new_group">Nový priečinok…</string>
+    <string name="group">Priečinok</string>
+    <string name="group_name_hint">Názov priečinka</string>
+    <string name="preference_manage_groups">Upraviť priečinky</string>
+    <string name="preference_manage_groups_summary">Tu môžete spravovať a odstraňovať svoje priečinky</string>
     <string name="preference_reset_usage_count">Vynulovať počet použití</string>
     <string name="preference_reset_usage_count_summary">Vynuluje sa počet použití pre každý záznam vo vašom trezore</string>
     <string name="preference_reset_usage_count_dialog">Naozaj chcete nastaviť počet použití každého záznamu vo vašom trezore na 0?</string>
     <string name="note" comment="Users can add a note to an entry">Poznámka</string>
     <string name="clear">Vymazať</string>
-    <string name="pref_haptic_feedback_summary">Zariadenie začne vibrovať, keď sa obnovujú kódy</string>
+    <string name="pref_haptic_feedback_summary">Zavibrovať pri obnovení kódov alebo skopírovaní kódu</string>
     <string name="pref_haptic_feedback_title">Haptická odozva</string>
     <string name="pref_highlight_entry_title">Zvýrazniť tokeny stlačením</string>
-    <string name="pref_groups_multiselect_title">Viacnásobný výber skupín</string>
-    <string name="pref_groups_multiselect_summary">Povoliť výber viacerých skupín naraz</string>
+    <string name="pref_groups_multiselect_title">Výber viacerých priečinkov</string>
+    <string name="pref_groups_multiselect_summary">Povoliť výber viacerých priečinkov naraz</string>
     <string name="pref_minimize_on_copy_title">Minimalizovať pri kopírovaní</string>
     <string name="pref_minimize_on_copy_summary">Aplikácia sa minimalizuje po skopírovaní kódu</string>
     <string name="pref_copy_behavior_title">Kopírovať tokeny do schránky</string>
@@ -383,7 +383,7 @@
     <string name="whats_new">Čo je nové</string>
     <string name="github_description">Zdrojový kód, problémy a informácie</string>
     <string name="license">Licencia</string>
-    <string name="license_description">OTP Valid je licencovaný pod GPLv3</string>
+    <string name="license_description">OTP Valid vychádza z Aegis Authenticator a je licencovaný pod GPLv3</string>
     <string name="third_party_licenses">Licencie tretích strán</string>
     <string name="third_party_licenses_description">Licencie knižníc tretích strán, ktoré OTP Valid používa</string>
     <string name="country_netherlands">Holandsko</string>
@@ -408,7 +408,7 @@
     <string name="pref_show_plaintext_warning_hint">Toto upozornenie viac nezobrazovať</string>
     <string name="switch_camera">Prepnúť fotoaparát</string>
     <string name="empty_list_title">Neboli nájdené žiadne záznamy</string>
-    <string name="empty_group_list_title">Neboli nájdené žiadne skupiny</string>
+    <string name="empty_group_list_title">Nenašli sa žiadne priečinky</string>
     <string name="no_icon_packs">Zatiaľ neboli importované žiadne balíčky ikon. Klepnite na znamienko plus aby ste ho importovali. Tip: vyskúšajte <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Žiadne balíčky ikon</string>
     <string name="uncategorized">Nezaradené</string>
@@ -432,7 +432,7 @@
     <string name="password_strength_strong">Silné</string>
     <string name="pref_pin_keyboard_title">Použiť klávesnicu pre PIN na zamknutej obrazovke</string>
     <string name="title_activity_preferences">Nastavenia</string>
-    <string name="title_activity_manage_groups">Spravovať skupiny</string>
+    <string name="title_activity_manage_groups">Spravovať priečinky</string>
     <string name="title_activity_transfer">Prenos záznamov</string>
     <string name="title_activity_about">O aplikácii</string>
     <string name="title_activity_edit_entry">Upraviť záznam</string>
@@ -461,7 +461,7 @@
     <string name="importer_help_stratum">Nahrajte súbor exportu služby Stratum, ktorý obdržíte cez <b>Nastavenia -&gt; Záloha -&gt; Zálohovať do šifrovaného súboru (odporúčané)</b>.</string>
     <string name="importer_help_totp_authenticator">Nahrajte súbor exportu služby TOTP Authenticator.</string>
     <string name="importer_help_winauth">Nahrajte súbor exportu služby WinAuth.</string>
-    <string name="groups">Skupiny</string>
+    <string name="groups">Priečinky</string>
     <string name="pref_focus_search">Zamerať vyhľadávanie pri spustení aplikácie</string>
     <string name="pref_focus_search_summary">Zamerá vyhľadávanie okamžite po otvorení aplikácie.</string>
     <string name="pref_grouping_halves">Na polovicu</string>
@@ -503,4 +503,115 @@
         <item quantity="many">Pred %d rokmi</item>
         <item quantity="other">Pred %d rokmi</item>
     </plurals>
+    <string name="enter_password_otpauth_message">Táto záloha OTP Auth je zrejme šifrovaná. Zadajte nižšie heslo.</string>
+    <string name="list_mode_title">Zoznam</string>
+    <string name="grid_mode_title">Mriežka</string>
+    <string name="grid_view">Zobrazenie mriežky</string>
+    <string name="list_view">Zobrazenie zoznamu</string>
+    <string name="sheet_pin">Pripnúť</string>
+    <string name="sheet_unpin">Odopnúť</string>
+    <string name="sheet_share_qr">Zdieľať QR kód</string>
+    <string name="sheet_select">Vybrať</string>
+    <string name="close">Zavrieť</string>
+    <string name="hide_notice">Skryť oznámenie</string>
+    <string name="hide_until_next_launch">Do ďalšieho spustenia</string>
+    <string name="hide_permanently">Natrvalo</string>
+    <string name="pref_backup_error_card_title">Zobrazovať chyby zálohy</string>
+    <string name="next_code_label">ďalší %1$s</string>
+    <string name="next_code_title">ďalší</string>
+    <string name="importer_help_otpauth">Vyberte záložný súbor OTP Auth (.otpauthdb) alebo exportovaný účet (.otpauth).</string>
+    <string name="folder_favorites">Pripnuté</string>
+    <string name="folder_collapsed">zbalené</string>
+    <string name="folder_expanded">rozbalené</string>
+    <string name="pref_folder_view_title">Zobrazenie priečinkov</string>
+    <string name="pref_folder_view_summary">Začínať prehľadom priečinkov a otvoriť priečinok na zobrazenie jeho účtov</string>
+    <string name="folder_section_system">Systém</string>
+    <string name="folder_section_own">Moje priečinky</string>
+    <string name="folder_all_accounts">Všetky účty</string>
+    <string name="folder_no_folder">Bez priečinka</string>
+    <string name="move_to_folder">Presunúť do priečinka</string>
+    <string name="edit_folders">Upraviť priečinky</string>
+    <string name="folder_empty">V tomto priečinku zatiaľ nie sú žiadne účty</string>
+    <string name="add_folder_or_account">Pridať priečinok alebo účet</string>
+    <string name="add_account">Pridať účet</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Nový priečinok</string>
+    <string name="add_scan_qr">Naskenovať QR kód</string>
+    <string name="add_scan_image">Naskenovať obrázok</string>
+    <string name="add_enter_manually">Zadať ručne</string>
+    <string name="rename_folder">Premenovať priečinok</string>
+    <string name="delete_folder">Odstrániť priečinok</string>
+    <string name="delete_folder_message">Priečinok sa odstráni. Jeho účty zostanú v trezore.</string>
+    <string name="reorder_folder">Zmeniť poradie priečinka</string>
+    <string name="search_no_results">Žiadne výsledky</string>
+    <string name="editor_section_account">Účet</string>
+    <string name="editor_section_key">Kľúč</string>
+    <string name="editor_section_advanced">Rozšírené</string>
+    <string name="editor_section_stats">Štatistiky</string>
+    <string name="import_mode_add">Pridať</string>
+    <string name="import_mode_replace">Nahradiť všetko</string>
+    <string name="import_select_all">Vybrať všetko</string>
+    <string name="import_select_none">Zrušiť výber</string>
+    <string name="import_selected_count">Vybraté %1$d z %2$d</string>
+    <string name="import_duplicate_label">Už existuje</string>
+    <string name="import_folder_checkbox_description">Importovať priečinok %1$s</string>
+    <string name="import_replace_title">Nahradiť všetky účty?</string>
+    <string name="import_replace_backup">Najprv vytvoriť zálohu</string>
+    <string name="import_replace_confirm">Nahradiť</string>
+    <string name="support_github_star">Hviezdička na GitHube</string>
+    <string name="support_title">Podporiť OTP Valid</string>
+    <string name="more_options">Ďalšie možnosti</string>
+    <string name="search_recent">Nedávne</string>
+    <string name="support_no_browser">Nenašiel sa žiadny prehliadač</string>
+    <string name="pref_support_hint_title">Zobrazovať výzvu na podporu</string>
+    <string name="pref_vault_logo_title">Zobrazovať logo na domovskej obrazovke</string>
+    <string name="assign_icons_prompt_assign">Priradiť</string>
+    <string name="assign_icons_manually">Priradiť ikony automaticky</string>
+    <string name="assign_icons_none_found">Nenašli sa žiadne zodpovedajúce ikony</string>
+    <string name="icon_pack_offer_title">Získať balík ikon</string>
+    <string name="icon_pack_offer_download">Stiahnuť aegis-icons</string>
+    <string name="icon_pack_downloading">Sťahuje sa aegis-icons</string>
+    <string name="icon_pack_offer_choose">Vybrať súbor ZIP</string>
+    <string name="icon_pack_offer_not_now">Teraz nie</string>
+    <string name="no_group_selection">Ak položka nepatrí do žiadneho priečinka, nájdete ju v časti „Bez priečinka“.</string>
+    <plurals name="folder_account_count">
+        <item quantity="one">%d účet</item>
+        <item quantity="few">%d účty</item>
+        <item quantity="many">%d účtu</item>
+        <item quantity="other">%d účtov</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d priečinok</item>
+        <item quantity="few">%d priečinky</item>
+        <item quantity="many">%d priečinka</item>
+        <item quantity="other">%d priečinkov</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="one">Importovať %d účet</item>
+        <item quantity="few">Importovať %d účty</item>
+        <item quantity="many">Importovať %d účtu</item>
+        <item quantity="other">Importovať %d účtov</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="one">%d existujúci účet bude odstránený.</item>
+        <item quantity="few">%d existujúce účty budú odstránené.</item>
+        <item quantity="many">%d existujúceho účtu bude odstránených.</item>
+        <item quantity="other">%d existujúcich účtov bude odstránených.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="one">Priradiť ikonu %d účtu?</item>
+        <item quantity="few">Priradiť ikony %d účtom?</item>
+        <item quantity="many">Priradiť ikony %d účtu?</item>
+        <item quantity="other">Priradiť ikony %d účtom?</item>
+    </plurals>
+    <string name="pref_lang_system">Jazyk systému</string>
+    <string name="about_privacy">Ochrana súkromia</string>
+    <string name="refresh_code">Ďalší kód</string>
+    <string name="reset_icon">Obnoviť ikonu</string>
+    <string name="import_icon_pack">Importovať balík ikon</string>
+    <string name="widget_name">Pripnuté účty</string>
+    <string name="widget_description">Vaše pripnuté účty. Ťuknutím na účet odomknete aplikáciu a skopírujete jeho kód.</string>
+    <string name="widget_open_vault">Otvoriť Vault</string>
+    <string name="widget_unnamed_account">Účet</string>
+    <string name="pref_widget_account_names_title">Zobrazovať názvy účtov vo widgete</string>
 </resources>

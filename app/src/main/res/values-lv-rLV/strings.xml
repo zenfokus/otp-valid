@@ -28,7 +28,7 @@
     <string name="pref_section_security_title">Drošība</string>
     <string name="pref_section_security_summary">Uzstādīt šifrēšanu, atslēgšanu ar biometriju, automātisku aizslēgšanu un citus drošības iestatījumus.</string>
     <string name="pref_section_import_export_title">Ievietot un izgūt</string>
-    <string name="pref_section_import_export_summary">OTP Valid vai citu autentificēšanās lietotņu rezerves kopiju ievietošana. OTP Valid glabātavas satura pašrocīga izgūšana.</string>
+    <string name="pref_section_import_export_summary">Importējiet rezerves kopijas no Aegis, OTP Valid vai citām autentifikācijas lietotnēm. Veidojiet OTP Valid glabātuves manuālus eksportus.</string>
     <string name="pref_section_audit_log_title">Audita žurnāls</string>
     <string name="pref_section_audit_log_summary">Saraksts, kurā ir ierakstīti visi svarīgie notiekumi, kas ir bijuši lietotnē.</string>
     <string name="pref_section_backups_title">Rezerves kopijas</string>
@@ -52,7 +52,7 @@
     <string name="pref_expiration_state_fallback">Mainīt kodu krāsu, kad to derīgums tūlīt beigsies</string>
     <string name="pref_shared_issuer_account_name_title">Radīt konta nosaukumu tikai tad, kad nepieciešams</string>
     <string name="pref_shared_issuer_account_name_summary">Rādīt kontu nosaukumu kad vien tiem ir viens un tas pats izdevējs. Citu kontu nosaukums būs paslēpts.</string>
-    <string name="pref_account_name_position_summary_override">Šis iestatījums netiek ņemts vērā mozaīkas skatā. Konta nosaukums tiks parādīts zem izdevēja.</string>
+    <string name="pref_account_name_position_summary_override">Šo iestatījumu ignorē izvēlētais skata režīms (flīzes vai saraksts). Konta nosaukums tiks rādīts zem izdevēja.</string>
     <string name="pref_import_file_title">Ievietot no datnes</string>
     <string name="pref_import_file_summary">Ievietot kodus no datnes</string>
     <string name="pref_android_backups_title">Android mākoņa rezerves kopijas</string>
@@ -123,7 +123,7 @@
     <string name="pref_search_behavior_type_name">Nosaukums</string>
     <string name="pref_search_behavior_type_issuer">Izsniedzējs</string>
     <string name="pref_search_behavior_type_note">Piezīme</string>
-    <string name="pref_search_behavior_type_groups">Kopas</string>
+    <string name="pref_search_behavior_type_groups">Mapes</string>
     <string name="pref_set_password_title">Mainīt paroli</string>
     <string name="pref_set_password_summary">Uzstādīt jaunu paroli, kas būs nepieciešama, lai atslēgtu glabātavu</string>
     <string name="no_events_title">Nav notikumu</string>
@@ -155,15 +155,15 @@
     <string name="export_format_google_auth_uri">Teksta datne (.txt)</string>
     <string name="export_format_html">Tīmekļa lapa (.HTML)</string>
     <string name="export_format_hint">Izgūšanas veidols</string>
-    <string name="export_all_groups">Izgūt visas kopas</string>
-    <string name="export_choose_groups">Jāatlasa, kuras kopas izgūt</string>
+    <string name="export_all_groups">Eksportēt visas mapes</string>
+    <string name="export_choose_groups">Izvēlieties, kuras mapes eksportēt</string>
     <plurals name="export_groups_selected_count">
-        <item quantity="zero">Atlasītas %d kopu</item>
-        <item quantity="one">Atlasīta %d kopa</item>
-        <item quantity="other">Atlasītas %d kopas</item>
+        <item quantity="zero">Atlasītas %d mapes</item>
+        <item quantity="one">Atlasīta %d mape</item>
+        <item quantity="other">Atlasītas %d mapes</item>
     </plurals>
-    <string name="export_no_groups_selected">Nav atlasītu kopu izgūšanai</string>
-    <string name="export_html_title" comment="The title of an HTML export document">OTP Valid izgūšana</string>
+    <string name="export_no_groups_selected">Eksportam nav atlasīta neviena mape</string>
+    <string name="export_html_title">OTP Valid eksports</string>
     <string name="choose_authentication_method">Drošība</string>
     <string name="authentication_method_explanation">OTP Valid ir uz drošību vērsta 2FA lietotne. Kodi tiek turēti glabātavā, ko ir iespējams šifrēt ar paša izvēlētu paroli. Ja uzbrucēji iegūst šifrēto glabātavas datni, tie nevarēs piekļūt tās saturam, nezinot paroli.\n\nTika atlasīta iespēja, kurai vajadzētu būt vispiemērotākajai šai ierīcei.</string>
     <string name="authentication_method_none">Nekas</string>
@@ -177,7 +177,7 @@
     <string name="authentication_multiline" comment="The newline in the middle is used for aesthetic purposes">Atslēgt\nglabātavu</string>
     <string name="auth_use_biometrics">Vai piesist šeit, lai izmantotu <font fgcolor="#FF0D86C1">biometriju</font></string>
     <string name="set_password">Lūgums ievadīt paroli</string>
-    <string name="set_group">Lūgums ievadīt kopas nosaukumu</string>
+    <string name="set_group">Lūdzu, ievadiet mapes nosaukumu</string>
     <string name="set_number">Lūgums ievadīt skaitli</string>
     <string name="set_password_confirm">Lūgums apstiprināt paroli</string>
     <string name="invalid_password">Parole ir nepareiza</string>
@@ -211,9 +211,9 @@
     <string name="edit">Labot</string>
     <string name="select_all">Atlasīt visus</string>
     <string name="assign_icons">Piešķirt ikonas</string>
-    <string name="assign_groups">Piešķirt kopai</string>
-    <string name="assign_groups_dialog_summary">Jāatlasa kopa, kurai piešķirt atlasītos ierakstus.</string>
-    <string name="assign_groups_dialog_dropdown">Atlasīt kopu</string>
+    <string name="assign_groups">Piešķirt mapei</string>
+    <string name="assign_groups_dialog_summary">Izvēlieties mapi, kurai piešķirt atlasītos ierakstus.</string>
+    <string name="assign_groups_dialog_dropdown">Izvēlēties mapi</string>
     <string name="favorite" comment="Verb">Pievienot izlasei</string>
     <string name="unfavorite" comment="Verb">Izņemt no izlases</string>
     <string name="error_all_caps">KĻŪDA</string>
@@ -337,19 +337,19 @@
     <string name="unrelated_google_auth_batches_error">Izgūšanas datne satur informāciju par nesaistītu kopumu. Var mēģināt ievietot atsevišķi pa vienam kopumam.</string>
     <string name="no_tokens_can_be_imported">Iznākumā nevar ievietot nevienu kodu</string>
     <string name="unlocking_vault">Atslēgšana ar biometriju</string>
-    <string name="rename_group">Pārdēvēt kopu</string>
-    <string name="no_group_selection">Ja ieraksts nav daļa no kādas kopas, to var atrast zem \"Nav kopas\".</string>
-    <string name="remove_group">Noņemt kopu</string>
-    <string name="remove_group_description">Vai tiešām noņemt šo kopu? Tās ieraksti tiks pārmainīti uz \"Nav kopas\".</string>
-    <string name="remove_unused_groups">Izdzēst neizmantotās kopas</string>
-    <string name="remove_unused_groups_description">Vai tiešām izdzēst visas kopas, kas nav piesaistītas kādam ierakstam?</string>
+    <string name="rename_group">Pārdēvēt mapi</string>
+    <string name="no_group_selection">Ja ieraksts nepieder nevienai mapei, tas atrodams sadaļā “Bez mapes”.</string>
+    <string name="remove_group">Noņemt mapi</string>
+    <string name="remove_group_description">Vai tiešām noņemt šo mapi? Tās ieraksti automātiski pāries uz “Bez mapes”.</string>
+    <string name="remove_unused_groups">Dzēst neizmantotās mapes</string>
+    <string name="remove_unused_groups_description">Vai tiešām dzēst visas mapes, kas nav piešķirtas nevienam ierakstam?</string>
     <string name="remove_icon_pack">Noņemt ikonu pakotni</string>
     <string name="remove_icon_pack_description">Vai tiešām noņemt šo ikonu pakotni? Netiks ietekmēti ieraksti, kuros ir izmantotas pakotnē esošās ikonas.</string>
     <string name="details">Izklāsts</string>
     <string name="show_error_details">Rādīt kļūdu izklāstu</string>
     <string name="lock">Aizslēgt</string>
     <string name="name">Nosaukums</string>
-    <string name="no_group">Bez kopas</string>
+    <string name="no_group">Bez mapes</string>
     <string name="sort" comment="Title of the Sort button in the top action bar of the main view">Kārtot</string>
     <string name="sort_alphabetically">Izsniedzējs (no A līdz Z)</string>
     <string name="sort_alphabetically_reverse">Izsniedzējs (no Z līdz A)</string>
@@ -360,11 +360,11 @@
     <string name="sort_custom">Pielāgots</string>
     <string name="last_used">Pēdējoreiz izmantots</string>
     <string name="last_used_never">nekad</string>
-    <string name="new_group">Jauna kopa…</string>
-    <string name="group">Kopa</string>
-    <string name="group_name_hint">Kopas nosaukums</string>
-    <string name="preference_manage_groups">Labot kopas</string>
-    <string name="preference_manage_groups_summary">Šeit var pārvaldīt un dzēst kopas</string>
+    <string name="new_group">Jauna mape…</string>
+    <string name="group">Mape</string>
+    <string name="group_name_hint">Mapes nosaukums</string>
+    <string name="preference_manage_groups">Rediģēt mapes</string>
+    <string name="preference_manage_groups_summary">Pārvaldiet un dzēsiet savas mapes šeit</string>
     <string name="preference_reset_usage_count">Atiestatīt izmantošanas reižu skaitu</string>
     <string name="preference_reset_usage_count_summary">Atiestatīt izmantošanas reižu skaitu ikkatram glabātavas ierakstam</string>
     <string name="preference_reset_usage_count_dialog">Vai tiešām kā visu glabātavas ierakstu izmantošanas reižu skaitu norādīt 0?</string>
@@ -384,12 +384,12 @@
         <item quantity="other">Vai tiešām izdzēst %d ierakstus ar šādu nosaukumu:\n\n%s - %s</item>
     </plurals>
     <string name="dialog_duplicate_entry_overwrite_dialog_title">Apstiprināt izdzēšanu</string>
-    <string name="pref_haptic_feedback_summary">Likt ierīcēi ietrīcēties, kad kodi tiek atsvaidzināti</string>
+    <string name="pref_haptic_feedback_summary">Vibrēt, kad kodi atjaunojas vai tiek nokopēts kods</string>
     <string name="pref_haptic_feedback_title">Sajūtu atgriezeniskā saite</string>
     <string name="pref_highlight_entry_title">Izcelt kodus, kad piesit</string>
     <string name="pref_highlight_entry_summary">Padarīt kodus vieglāk atšķiramus citu no cita, īslaicīgi izceļot tos, kad tiem piesit</string>
-    <string name="pref_groups_multiselect_title">Vairāku kopu atlasīšana</string>
-    <string name="pref_groups_multiselect_summary">Ļaut vienlaicīgi atlasīt vairākas kopas</string>
+    <string name="pref_groups_multiselect_title">Vairāku mapju atlase</string>
+    <string name="pref_groups_multiselect_summary">Atļaut atlasīt vairākas mapes vienlaikus</string>
     <string name="pref_minimize_on_copy_title">Samazināt pēc ievietošanas starpliktuvē</string>
     <string name="pref_minimize_on_copy_summary">Samazināt lietotni pēc koda ievietošanas starpliktuvē</string>
     <string name="pref_copy_behavior_title">Ievietot tekstvienības starpliktuvē</string>
@@ -434,7 +434,7 @@
     <string name="whats_new">Kas jauns</string>
     <string name="github_description">Pirmkods, pieteikumi un informācija</string>
     <string name="license">Licence</string>
-    <string name="license_description">OTP Valid autentificētājs ir licencēts ar GPLv3</string>
+    <string name="license_description">OTP Valid ir balstīta uz Aegis Authenticator un licencēta saskaņā ar GPLv3</string>
     <string name="third_party_licenses">Trešo pušu licences</string>
     <string name="third_party_licenses_description">Trešo pušu bibliotēku, ko OTP Valid izmanto, licences</string>
     <string name="country_netherlands">Nīderlande</string>
@@ -481,7 +481,7 @@
     <string name="switch_camera">Pārslēgt kameru</string>
     <string name="empty_list">Nav kodu, ko attēlot. Ierakstus var pievienot, piesitot apakšējā labajā stūrī esošajai \"+\" zīmei</string>
     <string name="empty_list_title">Nav atrastu ierakstu</string>
-    <string name="empty_group_list_title">Nav atrastu kopu</string>
+    <string name="empty_group_list_title">Mapes netika atrastas</string>
     <string name="no_icon_packs">Pagaidām nav ievietota neviena ikonu pakotne. Jāpiesit \"+\", lai kādu pievienotu. Padoms: var izmēģināt <a href="https://aegis-icons.github.io">aegis-icons</a>.</string>
     <string name="no_icon_packs_title">Nav ikonu pakotņu</string>
     <string name="pick_icon">Izvēlēties ikonu</string>
@@ -509,7 +509,7 @@
     <string name="pref_pin_keyboard_title">Izmantot PIN tastatūru slēgšanas ekrānā</string>
     <string name="pref_pin_keyboard_summary">Iespējot, ja ir vēlme izmantot PIN tastatūru slēgšanas ekrānā. Šī iespēja darbojas tikai ar parolēm, kas sastāv tikai no cipariem</string>
     <string name="title_activity_preferences">Iestatījumi</string>
-    <string name="title_activity_manage_groups">Pārvaldīt kopas</string>
+    <string name="title_activity_manage_groups">Pārvaldīt mapes</string>
     <string name="title_activity_transfer">Pārvietot ierakstus</string>
     <string name="title_activity_about">Par</string>
     <string name="title_activity_edit_entry">Labot ierakstu</string>
@@ -548,8 +548,7 @@
     <string name="import_assign_icons_dialog_title">Piešķirt ikonas</string>
     <string name="import_assign_icons_dialog_text">Vai piešķirt ikonas ievietotajiem ierakstiem?</string>
     <string name="importer_encrypted_exception_google_authenticator">Tika izlaists šifrēts ieraksts: %s</string>
-    <string name="importer_help_direct">Ievietot ierakstus uzreiz no %s. Tam ir nepieciešams, lai lietotne ir uzstādīta šajā ierīcē un lai OTP Valid ir nodrošināta saknes piekļuve.</string>
-    <string name="groups">Kopas</string>
+    <string name="groups">Mapes</string>
     <string name="pref_focus_search">Izcelt meklēšanas lauku pēc lietotnes sāknēšanas</string>
     <string name="pref_focus_search_summary">Izcelt meklēšanas lauku uzreiz pēc lietotnes atvēršanas.</string>
     <string name="pref_grouping_halves">Puses</string>
@@ -593,4 +592,109 @@
         <item quantity="one">Atlasīts %d vienums</item>
         <item quantity="other">Atlasīti %d vienumi</item>
     </plurals>
+    <string name="enter_password_otpauth_message">Šķiet, ka šī OTP Auth rezerves kopija ir šifrēta. Lūdzu, ievadiet paroli zemāk.</string>
+    <string name="list_mode_title">Saraksts</string>
+    <string name="grid_mode_title">Režģis</string>
+    <string name="grid_view">Režģa skats</string>
+    <string name="list_view">Saraksta skats</string>
+    <string name="sheet_pin">Piespraust</string>
+    <string name="sheet_unpin">Atspraust</string>
+    <string name="sheet_share_qr">Kopīgot QR kodu</string>
+    <string name="sheet_select">Atlasīt</string>
+    <string name="close">Aizvērt</string>
+    <string name="hide_notice">Paslēpt paziņojumu</string>
+    <string name="hide_until_next_launch">Līdz nākamajai palaišanai</string>
+    <string name="hide_permanently">Pavisam</string>
+    <string name="pref_backup_error_card_title">Rādīt dublēšanas kļūdas</string>
+    <string name="next_code_label">nākamais %1$s</string>
+    <string name="next_code_title">nākamais</string>
+    <string name="importer_help_otpauth">Norādiet OTP Auth rezerves kopijas failu (.otpauthdb) vai eksportētu kontu (.otpauth).</string>
+    <string name="folder_favorites">Piespraustie</string>
+    <string name="folder_collapsed">sakļauta</string>
+    <string name="folder_expanded">izvērsta</string>
+    <string name="pref_folder_view_title">Mapju skats</string>
+    <string name="pref_folder_view_summary">Sākt ar mapju pārskatu un atvērt mapi, lai redzētu tās kontus</string>
+    <string name="folder_section_system">Sistēma</string>
+    <string name="folder_section_own">Manas mapes</string>
+    <string name="folder_all_accounts">Visi konti</string>
+    <string name="folder_no_folder">Bez mapes</string>
+    <string name="move_to_folder">Pārvietot uz mapi</string>
+    <string name="edit_folders">Rediģēt mapes</string>
+    <string name="folder_empty">Šajā mapē vēl nav kontu</string>
+    <string name="add_folder_or_account">Pievienot mapi vai kontu</string>
+    <string name="add_account">Pievienot kontu</string>
+    <string name="folder_overview_title">Vault</string>
+    <string name="new_folder">Jauna mape</string>
+    <string name="add_scan_qr">Skenēt QR kodu</string>
+    <string name="add_scan_image">Skenēt attēlu</string>
+    <string name="add_enter_manually">Ievadīt manuāli</string>
+    <string name="rename_folder">Pārdēvēt mapi</string>
+    <string name="delete_folder">Dzēst mapi</string>
+    <string name="delete_folder_message">Mape tiek noņemta. Tās konti paliek glabātuvē.</string>
+    <string name="reorder_folder">Pārkārtot mapi</string>
+    <string name="search_no_results">Nav rezultātu</string>
+    <string name="editor_section_account">Konts</string>
+    <string name="editor_section_key">Atslēga</string>
+    <string name="editor_section_advanced">Papildu</string>
+    <string name="editor_section_stats">Statistika</string>
+    <string name="import_mode_add">Pievienot</string>
+    <string name="import_mode_replace">Aizstāt visu</string>
+    <string name="import_select_all">Atlasīt visu</string>
+    <string name="import_select_none">Neatlasīt neko</string>
+    <string name="import_selected_count">Atlasīti %1$d no %2$d</string>
+    <string name="import_duplicate_label">Jau pastāv</string>
+    <string name="import_folder_checkbox_description">Importēt mapi %1$s</string>
+    <string name="import_replace_title">Aizstāt visus kontus?</string>
+    <string name="import_replace_backup">Vispirms izveidot rezerves kopiju</string>
+    <string name="import_replace_confirm">Aizstāt</string>
+    <string name="support_github_star">Zvaigzne GitHub</string>
+    <string name="support_title">Atbalstīt OTP Valid</string>
+    <string name="more_options">Vairāk opciju</string>
+    <string name="search_recent">Nesenie</string>
+    <string name="support_no_browser">Pārlūks nav atrasts</string>
+    <string name="pref_support_hint_title">Rādīt atbalsta paziņojumu</string>
+    <string name="pref_vault_logo_title">Rādīt logotipu sākuma ekrānā</string>
+    <string name="assign_icons_prompt_assign">Piešķirt</string>
+    <string name="assign_icons_manually">Piešķirt ikonas automātiski</string>
+    <string name="assign_icons_none_found">Atbilstošas ikonas netika atrastas</string>
+    <string name="icon_pack_offer_title">Iegūt ikonu pakotni</string>
+    <string name="icon_pack_offer_download">Lejupielādēt aegis-icons</string>
+    <string name="icon_pack_downloading">Notiek aegis-icons lejupielāde</string>
+    <string name="icon_pack_offer_choose">Izvēlēties ZIP failu</string>
+    <string name="icon_pack_offer_not_now">Ne tagad</string>
+    <plurals name="folder_account_count">
+        <item quantity="zero">%d kontu</item>
+        <item quantity="one">%d konts</item>
+        <item quantity="other">%d konti</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="zero">%d mapju</item>
+        <item quantity="one">%d mape</item>
+        <item quantity="other">%d mapes</item>
+    </plurals>
+    <plurals name="import_button">
+        <item quantity="zero">Importēt %d kontu</item>
+        <item quantity="one">Importēt %d kontu</item>
+        <item quantity="other">Importēt %d kontus</item>
+    </plurals>
+    <plurals name="import_replace_message">
+        <item quantity="zero">Tiks izdzēsti %d esošie konti.</item>
+        <item quantity="one">Tiks izdzēsts %d esošais konts.</item>
+        <item quantity="other">Tiks izdzēsti %d esošie konti.</item>
+    </plurals>
+    <plurals name="assign_icons_prompt_title">
+        <item quantity="zero">Piešķirt ikonas %d kontiem?</item>
+        <item quantity="one">Piešķirt ikonu %d kontam?</item>
+        <item quantity="other">Piešķirt ikonas %d kontiem?</item>
+    </plurals>
+    <string name="pref_lang_system">Sistēmas valoda</string>
+    <string name="about_privacy">Privātums</string>
+    <string name="refresh_code">Nākamais kods</string>
+    <string name="reset_icon">Atiestatīt ikonu</string>
+    <string name="import_icon_pack">Importēt ikonu pakotni</string>
+    <string name="widget_name">Piespraustie konti</string>
+    <string name="widget_description">Tavi piespraustie konti. Pieskaries kādam, lai atbloķētu un nokopētu tā kodu.</string>
+    <string name="widget_open_vault">Atvērt Vault</string>
+    <string name="widget_unnamed_account">Konts</string>
+    <string name="pref_widget_account_names_title">Rādīt kontu nosaukumus logrīkā</string>
 </resources>

@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.helpers.BitmapHelper;
 import com.beemdevelopment.aegis.helpers.ViewHelper;
+import com.beemdevelopment.aegis.ui.dialogs.AssignIconsPrompt;
 import com.beemdevelopment.aegis.icons.IconType;
 import com.beemdevelopment.aegis.importers.DatabaseImporter;
 import com.beemdevelopment.aegis.importers.DatabaseImporterEntryException;
@@ -345,27 +346,36 @@ public class ImportEntriesActivity extends AegisActivity implements ImportEntrie
 
             setResult(RESULT_OK, null);
 
-            if (_iconPackManager.hasIconPack()) {
-                ArrayList<UUID> assignIconEntriesIds = new ArrayList<>();
-                Intent assignIconIntent = new Intent(getBaseContext(), AssignIconsActivity.class);
-                for (VaultEntry entry : entries) {
-                    assignIconEntriesIds.add(entry.getUUID());
-                }
+            AssignIconsPrompt.show(this, _iconPackManager.getIconPacks(), entries, this::saveAndBackupVault,
+                    () -> offerManualIcons(entries));
+        }
+    }
 
-                assignIconIntent.putExtra("entries", assignIconEntriesIds);
-
-                Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
-                        .setTitle(R.string.import_assign_icons_dialog_title)
-                        .setMessage(R.string.import_assign_icons_dialog_text)
-                        .setPositiveButton(android.R.string.yes, (dialog, which) -> {
-                            startActivity(assignIconIntent);
-                            finish();
-                        })
-                        .setNegativeButton(android.R.string.no, ((dialogInterface, i) -> finish()))
-                        .create());
-            } else {
-                finish();
+    private void offerManualIcons(List<VaultEntry> entries) {
+        List<VaultEntry> withoutIcon = entries.stream().filter(e -> !e.hasIcon()).collect(Collectors.toList());
+        if (!_iconPackManager.hasIconPack() && !withoutIcon.isEmpty()) {
+            _prefs.setIconPackOfferPending(true);
+        }
+        if (_iconPackManager.hasIconPack() && !withoutIcon.isEmpty()) {
+            ArrayList<UUID> assignIconEntriesIds = new ArrayList<>();
+            Intent assignIconIntent = new Intent(getBaseContext(), AssignIconsActivity.class);
+            for (VaultEntry entry : withoutIcon) {
+                assignIconEntriesIds.add(entry.getUUID());
             }
+
+            assignIconIntent.putExtra("entries", assignIconEntriesIds);
+
+            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.import_assign_icons_dialog_title)
+                    .setMessage(R.string.import_assign_icons_dialog_text)
+                    .setPositiveButton(android.R.string.yes, (dialog, which) -> {
+                        startActivity(assignIconIntent);
+                        finish();
+                    })
+                    .setNegativeButton(android.R.string.no, ((dialogInterface, i) -> finish()))
+                    .create());
+        } else {
+            finish();
         }
     }
 

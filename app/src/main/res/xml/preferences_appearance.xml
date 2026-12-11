@@ -29,6 +29,18 @@
             android:key="pref_support_hint"
             android:title="@string/pref_support_hint_title"
             app:iconSpaceReserved="false"/>
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="pref_vault_logo"
+            android:title="@string/pref_vault_logo_title"
+            app:iconSpaceReserved="false"/>
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="pref_widget_account_names"
+            android:title="@string/pref_widget_account_names_title"
+            app:iconSpaceReserved="false"/>
     </PreferenceCategory>
 
     <PreferenceCategory

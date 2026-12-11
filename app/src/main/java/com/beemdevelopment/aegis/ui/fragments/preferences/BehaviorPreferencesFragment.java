@@ -1,17 +1,14 @@
 package com.beemdevelopment.aegis.ui.fragments.preferences;
 
 import android.os.Bundle;
-import android.widget.Button;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
 
 import com.beemdevelopment.aegis.CopyBehavior;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
-import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class BehaviorPreferencesFragment extends PreferencesFragment {
 
@@ -29,38 +26,17 @@ public class BehaviorPreferencesFragment extends PreferencesFragment {
                 checkedItems[i] = _prefs.isSearchBehaviorTypeEnabled(items[i]);
             }
 
-            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.pref_search_behavior_prompt)
-                    .setMultiChoiceItems(textItems, checkedItems, (dialog, index, isChecked) -> {
-                        checkedItems[index] = isChecked;
+            FormSheet.showMultiChoice(requireContext(), R.string.pref_search_behavior_prompt, textItems, checkedItems, true, checked -> {
+                int searchBehavior = 0;
+                for (int i = 0; i < checked.length; i++) {
+                    if (checked[i]) {
+                        searchBehavior |= items[i];
+                    }
+                }
 
-                        boolean containsAtLeastOneCheckedItem = false;
-                        for(boolean b: checkedItems) {
-                            if (b) {
-                                containsAtLeastOneCheckedItem = true;
-                                break;
-                            }
-                        }
-
-                        AlertDialog alertDialog = (AlertDialog) dialog;
-                        Button positiveButton = alertDialog.getButton(AlertDialog.BUTTON_POSITIVE);
-
-                        positiveButton.setEnabled(containsAtLeastOneCheckedItem);
-                    })
-                    .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                        int searchBehavior = 0;
-                        for (int i = 0; i < checkedItems.length; i++) {
-                            if (checkedItems[i]) {
-                                searchBehavior |= items[i];
-                            }
-                        }
-
-                        _prefs.setSearchBehaviorMask(searchBehavior);
-                        currentSearchBehaviorPreference.setSummary(getSearchBehaviorSummary());
-                    })
-                    .setNegativeButton(android.R.string.cancel, null);
-
-            Dialogs.showSecureDialog(builder.create());
+                _prefs.setSearchBehaviorMask(searchBehavior);
+                currentSearchBehaviorPreference.setSummary(getSearchBehaviorSummary());
+            });
             return true;
         });
 

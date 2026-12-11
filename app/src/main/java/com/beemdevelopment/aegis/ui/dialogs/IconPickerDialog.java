@@ -40,11 +40,10 @@ public class IconPickerDialog {
     }
 
     public static BottomSheetDialog create(Activity activity, List<IconPack> iconPacks, String issuer, boolean showAddCustom, IconAdapter.Listener listener) {
-        View view = LayoutInflater.from(activity).inflate(R.layout.dialog_icon_picker, null);
+        BottomSheetDialog dialog = new BottomSheetDialog(activity, R.style.ThemeOverlay_Aegis_OptionsSheet);
+        View view = LayoutInflater.from(dialog.getContext()).inflate(R.layout.dialog_icon_picker, null);
         TextView textIconPack = view.findViewById(R.id.text_icon_pack);
-
-        BottomSheetDialog dialog = new BottomSheetDialog(activity);
-        dialog.setContentView(view);
+        SheetChrome.setContent(dialog, view, activity.getString(R.string.pick_icon), true);
         dialog.create();
 
         FrameLayout rootView = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);

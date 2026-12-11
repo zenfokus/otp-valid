@@ -197,11 +197,11 @@ public class EntryHolder extends RecyclerView.ViewHolder {
                     _profileCopied.setGravity(Gravity.CENTER_VERTICAL);
                     ((RelativeLayout.LayoutParams)_profileCopied.getLayoutParams()).removeRule(RelativeLayout.BELOW);
                     _profileCopied.getLayoutParams().height = ViewGroup.LayoutParams.MATCH_PARENT;
-                    _profileCopied.setTextSize(14);
+                    _profileCopied.setTextSize(16);
 
                     _profileIssuer.getLayoutParams().height = ViewGroup.LayoutParams.MATCH_PARENT;
                     _profileIssuer.setGravity(Gravity.CENTER_VERTICAL);
-                    _profileIssuer.setTextSize(14);
+                    _profileIssuer.setTextSize(16);
 
                     _profileName.setVisibility(View.GONE);
                 }

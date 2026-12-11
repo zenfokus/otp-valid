@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.core.provider.DocumentsContractCompat;
 import androidx.preference.PreferenceManager;
 
+import com.beemdevelopment.aegis.helpers.SearchHistory;
 import com.beemdevelopment.aegis.util.JsonUtils;
 import com.beemdevelopment.aegis.util.TimeUtils;
 import com.beemdevelopment.aegis.vault.VaultBackupPermissionException;
@@ -169,6 +170,21 @@ public class Preferences {
 
     public void setCollapsedFolders(Set<String> keys) {
         _prefs.edit().putStringSet("pref_collapsed_folders", new HashSet<>(keys)).apply();
+    }
+
+    /**
+     * OTP Valid: ids of the accounts last opened from the search, newest first.
+     */
+    public List<UUID> getSearchHistory() {
+        return SearchHistory.parse(_prefs.getString("pref_search_history", null));
+    }
+
+    public void setSearchHistory(List<UUID> history) {
+        if (history.isEmpty()) {
+            _prefs.edit().remove("pref_search_history").apply();
+        } else {
+            _prefs.edit().putString("pref_search_history", SearchHistory.serialize(history)).apply();
+        }
     }
 
     public boolean isIconVisible() {
@@ -381,6 +397,18 @@ public class Preferences {
         _prefs.edit().putString("pref_lang", lang).apply();
     }
 
+    public boolean isWidgetAccountNamesEnabled() {
+        return _prefs.getBoolean("pref_widget_account_names", false);
+    }
+
+    public boolean isLanguageSynced() {
+        return _prefs.getBoolean("pref_lang_synced", false);
+    }
+
+    public void setLanguageSynced(boolean synced) {
+        _prefs.edit().putBoolean("pref_lang_synced", synced).apply();
+    }
+
     public Locale getLocale() {
         String lang = getLanguage();
 
@@ -416,6 +444,35 @@ public class Preferences {
     public void setIsBackupsEnabled(boolean enabled) {
         _prefs.edit().putBoolean("pref_backups", enabled).apply();
         setBuiltInBackupResult(null);
+    }
+
+    /**
+     * OTP Valid: whether the user turned down the offer to get an icon pack.
+     */
+    public boolean isIconPackOfferDismissed() {
+        return _prefs.getBoolean("pref_icon_pack_offer_dismissed", false);
+    }
+
+    public void setIconPackOfferDismissed(boolean dismissed) {
+        _prefs.edit().putBoolean("pref_icon_pack_offer_dismissed", dismissed).apply();
+    }
+
+    /**
+     * OTP Valid: set after an import without an icon pack, so the vault offers one when it shows again.
+     */
+    public boolean isIconPackOfferPending() {
+        return _prefs.getBoolean("pref_icon_pack_offer_pending", false);
+    }
+
+    public void setIconPackOfferPending(boolean pending) {
+        _prefs.edit().putBoolean("pref_icon_pack_offer_pending", pending).apply();
+    }
+
+    /**
+     * OTP Valid: whether the faint logo shows on the vault home screen.
+     */
+    public boolean isVaultLogoEnabled() {
+        return _prefs.getBoolean("pref_vault_logo", true);
     }
 
     public boolean isSupportHintEnabled() {

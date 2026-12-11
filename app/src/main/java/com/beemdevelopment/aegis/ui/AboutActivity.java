@@ -26,7 +26,6 @@ import com.google.android.material.color.MaterialColors;
 
 public class AboutActivity extends AegisActivity {
 
-    private static String GITHUB = "https://github.com/zenfokus/otp-auth";
     private static String WEBSITE_ALEXANDER = "https://alexbakker.me";
     private static String GITHUB_MICHAEL = "https://github.com/michaelschattgen";
 
@@ -69,7 +68,9 @@ public class AboutActivity extends AegisActivity {
         });
 
         View btnGithub = findViewById(R.id.btn_github);
-        btnGithub.setOnClickListener(v -> openUrl(GITHUB));
+        btnGithub.setOnClickListener(v -> openUrl(getString(R.string.github_url)));
+
+        findViewById(R.id.btn_privacy).setOnClickListener(v -> openUrl(getString(R.string.privacy_url)));
 
         View btnAlexander = findViewById(R.id.btn_alexander);
         btnAlexander.setOnClickListener(v -> openUrl(WEBSITE_ALEXANDER));
@@ -104,7 +105,7 @@ public class AboutActivity extends AegisActivity {
 
     private static String getCurrentAppVersion() {
         if (BuildConfig.DEBUG) {
-            return String.format("%s-%s (%s)", BuildConfig.VERSION_NAME, BuildConfig.GIT_HASH, BuildConfig.GIT_BRANCH);
+            return String.format("%s-%s", BuildConfig.VERSION_NAME, BuildConfig.GIT_HASH);
         }
 
         return BuildConfig.VERSION_NAME;

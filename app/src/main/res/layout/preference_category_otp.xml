@@ -16,6 +16,7 @@
         android:visibility="gone">
 
         <ImageView
+            android:importantForAccessibility="no"
             android:id="@android:id/icon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
@@ -32,7 +33,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/inter_semibold"
-            android:textSize="12sp"
+            android:textSize="13sp"
             android:letterSpacing="0.05"
             android:textAllCaps="true"
             android:textColor="?attr/colorOnSurfaceVariant" />
@@ -42,7 +43,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone" />
     </LinearLayout>

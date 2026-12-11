@@ -9,6 +9,7 @@ import androidx.core.util.AtomicFile;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfo;
 import com.beemdevelopment.aegis.util.Cloner;
 import com.beemdevelopment.aegis.util.IOUtils;
+import com.beemdevelopment.aegis.widgets.PinnedWidget;
 import com.google.zxing.WriterException;
 
 import org.json.JSONObject;
@@ -60,6 +61,7 @@ public class VaultRepository {
 
     public static void deleteFile(Context context) {
         getAtomicFile(context).delete();
+        PinnedWidget.clear(context);
     }
 
     public static VaultFile readVaultFile(Context context) throws VaultRepositoryException {
@@ -128,6 +130,9 @@ public class VaultRepository {
             } catch (IOException e) {
                 throw new VaultRepositoryException(e);
             }
+
+            // OTP Valid: keep the home screen widget in step with the pinned accounts
+            PinnedWidget.update(_context, getEntries());
         } catch (VaultFileException e) {
             throw new VaultRepositoryException(e);
         }

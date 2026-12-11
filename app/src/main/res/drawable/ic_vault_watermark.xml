@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP Valid: the shield of the logo as a large faint mark on the vault home screen -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="78dp"
+    android:viewportWidth="64"
+    android:viewportHeight="78">
+    <group android:translateX="-22" android:translateY="-15">
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="8.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M79,40V30L54,21L29,30V52C29,69 39,81 54,87C66,82 75,73 78,62" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="4.5"
+            android:pathData="M47,44a7,7 0,1 0,14 0a7,7 0,1 0,-14 0" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="4.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M54,51V70M54,61H60M54,67.5H59" />
+    </group>
+</vector>
