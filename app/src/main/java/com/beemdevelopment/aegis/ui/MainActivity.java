@@ -1557,7 +1557,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
      * the folder overview and locking only for an encrypted vault, as in the old menu.
      */
     private void showMoreSheet() {
-        OptionsBottomSheet sheet = new OptionsBottomSheet(this);
+        OptionsBottomSheet sheet = new OptionsBottomSheet(this).setSeparated(true);
         if (_folderNavigation && _openFolder == null) {
             // Rename, delete and sort folders
             sheet.addOption(R.drawable.ic_outline_edit_24, R.string.edit_folders,
