@@ -1,0 +1,7 @@
+OTP Valid 1.0.0
+• Homescreen-Widget mit deinen angehefteten Konten (ohne Codes)
+• App-Sprache in den Einstellungen wählbar, über 40 Sprachen
+• aegis-icons direkt in der App laden und Icons automatisch zuweisen
+• Suche, Menüs und Auswahlen als Bottom Sheets
+• Größere Schrift und Touchflächen, bessere TalkBack-Beschriftungen
+• Datenschutzerklärung unter Über

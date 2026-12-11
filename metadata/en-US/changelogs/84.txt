@@ -1,0 +1,7 @@
+OTP Valid 1.0.0
+• Home screen widget with your pinned accounts (no codes shown)
+• Pick the app language in the settings, more than 40 languages
+• Download the aegis-icons pack in the app and assign icons automatically
+• Search, menus and choices in bottom sheets
+• Larger text and touch targets, better TalkBack labels
+• Privacy policy in About
