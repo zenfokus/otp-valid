@@ -348,6 +348,9 @@ public class ImportEntriesActivity extends AegisActivity implements ImportEntrie
             setResult(RESULT_OK, null);
 
             List<VaultEntry> withoutIcon = entries.stream().filter(e -> !e.hasIcon()).collect(Collectors.toList());
+            if (!_iconPackManager.hasIconPack() && !withoutIcon.isEmpty()) {
+                _prefs.setIconPackOfferPending(true);
+            }
             if (_iconPackManager.hasIconPack() && !withoutIcon.isEmpty()) {
                 ArrayList<UUID> assignIconEntriesIds = new ArrayList<>();
                 Intent assignIconIntent = new Intent(getBaseContext(), AssignIconsActivity.class);

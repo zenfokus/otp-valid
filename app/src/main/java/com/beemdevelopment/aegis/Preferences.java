@@ -434,6 +434,28 @@ public class Preferences {
         setBuiltInBackupResult(null);
     }
 
+    /**
+     * OTP Valid: whether the user turned down the offer to get an icon pack.
+     */
+    public boolean isIconPackOfferDismissed() {
+        return _prefs.getBoolean("pref_icon_pack_offer_dismissed", false);
+    }
+
+    public void setIconPackOfferDismissed(boolean dismissed) {
+        _prefs.edit().putBoolean("pref_icon_pack_offer_dismissed", dismissed).apply();
+    }
+
+    /**
+     * OTP Valid: set after an import without an icon pack, so the vault offers one when it shows again.
+     */
+    public boolean isIconPackOfferPending() {
+        return _prefs.getBoolean("pref_icon_pack_offer_pending", false);
+    }
+
+    public void setIconPackOfferPending(boolean pending) {
+        _prefs.edit().putBoolean("pref_icon_pack_offer_pending", pending).apply();
+    }
+
     public boolean isSupportHintEnabled() {
         return _prefs.getBoolean("pref_support_hint", true);
     }

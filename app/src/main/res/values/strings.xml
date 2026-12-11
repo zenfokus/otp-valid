@@ -691,4 +691,9 @@
     <string name="search_recent">Recent</string>
     <string name="support_no_browser">No browser found</string>
     <string name="pref_support_hint_title">Show support notice</string>
+    <string name="icon_pack_offer_title">Get icon pack</string>
+    <string name="icon_pack_offer_download">Download aegis-icons</string>
+    <string name="icon_pack_downloading">Downloading aegis-icons</string>
+    <string name="icon_pack_offer_choose">Choose ZIP file</string>
+    <string name="icon_pack_offer_not_now">Not now</string>
 </resources>

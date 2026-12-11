@@ -59,6 +59,8 @@ import com.beemdevelopment.aegis.otp.GoogleAuthInfoException;
 import com.beemdevelopment.aegis.otp.OtpInfoException;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
+import com.beemdevelopment.aegis.ui.dialogs.IconPackOfferSheet;
+import com.beemdevelopment.aegis.ui.tasks.ImportIconPackTask;
 import com.beemdevelopment.aegis.ui.dialogs.EntrySheet;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.ui.dialogs.SearchSheet;
@@ -179,6 +181,14 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                     return;
                 }
                 onAssignIconsResult();
+            });
+
+    private final ActivityResultLauncher<Intent> iconPackResultLauncher =
+            registerForActivityResult(new StartActivityForResult(), activityResult -> {
+                Intent data = activityResult.getData();
+                if (activityResult.getResultCode() == RESULT_OK && data != null && data.getData() != null) {
+                    importIconPack(data.getData());
+                }
             });
 
     private final ActivityResultLauncher<Intent> preferenceResultLauncher =
@@ -1226,6 +1236,47 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
     private void onIntroResult() {
         loadEntries();
+        offerIconPack();
+    }
+
+    /**
+     * OTP Valid: offers an icon pack while none is installed, until the user turns it down.
+     */
+    private void offerIconPack() {
+        if (_iconPackManager.hasIconPack() || _prefs.isIconPackOfferDismissed()) {
+            return;
+        }
+        IconPackOfferSheet.show(this, _iconPackManager, pack -> onIconPackInstalled(),
+                this::startImportIconPack, () -> _prefs.setIconPackOfferDismissed(true));
+    }
+
+    private void startImportIconPack() {
+        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        intent.setType("*/*");
+        _vaultManager.fireIntentLauncher(this, intent, iconPackResultLauncher);
+    }
+
+    private void importIconPack(Uri uri) {
+        ImportIconPackTask task = new ImportIconPackTask(this, result -> {
+            Exception e = result.getException();
+            if (e != null) {
+                Dialogs.showErrorDialog(this, R.string.icon_pack_import_error, e);
+                return;
+            }
+            onIconPackInstalled();
+        });
+        task.execute(getLifecycle(), new ImportIconPackTask.Params(_iconPackManager, uri));
+    }
+
+    private void onIconPackInstalled() {
+        if (!_vaultManager.isVaultLoaded()) {
+            return;
+        }
+        if (IconAutoAssign.assign(_iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries()) > 0) {
+            saveAndBackupVault();
+            _entryListView.setEntries(_vaultManager.getVault().getEntries());
+        }
+        invalidateOptionsMenu();
     }
 
     private void checkTimeSyncSetting() {
@@ -1535,6 +1586,11 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                 }
             }
             _loaded = true;
+
+            if (_prefs.isIconPackOfferPending()) {
+                _prefs.setIconPackOfferPending(false);
+                offerIconPack();
+            }
         }
     }
 

@@ -28,8 +28,11 @@ import com.beemdevelopment.aegis.helpers.FabScrollHelper;
 import com.beemdevelopment.aegis.icons.IconPack;
 import com.beemdevelopment.aegis.icons.IconPackException;
 import com.beemdevelopment.aegis.icons.IconPackExistsException;
+import com.beemdevelopment.aegis.icons.IconAutoAssign;
 import com.beemdevelopment.aegis.icons.IconPackManager;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.vault.VaultRepositoryException;
+import com.beemdevelopment.aegis.ui.dialogs.IconPackOfferSheet;
 import com.beemdevelopment.aegis.ui.tasks.ImportIconPackTask;
 import com.beemdevelopment.aegis.ui.views.IconPackAdapter;
 import com.beemdevelopment.aegis.vault.VaultManager;
@@ -68,7 +71,16 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         FloatingActionButton fab = view.findViewById(R.id.fab);
-        fab.setOnClickListener(v -> startImportIconPack());
+        fab.setOnClickListener(v -> IconPackOfferSheet.show(requireContext(), _iconPackManager, pack -> {
+            if (!isAdded()) {
+                return;
+            }
+            if (!_adapter.hasIconPack(pack)) {
+                _adapter.addIconPack(pack);
+            }
+            updateEmptyState();
+            assignIcons();
+        }, this::startImportIconPack, null));
         _fabScrollHelper = new FabScrollHelper(fab);
 
         final MarginLayoutParams fabInitialMargin = (MarginLayoutParams) fab.getLayoutParams();
@@ -150,9 +162,25 @@ public class IconPacksManagerFragment extends Fragment implements IconPackAdapte
             } else {
                 _adapter.addIconPack(result.getIconPack());
                 updateEmptyState();
+                assignIcons();
             }
         });
         task.execute(getLifecycle(), new ImportIconPackTask.Params(_iconPackManager, uri));
+    }
+
+    // OTP Valid: give the accounts without an icon the ones the new pack has for them
+    private void assignIcons() {
+        if (!_vaultManager.isVaultLoaded()) {
+            return;
+        }
+        if (IconAutoAssign.assign(_iconPackManager.getIconPacks(), _vaultManager.getVault().getEntries()) > 0) {
+            try {
+                _vaultManager.saveAndBackup();
+            } catch (VaultRepositoryException e) {
+                e.printStackTrace();
+                Dialogs.showErrorDialog(requireContext(), R.string.saving_error, e);
+            }
+        }
     }
 
     private boolean removeIconPack(IconPack pack) {
