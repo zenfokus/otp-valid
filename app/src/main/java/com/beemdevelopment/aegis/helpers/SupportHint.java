@@ -7,11 +7,12 @@ import android.net.Uri;
 import android.widget.Toast;
 
 import com.beemdevelopment.aegis.R;
+import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 
 import java.util.concurrent.TimeUnit;
 
 /**
- * The notice that asks for support on Ko-fi. It only shows up once the app has been
+ * The notice that asks for support (a GitHub star or Ko-fi). It only shows up once the app has been
  * in use for a while.
  */
 public final class SupportHint {
@@ -40,10 +41,20 @@ public final class SupportHint {
     }
 
     /**
-     * Opens the Ko-fi page in the browser. The app itself has no internet access.
+     * Offers the ways to support the app: a star on GitHub and Ko-fi. Both open in the browser.
      */
     public static void openSupportPage(Context context) {
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(context.getString(R.string.kofi_url)));
+        new OptionsBottomSheet(context)
+                .setTitle(R.string.support_title)
+                .addOption(R.drawable.ic_outline_star_24, R.string.support_github_star,
+                        () -> openUrl(context, context.getString(R.string.github_url)))
+                .addQuietOption(R.drawable.ic_otp_heart, R.string.kofi_name,
+                        () -> openUrl(context, context.getString(R.string.kofi_url)))
+                .show();
+    }
+
+    private static void openUrl(Context context, String url) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
         intent.addCategory(Intent.CATEGORY_BROWSABLE);
         try {
             context.startActivity(intent);

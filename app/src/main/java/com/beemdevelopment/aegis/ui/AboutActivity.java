@@ -26,7 +26,6 @@ import com.google.android.material.color.MaterialColors;
 
 public class AboutActivity extends AegisActivity {
 
-    private static String GITHUB = "https://github.com/zenfokus/otp-valid";
     private static String WEBSITE_ALEXANDER = "https://alexbakker.me";
     private static String GITHUB_MICHAEL = "https://github.com/michaelschattgen";
 
@@ -69,7 +68,7 @@ public class AboutActivity extends AegisActivity {
         });
 
         View btnGithub = findViewById(R.id.btn_github);
-        btnGithub.setOnClickListener(v -> openUrl(GITHUB));
+        btnGithub.setOnClickListener(v -> openUrl(getString(R.string.github_url)));
 
         View btnAlexander = findViewById(R.id.btn_alexander);
         btnAlexander.setOnClickListener(v -> openUrl(WEBSITE_ALEXANDER));

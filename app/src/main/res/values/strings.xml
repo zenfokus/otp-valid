@@ -686,6 +686,8 @@
     <string name="import_replace_confirm">Replace</string>
     <string name="kofi_url" translatable="false">https://ko-fi.com/otpvalid</string>
     <string name="kofi_name" translatable="false">Ko-fi</string>
+    <string name="github_url" translatable="false">https://github.com/zenfokus/otp-valid</string>
+    <string name="support_github_star">Star on GitHub</string>
     <string name="support_title">Support OTP Valid</string>
     <string name="more_options">More options</string>
     <string name="search_recent">Recent</string>
