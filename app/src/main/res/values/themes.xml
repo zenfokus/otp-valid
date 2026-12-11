@@ -80,6 +80,7 @@
         <item name="snackbarStyle">@style/Widget.Aegis.Snackbar</item>
         <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.NavigationButton</item>
         <item name="sheetSurfaceColor">?attr/colorSurfaceContainerLow</item>
+        <item name="vaultWatermarkAlpha">0.06</item>
         <item name="sheetCardColor">?attr/colorSurfaceContainerHigh</item>
         <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
         <item name="sheetHandleColor">?attr/colorOutline</item>
@@ -171,6 +172,7 @@
         <item name="snackbarStyle">@style/Widget.Aegis.Snackbar</item>
         <item name="toolbarNavigationButtonStyle">@style/Widget.Aegis.Toolbar.NavigationButton</item>
         <item name="sheetSurfaceColor">?attr/colorSurfaceContainerLow</item>
+        <item name="vaultWatermarkAlpha">0.08</item>
         <item name="sheetCardColor">?attr/colorSurfaceContainerHigh</item>
         <item name="sheetDividerColor">?attr/colorOutlineVariant</item>
         <item name="sheetHandleColor">?attr/colorOutline</item>

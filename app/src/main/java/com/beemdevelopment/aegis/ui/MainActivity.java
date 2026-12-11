@@ -312,6 +312,12 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     }
 
     private void updateFolderTitle() {
+        // OTP Valid: the faint logo only shows on the vault home screen
+        View watermark = findViewById(R.id.vault_watermark);
+        if (watermark != null) {
+            watermark.setVisibility(_folderNavigation && _openFolder == null ? View.VISIBLE : View.GONE);
+        }
+
         if (!_folderNavigation) {
             setTitle(R.string.app_name);
             return;

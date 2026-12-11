@@ -7,8 +7,22 @@
     android:fitsSystemWindows="true"
     tools:context="com.beemdevelopment.aegis.ui.MainActivity">
 
+    <!-- OTP Valid: faint logo behind the title of the vault home screen, about two thirds visible -->
+    <ImageView
+        android:id="@+id/vault_watermark"
+        android:layout_width="@dimen/vault_watermark_width"
+        android:layout_height="@dimen/vault_watermark_height"
+        android:translationX="@dimen/vault_watermark_offset_x"
+        android:translationY="@dimen/vault_watermark_offset_y"
+        android:alpha="?attr/vaultWatermarkAlpha"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_vault_watermark"
+        android:visibility="gone"
+        app:tint="?attr/colorOnSurface" />
+
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/app_bar_layout"
+        android:background="@android:color/transparent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fitsSystemWindows="true"
