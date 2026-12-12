@@ -1,0 +1,3 @@
+OTP Valid 1.1.1
+• Das Logo auf der Startseite scrollt mit dem Header weg und ist etwas dezenter
+• Die Über-Seite nennt jetzt, wer OTP Valid entwickelt
