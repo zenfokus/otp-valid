@@ -427,6 +427,7 @@
     <string name="license_description">OTP Valid põhineb Aegis Authenticatoril ja on litsentsitud GPLv3 alusel</string>
     <string name="third_party_licenses">Kolmandate osapoolte litsentsid</string>
     <string name="third_party_licenses_description">OTP Valide kasutatavate kolmandate osapoolte teekide litsentsid</string>
+    <string name="country_germany">Saksamaa</string>
     <string name="country_netherlands">Madalmaad</string>
     <string name="email_us">Saada e-kiri</string>
     <string name="visit_website">Külasta meie veebisaiti</string>

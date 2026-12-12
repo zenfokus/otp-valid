@@ -386,6 +386,7 @@
     <string name="license_description">OTP Valid vychádza z Aegis Authenticator a je licencovaný pod GPLv3</string>
     <string name="third_party_licenses">Licencie tretích strán</string>
     <string name="third_party_licenses_description">Licencie knižníc tretích strán, ktoré OTP Valid používa</string>
+    <string name="country_germany">Nemecko</string>
     <string name="country_netherlands">Holandsko</string>
     <string name="email_us">Napísať e-mail</string>
     <string name="visit_website">Navštíviť našu webstránku</string>

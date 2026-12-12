@@ -315,6 +315,7 @@
     <string name="license_description">OTP Valid sukurta Aegis Authenticator pagrindu ir licencijuota pagal GPLv3</string>
     <string name="third_party_licenses">Trečiųjų šalių licencijos</string>
     <string name="third_party_licenses_description">OTP Valid naudojamų trečiųjų šalių bibliotekų licencijos</string>
+    <string name="country_germany">Vokietija</string>
     <string name="country_netherlands">Nyderlandai</string>
     <string name="email_us">Rašyti el. laišką</string>
     <string name="visit_website">Apsilankyti mūsų internetinėje svetainėje</string>

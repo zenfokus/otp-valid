@@ -366,6 +366,7 @@
     <string name="license_description">OTP Valid básase n\'Aegis Authenticator y tien la llicencia GPLv3</string>
     <string name="third_party_licenses">Llicencies de terceros</string>
     <string name="third_party_licenses_description">Les llicencies de les biblioteques de terceros qu\'usa OTP Valid</string>
+    <string name="country_germany">Alemaña</string>
     <string name="country_netherlands">Países Baxos</string>
     <string name="email_us">Escribir un correu electrónicu</string>
     <string name="visit_website">Visitar el sitiu web</string>

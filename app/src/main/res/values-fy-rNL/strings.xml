@@ -427,6 +427,7 @@
     <string name="license_description">OTP Valid is basearre op Aegis Authenticator en falt ûnder de GPLv3-lisinsje</string>
     <string name="third_party_licenses">Lisinsjes fan tredden</string>
     <string name="third_party_licenses_description">Lisinsjes fan biblioteken fan tredden brûkt troch OTP Valid</string>
+    <string name="country_germany">Dútslân</string>
     <string name="country_netherlands">Nederlân</string>
     <string name="email_us">Stjoer in e-mailberjocht</string>
     <string name="visit_website">Besykje ús website</string>

@@ -88,6 +88,7 @@ import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -233,6 +234,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         setContentView(R.layout.activity_main);
         setSupportActionBar(findViewById(R.id.toolbar));
         ViewHelper.setupAppBarInsets(findViewById(R.id.app_bar_layout));
+        setupVaultLogo();
         _loaded = false;
         _isDPadPressed = false;
         _isDoingIntro = false;
@@ -321,6 +323,23 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     private void updateGroupChipVisibility() {
         boolean show = !_folderNavigation && _groups != null && !_groups.isEmpty();
         _groupChip.setVisibility(show ? View.VISIBLE : View.GONE);
+    }
+
+    /**
+     * OTP Valid: the faint logo belongs to the header. It moves up with the large title while
+     * scrolling and is gone once the header is collapsed.
+     */
+    private void setupVaultLogo() {
+        AppBarLayout appBar = findViewById(R.id.app_bar_layout);
+        View logo = findViewById(R.id.vault_watermark);
+        float restingY = logo.getTranslationY();
+        float restingAlpha = logo.getAlpha();
+        appBar.addOnOffsetChangedListener((bar, offset) -> {
+            int range = bar.getTotalScrollRange();
+            float collapsed = range > 0 ? Math.min(1f, -offset / (float) range) : 0f;
+            logo.setTranslationY(restingY + offset);
+            logo.setAlpha(restingAlpha * (1f - collapsed));
+        });
     }
 
     private void updateFolderTitle() {

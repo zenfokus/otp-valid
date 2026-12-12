@@ -415,6 +415,7 @@
     <string name="license_description">OTP Valid didasarkan pada Aegis Authenticator dan berlisensi GPLv3</string>
     <string name="third_party_licenses">Lisensi pihak ketiga</string>
     <string name="third_party_licenses_description">Lisensi pustaka pihak ketiga yang digunakan OTP Valid</string>
+    <string name="country_germany">Jerman</string>
     <string name="country_netherlands">Belanda</string>
     <string name="email_us">Tuliskan email</string>
     <string name="visit_website">Kunjungi situs web kami</string>

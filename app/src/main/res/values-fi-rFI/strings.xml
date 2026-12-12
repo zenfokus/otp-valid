@@ -418,6 +418,7 @@
     <string name="license_description">OTP Valid perustuu Aegis Authenticatoriin ja on lisensoitu GPLv3-lisenssillä</string>
     <string name="third_party_licenses">Kolmannen osapuolen lisenssit</string>
     <string name="third_party_licenses_description">OTP Validin käyttämien kolmannen osapuolen kirjastojen lisenssit</string>
+    <string name="country_germany">Saksa</string>
     <string name="country_netherlands">Alankomaat</string>
     <string name="email_us">Lähetä sähköpostia</string>
     <string name="visit_website">Käy verkkosivuillamme</string>

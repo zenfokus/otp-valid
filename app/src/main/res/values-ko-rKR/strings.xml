@@ -417,6 +417,7 @@
     <string name="license_description">OTP Valid는 Aegis Authenticator를 기반으로 하며 GPLv3 라이선스를 따릅니다</string>
     <string name="third_party_licenses">서드파티 라이선스</string>
     <string name="third_party_licenses_description">OTP Valid가 사용하는 서드파티 라이브러리</string>
+    <string name="country_germany">독일</string>
     <string name="country_netherlands">네덜란드</string>
     <string name="email_us">이메일 쓰기</string>
     <string name="visit_website">웹사이트 방문하기</string>
