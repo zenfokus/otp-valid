@@ -8,7 +8,8 @@
     tools:context="com.beemdevelopment.aegis.ui.MainActivity">
 
     <!-- OTP Valid: faint logo at the top of the vault home screen, about two thirds visible.
-         It is raised above the app bar so the bar's lifted background does not cut it off while scrolling. -->
+         It scrolls away with the header, see MainActivity.setupVaultLogo. It is raised above
+         the app bar so the bar's lifted background does not cut it off while scrolling. -->
     <ImageView
         android:id="@+id/vault_watermark"
         android:layout_width="@dimen/vault_watermark_width"
