@@ -458,6 +458,8 @@
     <string name="license_description">OTP Valid is based on Aegis Authenticator and licensed under GPLv3</string>
     <string name="third_party_licenses">Third-party licenses</string>
     <string name="third_party_licenses_description">Licenses of the third-party libraries OTP Valid uses</string>
+    <string name="author_otpvalid" translatable="false">zenfokus</string>
+    <string name="country_germany">Germany</string>
     <string name="author_alex" translatable="false">Alexander Bakker</string>
     <string name="country_netherlands">Netherlands</string>
     <string name="author_michael" translatable="false">Michael Schättgen</string>

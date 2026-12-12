@@ -417,6 +417,7 @@
     <string name="license_description">OTP Valid dựa trên Aegis Authenticator và được cấp phép theo GPLv3</string>
     <string name="third_party_licenses">Giấy phép bên thứ ba</string>
     <string name="third_party_licenses_description">Các thư viện nguồn mở mà OTP Valid sử dụng</string>
+    <string name="country_germany">Đức</string>
     <string name="country_netherlands">Hà Lan</string>
     <string name="email_us">Gửi thư</string>
     <string name="visit_website">Trang chủ</string>

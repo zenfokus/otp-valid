@@ -326,6 +326,7 @@
     <string name="license_description">OTP Valid, Aegis Authenticator पर आधारित है और GPLv3 के तहत लाइसेंस प्राप्त है</string>
     <string name="third_party_licenses">तीसरे-पक्ष के लाइसेंस</string>
     <string name="third_party_licenses_description">एजिस तीसरे पक्ष के पुस्तकालयों के लाइसेंस का उपयोग करता है</string>
+    <string name="country_germany">जर्मनी</string>
     <string name="country_netherlands">नीदरलैंड</string>
     <string name="email_us">ईमेल लिखें</string>
     <string name="visit_website">हमारी वेबसाइट पर जाएँ</string>

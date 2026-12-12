@@ -426,6 +426,7 @@
     <string name="license_description">Az OTP Valid az Aegis Authenticatoron alapul, és a GPLv3 licenc alatt áll</string>
     <string name="third_party_licenses">Harmadik felek licencei</string>
     <string name="third_party_licenses_description">Az OTP Valid által használt, harmadik féltől származó programkönyvtárok licencei</string>
+    <string name="country_germany">Németország</string>
     <string name="country_netherlands">Hollandia</string>
     <string name="email_us">Írjon egy e-mailt</string>
     <string name="visit_website">Keresse fel weboldalunkat</string>

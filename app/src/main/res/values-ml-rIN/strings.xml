@@ -346,6 +346,7 @@
     <string name="license_description">OTP Valid, Aegis Authenticator അടിസ്ഥാനമാക്കിയുള്ളതും GPLv3 ലൈസൻസിന് കീഴിലുള്ളതുമാണ്</string>
     <string name="third_party_licenses">മൂന്നാം കക്ഷി ലൈസൻസുകൾ</string>
     <string name="third_party_licenses_description">ഏജിസ് ഉപയോഗിക്കുന്ന മൂന്നാം കക്ഷി ലൈബ്രറികളുടെ ലൈസൻസുകൾ</string>
+    <string name="country_germany">ജർമ്മനി</string>
     <string name="country_netherlands">നെതർലാൻഡ്സ്</string>
     <string name="email_us">ഒരു ഇ - മെയിൽ എഴുതുക</string>
     <string name="visit_website">ഞങ്ങളുടെ വെബ്സൈറ്റ് സന്ദർശിക്കുക</string>

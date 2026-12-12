@@ -416,6 +416,7 @@
     <string name="license_description">OTP Valid 基于 Aegis Authenticator，采用 GPLv3 许可证</string>
     <string name="third_party_licenses">第三方许可</string>
     <string name="third_party_licenses_description">OTP Valid 用到的第三方库的许可</string>
+    <string name="country_germany">德国</string>
     <string name="country_netherlands">荷兰</string>
     <string name="email_us">发送电子邮件</string>
     <string name="visit_website">访问我们的网站</string>
