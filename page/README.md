@@ -16,10 +16,10 @@ Settings via environment variables:
 
 | Variable   | Default                                  | Purpose                                        |
 |------------|------------------------------------------|------------------------------------------------|
-| `SITE_URL` | `https://zenfokus.github.io/otp-valid`   | Absolute URL used for canonical, hreflang, sitemap, OG |
-| `CNAME`    | empty                                    | Custom domain, writes `dist/CNAME`             |
+| `SITE_URL` | `https://otp-valid.com`                  | Absolute URL used for canonical, hreflang, sitemap, OG |
+| `CNAME`    | `otp-valid.com`                          | Custom domain, writes `dist/CNAME` (set empty to skip) |
 
-For a custom domain: `SITE_URL=https://example.org CNAME=example.org python3 build.py`.
+The site runs at https://otp-valid.com (GitHub Pages, custom domain, HTTPS via Cloudflare). For a GitHub Pages preview without the domain: `SITE_URL=https://zenfokus.github.io/otp-valid CNAME= python3 build.py`.
 
 ## Layout
 

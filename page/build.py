@@ -18,8 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC, CONTENT, DIST = ROOT / "src", ROOT / "content", ROOT / "dist"
 
-SITE_URL = os.environ.get("SITE_URL", "https://zenfokus.github.io/otp-valid").rstrip("/")
-CNAME = os.environ.get("CNAME", "")
+SITE_URL = os.environ.get("SITE_URL", "https://otp-valid.com").rstrip("/")
+CNAME = os.environ.get("CNAME", "otp-valid.com")
 REPO = "https://github.com/zenfokus/otp-valid"
 RELEASES = REPO + "/releases"
 LATEST = REPO + "/releases/latest"

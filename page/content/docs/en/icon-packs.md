@@ -11,7 +11,7 @@ OTP Valid itself ships no third-party logos. You can load an icon pack, for exam
 
 ## Load an icon pack
 
-Open **Settings › Icon packs** and start the download. OTP Valid fetches the current pack from its official source on GitHub. This is the only place where the app uses the internet, and only after your tap.
+Open **Settings › Icon packs** and start the download. OTP Valid fetches the current pack from its official source on GitHub. The download only starts after your tap.
 
 Prefer to stay offline? Download the ZIP file yourself and import it there as a file.
 

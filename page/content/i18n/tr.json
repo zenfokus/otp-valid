@@ -40,7 +40,7 @@
 "feat5_t": "Simge paketleri", "feat5_p": "Hizmetlerin için logolar, yalnızca istersen resmi kaynaktan indirilir.",
 "feat6_t": "Açık kaynak", "feat6_p": "GPL-3.0, kaynak kodu GitHub’da, Aegis üzerine kurulu.",
 "priv_h": "Kodların sende kalır.",
-"priv_p": "Reklam yok, analiz yok, hesap yok. Uygulama yalnızca resmi kaynaktan bir simge paketi indirdiğinde internete bağlanır.",
+"priv_p": "Reklam yok, analiz yok, hesap yok. Uygulama yalnızca simge paketi indirmek ve izin verirsen GitHub’da güncelleme aramak için internete bağlanır.",
 "priv_link": "Gizlilik politikası",
 "cmp_h": "Karşılaştırma", "cmp_sub": "Android için popüler doğrulayıcı uygulamalar bir bakışta. {date} itibarıyla.",
 "cmp_feature": "Özellik",

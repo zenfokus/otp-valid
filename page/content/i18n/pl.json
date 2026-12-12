@@ -40,7 +40,7 @@
 "feat5_t": "Pakiety ikon", "feat5_p": "Logo Twoich usług, pobierane z oficjalnego źródła tylko na życzenie.",
 "feat6_t": "Open source", "feat6_p": "GPL-3.0, kod źródłowy na GitHubie, oparty na Aegis.",
 "priv_h": "Twoje kody zostają u Ciebie.",
-"priv_p": "Bez reklam, bez analityki, bez konta. Aplikacja łączy się z internetem tylko wtedy, gdy pobierasz pakiet ikon z oficjalnego źródła.",
+"priv_p": "Bez reklam, bez analityki, bez konta. Aplikacja łączy się z internetem tylko po to, by pobrać pakiet ikon i, jeśli się zgodzisz, sprawdzić aktualizacje na GitHubie.",
 "priv_link": "Polityka prywatności",
 "cmp_h": "Porównanie", "cmp_sub": "Popularne aplikacje uwierzytelniające na Androida w skrócie. Stan na {date}.",
 "cmp_feature": "Funkcja",

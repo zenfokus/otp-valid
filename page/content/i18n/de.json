@@ -40,7 +40,7 @@
 "feat5_t": "Icon-Packs", "feat5_p": "Logos für deine Dienste, auf Wunsch aus offizieller Quelle geladen.",
 "feat6_t": "Open Source", "feat6_p": "GPL-3.0, Quellcode auf GitHub, aufgebaut auf Aegis.",
 "priv_h": "Deine Codes bleiben bei dir.",
-"priv_p": "Keine Werbung, keine Analyse, kein Konto. Internet nutzt die App nur, wenn du ein Icon-Pack von der offiziellen Quelle lädst.",
+"priv_p": "Keine Werbung, keine Analyse, kein Konto. Internet nutzt die App nur für den Icon-Pack-Download und, wenn du zustimmst, für die Update-Prüfung bei GitHub.",
 "priv_link": "Datenschutzerklärung",
 "cmp_h": "Im Vergleich", "cmp_sub": "Beliebte Authenticator-Apps für Android im Überblick. Stand: {date}.",
 "cmp_feature": "Funktion",

@@ -40,7 +40,7 @@
 "feat5_t": "Paquetes de iconos", "feat5_p": "Logotipos para tus servicios, descargados de la fuente oficial solo si quieres.",
 "feat6_t": "Código abierto", "feat6_p": "GPL-3.0, código fuente en GitHub, basado en Aegis.",
 "priv_h": "Tus códigos se quedan contigo.",
-"priv_p": "Sin anuncios, sin analíticas, sin cuenta. La app solo se conecta cuando descargas un paquete de iconos de su fuente oficial.",
+"priv_p": "Sin anuncios, sin analíticas, sin cuenta. La app solo se conecta para descargar un paquete de iconos y, si lo permites, para buscar actualizaciones en GitHub.",
 "priv_link": "Política de privacidad",
 "cmp_h": "Comparativa", "cmp_sub": "Apps de autenticación populares para Android de un vistazo. A fecha de {date}.",
 "cmp_feature": "Función",

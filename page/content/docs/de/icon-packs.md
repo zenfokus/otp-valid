@@ -11,7 +11,7 @@ OTP Valid enthält selbst keine Logos fremder Marken. Du kannst aber ein Icon-Pa
 
 ## Symbolpaket laden
 
-Öffne **Einstellungen › Symbolpakete** und starte den Download. OTP Valid lädt das aktuelle Paket von der offiziellen Quelle auf GitHub. Das ist die einzige Stelle, an der die App das Internet nutzt, und nur nach deinem Tipp.
+Öffne **Einstellungen › Symbolpakete** und starte den Download. OTP Valid lädt das aktuelle Paket von der offiziellen Quelle auf GitHub. Der Download startet erst nach deinem Tipp.
 
 Lieber ohne Internet? Lade die ZIP-Datei selbst herunter und importiere sie dort als Datei.
 

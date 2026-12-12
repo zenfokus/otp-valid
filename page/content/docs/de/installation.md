@@ -28,4 +28,4 @@ Tippe die APK im Download-Ordner an. Android fragt beim ersten Mal, ob dein Brow
 
 ## Updates
 
-OTP Valid sucht nicht selbst nach Updates, denn die App geht nur für den Icon-Pack-Download online. Schau gelegentlich bei den Releases vorbei oder lass dich von GitHub über neue Releases benachrichtigen.
+Die GitHub-Version von OTP Valid kann selbst nach Updates suchen. Beim ersten Start fragt sie, ob sie das darf; stimmst du zu, schaut sie höchstens einmal am Tag beim Öffnen nach einem neuen Release. Von Hand geht das auch in den Einstellungen oder unter „Über“. Ein Update wird erst geladen, wenn du auf Aktualisieren tippst, gegen Prüfsumme und Signaturschlüssel von OTP Valid geprüft und erst nach deiner Bestätigung im Android-Installer installiert. Ohne automatische Prüfung schau gelegentlich bei den Releases vorbei oder lass dich von GitHub benachrichtigen.
