@@ -40,7 +40,7 @@
 "feat5_t": "Icoonpakketten", "feat5_p": "Logo’s voor je diensten, alleen als je wilt gedownload van de officiële bron.",
 "feat6_t": "Open source", "feat6_p": "GPL-3.0, broncode op GitHub, gebouwd op Aegis.",
 "priv_h": "Je codes blijven bij jou.",
-"priv_p": "Geen advertenties, geen analytics, geen account. De app gaat alleen online als je een icoonpakket van de officiële bron downloadt.",
+"priv_p": "Geen advertenties, geen analytics, geen account. De app gaat alleen online om een icoonpakket te downloaden en, als je dat toestaat, om op GitHub naar updates te zoeken.",
 "priv_link": "Privacybeleid",
 "cmp_h": "Vergeleken", "cmp_sub": "Populaire authenticator-apps voor Android in één oogopslag. Stand: {date}.",
 "cmp_feature": "Functie",

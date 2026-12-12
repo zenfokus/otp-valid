@@ -28,4 +28,4 @@ Tap the APK in your downloads. The first time, Android asks whether your browser
 
 ## Updates
 
-OTP Valid does not check for updates itself: the app only goes online to download an icon pack. Check the releases now and then, or let GitHub notify you about new releases.
+The GitHub version of OTP Valid can check for updates itself. On first start it asks whether it may; if you agree, it looks for a new release at most once a day when you open the app. You can also check by hand in the settings or on the About page. An update is only downloaded when you tap Update, is checked against its checksum and the OTP Valid signing key, and is installed after you confirm it in the Android installer. Without the automatic check, look at the releases now and then or let GitHub notify you about new releases.
