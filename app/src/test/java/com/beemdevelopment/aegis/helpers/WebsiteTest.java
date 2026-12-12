@@ -33,6 +33,13 @@ public class WebsiteTest {
         assertEquals("https://otp-valid.com/de/docs/", Website.getHelpUrl(Locale.forLanguageTag("de-DE")));
     }
 
+    @Test
+    public void opensThePrivacyPolicyInEnglishOrGerman() {
+        assertEquals("https://otp-valid.com/privacy/", Website.getPrivacyUrl(Locale.forLanguageTag("en-US")));
+        assertEquals("https://otp-valid.com/privacy/", Website.getPrivacyUrl(Locale.forLanguageTag("fr-FR")));
+        assertEquals("https://otp-valid.com/de/privacy/", Website.getPrivacyUrl(Locale.forLanguageTag("de-DE")));
+    }
+
     private static void assertHome(String path, String language) {
         assertEquals("https://otp-valid.com/" + path, Website.getHomeUrl(Locale.forLanguageTag(language)));
     }

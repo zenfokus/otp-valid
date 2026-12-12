@@ -88,7 +88,7 @@ public class AboutActivity extends AegisActivity {
         View btnGithub = findViewById(R.id.btn_github);
         btnGithub.setOnClickListener(v -> openUrl(getString(R.string.github_url)));
 
-        findViewById(R.id.btn_privacy).setOnClickListener(v -> openUrl(getString(R.string.privacy_url)));
+        findViewById(R.id.btn_privacy).setOnClickListener(v -> openUrl(Website.getPrivacyUrl(locale)));
 
         findViewById(R.id.btn_otpvalid_author).setOnClickListener(v -> openUrl(GITHUB_OTPVALID_AUTHOR));
 

@@ -18,6 +18,7 @@ public final class Website {
     // English is at the root of the website
     private static final Set<String> HOME_LANGUAGES = new HashSet<>(Arrays.asList(
             "de", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt-br", "ru", "tr", "uk", "zh-cn"));
+    // the help and the privacy policy
     private static final Set<String> DOCS_LANGUAGES = new HashSet<>(Arrays.asList("de"));
 
     private Website() {
@@ -32,6 +33,11 @@ public final class Website {
     @NonNull
     public static String getHelpUrl(@NonNull Locale locale) {
         return BASE + getPrefix(locale, DOCS_LANGUAGES) + "docs/";
+    }
+
+    @NonNull
+    public static String getPrivacyUrl(@NonNull Locale locale) {
+        return BASE + getPrefix(locale, DOCS_LANGUAGES) + "privacy/";
     }
 
     private static String getPrefix(Locale locale, Set<String> available) {

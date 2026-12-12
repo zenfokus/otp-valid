@@ -730,7 +730,6 @@
     <string name="about_website">Website</string>
     <string name="about_help">Help</string>
     <string name="about_privacy">Privacy</string>
-    <string name="privacy_url" translatable="false">https://github.com/zenfokus/otp-valid/blob/main/PRIVACY.md</string>
     <string name="refresh_code">Next code</string>
     <string name="reset_icon">Reset icon</string>
     <string name="import_icon_pack">Import icon pack</string>
