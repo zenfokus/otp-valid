@@ -643,6 +643,8 @@
         <item quantity="other">Gán biểu tượng cho %d tài khoản?</item>
     </plurals>
     <string name="pref_lang_system">Ngôn ngữ hệ thống</string>
+    <string name="about_website">Trang web</string>
+    <string name="about_help">Trợ giúp</string>
     <string name="about_privacy">Quyền riêng tư</string>
     <string name="refresh_code">Mã tiếp theo</string>
     <string name="reset_icon">Đặt lại biểu tượng</string>

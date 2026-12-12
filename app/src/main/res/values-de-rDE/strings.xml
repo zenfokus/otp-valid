@@ -684,6 +684,8 @@
     <string name="icon_pack_offer_choose">ZIP-Datei auswählen</string>
     <string name="icon_pack_offer_not_now">Nicht jetzt</string>
     <string name="pref_lang_system">Systemsprache</string>
+    <string name="about_website">Website</string>
+    <string name="about_help">Hilfe</string>
     <string name="about_privacy">Datenschutz</string>
     <string name="refresh_code">Nächster Code</string>
     <string name="reset_icon">Icon zurücksetzen</string>

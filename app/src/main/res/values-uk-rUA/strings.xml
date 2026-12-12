@@ -711,6 +711,8 @@
         <item quantity="other">Призначити значки %d облікового запису?</item>
     </plurals>
     <string name="pref_lang_system">Мова системи</string>
+    <string name="about_website">Вебсайт</string>
+    <string name="about_help">Довідка</string>
     <string name="about_privacy">Конфіденційність</string>
     <string name="refresh_code">Наступний код</string>
     <string name="reset_icon">Скинути значок</string>

@@ -665,6 +665,8 @@
         <item quantity="other">Ανάθεση εικονιδίων σε %d λογαριασμούς;</item>
     </plurals>
     <string name="pref_lang_system">Γλώσσα συστήματος</string>
+    <string name="about_website">Ιστότοπος</string>
+    <string name="about_help">Βοήθεια</string>
     <string name="about_privacy">Απόρρητο</string>
     <string name="refresh_code">Επόμενος κωδικός</string>
     <string name="reset_icon">Επαναφορά εικονιδίου</string>

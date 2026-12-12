@@ -665,6 +665,8 @@
         <item quantity="other">Ikonokat rendelsz %d fiókhoz?</item>
     </plurals>
     <string name="pref_lang_system">Rendszer nyelve</string>
+    <string name="about_website">Webhely</string>
+    <string name="about_help">Súgó</string>
     <string name="about_privacy">Adatvédelem</string>
     <string name="refresh_code">Következő kód</string>
     <string name="reset_icon">Ikon visszaállítása</string>

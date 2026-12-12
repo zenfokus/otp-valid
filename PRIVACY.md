@@ -32,8 +32,8 @@ GitHub only:
 GitHub sees your IP address and what was requested, as with any download. See
 [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
-Links to GitHub and Ko-fi in the app open in your browser. The app itself sends
-nothing when you tap them.
+Links to the OTP Valid website, GitHub and Ko-fi in the app open in your
+browser. The app itself sends nothing when you tap them.
 
 ## Backups
 

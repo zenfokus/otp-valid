@@ -651,6 +651,8 @@
         <item quantity="other">להקצות סמלים ל-%d חשבונות?</item>
     </plurals>
     <string name="pref_lang_system">שפת המערכת</string>
+    <string name="about_website">אתר</string>
+    <string name="about_help">עזרה</string>
     <string name="about_privacy">פרטיות</string>
     <string name="refresh_code">הקוד הבא</string>
     <string name="reset_icon">איפוס הסמל</string>

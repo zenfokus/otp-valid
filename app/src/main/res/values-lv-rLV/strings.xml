@@ -689,6 +689,8 @@
         <item quantity="other">Piešķirt ikonas %d kontiem?</item>
     </plurals>
     <string name="pref_lang_system">Sistēmas valoda</string>
+    <string name="about_website">Vietne</string>
+    <string name="about_help">Palīdzība</string>
     <string name="about_privacy">Privātums</string>
     <string name="refresh_code">Nākamais kods</string>
     <string name="reset_icon">Atiestatīt ikonu</string>

@@ -638,6 +638,8 @@
         <item quantity="other">Tetapkan ikon ke %d akun?</item>
     </plurals>
     <string name="pref_lang_system">Bahasa sistem</string>
+    <string name="about_website">Situs web</string>
+    <string name="about_help">Bantuan</string>
     <string name="about_privacy">Privasi</string>
     <string name="refresh_code">Kode berikutnya</string>
     <string name="reset_icon">Atur ulang ikon</string>

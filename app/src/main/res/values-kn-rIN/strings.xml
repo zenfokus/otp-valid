@@ -329,6 +329,8 @@
         <item quantity="other">%d ಖಾತೆಗಳಿಗೆ ಐಕಾನ್‌ಗಳನ್ನು ನಿಯೋಜಿಸುವುದೇ?</item>
     </plurals>
     <string name="pref_lang_system">ಸಿಸ್ಟಂ ಭಾಷೆ</string>
+    <string name="about_website">ವೆಬ್‌ಸೈಟ್</string>
+    <string name="about_help">ಸಹಾಯ</string>
     <string name="about_privacy">ಗೌಪ್ಯತೆ</string>
     <string name="refresh_code">ಮುಂದಿನ ಕೋಡ್</string>
     <string name="reset_icon">ಐಕಾನ್ ಮರುಹೊಂದಿಸಿ</string>

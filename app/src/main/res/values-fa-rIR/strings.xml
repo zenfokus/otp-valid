@@ -414,6 +414,8 @@
         <item quantity="other">%d پوشه انتخاب شد</item>
     </plurals>
     <string name="pref_lang_system">زبان سیستم</string>
+    <string name="about_website">وب‌سایت</string>
+    <string name="about_help">راهنما</string>
     <string name="about_privacy">حریم خصوصی</string>
     <string name="refresh_code">کد بعدی</string>
     <string name="reset_icon">بازنشانی نماد</string>

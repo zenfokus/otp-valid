@@ -661,6 +661,8 @@ Andmehoidla viimased muudatused on veel varundamata. Vältimaks, et kaotad ligip
         <item quantity="other">Kas määrata ikoonid %d kontole?</item>
     </plurals>
     <string name="pref_lang_system">Süsteemi keel</string>
+    <string name="about_website">Veebisait</string>
+    <string name="about_help">Abi</string>
     <string name="about_privacy">Privaatsus</string>
     <string name="refresh_code">Järgmine kood</string>
     <string name="reset_icon">Lähtesta ikoon</string>

@@ -716,6 +716,8 @@ zlokalizowanego w wewnętrznym katalogu Steam.</string>
         <item quantity="other">Przypisać ikony do %d konta?</item>
     </plurals>
     <string name="pref_lang_system">Język systemu</string>
+    <string name="about_website">Strona internetowa</string>
+    <string name="about_help">Pomoc</string>
     <string name="about_privacy">Prywatność</string>
     <string name="refresh_code">Następny kod</string>
     <string name="reset_icon">Przywróć ikonę</string>

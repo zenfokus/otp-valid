@@ -641,6 +641,8 @@
         <item quantity="other">要為 %d 個帳戶指派圖示嗎？</item>
     </plurals>
     <string name="pref_lang_system">系統語言</string>
+    <string name="about_website">網站</string>
+    <string name="about_help">說明</string>
     <string name="about_privacy">隱私權</string>
     <string name="refresh_code">下一個驗證碼</string>
     <string name="reset_icon">重設圖示</string>

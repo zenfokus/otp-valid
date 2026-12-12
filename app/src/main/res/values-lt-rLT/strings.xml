@@ -542,6 +542,8 @@
         <item quantity="other">Pasirinkta %d aplankų</item>
     </plurals>
     <string name="pref_lang_system">Sistemos kalba</string>
+    <string name="about_website">Svetainė</string>
+    <string name="about_help">Pagalba</string>
     <string name="about_privacy">Privatumas</string>
     <string name="refresh_code">Kitas kodas</string>
     <string name="reset_icon">Atkurti piktogramą</string>

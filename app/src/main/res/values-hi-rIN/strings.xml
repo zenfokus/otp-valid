@@ -540,6 +540,8 @@
         <item quantity="other">%d खातों को आइकन असाइन करें?</item>
     </plurals>
     <string name="pref_lang_system">सिस्टम की भाषा</string>
+    <string name="about_website">वेबसाइट</string>
+    <string name="about_help">सहायता</string>
     <string name="about_privacy">गोपनीयता</string>
     <string name="refresh_code">अगला कोड</string>
     <string name="reset_icon">आइकन रीसेट करें</string>

@@ -714,6 +714,8 @@
         <item quantity="other">Přiřadit ikony %d účtům?</item>
     </plurals>
     <string name="pref_lang_system">Jazyk systému</string>
+    <string name="about_website">Web</string>
+    <string name="about_help">Nápověda</string>
     <string name="about_privacy">Ochrana soukromí</string>
     <string name="refresh_code">Další kód</string>
     <string name="reset_icon">Obnovit ikonu</string>

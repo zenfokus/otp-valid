@@ -654,6 +654,8 @@
         <item quantity="other">Määritetäänkö kuvakkeet %d tilille?</item>
     </plurals>
     <string name="pref_lang_system">Järjestelmän kieli</string>
+    <string name="about_website">Verkkosivusto</string>
+    <string name="about_help">Ohje</string>
     <string name="about_privacy">Tietosuoja</string>
     <string name="refresh_code">Seuraava koodi</string>
     <string name="reset_icon">Palauta kuvake</string>

@@ -665,6 +665,8 @@
         <item quantity="other">Assegnare le icone a %d account?</item>
     </plurals>
     <string name="pref_lang_system">Lingua di sistema</string>
+    <string name="about_website">Sito web</string>
+    <string name="about_help">Guida</string>
     <string name="about_privacy">Privacy</string>
     <string name="refresh_code">Codice successivo</string>
     <string name="reset_icon">Ripristina icona</string>

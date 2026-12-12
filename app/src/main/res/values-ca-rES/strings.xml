@@ -664,6 +664,8 @@ No s\'han desat els canvis    </string>
         <item quantity="other">Voleu assignar icones a %d comptes?</item>
     </plurals>
     <string name="pref_lang_system">Idioma del sistema</string>
+    <string name="about_website">Lloc web</string>
+    <string name="about_help">Ajuda</string>
     <string name="about_privacy">Privadesa</string>
     <string name="refresh_code">Codi següent</string>
     <string name="reset_icon">Restableix la icona</string>

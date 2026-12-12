@@ -689,6 +689,8 @@
         <item quantity="other">Доделити иконице за %d налога?</item>
     </plurals>
     <string name="pref_lang_system">Језик система</string>
+    <string name="about_website">Веб-сајт</string>
+    <string name="about_help">Помоћ</string>
     <string name="about_privacy">Приватност</string>
     <string name="refresh_code">Следећи кôд</string>
     <string name="reset_icon">Ресетуј иконицу</string>

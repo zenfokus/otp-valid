@@ -16,5 +16,8 @@ OTP Valid is a free, open-source app for your two-factor authentication codes (T
 <b>Privacy</b>
 OTP Valid has no ads, no analytics and no tracking. It works fully offline. The internet permission is used only if you choose to download the optional aegis-icons icon pack, which then comes over HTTPS from GitHub.
 
+<b>Website and help</b>
+https://otp-valid.com
+
 <b>License</b>
 OTP Valid is licensed under the GPLv3. It is not affiliated with the Aegis team.

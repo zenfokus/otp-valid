@@ -666,6 +666,8 @@
         <item quantity="other">Задаване на икони на %d акаунта?</item>
     </plurals>
     <string name="pref_lang_system">Системен език</string>
+    <string name="about_website">Уебсайт</string>
+    <string name="about_help">Помощ</string>
     <string name="about_privacy">Поверителност</string>
     <string name="refresh_code">Следващ код</string>
     <string name="reset_icon">Нулиране на иконата</string>

@@ -7,6 +7,8 @@
 <a href="https://github.com/zenfokus/otp-valid/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-6FA3D8?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" height="40"></a>&nbsp;
 <a href="https://ko-fi.com/otpvalid"><img src="https://img.shields.io/badge/Support%20on%20Ko--fi-1C1F22?style=for-the-badge&logo=kofi&logoColor=white" alt="Support on Ko-fi" height="40"></a>
 
+**[otp-valid.com](https://otp-valid.com)** · [Help](https://otp-valid.com/docs/) · [Deutsch](https://otp-valid.com/de/)
+
 [![Release](https://img.shields.io/github/v/release/zenfokus/otp-valid?include_prereleases&label=release&color=6FA3D8)](https://github.com/zenfokus/otp-valid/releases)
 [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84?logo=android&logoColor=white)](#install)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

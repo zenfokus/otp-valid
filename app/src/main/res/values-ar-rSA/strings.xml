@@ -761,6 +761,8 @@
         <item quantity="other">تعيين أيقونات لـ %d حساب؟</item>
     </plurals>
     <string name="pref_lang_system">لغة النظام</string>
+    <string name="about_website">الموقع الإلكتروني</string>
+    <string name="about_help">المساعدة</string>
     <string name="about_privacy">الخصوصية</string>
     <string name="refresh_code">الرمز التالي</string>
     <string name="reset_icon">إعادة تعيين الأيقونة</string>

@@ -662,6 +662,8 @@
         <item quantity="other">%d hesaba simge atansın mı?</item>
     </plurals>
     <string name="pref_lang_system">Sistem dili</string>
+    <string name="about_website">Web sitesi</string>
+    <string name="about_help">Yardım</string>
     <string name="about_privacy">Gizlilik</string>
     <string name="refresh_code">Sonraki kod</string>
     <string name="reset_icon">Simgeyi sıfırla</string>

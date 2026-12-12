@@ -565,6 +565,8 @@
         <item quantity="other">%d 件のアカウントにアイコンを割り当てますか？</item>
     </plurals>
     <string name="pref_lang_system">システムの言語</string>
+    <string name="about_website">ウェブサイト</string>
+    <string name="about_help">ヘルプ</string>
     <string name="about_privacy">プライバシー</string>
     <string name="refresh_code">次のコード</string>
     <string name="reset_icon">アイコンをリセット</string>

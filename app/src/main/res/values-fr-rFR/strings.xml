@@ -666,6 +666,8 @@
         <item quantity="other">Attribuer des icônes à %d comptes ?</item>
     </plurals>
     <string name="pref_lang_system">Langue du système</string>
+    <string name="about_website">Site web</string>
+    <string name="about_help">Aide</string>
     <string name="about_privacy">Confidentialité</string>
     <string name="refresh_code">Code suivant</string>
     <string name="reset_icon">Réinitialiser l\'icône</string>

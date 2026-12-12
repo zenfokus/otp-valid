@@ -666,6 +666,8 @@
         <item quantity="other">Tildel ikoner til %d konti?</item>
     </plurals>
     <string name="pref_lang_system">Systemsprog</string>
+    <string name="about_website">Websted</string>
+    <string name="about_help">Hjælp</string>
     <string name="about_privacy">Privatliv</string>
     <string name="refresh_code">Næste kode</string>
     <string name="reset_icon">Nulstil ikon</string>

@@ -666,6 +666,8 @@
         <item quantity="other">Tilldela ikoner till %d konton?</item>
     </plurals>
     <string name="pref_lang_system">Systemspråk</string>
+    <string name="about_website">Webbplats</string>
+    <string name="about_help">Hjälp</string>
     <string name="about_privacy">Integritet</string>
     <string name="refresh_code">Nästa kod</string>
     <string name="reset_icon">Återställ ikon</string>

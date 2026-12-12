@@ -14,6 +14,7 @@ import android.widget.Toast;
 import androidx.annotation.AttrRes;
 import androidx.annotation.StringRes;
 import androidx.core.graphics.Insets;
+import androidx.core.os.ConfigurationCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
@@ -22,8 +23,11 @@ import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.ui.dialogs.ChangelogDialog;
 import com.beemdevelopment.aegis.ui.dialogs.LicenseDialog;
 import com.beemdevelopment.aegis.helpers.ViewHelper;
+import com.beemdevelopment.aegis.helpers.Website;
 import com.beemdevelopment.aegis.updater.Updater;
 import com.google.android.material.color.MaterialColors;
+
+import java.util.Locale;
 
 public class AboutActivity extends AegisActivity {
 
@@ -75,6 +79,11 @@ public class AboutActivity extends AegisActivity {
         } else {
             btnCheckUpdates.setVisibility(View.GONE);
         }
+
+        Locale locale = ConfigurationCompat.getLocales(getResources().getConfiguration()).get(0);
+        ((TextView) findViewById(R.id.website_host)).setText(Website.HOST);
+        findViewById(R.id.btn_otpvalid_website).setOnClickListener(v -> openUrl(Website.getHomeUrl(locale)));
+        findViewById(R.id.btn_help).setOnClickListener(v -> openUrl(Website.getHelpUrl(locale)));
 
         View btnGithub = findViewById(R.id.btn_github);
         btnGithub.setOnClickListener(v -> openUrl(getString(R.string.github_url)));

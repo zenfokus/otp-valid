@@ -659,6 +659,8 @@ Biltegian egindako azken aldaketen segurtasun kopiarik ez dago. Garrantzitsua da
         <item quantity="other">Ikonoak esleitu %d konturi?</item>
     </plurals>
     <string name="pref_lang_system">Sistemaren hizkuntza</string>
+    <string name="about_website">Webgunea</string>
+    <string name="about_help">Laguntza</string>
     <string name="about_privacy">Pribatutasuna</string>
     <string name="refresh_code">Hurrengo kodea</string>
     <string name="reset_icon">Berrezarri ikonoa</string>

@@ -666,6 +666,8 @@ O tentativă recentă de backup de vault utilizând %1$s a eșuată deoarece OTP
         <item quantity="other">Atribui pictograme pentru %d de conturi?</item>
     </plurals>
     <string name="pref_lang_system">Limba sistemului</string>
+    <string name="about_website">Site web</string>
+    <string name="about_help">Ajutor</string>
     <string name="about_privacy">Confidențialitate</string>
     <string name="refresh_code">Codul următor</string>
     <string name="reset_icon">Resetează pictograma</string>
