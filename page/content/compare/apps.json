@@ -1,0 +1,73 @@
+{
+  "_comment": "Facts for the comparison pages (/vs/<slug>/). One entry per app. A value is a string (same in every language) or {\"en\": ..., \"de\": ...}. Add \"win\": true to a value to mark a clear advantage. A row is only shown when both apps have a value, so leave out anything not yet verified. A page is built when content/compare/<lang>/<slug>.json exists.",
+  "rows": [
+    {"key": "license", "en": "License", "de": "Lizenz"},
+    {"key": "platforms", "en": "Platforms", "de": "Plattformen"},
+    {"key": "get", "en": "Where to get it", "de": "Bezugsquelle"},
+    {"key": "encryption", "en": "Encryption", "de": "Verschlüsselung"},
+    {"key": "account", "en": "Account required", "de": "Konto nötig"},
+    {"key": "sync", "en": "Cloud sync", "de": "Cloud-Sync"},
+    {"key": "backups", "en": "Automatic backups", "de": "Automatische Backups"},
+    {"key": "folders", "en": "Folders", "de": "Ordner"},
+    {"key": "pin", "en": "Pinned accounts", "de": "Angeheftete Konten"},
+    {"key": "next", "en": "Next code before expiry", "de": "Nächster Code vor Ablauf"},
+    {"key": "import", "en": "Import from other apps", "de": "Import aus anderen Apps"},
+    {"key": "format", "en": "Vault format", "de": "Vault-Format"},
+    {"key": "trackers", "en": "Trackers (Exodus Privacy)", "de": "Tracker (Exodus Privacy)"},
+    {"key": "price", "en": "Price", "de": "Preis"}
+  ],
+  "apps": {
+    "otp-valid": {
+      "name": "OTP Valid",
+      "values": {
+        "license": {"en": "GPL-3.0, open source", "de": "GPL-3.0, quelloffen"},
+        "platforms": "Android 6.0+",
+        "get": {"en": "APK on GitHub", "de": "APK auf GitHub"},
+        "encryption": {"en": "AES-256-GCM, password (scrypt), biometrics", "de": "AES-256-GCM, Passwort (scrypt), Biometrie"},
+        "account": {"en": "No", "de": "Nein"},
+        "sync": {"en": "No, local backups", "de": "Nein, lokale Backups"},
+        "backups": {"en": "Yes, to a folder you choose", "de": "Ja, in einen Ordner deiner Wahl"},
+        "folders": {"en": "Folder view", "de": "Ordneransicht"},
+        "pin": {"en": "Own section at the top", "de": "Eigener Abschnitt oben"},
+        "next": {"en": "Yes", "de": "Ja"},
+        "import": {"en": "20 sources, incl. OTP Auth (iOS) with folders", "de": "20 Quellen, inkl. OTP Auth (iOS) mit Ordnern"},
+        "format": {"en": "Aegis JSON, compatible both ways", "de": "Aegis-JSON, in beide Richtungen kompatibel"},
+        "price": {"en": "Free, no ads", "de": "Kostenlos, ohne Werbung"}
+      }
+    },
+    "aegis": {
+      "name": "Aegis Authenticator",
+      "short": "Aegis",
+      "url": "https://github.com/beemdevelopment/aegis",
+      "checked": "2026-12-13",
+      "values": {
+        "license": {"en": "GPL-3.0, open source", "de": "GPL-3.0, quelloffen"},
+        "platforms": "Android 6.0+",
+        "get": {"en": "Google Play, F-Droid, GitHub", "de": "Google Play, F-Droid, GitHub", "win": true},
+        "encryption": {"en": "AES-256-GCM, password (scrypt), biometrics", "de": "AES-256-GCM, Passwort (scrypt), Biometrie"},
+        "account": {"en": "No", "de": "Nein"},
+        "sync": {"en": "No, local backups", "de": "Nein, lokale Backups"},
+        "backups": {"en": "Yes, to a folder you choose", "de": "Ja, in einen Ordner deiner Wahl"},
+        "folders": {"en": "Groups as filters", "de": "Gruppen als Filter"},
+        "pin": {"en": "Favorites", "de": "Favoriten"},
+        "next": {"en": "No", "de": "Nein"},
+        "import": {"en": "19 sources", "de": "19 Quellen"},
+        "format": "Aegis JSON",
+        "price": {"en": "Free, no ads", "de": "Kostenlos, ohne Werbung"}
+      },
+      "wins_us": ["folders", "pin", "next", "import"],
+      "sources": [
+        {"en": "Aegis repository and README", "de": "Aegis-Repository und README", "url": "https://github.com/beemdevelopment/aegis"},
+        {"en": "Aegis import sources (DatabaseImporter.java)", "de": "Aegis-Importquellen (DatabaseImporter.java)", "url": "https://github.com/beemdevelopment/aegis/blob/master/app/src/main/java/com/beemdevelopment/aegis/importers/DatabaseImporter.java"},
+        {"en": "Aegis on F-Droid", "de": "Aegis in F-Droid", "url": "https://f-droid.org/packages/com.beemdevelopment.aegis/"},
+        {"en": "Aegis on Google Play", "de": "Aegis in Google Play", "url": "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis"},
+        {"en": "OTP Valid releases", "de": "OTP Valid Releases", "url": "https://github.com/zenfokus/otp-valid/releases"}
+      ]
+    },
+    "google-authenticator": {"name": "Google Authenticator", "short": "Google Authenticator", "planned": true, "values": {}},
+    "microsoft-authenticator": {"name": "Microsoft Authenticator", "short": "Microsoft Authenticator", "planned": true, "values": {}},
+    "authy": {"name": "Authy", "short": "Authy", "planned": true, "values": {}},
+    "2fas": {"name": "2FAS", "short": "2FAS", "planned": true, "values": {}},
+    "otp-auth": {"name": "OTP Auth", "short": "OTP Auth", "planned": true, "values": {}}
+  }
+}

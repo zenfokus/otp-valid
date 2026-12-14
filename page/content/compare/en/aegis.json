@@ -1,0 +1,39 @@
+{
+  "title": "OTP Valid vs. Aegis: the differences compared",
+  "description": "OTP Valid is based on Aegis. What is the same, what is different and which app suits you: folders, pinned accounts, next code, where to get it.",
+  "answer": "Both apps use the same encrypted vault and the same security base, because OTP Valid is built on Aegis. **Pick Aegis** if you want the app from Google Play or F-Droid with automatic updates. **Pick OTP Valid** if you have many accounts and want folders, pinned accounts and the next code before expiry.",
+  "basis_title": "OTP Valid is a fork of Aegis",
+  "basis": "The encryption, the vault format and many settings come from the [Aegis developers](https://github.com/beemdevelopment/aegis). Thank you. OTP Valid mainly changes the views and handling for long lists.",
+  "them_better": [
+    ["In the stores", "Aegis is on Google Play and F-Droid, so updates arrive automatically. OTP Valid is only available as an APK on GitHub so far."],
+    ["Longer track record", "Aegis has a large community, many translators on Crowdin and a long history."],
+    ["Where the security base is made", "The vault format and encryption are developed by Aegis. OTP Valid takes them over."],
+    ["Simple list", "If you have few accounts and need no folders, you will miss nothing in Aegis."]
+  ],
+  "us_better": [
+    ["Folder view", "Accounts live in folders like on your home screen, not just behind filters."],
+    ["Pinned", "Important accounts sit in their own section at the top."],
+    ["Next code", "Shortly before expiry OTP Valid already shows the following code. No more waiting."],
+    ["Bottom sheets", "Copy, edit and pin are in one sheet within thumb reach."],
+    ["Import from OTP Auth (iOS)", "Move from an iPhone with your folders, without retyping."]
+  ],
+  "pick_them": "Aegis suits you if you want store updates and have few accounts.",
+  "pick_us": "OTP Valid suits you if you want to organize many accounts.",
+  "switch_intro": "Takes a minute. Groups become folders, favorites become pinned accounts.",
+  "steps": [
+    "In Aegis create an encrypted export under **Settings › Import & Export**.",
+    "In OTP Valid choose **Import Aegis vault**, or later **Import from file › Aegis**.",
+    "Enter the password, import and compare a few codes with Aegis."
+  ],
+  "switch_doc": "aegis",
+  "faq": [
+    ["Is OTP Valid more secure than Aegis?", "No, equally secure. OTP Valid uses the Aegis vault format, encryption (AES-256-GCM) and unlocking unchanged. The difference is in handling and views."],
+    ["Can I bring my Aegis vault?", "Yes. Export an encrypted vault in Aegis and import it in OTP Valid. Groups become folders, favorites show up under Pinned."],
+    ["Can I go back to Aegis?", "Yes. OTP Valid backups can be imported into Aegis. You are not locked in."],
+    ["Can I use both apps at the same time?", "Yes. OTP Valid has its own application ID and installs next to Aegis, so you can compare codes before you remove Aegis."],
+    ["Is OTP Valid made by the Aegis developers?", "No. OTP Valid is an independent project based on Aegis and is not affiliated with Beem Development."]
+  ],
+  "card": "The fork compared with the original",
+  "final_a": "Try it next to Aegis.",
+  "final_b": "Your vault comes along."
+}
