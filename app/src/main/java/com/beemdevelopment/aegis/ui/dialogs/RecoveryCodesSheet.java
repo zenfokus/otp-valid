@@ -1,14 +1,7 @@
 package com.beemdevelopment.aegis.ui.dialogs;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.ClipData;
-import android.content.ClipDescription;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.graphics.Paint;
-import android.os.Build;
-import android.os.PersistableBundle;
 import android.text.format.DateFormat;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,6 +14,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 
 import com.beemdevelopment.aegis.R;
+import com.beemdevelopment.aegis.helpers.ClipboardHelper;
 import com.beemdevelopment.aegis.vault.RecoveryCode;
 import com.beemdevelopment.aegis.vault.VaultEntry;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -192,16 +186,8 @@ public class RecoveryCodesSheet {
         _cards.post(this::update);
     }
 
-    @SuppressLint("InlinedApi")
     private void copyToClipboard(String text) {
-        ClipboardManager clipboard = (ClipboardManager) _activity.getSystemService(Context.CLIPBOARD_SERVICE);
-        ClipData clip = ClipData.newPlainText("text/plain", text);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            PersistableBundle extras = new PersistableBundle();
-            extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);
-            clip.getDescription().setExtras(extras);
-        }
-        clipboard.setPrimaryClip(clip);
+        ClipboardHelper.copySensitive(_activity, text);
     }
 
     public interface Listener {

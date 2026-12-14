@@ -87,6 +87,13 @@ public class Preferences {
         return _prefs.getBoolean("pref_tap_to_reveal", false);
     }
 
+    /**
+     * OTP Valid: Secret Mode is the Aegis "tap to reveal" setting, also switched from the toolbar.
+     */
+    public void setTapToRevealEnabled(boolean enabled) {
+        _prefs.edit().putBoolean("pref_tap_to_reveal", enabled).apply();
+    }
+
     public boolean isGroupMultiselectEnabled() {
         return _prefs.getBoolean("pref_groups_multiselect", false);
     }

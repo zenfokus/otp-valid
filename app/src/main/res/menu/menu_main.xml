@@ -2,6 +2,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     tools:context="com.beemdevelopment.aegis.ui.MainActivity">
+    <!-- OTP Valid: Secret Mode, icon and title set in MainActivity -->
+    <item
+        android:id="@+id/action_secret_mode"
+        android:icon="@drawable/ic_otp_eye"
+        android:title="@string/secret_mode_turn_on"
+        app:showAsAction="always" />
     <item
         android:id="@+id/mi_search"
         android:icon="@drawable/ic_otp_search"

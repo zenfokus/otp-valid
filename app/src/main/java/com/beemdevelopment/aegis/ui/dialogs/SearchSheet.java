@@ -50,7 +50,6 @@ import java.util.UUID;
  */
 public class SearchSheet {
     private static final long REFRESH_MILLIS = 1000;
-    private static final int HIDDEN_CHAR = '●';
 
     private final Activity _activity;
     private final Preferences _prefs;
@@ -275,7 +274,7 @@ public class SearchSheet {
                 otp = EntryHolder.formatCode(otp, _prefs.getCodeGroupSize());
             }
             if (_prefs.isTapToRevealEnabled()) {
-                otp = otp.replaceAll("\\S", Character.toString((char) HIDDEN_CHAR));
+                otp = EntryHolder.getHiddenCode(otp);
             }
             return otp;
         } catch (OtpInfoException e) {

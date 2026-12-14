@@ -585,6 +585,11 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             }
 
             @Override
+            public void onShowBig(VaultEntry entry) {
+                startActivity(BigCodeActivity.createIntent(MainActivity.this, entry));
+            }
+
+            @Override
             public void onTogglePin(VaultEntry entry) {
                 togglePin(entry);
             }
@@ -1607,6 +1612,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         getMenuInflater().inflate(R.menu.menu_main, menu);
 
         updateViewModeMenuItem();
+        updateSecretModeMenuItem();
 
         // OTP Valid: put the toolbar buttons into one rounded pill
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -1633,6 +1639,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             closeFolder();
         } else if (itemId == R.id.action_toggle_view_mode) {
             toggleViewMode();
+        } else if (itemId == R.id.action_secret_mode) {
+            toggleSecretMode();
         } else if (itemId == R.id.action_more) {
             showMoreSheet();
         } else if (itemId == R.id.action_sort) {
@@ -1642,6 +1650,32 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         }
 
         return true;
+    }
+
+    /**
+     * OTP Valid: switches Secret Mode from the toolbar. It is the same setting as
+     * "tap to reveal", so it stays on after a restart and the settings show the same state.
+     */
+    private void toggleSecretMode() {
+        boolean enabled = !_prefs.isTapToRevealEnabled();
+        _prefs.setTapToRevealEnabled(enabled);
+        _entryListView.setTapToReveal(enabled);
+        _entryListView.setPauseFocused(_prefs.isPauseFocusedEnabled());
+        updateSecretModeMenuItem();
+        Toast.makeText(this, enabled ? R.string.secret_mode_on : R.string.secret_mode_off, Toast.LENGTH_SHORT).show();
+    }
+
+    private void updateSecretModeMenuItem() {
+        if (_menu == null) {
+            return;
+        }
+        MenuItem item = _menu.findItem(R.id.action_secret_mode);
+        if (item == null) {
+            return;
+        }
+        boolean enabled = _prefs.isTapToRevealEnabled();
+        item.setIcon(enabled ? R.drawable.ic_otp_eye_off : R.drawable.ic_otp_eye);
+        item.setTitle(enabled ? R.string.secret_mode_turn_off : R.string.secret_mode_turn_on);
     }
 
     private void loadEntries() {
