@@ -11,6 +11,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
@@ -25,6 +27,7 @@ public class VaultEntry extends UUIDMap.Value {
     private int _usageCount;
     private long _lastUsedTimestamp;
     private String _note = "";
+    private List<RecoveryCode> _recoveryCodes = new ArrayList<>();
     private String _oldGroup;
     private Set<UUID> _groups = new TreeSet<>();
 
@@ -67,6 +70,16 @@ public class VaultEntry extends UUIDMap.Value {
             }
             obj.put("groups", groupUuids);
 
+            // OTP Valid: only written when there are codes, so that entries without them
+            // stay exactly as Aegis and older versions of OTP Valid write them
+            if (!_recoveryCodes.isEmpty()) {
+                JSONArray codes = new JSONArray();
+                for (RecoveryCode code : _recoveryCodes) {
+                    codes.put(code.toJson());
+                }
+                obj.put("recovery_codes", codes);
+            }
+
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
@@ -90,6 +103,19 @@ public class VaultEntry extends UUIDMap.Value {
             entry.setIssuer(obj.getString("issuer"));
             entry.setNote(obj.optString("note", ""));
             entry.setIsFavorite(obj.optBoolean("favorite", false));
+
+            // OTP Valid: optional, unknown to Aegis and older versions
+            JSONArray codes = obj.optJSONArray("recovery_codes");
+            if (codes != null) {
+                List<RecoveryCode> recoveryCodes = new ArrayList<>();
+                for (int i = 0; i < codes.length(); i++) {
+                    RecoveryCode code = RecoveryCode.fromJson(codes.getJSONObject(i));
+                    if (code != null) {
+                        recoveryCodes.add(code);
+                    }
+                }
+                entry.setRecoveryCodes(recoveryCodes);
+            }
 
             // If the entry contains a list of group UUID's, assume conversion from the
             // old group system has already taken place and ignore the old group field.
@@ -152,6 +178,35 @@ public class VaultEntry extends UUIDMap.Value {
 
     public boolean isFavorite() {
         return _isFavorite;
+    }
+
+    /**
+     * OTP Valid: the recovery codes of the service. The list may be changed in place, for
+     * example to mark a code as used.
+     */
+    public List<RecoveryCode> getRecoveryCodes() {
+        return _recoveryCodes;
+    }
+
+    public boolean hasRecoveryCodes() {
+        return !_recoveryCodes.isEmpty();
+    }
+
+    /**
+     * OTP Valid: the number of recovery codes that have not been used yet.
+     */
+    public int getUnusedRecoveryCodeCount() {
+        int count = 0;
+        for (RecoveryCode code : _recoveryCodes) {
+            if (!code.isUsed()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public void setRecoveryCodes(List<RecoveryCode> codes) {
+        _recoveryCodes = codes == null ? new ArrayList<>() : new ArrayList<>(codes);
     }
 
     public void setName(String name) {
@@ -235,6 +290,7 @@ public class VaultEntry extends UUIDMap.Value {
                 && getInfo().equals(entry.getInfo())
                 && Objects.equals(getIcon(), entry.getIcon())
                 && getNote().equals(entry.getNote())
+                && getRecoveryCodes().equals(entry.getRecoveryCodes())
                 && isFavorite() == entry.isFavorite()
                 && getGroups().equals(entry.getGroups());
     }

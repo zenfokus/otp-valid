@@ -768,4 +768,22 @@
         <item quantity="one">%d second remaining</item>
         <item quantity="other">%d seconds remaining</item>
     </plurals>
+    <!-- OTP Valid: recovery codes per account -->
+    <string name="recovery_codes">Recovery codes</string>
+    <string name="recovery_codes_hint">Paste the codes here, one per line</string>
+    <string name="recovery_codes_editor_info">The backup codes the service gave you when you set up 2FA. They are stored encrypted in the vault and included in backups.</string>
+    <string name="recovery_codes_from_note">Take over codes from the note</string>
+    <string name="recovery_codes_remaining">%1$d of %2$d left</string>
+    <string name="recovery_codes_low">Only a few codes left. Generate new recovery codes at the service.</string>
+    <string name="recovery_codes_none_left">All codes have been used. Generate new recovery codes at the service.</string>
+    <string name="recovery_codes_reveal">Show codes</string>
+    <string name="recovery_codes_conceal">Hide codes</string>
+    <string name="recovery_code_hidden">Hidden code, tap to show</string>
+    <string name="recovery_code_used">Used</string>
+    <string name="recovery_code_used_on">Used on %1$s</string>
+    <string name="recovery_code_copied">Code copied</string>
+    <string name="recovery_code_mark_used_title">Mark this code as used?</string>
+    <string name="recovery_code_mark_used_message">Each recovery code works only once.</string>
+    <string name="recovery_code_mark_used">Mark as used</string>
+    <string name="recovery_code_not_now">Not now</string>
 </resources>

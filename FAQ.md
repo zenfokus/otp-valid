@@ -86,6 +86,15 @@ Another common setup is to configure Aegis to back up to a folder on local
 storage of your device and then have a separate app (like
 [Syncthing](https://syncthing.net/)) sync that folder anywhere you want.
 
+### Are the recovery codes of my accounts included in backups?
+
+Yes. The recovery codes you store with an account in OTP Valid are part of the
+encrypted vault and of every backup and JSON export. The otpauth text export
+does not contain them, because they don't belong in an otpauth URI. Aegis and
+older versions of OTP Valid don't know the field: they can import such a backup,
+but they leave the recovery codes out, and save the vault without them. If you
+move back to Aegis, copy the codes into the note of each account first.
+
 ## Encrypted Backups
 
 ### Why do I not get prompted to enter an encryption password when exporting?

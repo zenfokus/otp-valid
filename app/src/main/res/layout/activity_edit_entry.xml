@@ -172,6 +172,61 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- OTP Valid: recovery codes of the service -->
+            <TextView
+                style="@style/Widget.Aegis.EditorSection"
+                android:text="@string/recovery_codes" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Aegis.EditorCard"
+                android:id="@+id/card_recovery_codes">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout style="@style/Widget.Aegis.EditorRow">
+                        <TextView
+                            style="@style/Widget.Aegis.EditorLabel"
+                            android:labelFor="@id/text_recovery_codes"
+                            android:text="@string/recovery_codes" />
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/text_recovery_codes"
+                            style="@style/Widget.Aegis.EditorInput"
+                            android:fontFamily="monospace"
+                            android:hint="@string/recovery_codes_hint"
+                            android:importantForAutofill="no"
+                            android:inputType="textMultiLine|textNoSuggestions" />
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/divider_recovery_from_note"
+                        style="@style/Widget.Aegis.EditorDivider"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/row_recovery_from_note"
+                        style="@style/Widget.Aegis.EditorValueRow"
+                        android:visibility="gone">
+                        <TextView
+                            style="@style/Widget.Aegis.EditorRowTitle"
+                            android:textColor="?attr/colorPrimary"
+                            android:text="@string/recovery_codes_from_note" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textSize="13sp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:text="@string/recovery_codes_editor_info" />
+
             <!-- Key -->
             <TextView
                 style="@style/Widget.Aegis.EditorSection"

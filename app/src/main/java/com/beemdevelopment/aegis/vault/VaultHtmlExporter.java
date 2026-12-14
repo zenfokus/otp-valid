@@ -48,6 +48,7 @@ public class VaultHtmlExporter {
         ps.print("<th>Secret</th>");
         ps.print("<th>Counter</th>");
         ps.print("<th>PIN</th>");
+        ps.print("<th>Recovery codes</th>");
         ps.print("</tr>");
         for (VaultEntry entry : entries) {
             ps.print("<tr>");
@@ -79,16 +80,45 @@ public class VaultHtmlExporter {
             } else {
                 appendRow(ps, "-");
             }
+            appendRecoveryCodesRow(ps, entry);
             ps.print("</tr>");
         }
         ps.print("</table></body>");
-        ps.print("<style>table,td,th{border:1px solid #000;border-collapse:collapse;text-align:center}td:not(.qr),th{padding:1em}</style>");
+        ps.print("<style>table,td,th{border:1px solid #000;border-collapse:collapse;text-align:center}td:not(.qr),th{padding:1em}td.codes{font-family:monospace;white-space:nowrap}</style>");
         ps.print("</html>");
     }
 
     private static void appendRow(PrintStream ps, String s) {
         ps.print("<td>");
         ps.print(escape(s));
+        ps.print("</td>");
+    }
+
+    /**
+     * OTP Valid: the recovery codes one per line, used ones struck through, so that the
+     * printed sheet can serve as an emergency sheet.
+     */
+    private static void appendRecoveryCodesRow(PrintStream ps, VaultEntry entry) {
+        if (!entry.hasRecoveryCodes()) {
+            appendRow(ps, "-");
+            return;
+        }
+
+        ps.print("<td class='codes'>");
+        boolean first = true;
+        for (RecoveryCode code : entry.getRecoveryCodes()) {
+            if (!first) {
+                ps.print("<br>");
+            }
+            first = false;
+            if (code.isUsed()) {
+                ps.print("<s>");
+                ps.print(escape(code.getCode()));
+                ps.print("</s>");
+            } else {
+                ps.print(escape(code.getCode()));
+            }
+        }
         ps.print("</td>");
     }
 

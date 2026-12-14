@@ -58,6 +58,7 @@ import com.beemdevelopment.aegis.ui.dialogs.IconPackOfferSheet;
 import com.beemdevelopment.aegis.updater.Updater;
 import com.beemdevelopment.aegis.ui.tasks.ImportIconPackTask;
 import com.beemdevelopment.aegis.ui.dialogs.EntrySheet;
+import com.beemdevelopment.aegis.ui.dialogs.RecoveryCodesSheet;
 import com.beemdevelopment.aegis.widgets.PinnedWidgetProvider;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.ui.dialogs.SearchSheet;
@@ -619,6 +620,12 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             public void onCounterIncrement(VaultEntry entry) {
                 saveAndBackupVault();
                 _entryListView.refresh(true);
+            }
+
+            @Override
+            public void onShowRecoveryCodes(VaultEntry entry) {
+                // OTP Valid: marking a code as used changes the entry in place, then the vault is saved
+                RecoveryCodesSheet.show(MainActivity.this, entry, e -> saveAndBackupVault());
             }
         });
     }

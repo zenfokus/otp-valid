@@ -718,4 +718,22 @@
         <item quantity="one">Noch %d Sekunde</item>
         <item quantity="other">Noch %d Sekunden</item>
     </plurals>
+    <!-- OTP Valid: Recovery-Codes pro Konto -->
+    <string name="recovery_codes">Recovery-Codes</string>
+    <string name="recovery_codes_hint">Codes hier einfügen, einer pro Zeile</string>
+    <string name="recovery_codes_editor_info">Die Notfallcodes, die der Dienst beim Einrichten von 2FA ausgibt. Sie liegen verschlüsselt im Tresor und sind in jedem Backup enthalten.</string>
+    <string name="recovery_codes_from_note">Codes aus der Notiz übernehmen</string>
+    <string name="recovery_codes_remaining">%1$d von %2$d übrig</string>
+    <string name="recovery_codes_low">Nur noch wenige Codes übrig. Erzeuge beim Dienst neue Recovery-Codes.</string>
+    <string name="recovery_codes_none_left">Alle Codes sind benutzt. Erzeuge beim Dienst neue Recovery-Codes.</string>
+    <string name="recovery_codes_reveal">Codes anzeigen</string>
+    <string name="recovery_codes_conceal">Codes verbergen</string>
+    <string name="recovery_code_hidden">Verdeckter Code, zum Anzeigen tippen</string>
+    <string name="recovery_code_used">Benutzt</string>
+    <string name="recovery_code_used_on">Benutzt am %1$s</string>
+    <string name="recovery_code_copied">Code kopiert</string>
+    <string name="recovery_code_mark_used_title">Diesen Code als benutzt markieren?</string>
+    <string name="recovery_code_mark_used_message">Jeder Recovery-Code funktioniert nur einmal.</string>
+    <string name="recovery_code_mark_used">Als benutzt markieren</string>
+    <string name="recovery_code_not_now">Jetzt nicht</string>
 </resources>

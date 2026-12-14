@@ -170,6 +170,17 @@ public class EntrySheet {
         ViewGroup cards = view.findViewById(R.id.sheet_cards);
         ViewGroup rows = SheetViews.addCard(cards);
         addRow(rows, R.drawable.ic_outline_folder_24, R.string.group, _folderName, SheetViews.END_CHEVRON, false, () -> _listener.onMoveToFolder(_entry));
+        if (_entry.hasRecoveryCodes()) {
+            // OTP Valid: the recovery codes of the service, with a warning when few are left
+            String remaining = _activity.getString(R.string.recovery_codes_remaining,
+                    _entry.getUnusedRecoveryCodeCount(), _entry.getRecoveryCodes().size());
+            View row = SheetViews.addRow(rows, RecoveryCodesSheet.isLow(_entry) ? R.drawable.ic_outline_warning_24 : R.drawable.ic_outline_key_24,
+                    _activity.getString(R.string.recovery_codes), remaining, SheetViews.END_CHEVRON, false);
+            row.setOnClickListener(v -> {
+                _dialog.dismiss();
+                _listener.onShowRecoveryCodes(_entry);
+            });
+        }
         addRow(rows, R.drawable.ic_outline_check_24, R.string.sheet_select, null, SheetViews.END_NONE, false, () -> _listener.onSelect(_entry));
         ViewGroup deleteRows = SheetViews.addCard(cards);
         SheetViews.setApart(deleteRows);
@@ -409,5 +420,6 @@ public class EntrySheet {
         void onSelect(VaultEntry entry);
         void onDelete(VaultEntry entry);
         void onCounterIncrement(VaultEntry entry);
+        void onShowRecoveryCodes(VaultEntry entry);
     }
 }
