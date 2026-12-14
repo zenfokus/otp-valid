@@ -134,6 +134,9 @@
                 android:value="true" />
         </service>
 
+        <!-- OTP Valid: clears a copied code from the clipboard after the configured time -->
+        <receiver android:name=".receivers.ClipboardClearReceiver" android:exported="false" />
+
         <receiver android:name=".receivers.VaultLockReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="${applicationId}.LOCK_VAULT" />

@@ -722,6 +722,18 @@ public class Preferences {
         return _prefs.getBoolean("pref_minimize_on_copy", false);
     }
 
+    /**
+     * Returns after how many seconds a copied code is cleared from the clipboard, or 0 if
+     * the clipboard should not be cleared automatically.
+     */
+    public int getClipboardClearTime() {
+        return _prefs.getInt("pref_clipboard_clear_time", 45);
+    }
+
+    public void setClipboardClearTime(int seconds) {
+        _prefs.edit().putInt("pref_clipboard_clear_time", seconds).apply();
+    }
+
     public void setGroupFilter(Set<UUID> groupFilter) {
         JSONArray json = new JSONArray(groupFilter);
         _prefs.edit().putString("pref_group_filter_uuids", json.toString()).apply();

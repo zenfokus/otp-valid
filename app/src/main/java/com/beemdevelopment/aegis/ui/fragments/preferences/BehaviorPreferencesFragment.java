@@ -7,6 +7,7 @@ import androidx.preference.Preference;
 import com.beemdevelopment.aegis.CopyBehavior;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
+import com.beemdevelopment.aegis.helpers.ClipboardHelper;
 import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 
@@ -54,6 +55,18 @@ public class BehaviorPreferencesFragment extends PreferencesFragment {
             return true;
         });
 
+        Preference clipboardClearPreference = requirePreference("pref_clipboard_clear_time");
+        clipboardClearPreference.setSummary(getClipboardClearSummary(_prefs.getClipboardClearTime()));
+        clipboardClearPreference.setOnPreferenceClickListener(preference -> {
+            int checked = getClipboardClearIndex(_prefs.getClipboardClearTime());
+            OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_clipboard_clear_time_prompt, R.array.pref_clipboard_clear_time_titles, checked, i -> {
+                int seconds = ClipboardHelper.CLEAR_TIMES[i];
+                _prefs.setClipboardClearTime(seconds);
+                clipboardClearPreference.setSummary(getClipboardClearSummary(seconds));
+            });
+            return true;
+        });
+
         Preference entryPausePreference = requirePreference("pref_pause_entry");
         entryPausePreference.setEnabled(_prefs.isTapToRevealEnabled() || _prefs.isEntryHighlightEnabled());
 
@@ -62,6 +75,25 @@ public class BehaviorPreferencesFragment extends PreferencesFragment {
             entryPausePreference.setEnabled(_prefs.isTapToRevealEnabled() || (boolean) newValue);
             return true;
         });
+    }
+
+    private static int getClipboardClearIndex(int seconds) {
+        int[] times = ClipboardHelper.CLEAR_TIMES;
+        for (int i = 0; i < times.length; i++) {
+            if (times[i] == seconds) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    private String getClipboardClearSummary(int seconds) {
+        int index = getClipboardClearIndex(seconds);
+        if (ClipboardHelper.CLEAR_TIMES[index] == 0) {
+            return getString(R.string.pref_clipboard_clear_time_off);
+        }
+        String title = getResources().getStringArray(R.array.pref_clipboard_clear_time_titles)[index];
+        return getString(R.string.pref_clipboard_clear_time_summary, title);
     }
 
     private String getSearchBehaviorSummary() {

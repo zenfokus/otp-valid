@@ -384,6 +384,15 @@
     <string name="pref_groups_multiselect_summary">Das Auswählen mehrerer Ordner auf einmal ermöglichen</string>
     <string name="pref_minimize_on_copy_title">Beim Kopieren minimieren</string>
     <string name="pref_minimize_on_copy_summary">App nach dem Kopieren eines Tokens minimieren</string>
+    <string name="pref_clipboard_clear_time_title">Zwischenablage leeren</string>
+    <string name="pref_clipboard_clear_time_prompt">Kopierten Code aus der Zwischenablage löschen nach</string>
+    <string name="pref_clipboard_clear_time_summary">Nach %s</string>
+    <string name="pref_clipboard_clear_time_off">Nie</string>
+    <string name="pref_clipboard_clear_time_15s">15 Sekunden</string>
+    <string name="pref_clipboard_clear_time_30s">30 Sekunden</string>
+    <string name="pref_clipboard_clear_time_45s">45 Sekunden</string>
+    <string name="pref_clipboard_clear_time_1m">1 Minute</string>
+    <string name="pref_clipboard_clear_time_2m">2 Minuten</string>
     <string name="pref_copy_behavior_title">Token in die Zwischenablage kopieren</string>
     <string name="pref_search_behavior_title">Suchverhalten</string>
     <string name="pref_pause_entry_title">Token beim Antippen einfrieren</string>

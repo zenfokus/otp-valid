@@ -1,18 +1,12 @@
 package com.beemdevelopment.aegis.ui;
 
 import android.Manifest;
-import android.annotation.SuppressLint;
 import android.content.ClipData;
-import android.content.ClipDescription;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.PersistableBundle;
 import android.provider.Settings;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
@@ -47,6 +41,7 @@ import com.beemdevelopment.aegis.SortCategory;
 import com.beemdevelopment.aegis.ViewMode;
 import com.beemdevelopment.aegis.helpers.SupportHint;
 import com.beemdevelopment.aegis.helpers.BitmapHelper;
+import com.beemdevelopment.aegis.helpers.ClipboardHelper;
 import com.beemdevelopment.aegis.helpers.DropdownHelper;
 import com.beemdevelopment.aegis.helpers.FabMenuHelper;
 import com.beemdevelopment.aegis.helpers.FabScrollHelper;
@@ -1952,7 +1947,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         return res;
     }
 
-    @SuppressLint("InlinedApi")
     private void copyEntryCode(VaultEntry entry) {
         String otp;
         try {
@@ -1961,14 +1955,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             return;
         }
 
-        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-        ClipData clip = ClipData.newPlainText("text/plain", otp);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            PersistableBundle extras = new PersistableBundle();
-            extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);
-            clip.getDescription().setExtras(extras);
-        }
-        clipboard.setPrimaryClip(clip);
+        ClipboardHelper.copySensitive(this, otp);
         if (_prefs.isMinimizeOnCopyEnabled()) {
             moveTaskToBack(true);
         }

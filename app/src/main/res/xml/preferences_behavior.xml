@@ -26,6 +26,11 @@
         android:title="@string/pref_copy_behavior_title"
         app:iconSpaceReserved="false"/>
 
+    <Preference
+        android:key="pref_clipboard_clear_time"
+        android:title="@string/pref_clipboard_clear_time_title"
+        app:iconSpaceReserved="false"/>
+
     <androidx.preference.SwitchPreferenceCompat
         android:defaultValue="true"
         android:key="pref_haptic_feedback"
