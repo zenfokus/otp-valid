@@ -87,6 +87,13 @@ public class Preferences {
         return _prefs.getBoolean("pref_tap_to_reveal", false);
     }
 
+    /**
+     * OTP Valid: Secret Mode is the Aegis "tap to reveal" setting, also switched from the toolbar.
+     */
+    public void setTapToRevealEnabled(boolean enabled) {
+        _prefs.edit().putBoolean("pref_tap_to_reveal", enabled).apply();
+    }
+
     public boolean isGroupMultiselectEnabled() {
         return _prefs.getBoolean("pref_groups_multiselect", false);
     }
@@ -286,6 +293,35 @@ public class Preferences {
 
     public void setCurrentViewMode(ViewMode viewMode) {
         _prefs.edit().putInt("pref_current_view_mode", viewMode.ordinal()).apply();
+    }
+
+    // OTP Valid: configurable countdown (ring, ring with number, number only)
+    public CountdownStyle getCountdownStyle() {
+        return CountdownStyle.fromName(_prefs.getString("pref_countdown_style", CountdownStyle.RING.name()));
+    }
+
+    public void setCountdownStyle(CountdownStyle style) {
+        _prefs.edit().putString("pref_countdown_style", style.name()).apply();
+    }
+
+    public CountdownColor getCountdownColor() {
+        return CountdownColor.fromName(_prefs.getString("pref_countdown_color", null), CountdownColor.THEME);
+    }
+
+    public void setCountdownColor(CountdownColor color) {
+        _prefs.edit().putString("pref_countdown_color", color.name()).apply();
+    }
+
+    public boolean isCountdownGradientEnabled() {
+        return _prefs.getBoolean("pref_countdown_gradient", false);
+    }
+
+    public CountdownColor getCountdownGradientEndColor() {
+        return CountdownColor.fromName(_prefs.getString("pref_countdown_gradient_end", null), CountdownColor.RED);
+    }
+
+    public void setCountdownGradientEndColor(CountdownColor color) {
+        _prefs.edit().putString("pref_countdown_gradient_end", color.name()).apply();
     }
 
     public AccountNamePosition getAccountNamePosition() {
@@ -720,6 +756,18 @@ public class Preferences {
 
     public boolean isMinimizeOnCopyEnabled() {
         return _prefs.getBoolean("pref_minimize_on_copy", false);
+    }
+
+    /**
+     * Returns after how many seconds a copied code is cleared from the clipboard, or 0 if
+     * the clipboard should not be cleared automatically.
+     */
+    public int getClipboardClearTime() {
+        return _prefs.getInt("pref_clipboard_clear_time", 45);
+    }
+
+    public void setClipboardClearTime(int seconds) {
+        _prefs.edit().putInt("pref_clipboard_clear_time", seconds).apply();
     }
 
     public void setGroupFilter(Set<UUID> groupFilter) {

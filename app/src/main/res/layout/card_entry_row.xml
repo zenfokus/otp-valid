@@ -145,7 +145,8 @@
                 android:indeterminate="false"
                 android:max="5000"
                 android:importantForAccessibility="no"
-                android:progressDrawable="@drawable/progress_ring" />
+                android:progressDrawable="@drawable/progress_ring"
+                app:configurableCountdown="true" />
 
             <ImageView
                 android:id="@+id/copy_done"

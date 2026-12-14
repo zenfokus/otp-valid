@@ -162,6 +162,7 @@ public class EntrySheet {
 
         // Quick actions
         setupTile(view.findViewById(R.id.sheet_tile_copy), R.drawable.ic_outline_content_copy_24, R.string.copy, () -> _listener.onCopy(_entry));
+        setupTile(view.findViewById(R.id.sheet_tile_big), R.drawable.ic_otp_maximize, R.string.big_code_action, () -> _listener.onShowBig(_entry));
         setupTile(view.findViewById(R.id.sheet_tile_pin), R.drawable.ic_otp_pin,
                 _entry.isFavorite() ? R.string.sheet_unpin : R.string.sheet_pin, () -> _listener.onTogglePin(_entry));
         setupTile(view.findViewById(R.id.sheet_tile_edit), R.drawable.ic_outline_edit_24, R.string.edit, () -> _listener.onEdit(_entry));
@@ -170,6 +171,17 @@ public class EntrySheet {
         ViewGroup cards = view.findViewById(R.id.sheet_cards);
         ViewGroup rows = SheetViews.addCard(cards);
         addRow(rows, R.drawable.ic_outline_folder_24, R.string.group, _folderName, SheetViews.END_CHEVRON, false, () -> _listener.onMoveToFolder(_entry));
+        if (_entry.hasRecoveryCodes()) {
+            // OTP Valid: the recovery codes of the service, with a warning when few are left
+            String remaining = _activity.getString(R.string.recovery_codes_remaining,
+                    _entry.getUnusedRecoveryCodeCount(), _entry.getRecoveryCodes().size());
+            View row = SheetViews.addRow(rows, RecoveryCodesSheet.isLow(_entry) ? R.drawable.ic_outline_warning_24 : R.drawable.ic_outline_key_24,
+                    _activity.getString(R.string.recovery_codes), remaining, SheetViews.END_CHEVRON, false);
+            row.setOnClickListener(v -> {
+                _dialog.dismiss();
+                _listener.onShowRecoveryCodes(_entry);
+            });
+        }
         addRow(rows, R.drawable.ic_outline_check_24, R.string.sheet_select, null, SheetViews.END_NONE, false, () -> _listener.onSelect(_entry));
         ViewGroup deleteRows = SheetViews.addCard(cards);
         SheetViews.setApart(deleteRows);
@@ -402,6 +414,7 @@ public class EntrySheet {
 
     public interface Listener {
         void onCopy(VaultEntry entry);
+        void onShowBig(VaultEntry entry);
         void onTogglePin(VaultEntry entry);
         void onEdit(VaultEntry entry);
         void onMoveToFolder(VaultEntry entry);
@@ -409,5 +422,6 @@ public class EntrySheet {
         void onSelect(VaultEntry entry);
         void onDelete(VaultEntry entry);
         void onCounterIncrement(VaultEntry entry);
+        void onShowRecoveryCodes(VaultEntry entry);
     }
 }

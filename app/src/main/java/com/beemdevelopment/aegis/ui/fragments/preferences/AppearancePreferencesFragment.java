@@ -3,11 +3,17 @@ package com.beemdevelopment.aegis.ui.fragments.preferences;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
+import androidx.preference.SwitchPreferenceCompat;
 
 import com.beemdevelopment.aegis.AccountNamePosition;
+import com.beemdevelopment.aegis.CountdownColor;
+import com.beemdevelopment.aegis.CountdownStyle;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.Theme;
@@ -18,6 +24,7 @@ import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.widgets.PinnedWidget;
 import com.google.android.material.color.DynamicColors;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.Arrays;
@@ -27,6 +34,10 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
     private Preference _groupsPreference;
     private Preference _resetUsageCountPreference;
     private Preference _currentAccountNamePositionPreference;
+    private Preference _countdownStylePreference;
+    private Preference _countdownColorPreference;
+    private SwitchPreferenceCompat _countdownGradientPreference;
+    private Preference _countdownGradientEndPreference;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -127,6 +138,8 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
             showExpirationStatePreference.setSummary(getString(R.string.pref_expiration_state_fallback));
         }
 
+        setUpCountdownPreferences();
+
         String[] codeGroupings = getResources().getStringArray(R.array.pref_code_groupings_values);
         String[] codeGroupingNames = getResources().getStringArray(R.array.pref_code_groupings);
         Preference codeDigitGroupingPreference = requirePreference("pref_code_group_size_string");
@@ -155,6 +168,75 @@ public class AppearancePreferencesFragment extends PreferencesFragment {
         });
 
         refreshAccountNamePositionText();
+    }
+
+    // OTP Valid: countdown style, and the color (or gradient) of the number
+    private void setUpCountdownPreferences() {
+        String[] styleTitles = getResources().getStringArray(R.array.countdown_style_titles);
+        _countdownStylePreference = requirePreference("pref_countdown_style");
+        _countdownStylePreference.setOnPreferenceClickListener(preference -> {
+            OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_countdown_style_title, styleTitles, _prefs.getCountdownStyle().ordinal(), i -> {
+                _prefs.setCountdownStyle(CountdownStyle.values()[i]);
+                refreshCountdownPreferences();
+            });
+            return true;
+        });
+
+        _countdownColorPreference = requirePreference("pref_countdown_color");
+        _countdownColorPreference.setOnPreferenceClickListener(preference -> {
+            OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_countdown_color_title, getCountdownColorItems(), _prefs.getCountdownColor().ordinal(), i -> {
+                _prefs.setCountdownColor(CountdownColor.values()[i]);
+                refreshCountdownPreferences();
+            });
+            return true;
+        });
+
+        _countdownGradientPreference = requirePreference("pref_countdown_gradient");
+        _countdownGradientPreference.setOnPreferenceChangeListener((preference, newValue) -> {
+            _countdownGradientEndPreference.setEnabled(_prefs.getCountdownStyle() == CountdownStyle.NUMBER && (Boolean) newValue);
+            return true;
+        });
+
+        _countdownGradientEndPreference = requirePreference("pref_countdown_gradient_end");
+        _countdownGradientEndPreference.setOnPreferenceClickListener(preference -> {
+            OptionsBottomSheet.showSingleChoice(requireContext(), R.string.pref_countdown_gradient_end_title, getCountdownColorItems(), _prefs.getCountdownGradientEndColor().ordinal(), i -> {
+                _prefs.setCountdownGradientEndColor(CountdownColor.values()[i]);
+                refreshCountdownPreferences();
+            });
+            return true;
+        });
+
+        refreshCountdownPreferences();
+    }
+
+    private void refreshCountdownPreferences() {
+        CountdownStyle style = _prefs.getCountdownStyle();
+        String[] styleTitles = getResources().getStringArray(R.array.countdown_style_titles);
+        _countdownStylePreference.setSummary(String.format("%s: %s. %s", getString(R.string.selected), styleTitles[style.ordinal()], getString(R.string.pref_countdown_style_summary)));
+
+        String[] colorTitles = getResources().getStringArray(R.array.countdown_color_titles);
+        _countdownColorPreference.setSummary(String.format("%s: %s", getString(R.string.selected), colorTitles[_prefs.getCountdownColor().ordinal()]));
+        _countdownGradientEndPreference.setSummary(String.format("%s: %s", getString(R.string.selected), colorTitles[_prefs.getCountdownGradientEndColor().ordinal()]));
+
+        // the color settings only apply to the number on its own
+        boolean numberOnly = style == CountdownStyle.NUMBER;
+        _countdownColorPreference.setEnabled(numberOnly);
+        _countdownGradientPreference.setEnabled(numberOnly);
+        _countdownGradientEndPreference.setEnabled(numberOnly && _prefs.isCountdownGradientEnabled());
+    }
+
+    private CharSequence[] getCountdownColorItems() {
+        String[] titles = getResources().getStringArray(R.array.countdown_color_titles);
+        int themeColor = MaterialColors.getColor(requireContext(), R.attr.colorProgressbar, 0);
+        CountdownColor[] colors = CountdownColor.values();
+        CharSequence[] items = new CharSequence[colors.length];
+        for (int i = 0; i < colors.length; i++) {
+            // a colored dot in front of the name works as a small preview
+            SpannableString item = new SpannableString("\u25CF  " + titles[i]);
+            item.setSpan(new ForegroundColorSpan(colors[i].resolve(themeColor)), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            items[i] = item;
+        }
+        return items;
     }
 
     private void refreshAccountNamePositionText() {

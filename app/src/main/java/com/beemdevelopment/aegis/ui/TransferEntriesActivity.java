@@ -1,15 +1,9 @@
 package com.beemdevelopment.aegis.ui;
 
-import android.content.ClipData;
-import android.content.ClipDescription;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.PersistableBundle;
 import android.provider.Settings;
 import android.view.MenuItem;
 import android.view.View;
@@ -24,6 +18,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.Theme;
+import com.beemdevelopment.aegis.helpers.ClipboardHelper;
 import com.beemdevelopment.aegis.helpers.QrCodeHelper;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfo;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfoException;
@@ -114,16 +109,7 @@ public class TransferEntriesActivity extends AegisActivity {
         _copyButton.setOnClickListener(v -> {
             Transferable selectedEntry = _authInfos.get(_currentEntryCount - 1);
             try {
-                ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                ClipData clip = ClipData.newPlainText("text/plain", selectedEntry.getUri().toString());
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    PersistableBundle extras = new PersistableBundle();
-                    extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);
-                    clip.getDescription().setExtras(extras);
-                }
-                if (clipboard != null) {
-                    clipboard.setPrimaryClip(clip);
-                }
+                ClipboardHelper.copySensitive(this, selectedEntry.getUri().toString());
                 Toast.makeText(this, R.string.uri_copied_to_clipboard, Toast.LENGTH_SHORT).show();
 
             } catch (GoogleAuthInfoException e) {

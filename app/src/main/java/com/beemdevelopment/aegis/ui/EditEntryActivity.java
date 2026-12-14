@@ -7,6 +7,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -48,6 +49,7 @@ import com.beemdevelopment.aegis.helpers.AnimationsHelper;
 import com.beemdevelopment.aegis.helpers.BitmapHelper;
 import com.beemdevelopment.aegis.helpers.DropdownHelper;
 import com.beemdevelopment.aegis.helpers.EditTextHelper;
+import com.beemdevelopment.aegis.helpers.RecoveryCodeParser;
 import com.beemdevelopment.aegis.helpers.SafHelper;
 import com.beemdevelopment.aegis.helpers.SimpleAnimationEndListener;
 import com.beemdevelopment.aegis.helpers.SimpleTextWatcher;
@@ -133,6 +135,9 @@ public class EditEntryActivity extends AegisActivity {
     private TextView _textPinLabel;
     private TextView _textUsageCount;
     private TextInputEditText _textNote;
+    private TextInputEditText _textRecoveryCodes;
+    private View _rowRecoveryFromNote;
+    private View _dividerRecoveryFromNote;
     private TextView _textLastUsed;
 
     private AutoCompleteTextView _dropdownType;
@@ -227,6 +232,9 @@ public class EditEntryActivity extends AegisActivity {
         _textPinLabel = findViewById(R.id.text_pin_label);
         _textUsageCount = findViewById(R.id.text_usage_count);
         _textNote = findViewById(R.id.text_note);
+        _textRecoveryCodes = findViewById(R.id.text_recovery_codes);
+        _rowRecoveryFromNote = findViewById(R.id.row_recovery_from_note);
+        _dividerRecoveryFromNote = findViewById(R.id.divider_recovery_from_note);
         _textLastUsed = findViewById(R.id.text_last_used);
         _dropdownType = findViewById(R.id.dropdown_type);
         _dropdownAlgoLayout = findViewById(R.id.dropdown_algo_layout);
@@ -252,6 +260,16 @@ public class EditEntryActivity extends AegisActivity {
         _textName.setText(_origEntry.getName());
         _textIssuer.setText(_origEntry.getIssuer());
         _textNote.setText(_origEntry.getNote());
+        _textRecoveryCodes.setText(RecoveryCodeParser.format(_origEntry.getRecoveryCodes()));
+
+        // OTP Valid: offer once to move codes that sit in the note, never convert them on its own
+        _rowRecoveryFromNote.setOnClickListener(v -> {
+            String note = _textNote.getText().toString();
+            _textRecoveryCodes.setText(TextUtils.join("\n", RecoveryCodeParser.parse(note)));
+            _textNote.setText("");
+            updateRecoveryFromNote();
+        });
+        updateRecoveryFromNote();
 
         OtpInfo info = _origEntry.getInfo();
 
@@ -306,6 +324,9 @@ public class EditEntryActivity extends AegisActivity {
         _textGroup.addTextChangedListener(_validationListener);
         _textName.addTextChangedListener(_validationListener);
         _textNote.addTextChangedListener(_validationListener);
+        _textNote.addTextChangedListener(new SimpleTextWatcher(s -> updateRecoveryFromNote()));
+        _textRecoveryCodes.addTextChangedListener(_validationListener);
+        _textRecoveryCodes.addTextChangedListener(new SimpleTextWatcher(s -> updateRecoveryFromNote()));
         _textSecret.addTextChangedListener(_validationListener);
         _dropdownType.addTextChangedListener(_validationListener);
         _dropdownAlgo.addTextChangedListener(_validationListener);
@@ -818,6 +839,8 @@ public class EditEntryActivity extends AegisActivity {
         entry.setIssuer(_textIssuer.getText().toString());
         entry.setName(_textName.getText().toString());
         entry.setNote(_textNote.getText().toString());
+        entry.setRecoveryCodes(RecoveryCodeParser.merge(_origEntry.getRecoveryCodes(),
+                RecoveryCodeParser.parse(_textRecoveryCodes.getText().toString())));
 
         if (_selectedGroups.isEmpty()) {
             entry.setGroups(new HashSet<>());
@@ -853,6 +876,17 @@ public class EditEntryActivity extends AegisActivity {
         }
 
         return entry;
+    }
+
+    /**
+     * OTP Valid: shows "Take over codes from the note" while the note looks like a list of
+     * recovery codes and no codes have been entered yet.
+     */
+    private void updateRecoveryFromNote() {
+        boolean show = _textRecoveryCodes.length() == 0
+                && RecoveryCodeParser.looksLikeCodes(_textNote.getText().toString());
+        _rowRecoveryFromNote.setVisibility(show ? View.VISIBLE : View.GONE);
+        _dividerRecoveryFromNote.setVisibility(show ? View.VISIBLE : View.GONE);
     }
 
     private void onSaveError(String msg) {

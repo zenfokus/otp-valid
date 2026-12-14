@@ -257,6 +257,25 @@ Entries hold the following fields:
 | ``favorite``  | bool           | Whether the entry is a favorite or not.                                         |
 | ``info``      | object         | Information specific to the OTP type.                                           |
 | ``groups``    | array          | A list of UUIDs of groups that the entry is a member of. See [Groups](#groups). |
+| ``recovery_codes`` | array      | Optional (OTP Valid). The recovery codes of the service. See below.             |
+
+OTP Valid adds the optional ``recovery_codes`` field. It is left out when an
+entry has no recovery codes, so such entries look exactly like those of Aegis.
+Aegis and older versions of OTP Valid ignore the field, so the vault version
+stays the same. Each item holds:
+
+| Field         | Type         | Description                                                    |
+|:--------------|:-------------|:---------------------------------------------------------------|
+| ``code``      | string       | The recovery code as the service gave it.                      |
+| ``used``      | bool         | Whether the code has been used.                                |
+| ``used_at``   | int \| null  | When the code was marked as used, in seconds since the epoch.  |
+
+```json
+"recovery_codes": [
+    { "code": "abcd-efgh", "used": false, "used_at": null },
+    { "code": "ijkl-mnop", "used": true, "used_at": 1797110289 }
+]
+```
 
 The ``info`` object contains different fields depending on the type of the OTP.
 

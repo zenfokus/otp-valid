@@ -81,6 +81,28 @@
             app:iconSpaceReserved="false"/>
 
         <Preference
+            android:key="pref_countdown_style"
+            android:title="@string/pref_countdown_style_title"
+            app:iconSpaceReserved="false"/>
+
+        <Preference
+            android:key="pref_countdown_color"
+            android:title="@string/pref_countdown_color_title"
+            app:iconSpaceReserved="false"/>
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="pref_countdown_gradient"
+            android:title="@string/pref_countdown_gradient_title"
+            android:summary="@string/pref_countdown_gradient_summary"
+            app:iconSpaceReserved="false"/>
+
+        <Preference
+            android:key="pref_countdown_gradient_end"
+            android:title="@string/pref_countdown_gradient_end_title"
+            app:iconSpaceReserved="false"/>
+
+        <Preference
             android:key="pref_code_group_size_string"
             android:title="@string/pref_code_group_size_title"
             android:summary="@string/pref_code_group_size_summary"

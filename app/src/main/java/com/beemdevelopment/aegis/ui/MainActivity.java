@@ -1,18 +1,12 @@
 package com.beemdevelopment.aegis.ui;
 
 import android.Manifest;
-import android.annotation.SuppressLint;
 import android.content.ClipData;
-import android.content.ClipDescription;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.PersistableBundle;
 import android.provider.Settings;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
@@ -47,6 +41,7 @@ import com.beemdevelopment.aegis.SortCategory;
 import com.beemdevelopment.aegis.ViewMode;
 import com.beemdevelopment.aegis.helpers.SupportHint;
 import com.beemdevelopment.aegis.helpers.BitmapHelper;
+import com.beemdevelopment.aegis.helpers.ClipboardHelper;
 import com.beemdevelopment.aegis.helpers.DropdownHelper;
 import com.beemdevelopment.aegis.helpers.FabMenuHelper;
 import com.beemdevelopment.aegis.helpers.FabScrollHelper;
@@ -63,6 +58,7 @@ import com.beemdevelopment.aegis.ui.dialogs.IconPackOfferSheet;
 import com.beemdevelopment.aegis.updater.Updater;
 import com.beemdevelopment.aegis.ui.tasks.ImportIconPackTask;
 import com.beemdevelopment.aegis.ui.dialogs.EntrySheet;
+import com.beemdevelopment.aegis.ui.dialogs.RecoveryCodesSheet;
 import com.beemdevelopment.aegis.widgets.PinnedWidgetProvider;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
 import com.beemdevelopment.aegis.ui.dialogs.SearchSheet;
@@ -589,6 +585,11 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             }
 
             @Override
+            public void onShowBig(VaultEntry entry) {
+                startActivity(BigCodeActivity.createIntent(MainActivity.this, entry));
+            }
+
+            @Override
             public void onTogglePin(VaultEntry entry) {
                 togglePin(entry);
             }
@@ -624,6 +625,12 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             public void onCounterIncrement(VaultEntry entry) {
                 saveAndBackupVault();
                 _entryListView.refresh(true);
+            }
+
+            @Override
+            public void onShowRecoveryCodes(VaultEntry entry) {
+                // OTP Valid: marking a code as used changes the entry in place, then the vault is saved
+                RecoveryCodesSheet.show(MainActivity.this, entry, e -> saveAndBackupVault());
             }
         });
     }
@@ -1605,6 +1612,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         getMenuInflater().inflate(R.menu.menu_main, menu);
 
         updateViewModeMenuItem();
+        updateSecretModeMenuItem();
 
         // OTP Valid: put the toolbar buttons into one rounded pill
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -1631,6 +1639,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             closeFolder();
         } else if (itemId == R.id.action_toggle_view_mode) {
             toggleViewMode();
+        } else if (itemId == R.id.action_secret_mode) {
+            toggleSecretMode();
         } else if (itemId == R.id.action_more) {
             showMoreSheet();
         } else if (itemId == R.id.action_sort) {
@@ -1640,6 +1650,32 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         }
 
         return true;
+    }
+
+    /**
+     * OTP Valid: switches Secret Mode from the toolbar. It is the same setting as
+     * "tap to reveal", so it stays on after a restart and the settings show the same state.
+     */
+    private void toggleSecretMode() {
+        boolean enabled = !_prefs.isTapToRevealEnabled();
+        _prefs.setTapToRevealEnabled(enabled);
+        _entryListView.setTapToReveal(enabled);
+        _entryListView.setPauseFocused(_prefs.isPauseFocusedEnabled());
+        updateSecretModeMenuItem();
+        Toast.makeText(this, enabled ? R.string.secret_mode_on : R.string.secret_mode_off, Toast.LENGTH_SHORT).show();
+    }
+
+    private void updateSecretModeMenuItem() {
+        if (_menu == null) {
+            return;
+        }
+        MenuItem item = _menu.findItem(R.id.action_secret_mode);
+        if (item == null) {
+            return;
+        }
+        boolean enabled = _prefs.isTapToRevealEnabled();
+        item.setIcon(enabled ? R.drawable.ic_otp_eye_off : R.drawable.ic_otp_eye);
+        item.setTitle(enabled ? R.string.secret_mode_turn_off : R.string.secret_mode_turn_on);
     }
 
     private void loadEntries() {
@@ -1952,7 +1988,6 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         return res;
     }
 
-    @SuppressLint("InlinedApi")
     private void copyEntryCode(VaultEntry entry) {
         String otp;
         try {
@@ -1961,14 +1996,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             return;
         }
 
-        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-        ClipData clip = ClipData.newPlainText("text/plain", otp);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            PersistableBundle extras = new PersistableBundle();
-            extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);
-            clip.getDescription().setExtras(extras);
-        }
-        clipboard.setPrimaryClip(clip);
+        ClipboardHelper.copySensitive(this, otp);
         if (_prefs.isMinimizeOnCopyEnabled()) {
             moveTaskToBack(true);
         }

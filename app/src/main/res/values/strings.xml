@@ -100,8 +100,19 @@
     <string name="pref_password_reminder_summary_disabled">Disabled</string>
     <string name="pref_secure_screen_title">Screen security</string>
     <string name="pref_secure_screen_summary">Block screenshots and other attempts to capture the screen within the app</string>
-    <string name="pref_tap_to_reveal_title">Tap to reveal</string>
-    <string name="pref_tap_to_reveal_summary">Tokens will be hidden by default. Tap on the tokens to reveal code.</string>
+    <string name="pref_tap_to_reveal_title">Secret Mode</string>
+    <string name="pref_tap_to_reveal_summary">Codes are hidden as * * * * * *. Tap a code to reveal it for a moment. The eye at the top of the main screen switches it quickly.</string>
+    <string name="secret_mode_turn_on">Hide codes (Secret Mode)</string>
+    <string name="secret_mode_turn_off">Show codes (turn off Secret Mode)</string>
+    <string name="secret_mode_on">Secret Mode on: codes are hidden</string>
+    <string name="secret_mode_off">Secret Mode off</string>
+    <string name="big_code_title">Large code</string>
+    <string name="big_code_action">Large</string>
+    <string name="big_code_tap_to_copy">Tap to copy</string>
+    <string name="big_code_tap_to_reveal">Tap to reveal</string>
+    <string name="big_code_hidden">Code hidden</string>
+    <string name="big_code_next">Next code</string>
+    <string name="big_code_seconds">%1$d s</string>
     <string name="pref_tap_to_reveal_time_title">Timeout for tap to reveal</string>
     <string name="pref_auto_lock_title">Auto lock</string>
     <string name="pref_auto_lock_summary">When %s</string>
@@ -396,6 +407,15 @@
     <string name="pref_groups_multiselect_summary">Allow the selection of multiple folders at the same time</string>
     <string name="pref_minimize_on_copy_title">Minimize on copy</string>
     <string name="pref_minimize_on_copy_summary">Minimize the app after copying a token</string>
+    <string name="pref_clipboard_clear_time_title">Clear clipboard</string>
+    <string name="pref_clipboard_clear_time_prompt">Clear a copied code from the clipboard after</string>
+    <string name="pref_clipboard_clear_time_summary">After %s</string>
+    <string name="pref_clipboard_clear_time_off">Never</string>
+    <string name="pref_clipboard_clear_time_15s">15 seconds</string>
+    <string name="pref_clipboard_clear_time_30s">30 seconds</string>
+    <string name="pref_clipboard_clear_time_45s">45 seconds</string>
+    <string name="pref_clipboard_clear_time_1m">1 minute</string>
+    <string name="pref_clipboard_clear_time_2m">2 minutes</string>
     <string name="pref_copy_behavior_title">Copy tokens to the clipboard</string>
     <string name="pref_search_behavior_title">Search behavior</string>
     <string name="pref_pause_entry_title">Freeze tokens when tapped</string>
@@ -736,4 +756,45 @@
     <string name="widget_preview_cloud_letter" translatable="false">C</string>
     <string name="widget_preview_bank" translatable="false">Bank</string>
     <string name="widget_preview_bank_letter" translatable="false">B</string>
+    <string name="pref_countdown_style_title">Countdown</string>
+    <string name="pref_countdown_style_summary">Applies to the list and grid views.</string>
+    <string name="countdown_style_ring">Ring only</string>
+    <string name="countdown_style_ring_number">Ring with number</string>
+    <string name="countdown_style_number">Number only</string>
+    <string name="pref_countdown_color_title">Countdown color</string>
+    <string name="pref_countdown_gradient_title">Color gradient</string>
+    <string name="pref_countdown_gradient_summary">The number changes its color towards the end color as time runs out</string>
+    <string name="pref_countdown_gradient_end_title">End color of the gradient</string>
+    <string name="countdown_color_theme">Theme color</string>
+    <string name="countdown_color_green">Green</string>
+    <string name="countdown_color_teal">Teal</string>
+    <string name="countdown_color_blue">Blue</string>
+    <string name="countdown_color_purple">Purple</string>
+    <string name="countdown_color_pink">Pink</string>
+    <string name="countdown_color_red">Red</string>
+    <string name="countdown_color_orange">Orange</string>
+    <string name="countdown_color_yellow">Yellow</string>
+    <string name="countdown_color_grey">Grey</string>
+    <plurals name="countdown_seconds_remaining">
+        <item quantity="one">%d second remaining</item>
+        <item quantity="other">%d seconds remaining</item>
+    </plurals>
+    <!-- OTP Valid: recovery codes per account -->
+    <string name="recovery_codes">Recovery codes</string>
+    <string name="recovery_codes_hint">Paste the codes here, one per line</string>
+    <string name="recovery_codes_editor_info">The backup codes the service gave you when you set up 2FA. They are stored encrypted in the vault and included in backups.</string>
+    <string name="recovery_codes_from_note">Take over codes from the note</string>
+    <string name="recovery_codes_remaining">%1$d of %2$d left</string>
+    <string name="recovery_codes_low">Only a few codes left. Generate new recovery codes at the service.</string>
+    <string name="recovery_codes_none_left">All codes have been used. Generate new recovery codes at the service.</string>
+    <string name="recovery_codes_reveal">Show codes</string>
+    <string name="recovery_codes_conceal">Hide codes</string>
+    <string name="recovery_code_hidden">Hidden code, tap to show</string>
+    <string name="recovery_code_used">Used</string>
+    <string name="recovery_code_used_on">Used on %1$s</string>
+    <string name="recovery_code_copied">Code copied</string>
+    <string name="recovery_code_mark_used_title">Mark this code as used?</string>
+    <string name="recovery_code_mark_used_message">Each recovery code works only once.</string>
+    <string name="recovery_code_mark_used">Mark as used</string>
+    <string name="recovery_code_not_now">Not now</string>
 </resources>

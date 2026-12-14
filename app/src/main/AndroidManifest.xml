@@ -74,6 +74,9 @@
             android:label="@string/title_activity_scan_qr"
             android:screenOrientation="portrait" />
         <activity
+            android:name=".ui.BigCodeActivity"
+            android:label="@string/big_code_title" />
+        <activity
             android:name=".ui.EditEntryActivity"
             android:label="@string/title_activity_edit_entry" />
         <activity
@@ -133,6 +136,9 @@
             <meta-data android:name="android.service.quicksettings.ACTIVE_TILE"
                 android:value="true" />
         </service>
+
+        <!-- OTP Valid: clears a copied code from the clipboard after the configured time -->
+        <receiver android:name=".receivers.ClipboardClearReceiver" android:exported="false" />
 
         <receiver android:name=".receivers.VaultLockReceiver" android:exported="false">
             <intent-filter>

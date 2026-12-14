@@ -34,6 +34,11 @@
         <attr name="dot_color_selected" format="color" />
     </declare-styleable>
 
+    <!-- OTP Valid: countdown rings that follow the countdown style chosen in the settings -->
+    <declare-styleable name="TotpProgressBar">
+        <attr name="configurableCountdown" format="boolean" />
+    </declare-styleable>
+
     <declare-styleable name="DropdownCheckBoxes">
         <attr name="allow_filtering" format="boolean" />
     </declare-styleable>

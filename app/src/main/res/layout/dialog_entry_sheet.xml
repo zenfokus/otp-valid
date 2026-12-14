@@ -171,7 +171,8 @@
                         android:indeterminate="false"
                         android:max="5000"
                         android:importantForAccessibility="no"
-                        android:progressDrawable="@drawable/progress_ring" />
+                        android:progressDrawable="@drawable/progress_ring"
+                    app:configurableCountdown="true" />
 
                     <ImageView
                         android:id="@+id/sheet_copy_done"
@@ -226,6 +227,10 @@
 
             <include
                 android:id="@+id/sheet_tile_copy"
+                layout="@layout/item_sheet_tile" />
+
+            <include
+                android:id="@+id/sheet_tile_big"
                 layout="@layout/item_sheet_tile" />
 
             <include
