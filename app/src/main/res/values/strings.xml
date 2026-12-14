@@ -745,4 +745,27 @@
     <string name="widget_preview_cloud_letter" translatable="false">C</string>
     <string name="widget_preview_bank" translatable="false">Bank</string>
     <string name="widget_preview_bank_letter" translatable="false">B</string>
+    <string name="pref_countdown_style_title">Countdown</string>
+    <string name="pref_countdown_style_summary">Applies to the list and grid views.</string>
+    <string name="countdown_style_ring">Ring only</string>
+    <string name="countdown_style_ring_number">Ring with number</string>
+    <string name="countdown_style_number">Number only</string>
+    <string name="pref_countdown_color_title">Countdown color</string>
+    <string name="pref_countdown_gradient_title">Color gradient</string>
+    <string name="pref_countdown_gradient_summary">The number changes its color towards the end color as time runs out</string>
+    <string name="pref_countdown_gradient_end_title">End color of the gradient</string>
+    <string name="countdown_color_theme">Theme color</string>
+    <string name="countdown_color_green">Green</string>
+    <string name="countdown_color_teal">Teal</string>
+    <string name="countdown_color_blue">Blue</string>
+    <string name="countdown_color_purple">Purple</string>
+    <string name="countdown_color_pink">Pink</string>
+    <string name="countdown_color_red">Red</string>
+    <string name="countdown_color_orange">Orange</string>
+    <string name="countdown_color_yellow">Yellow</string>
+    <string name="countdown_color_grey">Grey</string>
+    <plurals name="countdown_seconds_remaining">
+        <item quantity="one">%d second remaining</item>
+        <item quantity="other">%d seconds remaining</item>
+    </plurals>
 </resources>

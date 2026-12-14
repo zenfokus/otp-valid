@@ -462,7 +462,7 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         if (info.getPeriod() * 1000 <= totalStateDuration) {
             int color = MaterialColors.getColor(_profileCode, R.attr.colorCodeExpiring);
             _profileCode.setTextColor(color);
-            setRingColor(color);
+            setCountdownExpiring(1f);
             return;
         }
 
@@ -472,11 +472,11 @@ public class EntryHolder extends RecyclerView.ViewHolder {
             int color = MaterialColors.getColor(_profileCode, R.attr.colorCodeExpiring);
             if (info.getMillisTillNextRotation() < totalStateDuration) {
                 _profileCode.setTextColor(color);
-                setRingColor(color);
+                setCountdownExpiring(1f);
             } else {
                 _expirationHandler.postDelayed(() -> {
                     _profileCode.setTextColor(color);
-                    setRingColor(color);
+                    setCountdownExpiring(1f);
                 }, info.getMillisTillNextRotation() - totalStateDuration);
             }
 
@@ -490,12 +490,11 @@ public class EntryHolder extends RecyclerView.ViewHolder {
 
         int colorFrom = _profileCode.getCurrentTextColor();
         int colorTo = MaterialColors.getColor(_profileCode, R.attr.colorCodeExpiring);
-        int ringFrom = MaterialColors.getColor(_progressBar, R.attr.colorProgressbar);
         ValueAnimator colorAnim = ValueAnimator.ofObject(new ArgbEvaluator(), colorFrom, colorTo);
         colorAnim.setDuration((long) (colorShiftDuration / durationScale));
         colorAnim.addUpdateListener(a -> {
             _profileCode.setTextColor((int) a.getAnimatedValue());
-            setRingColor((int) new ArgbEvaluator().evaluate(a.getAnimatedFraction(), ringFrom, colorTo));
+            setCountdownExpiring(a.getAnimatedFraction());
         });
 
         final int blinkDuration = 3000;
@@ -524,13 +523,14 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         int colorTo = MaterialColors.getColor(_profileCode, R.attr.colorCode);
         _profileCode.setTextColor(colorTo);
         _profileCode.setAlpha(1f);
-        setRingColor(MaterialColors.getColor(_progressBar, R.attr.colorProgressbar));
+        setCountdownExpiring(0f);
 
     }
 
-    private void setRingColor(int color) {
+    // OTP Valid: colors the countdown (ring and/or number) towards colorCodeExpiring
+    private void setCountdownExpiring(float fraction) {
         if (_listMode) {
-            _progressBar.setProgressTintList(ColorStateList.valueOf(color));
+            _progressBar.setExpiringFraction(fraction);
         }
     }
 
