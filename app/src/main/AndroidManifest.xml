@@ -74,6 +74,9 @@
             android:label="@string/title_activity_scan_qr"
             android:screenOrientation="portrait" />
         <activity
+            android:name=".ui.BigCodeActivity"
+            android:label="@string/big_code_title" />
+        <activity
             android:name=".ui.EditEntryActivity"
             android:label="@string/title_activity_edit_entry" />
         <activity

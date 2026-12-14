@@ -162,6 +162,7 @@ public class EntrySheet {
 
         // Quick actions
         setupTile(view.findViewById(R.id.sheet_tile_copy), R.drawable.ic_outline_content_copy_24, R.string.copy, () -> _listener.onCopy(_entry));
+        setupTile(view.findViewById(R.id.sheet_tile_big), R.drawable.ic_otp_maximize, R.string.big_code_action, () -> _listener.onShowBig(_entry));
         setupTile(view.findViewById(R.id.sheet_tile_pin), R.drawable.ic_otp_pin,
                 _entry.isFavorite() ? R.string.sheet_unpin : R.string.sheet_pin, () -> _listener.onTogglePin(_entry));
         setupTile(view.findViewById(R.id.sheet_tile_edit), R.drawable.ic_outline_edit_24, R.string.edit, () -> _listener.onEdit(_entry));
@@ -413,6 +414,7 @@ public class EntrySheet {
 
     public interface Listener {
         void onCopy(VaultEntry entry);
+        void onShowBig(VaultEntry entry);
         void onTogglePin(VaultEntry entry);
         void onEdit(VaultEntry entry);
         void onMoveToFolder(VaultEntry entry);

@@ -230,6 +230,10 @@
                 layout="@layout/item_sheet_tile" />
 
             <include
+                android:id="@+id/sheet_tile_big"
+                layout="@layout/item_sheet_tile" />
+
+            <include
                 android:id="@+id/sheet_tile_pin"
                 layout="@layout/item_sheet_tile" />
 

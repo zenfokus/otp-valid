@@ -585,6 +585,11 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             }
 
             @Override
+            public void onShowBig(VaultEntry entry) {
+                startActivity(BigCodeActivity.createIntent(MainActivity.this, entry));
+            }
+
+            @Override
             public void onTogglePin(VaultEntry entry) {
                 togglePin(entry);
             }
