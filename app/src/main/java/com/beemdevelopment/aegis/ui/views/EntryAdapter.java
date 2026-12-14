@@ -138,7 +138,19 @@ public class EntryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     }
 
     public void setTapToReveal(boolean tapToReveal) {
+        boolean changed = _tapToReveal != tapToReveal;
         _tapToReveal = tapToReveal;
+
+        // OTP Valid: Secret Mode can be switched from the toolbar while the list is shown
+        if (changed) {
+            for (EntryHolder holder : _holders) {
+                if (tapToReveal && !holder.getEntry().equals(_focusedEntry)) {
+                    holder.hideCode();
+                } else if (!tapToReveal && holder.isHidden()) {
+                    holder.revealCode();
+                }
+            }
+        }
     }
 
     public void setTapToRevealTime(int number) {

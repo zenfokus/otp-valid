@@ -46,7 +46,8 @@ import com.google.android.material.color.MaterialColors;
 public class EntryHolder extends RecyclerView.ViewHolder {
     private static final float DEFAULT_ALPHA = 1.0f;
     private static final float DIMMED_ALPHA = 0.2f;
-    private static final char HIDDEN_CHAR = '●';
+    // OTP Valid: Secret Mode shows hidden codes as "* * * * * *"
+    private static final char HIDDEN_CHAR = '*';
     // OTP Valid: how long before the code changes the next code is shown (list mode)
     private static final int COPY_DONE_MILLIS = 1400;
 
@@ -399,9 +400,27 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         _hidden = false;
     }
 
+    /**
+     * OTP Valid: masks a code for Secret Mode. Every character becomes a star and the stars are
+     * spaced evenly, no matter how the code is grouped: "123 456" becomes "* * * * * *".
+     */
+    public static String getHiddenCode(String code) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < code.length(); i++) {
+            if (Character.isWhitespace(code.charAt(i))) {
+                continue;
+            }
+            if (sb.length() > 0) {
+                sb.append(' ');
+            }
+            sb.append(HIDDEN_CHAR);
+        }
+        return sb.toString();
+    }
+
     public void hideCode() {
         String code = getOtp();
-        String hiddenText = code.replaceAll("\\S", Character.toString(HIDDEN_CHAR));
+        String hiddenText = getHiddenCode(code);
         stopExpirationAnimation();
 
         updateTextViewWithDots(_profileCode,  hiddenText, code);
@@ -411,8 +430,8 @@ public class EntryHolder extends RecyclerView.ViewHolder {
     }
 
     private void updateTextViewWithDots(TextView textView, String hiddenCode, String code) {
-        Paint paint = new Paint();
-        paint.setTextSize(_profileCode.getTextSize());
+        // OTP Valid: measure with the font of the code, so the stars match its width
+        Paint paint = new Paint(_profileCode.getPaint());
 
         // Calculate the difference between the actual code width and the dots width
         float codeWidth = paint.measureText(code);
@@ -431,17 +450,9 @@ public class EntryHolder extends RecyclerView.ViewHolder {
         // Tokens without a space (ie Steam TOTP) will get misaligned without this
         SpannableString dotsString = new SpannableString("\u200B" + hiddenCode);
 
-        // Only scale the digits/characters, skip the spaces
-        int start = 1;
-        for (int i = 0; i <= dotsString.length(); i++) {
-            if (i == dotsString.length() || dotsString.charAt(i) == ' ') {
-                if (i > start) {
-                    dotsString.setSpan(new RelativeSizeSpan(scaleFactor), start, i, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                }
-
-                start = i + 1;
-            }
-        }
+        // OTP Valid: scale the stars together with the spaces between them, as every star
+        // has a space next to it in Secret Mode
+        dotsString.setSpan(new RelativeSizeSpan(scaleFactor), 1, dotsString.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
 
         Rect dotsRectBounds = new Rect();
         paint.getTextBounds(hiddenCode, 1, hiddenCode.length(), dotsRectBounds);
