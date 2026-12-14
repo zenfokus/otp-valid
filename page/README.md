@@ -27,6 +27,10 @@ The site runs at https://otp-valid.com (GitHub Pages, custom domain, HTTPS via C
 content/i18n/<lang>.json   UI strings per language (en is the fallback for missing keys)
 content/docs/<lang>/*.md   Docs (en and de). Front matter: title, nav, section, order,
                            description, summary (steps separated by |), image
+content/compare/apps.json  Facts for the comparison pages /vs/<slug>/ (one entry per app, sources,
+                           check date). A row only shows when both apps have a value.
+content/compare/<lang>/<slug>.json  Text of one comparison page (en, de). The page is built
+                           when this file exists; apps without it stay unlisted.
 content/legal/<lang>/*.md  privacy.md per language. Without it the page
                            shows a placeholder and is set to noindex. No imprint page (private, non-commercial site).
 src/css, src/js, src/img, src/fonts   Copied to dist/ as they are

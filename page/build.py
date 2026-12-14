@@ -257,7 +257,7 @@ def footer(code, t, depth):
 <div class="ftr-in">
 <div class="ftr-brand"><p class="brand">{LOGO.format(s=28)}OTP Valid</p><p>{e(t['ft_tagline'])}</p></div>
 <div><h2>{e(t['ft_app'])}</h2><ul><li><a href="{LATEST}">{e(t['ft_download'])}</a></li><li><a href="{RELEASES}">{e(t['ft_releases'])}</a></li><li><a href="{REPO}">{e(t['ft_source'])}</a></li><li><a href="{RELEASES}">{e(t['ft_changelog'])}</a></li></ul></div>
-<div><h2>{e(t['ft_switch'])}</h2><ul><li><a href="{d}otp-auth/">{e(t['ft_from_otpauth'])}</a></li><li><a href="{d}aegis/">{e(t['ft_from_aegis'])}</a></li><li><a href="{d}google-authenticator/">{e(t['ft_from_google'])}</a></li><li><a href="{d}other-apps/">{e(t['ft_from_other'])}</a></li></ul></div>
+<div><h2>{e(t['ft_switch'])}</h2><ul><li><a href="{d}otp-auth/">{e(t['ft_from_otpauth'])}</a></li><li><a href="{d}aegis/">{e(t['ft_from_aegis'])}</a></li><li><a href="{d}google-authenticator/">{e(t['ft_from_google'])}</a></li><li><a href="{d}other-apps/">{e(t['ft_from_other'])}</a></li><li><a href="{r}{prefix(dc)}vs/">{e(t['ft_compare'])}</a></li></ul></div>
 <div><h2>{e(t['ft_help'])}</h2><ul><li><a href="{d}">{e(t['ft_docs'])}</a></li><li><a href="{home}#faq">{e(t['ft_faq'])}</a></li><li><a href="{d}backups/">{e(t['ft_backups'])}</a></li><li><a href="{ISSUES}">{e(t['ft_bug'])}</a></li></ul></div>
 <div><h2>{e(t['ft_legal'])}</h2><ul><li><a href="{r}{prefix(dc)}privacy/">{e(t['ft_privacy'])}</a></li><li><a href="{REPO}/blob/main/LICENSE">{e(t['ft_license'])}</a></li></ul></div>
 </div>
@@ -444,7 +444,7 @@ def landing(code, t):
 {cmp_table(t)}
 <p class="note">{e(t['cmp_na_note'])} {e(t['cmp_sources'])}: {sources}</p>
 <div class="importbar rv">{ICON['down']}<p>{e(t['cmp_import'])}</p><a href="{docs}other-apps/">{e(t['cmp_import_link'])}</a></div>
-<p class="note">{e(t['cmp_disclaimer'])}</p>
+<p class="note">{e(t['cmp_disclaimer'])} <a href="{r}{prefix(dc)}vs/">{e(t['vs_detail'])}</a></p>
 </div></section>
 
 <section id="faq" class="sec" aria-labelledby="faq-h"><div class="faq">
@@ -547,6 +547,147 @@ def docs_index(code, t, docs):
     return out
 
 
+# ---------------------------------------------------------------- comparison pages (/vs/<slug>/)
+
+def compare_data():
+    return load_json(CONTENT / "compare" / "apps.json")
+
+
+def compares_for(code):
+    """Comparison pages that have text in this language, in apps.json order."""
+    data = compare_data()
+    out = []
+    for slug, app in data["apps"].items():
+        p = CONTENT / "compare" / code / f"{slug}.json"
+        if slug != "otp-valid" and p.exists():
+            out.append(dict(load_json(p), slug=slug, app=app))
+    return out
+
+
+def loc(v, code):
+    """Value from apps.json: plain string or {"en": .., "de": ..}."""
+    return v if isinstance(v, str) else v.get(code, v.get("en", ""))
+
+
+def fmt_date(d, code):
+    y, m, dd = d.split("-")
+    return f"{dd}.{m}.{y}" if code == "de" else d
+
+
+def compare_page(code, t, c, others):
+    depth = (0 if code == "en" else 1) + 2
+    r = rel(depth)
+    data = compare_data()
+    app, us = c["app"], data["apps"]["otp-valid"]
+    name = app.get("short", app["name"])
+    checked = app["checked"]
+    path = f"vs/{c['slug']}/"
+    alternates = [(dict((l[0], l[1]) for l in LANGS)[x], page_url(x, path)) for x in DOC_LANGS if (CONTENT / "compare" / x / f"{c['slug']}.json").exists()]
+    rows = ""
+    for row in data["rows"]:
+        a, b = us["values"].get(row["key"]), app["values"].get(row["key"])
+        if a is None or b is None:   # only rows with verified values on both sides
+            continue
+        wa = row["key"] in app.get("wins_us", [])
+        wb = isinstance(b, dict) and b.get("win")
+        cell = lambda v, w: f'<span class="win">{e(loc(v, code))}</span>' if w else e(loc(v, code))
+        rows += f'<tr><th scope="row">{e(row.get(code, row["en"]))}</th><td class="us">{cell(a, wa)}</td><td>{cell(b, wb)}</td></tr>'
+    lst = lambda items: "<ul class=\"pros\">" + "".join(f"<li><strong>{md_inline(h)}.</strong> {md_inline(x)}</li>" for h, x in items) + "</ul>"
+    faq_html = "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{md_inline(a)}</p></details>' for i, (q, a) in enumerate(c["faq"]))
+    steps = "".join(f"<li>{md_inline(x)}</li>" for x in c["steps"])
+    src = "".join(f'<li><a href="{e(x["url"])}">{e(x.get(code, x["en"]))}</a></li>' for x in app.get("sources", []))
+    basis = ""
+    if c.get("basis"):
+        basis = f'<section class="vs-sec vs-first"><div class="basis">{ICON["code"]}<div><h2>{e(c["basis_title"])}</h2><p>{md_inline(c["basis"])}</p></div></div></section>'
+    more = ""
+    if others:
+        cards = "".join(f'<a class="card vs-card" href="{r}{prefix(code)}vs/{o["slug"]}/"><p class="eyebrow">OTP Valid vs.</p><h3>{e(o["app"].get("short", o["app"]["name"]))}</h3><p>{e(o["card"])}</p></a>' for o in others)
+        more = f'<section class="vs-sec" aria-labelledby="o-h"><h2 id="o-h" class="h2">{e(t["vs_more"])}</h2><div class="vs-grid">{cards}</div></section>'
+    docs = r + prefix(code) + "docs/"
+    guide = f"{docs}{c['switch_doc']}/" if c.get("switch_doc") else f"{docs}other-apps/"
+    h1 = f"OTP Valid vs. {name}"
+    jsonld = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": h1, "description": c["description"], "url": page_url(code, path),
+         "inLanguage": dict((l[0], l[1]) for l in LANGS)[code], "dateModified": checked,
+         "about": [{"@type": "SoftwareApplication", "name": "OTP Valid", "operatingSystem": "Android", "url": SITE_URL + "/"},
+                   {"@type": "SoftwareApplication", "name": app["name"], "url": app.get("url", "")}]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": dict((l[0], l[1]) for l in LANGS)[code],
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\*\*|\[([^\]]+)\]\([^)]+\)", lambda m: m.group(1) or "", a)}} for q, a in c["faq"]]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "OTP Valid", "item": page_url(code)},
+            {"@type": "ListItem", "position": 2, "name": t["vs_title"], "item": page_url(code, "vs/")},
+            {"@type": "ListItem", "position": 3, "name": f"vs. {name}", "item": page_url(code, path)}]},
+    ]
+    out = head(code, t, f"{c['title']} | OTP Valid", c["description"], path, depth, alternates, jsonld, "article")
+    out += nav(code, t, depth, lambda x: path if (CONTENT / "compare" / x / f"{c['slug']}.json").exists() else "", home=False)
+    out += f"""<main id="main" class="vs">
+<section class="vs-hero"><div class="hero-grid" aria-hidden="true"></div><div class="vs-in">
+<p class="crumbs"><a href="{r}{prefix(code)}">OTP Valid</a> / <a href="{r}{prefix(code)}vs/">{e(t['vs_title'])}</a> / vs. {e(name)}</p>
+<p class="eyebrow">{e(t['vs_eyebrow'])}</p>
+<h1>OTP Valid <span class="dim">vs.</span> {e(name)}</h1>
+<div class="answer"><p class="eyebrow">{e(t['vs_short'])}</p><p>{md_inline(c['answer'])}</p></div>
+<p class="checked">{e(t['vs_checked']).replace('{date}', f'<time datetime="{checked}">{fmt_date(checked, code)}</time>')}</p>
+</div></section>
+{basis}
+<section class="vs-sec" aria-labelledby="t-h">
+<h2 id="t-h" class="h2">{e(t['vs_facts'])}</h2>
+<div class="tbl"><table class="cmp cmp2"><thead><tr><th scope="col">{e(t['cmp_feature'])}</th><th scope="col" class="us">OTP Valid</th><th scope="col">{e(name)}</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note">{e(t['vs_win_note'])}</p>
+</section>
+<section class="vs-sec" aria-labelledby="b-h">
+<h2 id="b-h" class="h2">{e(t['vs_better_h'])}</h2>
+<div class="cols">
+<article class="card"><h3>{e(t['vs_better_them'].replace('{app}', name))}</h3>{lst(c['them_better'])}<p class="pick">{e(c['pick_them'])}</p></article>
+<article class="card"><h3>{e(t['vs_better_us'])}</h3>{lst(c['us_better'])}<p class="pick">{e(c['pick_us'])}</p></article>
+</div></section>
+<section class="vs-sec" aria-labelledby="s-h">
+<h2 id="s-h" class="h2">{e(t['vs_switch_h'].replace('{app}', name))}</h2>
+<p class="lead mt">{e(c['switch_intro'])}</p>
+<ol class="steps3">{steps}</ol>
+<div class="importbar">{ICON['down']}<p>{e(t['vs_guide'])}</p><a href="{guide}">{e(t['vs_guide_link'])}</a></div>
+</section>
+<section class="vs-sec" aria-labelledby="f-h"><div class="faq">
+<h2 id="f-h" class="h2">{e(t['faq_h'])}</h2>
+{faq_html}
+</div></section>
+<section class="vs-sec" aria-labelledby="q-h">
+<h2 id="q-h" class="eyebrow">{e(t['vs_sources'].replace('{date}', fmt_date(checked, code)))}</h2>
+<ul class="srcs">{src}</ul>
+<p class="note">{e(t['cmp_disclaimer'])} {e(t['vs_fix'])} <a href="{ISSUES}">{e(t['vs_fix_link'])}</a>.</p>
+</section>
+{more}
+<section class="final" aria-labelledby="final-h">
+<div class="glow" aria-hidden="true"></div>
+<div style="position:relative">{LOGO.format(s=80)}</div>
+<h2 id="final-h">{e(c['final_a'])}<br><span class="shine">{e(c['final_b'])}</span></h2>
+<div class="ctas"><a class="btn btn-p" href="{LATEST}">{e(t['cta_download'])}</a><a class="btn btn-s" href="{guide}">{e(t['vs_guide_link'])}</a></div>
+</section>
+</main>
+"""
+    out += footer(code, t, depth)
+    return out
+
+
+def compare_index(code, t, comps):
+    depth = (0 if code == "en" else 1) + 1
+    r = rel(depth)
+    alternates = [(dict((l[0], l[1]) for l in LANGS)[x], page_url(x, "vs/")) for x in DOC_LANGS]
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "OTP Valid", "item": page_url(code)},
+        {"@type": "ListItem", "position": 2, "name": t["vs_title"], "item": page_url(code, "vs/")}]}
+    out = head(code, t, f"{t['vs_title']} | OTP Valid", t["vs_lead"], "vs/", depth, alternates, [crumbs])
+    out += nav(code, t, depth, lambda x: "vs/" if x in DOC_LANGS else "", home=False)
+    cards = "".join(f'<a class="card vs-card" href="{r}{prefix(code)}vs/{c["slug"]}/"><p class="eyebrow">OTP Valid vs.</p><h3>{e(c["app"].get("short", c["app"]["name"]))}</h3><p>{e(c["card"])}</p></a>' for c in comps)
+    out += f"""<main id="main" class="wrap" style="padding-top:60px;padding-bottom:100px">
+<h1 class="h2">{e(t['vs_title'])}</h1>
+<p class="lead mt">{e(t['vs_lead'])}</p>
+<div class="vs-grid">{cards}</div>
+</main>
+"""
+    out += footer(code, t, depth)
+    return out
+
+
 def legal_page(code, t, slug, title):
     depth = (0 if code == "en" else 1) + 1
     alternates = [(dict((l[0], l[1]) for l in LANGS)[c], page_url(c, f"{slug}/")) for c in DOC_LANGS]
@@ -592,6 +733,14 @@ def main():
             write(f"{prefix(code)}docs/{d['slug']}.md", f"# {d['title']}\n\n{d['description']}\n\n" +
                   "".join(f"{n+1}. {s}\n" for n, s in enumerate(d["steps"])) + "\n" + d["body"] + "\n")
             sitemap.append((f"docs/{d['slug']}/", [(dict((l[0], l[1]) for l in LANGS)[c], page_url(c, f"docs/{d['slug']}/")) for c in DOC_LANGS], code))
+        comps = compares_for(code)
+        if comps:
+            write(f"{prefix(code)}vs/index.html", compare_index(code, t, comps))
+            sitemap.append(("vs/", [(dict((l[0], l[1]) for l in LANGS)[c], page_url(c, "vs/")) for c in DOC_LANGS], code))
+        for c in comps:
+            write(f"{prefix(code)}vs/{c['slug']}/index.html", compare_page(code, t, c, [o for o in comps if o is not c]))
+            langs = [x for x in DOC_LANGS if (CONTENT / "compare" / x / f"{c['slug']}.json").exists()]
+            sitemap.append((f"vs/{c['slug']}/", [(dict((l[0], l[1]) for l in LANGS)[x], page_url(x, f"vs/{c['slug']}/")) for x in langs], code))
         for slug, key in (("privacy", "ft_privacy"),):
             write(f"{prefix(code)}{slug}/index.html", legal_page(code, t, slug, t[key]))
 
@@ -622,6 +771,7 @@ def main():
             f"- Download: {LATEST}", f"- Source code: {REPO}", f"- Languages: app in {APP_LANGS} languages; website in {len(ACTIVE)}", "",
             "## Docs", ""]
     llms += [f"- [{d['title']}]({SITE_URL}/docs/{d['slug']}.md): {d['description']}" for d in en_docs]
+    llms += ["", "## Comparisons", ""] + [f"- [{c['title']}]({SITE_URL}/vs/{c['slug']}/): {c['description']}" for c in compares_for("en")]
     llms += ["", "## Optional", "", f"- [Deutsche Dokumentation]({SITE_URL}/de/docs/)", f"- [Full English docs in one file]({SITE_URL}/llms-full.txt)", ""]
     write("llms.txt", "\n".join(llms))
     full = ["# OTP Valid documentation (English)", "", EN["facts_p"], ""]

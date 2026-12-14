@@ -69,5 +69,6 @@
 "machine_note": "",
 "docs_title": "Docs", "docs_search": "Docs durchsuchen", "docs_on_page": "Auf dieser Seite", "docs_updated": "Zuletzt geändert", "docs_edit": "Diese Seite auf GitHub bearbeiten", "docs_prev": "Zurück", "docs_next": "Weiter", "docs_only_en": "",
 "sec_start": "ERSTE SCHRITTE", "sec_switch": "WECHSELN", "sec_order": "ORDNUNG", "sec_safety": "SICHERHEIT",
+"vs_title": "Vergleiche", "vs_lead": "OTP Valid im Vergleich mit anderen Authenticator-Apps. Fair, mit Quellen und ehrlich, wo die andere App besser ist.", "vs_eyebrow": "Vergleich", "vs_short": "Kurz gesagt", "vs_checked": "Geprüft am {date} · Quellen unten", "vs_facts": "Die Fakten nebeneinander", "vs_win_note": "Grün markiert: hier hat eine App einen klaren Vorteil. Alles andere ist gleich oder Geschmackssache.", "vs_better_h": "Wo welche App besser ist", "vs_better_them": "Wo {app} besser ist", "vs_better_us": "Wo OTP Valid besser ist", "vs_switch_h": "Von {app} zu OTP Valid wechseln", "vs_guide": "Ausführliche Anleitung mit Screenshots in der Doku.", "vs_guide_link": "Zur Anleitung", "vs_sources": "Quellen · geprüft am {date}", "vs_fix": "Fehler gefunden?", "vs_fix_link": "Melde ihn auf GitHub", "vs_more": "Weitere Vergleiche", "vs_detail": "Ausführliche Vergleiche", "ft_compare": "Alle Vergleiche",
 "legal_placeholder": "Diese Seite wird gerade erstellt."
 }

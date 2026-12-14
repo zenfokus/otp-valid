@@ -1,0 +1,39 @@
+{
+  "title": "OTP Valid vs. Aegis: die Unterschiede im Vergleich",
+  "description": "OTP Valid basiert auf Aegis. Was gleich ist, was anders ist und welche App zu dir passt: Ordner, angeheftete Konten, nächster Code, Bezugsquellen.",
+  "answer": "Beide Apps nutzen denselben verschlüsselten Vault und dieselbe Sicherheitsbasis, denn OTP Valid baut auf Aegis auf. **Nimm Aegis**, wenn du die App aus Google Play oder F-Droid mit automatischen Updates willst. **Nimm OTP Valid**, wenn du viele Konten hast und Ordner, angeheftete Konten und den nächsten Code vor Ablauf möchtest.",
+  "basis_title": "OTP Valid ist ein Fork von Aegis",
+  "basis": "Die Verschlüsselung, das Vault-Format und viele Einstellungen stammen von den [Aegis-Entwicklern](https://github.com/beemdevelopment/aegis). Danke dafür. OTP Valid ändert vor allem Ansicht und Bedienung für lange Listen.",
+  "them_better": [
+    ["In den Stores", "Aegis gibt es in Google Play und F-Droid. Updates kommen automatisch. OTP Valid gibt es bisher nur als APK auf GitHub."],
+    ["Länger am Markt", "Aegis hat eine große Community, viele Übersetzer auf Crowdin und eine lange Geschichte."],
+    ["Hier entsteht die Sicherheitsbasis", "Vault-Format und Verschlüsselung werden bei Aegis entwickelt. OTP Valid übernimmt sie."],
+    ["Schlichte Liste", "Wer wenige Konten hat und keine Ordner braucht, vermisst bei Aegis nichts."]
+  ],
+  "us_better": [
+    ["Ordneransicht", "Konten liegen in Ordnern wie auf dem Homescreen, nicht nur hinter Filtern."],
+    ["Angeheftet", "Wichtige Konten stehen in einem eigenen Abschnitt ganz oben."],
+    ["Nächster Code", "Kurz vor Ablauf zeigt OTP Valid schon den folgenden Code. Kein Warten mehr."],
+    ["Bottom Sheets", "Kopieren, Bearbeiten und Anheften liegen in einem Blatt, das mit dem Daumen erreichbar ist."],
+    ["Import aus OTP Auth (iOS)", "Wechsel vom iPhone mit Ordnern, ohne Abtippen."]
+  ],
+  "pick_them": "Aegis passt zu dir, wenn du Store-Updates willst und wenige Konten hast.",
+  "pick_us": "OTP Valid passt zu dir, wenn du viele Konten ordnen willst.",
+  "switch_intro": "Dauert eine Minute. Gruppen werden zu Ordnern, Favoriten zu angehefteten Konten.",
+  "steps": [
+    "In Aegis unter **Einstellungen › Importieren und exportieren** einen verschlüsselten Export erstellen.",
+    "In OTP Valid **Aegis-Vault importieren** wählen oder später **Aus Datei importieren › Aegis**.",
+    "Passwort eingeben, importieren und ein paar Codes mit Aegis vergleichen."
+  ],
+  "switch_doc": "aegis",
+  "faq": [
+    ["Ist OTP Valid sicherer als Aegis?", "Nein, gleich sicher. OTP Valid nutzt Vault-Format, Verschlüsselung (AES-256-GCM) und Entsperrung von Aegis unverändert. Der Unterschied liegt in Bedienung und Ansicht."],
+    ["Kann ich meinen Aegis-Vault übernehmen?", "Ja. Exportiere in Aegis einen verschlüsselten Vault und importiere ihn in OTP Valid. Gruppen werden zu Ordnern, Favoriten erscheinen unter Angeheftet."],
+    ["Kann ich zurück zu Aegis wechseln?", "Ja. Backups von OTP Valid lassen sich in Aegis importieren. Du bist nicht festgelegt."],
+    ["Kann ich beide Apps gleichzeitig nutzen?", "Ja. OTP Valid hat eine eigene App-ID und installiert sich neben Aegis. So kannst du Codes vergleichen, bevor du Aegis entfernst."],
+    ["Stammt OTP Valid von den Aegis-Entwicklern?", "Nein. OTP Valid ist ein unabhängiges Projekt auf Basis von Aegis und steht in keiner Verbindung zu Beem Development."]
+  ],
+  "card": "Der Fork im Vergleich zum Original",
+  "final_a": "Probier es neben Aegis aus.",
+  "final_b": "Dein Vault kommt mit."
+}
