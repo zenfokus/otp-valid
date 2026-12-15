@@ -31,7 +31,7 @@ import java.util.Locale;
 
 public class AboutActivity extends AegisActivity {
 
-    private static final String GITHUB_OTPVALID_AUTHOR = "https://github.com/zenfokus";
+    private static final String GITHUB_OTPVALID_AUTHOR = "https://zenfokus.com";
     private static String WEBSITE_ALEXANDER = "https://alexbakker.me";
     private static String GITHUB_MICHAEL = "https://github.com/michaelschattgen";
 

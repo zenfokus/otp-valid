@@ -65,6 +65,11 @@ Export as encrypted or plain Aegis JSON, otpauth text file, or an HTML page with
 3. Install the APK. Updates only install over an APK signed with the same
    certificate.
 
+> **New application ID since 1.2.0:** OTP Valid is now `com.zenfokus.otpvalid`.
+> Older versions have a different application ID and cannot be updated to it.
+> Export an encrypted backup from the old version, install 1.2.0 and import the
+> backup. Then uninstall the old version.
+
 > **Before you switch:** export an encrypted backup from your current app first.
 > OTP Valid has its own application ID, so it installs next to Aegis.
 
@@ -129,7 +134,7 @@ coffee on Ko-fi. The link opens in your browser.
 
 ## Credits & License
 
-OTP Valid is developed by [zenfokus](https://github.com/zenfokus). It is a fork of
+OTP Valid is developed by [zenfokus](https://zenfokus.com). It is a fork of
 [Aegis Authenticator](https://github.com/beemdevelopment/Aegis) by Beem
 Development and its contributors, licensed under the GNU General Public License
 v3.0. The full history of Aegis is kept in this repository, and the Java package

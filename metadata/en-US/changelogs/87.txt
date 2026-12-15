@@ -1,0 +1,3 @@
+OTP Valid 1.2.0
+• New application ID com.zenfokus.otpvalid: older versions do not update to it. Export an encrypted backup, install 1.2.0, import the backup
+• Updates and links now point to github.com/zenfokus/otp-valid
