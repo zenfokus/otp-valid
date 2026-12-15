@@ -31,7 +31,7 @@ import java.util.Locale;
 
 public class AboutActivity extends AegisActivity {
 
-    private static final String GITHUB_OTPVALID_AUTHOR = "https://zenfokus.com";
+    private static final String OTPVALID_AUTHOR_URL = "https://otp-valid.com";
     private static String WEBSITE_ALEXANDER = "https://alexbakker.me";
     private static String GITHUB_MICHAEL = "https://github.com/michaelschattgen";
 
@@ -90,7 +90,7 @@ public class AboutActivity extends AegisActivity {
 
         findViewById(R.id.btn_privacy).setOnClickListener(v -> openUrl(Website.getPrivacyUrl(locale)));
 
-        findViewById(R.id.btn_otpvalid_author).setOnClickListener(v -> openUrl(GITHUB_OTPVALID_AUTHOR));
+        findViewById(R.id.btn_otpvalid_author).setOnClickListener(v -> openUrl(OTPVALID_AUTHOR_URL));
 
         View btnAlexander = findViewById(R.id.btn_alexander);
         btnAlexander.setOnClickListener(v -> openUrl(WEBSITE_ALEXANDER));

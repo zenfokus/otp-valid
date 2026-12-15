@@ -134,7 +134,7 @@ coffee on Ko-fi. The link opens in your browser.
 
 ## Credits & License
 
-OTP Valid is developed by [zenfokus](https://zenfokus.com). It is a fork of
+OTP Valid is developed by [zenfokus](https://otp-valid.com). It is a fork of
 [Aegis Authenticator](https://github.com/beemdevelopment/Aegis) by Beem
 Development and its contributors, licensed under the GNU General Public License
 v3.0. The full history of Aegis is kept in this repository, and the Java package
