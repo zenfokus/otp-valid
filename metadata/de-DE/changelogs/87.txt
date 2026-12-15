@@ -1,3 +1,8 @@
 OTP Valid 1.2.0
-• Neue App-ID com.zenfokus.otpvalid: ältere Versionen aktualisieren nicht auf diese. Verschlüsseltes Backup exportieren, 1.2.0 installieren, Backup importieren
+• Geheimmodus verbirgt Codes, umschaltbar in der Symbolleiste
+• Wiederherstellungscodes pro Konto
+• Code in großen Ziffern anzeigen
+• Countdown als Ring, Ring mit Zahl oder nur Zahl
+• Kopierte Codes verlassen die Zwischenablage nach einstellbarer Zeit
+• Neue App-ID com.zenfokus.otpvalid: ältere Versionen aktualisieren nicht. Backup exportieren, 1.2.0 installieren, Backup importieren
 • Updates und Links zeigen auf github.com/zenfokus/otp-valid

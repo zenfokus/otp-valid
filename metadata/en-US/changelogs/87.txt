@@ -1,3 +1,8 @@
 OTP Valid 1.2.0
-• New application ID com.zenfokus.otpvalid: older versions do not update to it. Export an encrypted backup, install 1.2.0, import the backup
-• Updates and links now point to github.com/zenfokus/otp-valid
+• Secret Mode hides codes, switchable from the toolbar
+• Recovery codes per account
+• Large-digit view of a code
+• Countdown as ring, ring with number or number only
+• Copied codes leave the clipboard after a set time
+• New app ID com.zenfokus.otpvalid: older versions do not update to it. Export a backup, install 1.2.0, import it
+• Updates and links point to github.com/zenfokus/otp-valid
