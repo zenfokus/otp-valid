@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTP Valid – Android için klasörlü, açık kaynak 2FA doğrulayıcı</title>
+<meta name="description" content="Android için ücretsiz, açık kaynak iki adımlı doğrulayıcı. Klasörler, sabitlenmiş hesaplar, arama ve sonraki kod ile yüzlerce TOTP kodunu düzenli tutar. Aegis tabanlı, GPL-3.0.">
+<link rel="canonical" href="https://otp-valid.com/tr/">
+<link rel="alternate" hreflang="en" href="https://otp-valid.com/"><link rel="alternate" hreflang="de" href="https://otp-valid.com/de/"><link rel="alternate" hreflang="es" href="https://otp-valid.com/es/"><link rel="alternate" hreflang="fr" href="https://otp-valid.com/fr/"><link rel="alternate" hreflang="it" href="https://otp-valid.com/it/"><link rel="alternate" hreflang="ja" href="https://otp-valid.com/ja/"><link rel="alternate" hreflang="ko" href="https://otp-valid.com/ko/"><link rel="alternate" hreflang="nl" href="https://otp-valid.com/nl/"><link rel="alternate" hreflang="pl" href="https://otp-valid.com/pl/"><link rel="alternate" hreflang="pt-BR" href="https://otp-valid.com/pt-br/"><link rel="alternate" hreflang="ru" href="https://otp-valid.com/ru/"><link rel="alternate" hreflang="tr" href="https://otp-valid.com/tr/"><link rel="alternate" hreflang="uk" href="https://otp-valid.com/uk/"><link rel="alternate" hreflang="zh-CN" href="https://otp-valid.com/zh-cn/"><link rel="alternate" hreflang="x-default" href="https://otp-valid.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OTP Valid">
+<meta property="og:title" content="OTP Valid – Android için klasörlü, açık kaynak 2FA doğrulayıcı">
+<meta property="og:description" content="Android için ücretsiz, açık kaynak iki adımlı doğrulayıcı. Klasörler, sabitlenmiş hesaplar, arama ve sonraki kod ile yüzlerce TOTP kodunu düzenli tutar. Aegis tabanlı, GPL-3.0.">
+<meta property="og:url" content="https://otp-valid.com/tr/">
+<meta property="og:image" content="https://otp-valid.com/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OTP Valid", "url": "https://otp-valid.com/tr/", "description": "Android için ücretsiz, açık kaynak iki adımlı doğrulayıcı. Klasörler, sabitlenmiş hesaplar, arama ve sonraki kod ile yüzlerce TOTP kodunu düzenli tutar. Aegis tabanlı, GPL-3.0.", "applicationCategory": "SecurityApplication", "operatingSystem": "Android 6.0+", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/zenfokus/otp-valid/releases/latest", "codeRepository": "https://github.com/zenfokus/otp-valid", "image": "https://otp-valid.com/img/og.png", "inLanguage": ["en", "de", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN"], "isBasedOn": {"@type": "SoftwareApplication", "name": "Aegis Authenticator", "url": "https://github.com/beemdevelopment/aegis"}, "featureList": ["Klasör", "Sabitlenmiş hesaplar", "Arama", "Süre dolmadan sonraki kod", "Klasörlerle içe aktarma", "Şifreli", "Yedekler"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "tr", "mainEntity": [{"@type": "Question", "name": "OTP Valid ücretsiz mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. OTP Valid ücretsizdir, reklamsızdır ve GPL-3.0 ile açık kaynaktır."}}, {"@type": "Question", "name": "iOS’taki OTP Auth’tan Android’e nasıl geçerim?", "acceptedAnswer": {"@type": "Answer", "text": "OTP Auth’ta şifreli bir yedek (.otpauthdb) oluştur, Android telefonuna kopyala ve OTP Valid’de Ayarlar › İçe ve dışa aktar bölümünden içe aktar. Klasörler korunur."}}, {"@type": "Question", "name": "Aegis vault’umu kullanmaya devam edebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. OTP Valid, Aegis vault biçimini kullanır. Bir Aegis yedeğini içe aktarabilirsin, Aegis de OTP Valid yedeklerini açabilir."}}, {"@type": "Question", "name": "Aegis’ten farkı ne?", "acceptedAnswer": {"@type": "Answer", "text": "OTP Valid, Aegis üzerine kuruludur ve tüm ayarlarını korur. Klasör görünümü, sabitlenmiş hesaplar, sonraki kod, alt paneller ve uzun listeler için daha sakin bir tasarım ekler."}}, {"@type": "Question", "name": "Telefonumu kaybedersem ne olur?", "acceptedAnswer": {"@type": "Answer", "text": "Kodların yalnızca cihazda. Otomatik yedeklemeyi aç ve bir kopyayı güvenli bir yerde tut, örneğin bilgisayarında ya da kendi bulut depolamanda."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "OTP Valid", "url": "https://otp-valid.com/", "inLanguage": "tr"}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="hdr"><nav class="nav" aria-label="OTP Valid">
+<a class="brand" href="../tr/"><svg width="30" height="30" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg>OTP Valid</a>
+<div class="nav-links"><a href="#views">Ekranlar</a><a href="#tour">Tur</a><a href="#demo">Dene</a><a href="#compare">Karşılaştırma</a><a href="../docs/">Belgeler</a></div>
+<div class="nav-end"><details class="lang"><summary aria-label="Dil seç: Türkçe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>TR<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><nav class="lang-panel" aria-label="Dil seç"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../tr/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a><a href="../uk/" hreflang="uk" lang="uk">Українська</a><a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN">简体中文</a></nav></details><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">APK indir</a></div>
+</nav></header>
+<main id="main">
+<section class="hero">
+<div class="hero-grid" aria-hidden="true" data-depth="-8"></div>
+<div class="hero-glow layer" aria-hidden="true" data-depth="-24"><div class="blob blob1"></div><div class="blob blob2"></div></div>
+<div class="hero-in">
+<div class="hero-copy">
+<h1>Yüzlerce kod.<br><span class="shine">Sıfır karmaşa.</span></h1>
+<p class="lead">Düzenli kalan açık kaynak Android doğrulayıcı: klasörler, sabitlenmiş hesaplar, her şeyde arama ve ihtiyaç duymadan önce sonraki kod.</p>
+<div class="ctas" id="download"><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">APK’yı GitHub’dan indir</a><a class="btn btn-s" href="#demo">Tarayıcıda dene</a></div>
+<p class="meta">Android 6.0+ · GPL-3.0 · Aegis tabanlı · izleme yok</p>
+</div>
+<div class="stage">
+<div class="layer l-phone" data-depth="14" data-rot="8" style="transform:perspective(1400px) rotateY(-14deg) rotateX(6deg)"><div class="bob"><div class="phone"><div class="scr"><img src="../img/screens/en/01-vault.webp" alt="Sabitlenmiş hesaplar ve klasörlerle OTP Valid vault’u" width="640" height="1428" fetchpriority="high"></div></div></div></div>
+<div class="layer l-card" data-depth="34"><div class="bob2"><div class="codecard" aria-hidden="true"><div class="who">Acme Cloud · alex@example.com</div>
+<div class="codes mono"><span class="now" data-code="1">000 000</span><span class="nx" data-code="1" data-next data-near>000 000</span></div>
+<div class="row"><span data-left="{n} sn kaldı"></span><span class="nxl" data-near>SONRAKİ</span></div></div></div></div>
+<div class="layer l-badge" data-depth="46" aria-hidden="true"><div class="bob3"><div class="toastchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Kod kopyalandı</div></div></div>
+<div class="layer l-folder" data-depth="26" aria-hidden="true"><div class="bob4"><div class="folderchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Sunucular <span style="color:#9AA3AD">7</span></div></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-label="Rakamlarla OTP Valid"><div class="wrap" style="padding:0"><dl class="stats rv">
+<div><dt>dil</dt><dd>41</dd></div><div><dt>izleyici</dt><dd>0</dd></div><div><dt>gerekli hesap</dt><dd>0</dd></div><div><dt>sonsuza dek</dt><dd>0 €</dd></div><div><dt>açık kaynak</dt><dd>GPL-3.0</dd></div>
+</dl></div></section>
+
+<section id="views" class="views" aria-labelledby="views-h" data-views>
+<h2 id="views-h" class="h2 rv">Her ekran.<br><span class="dim">Gerçek uygulamadan.</span></h2>
+<div class="tabs" role="tablist" aria-label="Ekranlar"><button type="button" role="tab" id="tab-vault" aria-controls="view-panel" aria-selected="true" tabindex="0" data-text="Sabitlenmiş hesaplar üstte, sayılarıyla klasörlerin altta.">Vault</button><button type="button" role="tab" id="tab-folder" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="Tek klasör, tüm kodları. Kopyalamak için dokun.">Klasör</button><button type="button" role="tab" id="tab-account" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="Uzun basma: kod, sonraki kod, QR olarak paylaş, sabitle, düzenle.">Hesap</button><button type="button" role="tab" id="tab-search" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="Hizmet, hesap, not ve klasörde aynı anda arar.">Arama</button><button type="button" role="tab" id="tab-import" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="Klasöre göre önizleme, tek tek hesapların seçimini kaldır.">İçe aktar</button><button type="button" role="tab" id="tab-light" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="AMOLED siyah, koyu, açık ve Material You." data-light>Açık</button></div>
+<div class="vstage" id="view-panel" role="tabpanel"><div class="vglow" aria-hidden="true"></div><div class="phone"><div class="scr"><img src="../img/screens/en/01-vault.webp" alt="Sabitlenmiş hesaplar ve klasörlerle OTP Valid vault’u" width="640" height="1428" loading="lazy" decoding="async" class="on"><img src="../img/screens/en/02-folder.webp" alt="Yedi hesap ve hizmet logoları içeren klasör" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/03-account-sheet.webp" alt="Geçerli ve sonraki kodu gösteren hesap paneli" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/04-search.webp" alt="Tüm klasörlerdeki arama sonuçları" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/05-import.webp" alt="Klasöre göre gruplanmış içe aktarma önizlemesi" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/06-vault-light.webp" alt="Açık temada vault" width="640" height="1428" loading="lazy" decoding="async"></div></div></div>
+<p class="tabtext" aria-live="polite">Sabitlenmiş hesaplar üstte, sayılarıyla klasörlerin altta.</p>
+</section>
+
+<section id="tour" class="tour" aria-labelledby="tour-h">
+<div class="tour-in">
+<div class="tour-copy">
+<h2 id="tour-h" class="h2">Bir kaydırma.<br>Bir dokunuş.<br><span class="dim">Bitti.</span></h2>
+<div class="bar" aria-hidden="true"><i></i></div>
+<div class="steps">
+<div class="t1"><h3>Vault’un bir bakışta</h3><p>Sabitlenmiş hesaplar üstte, sayılarıyla klasörlerin altta.</p></div>
+<div class="t2"><h3>Klasörü aç, koda dokun</h3><p>Dokunmak kopyalar. Sabitlemek için sağa, taşımak için sola kaydır.</p></div>
+<div class="t3"><h3>Sonraki kod zaten hazır</h3><p>Uzun basma hesabı açar. Süre dolmadan hemen önce sonraki kod belirir.</p></div>
+</div>
+</div>
+<div class="tour-phone"><div class="phone tp" style="width:320px"><div class="scr">
+<img class="s1" src="../img/screens/en/01-vault.webp" alt="Sabitlenmiş hesaplar ve klasörlerle OTP Valid vault’u" width="640" height="1428" loading="lazy">
+<img class="s2" src="../img/screens/en/02-folder.webp" alt="Yedi hesap ve hizmet logoları içeren klasör" width="640" height="1428" loading="lazy">
+<img class="s3" src="../img/screens/en/03-account-sheet.webp" alt="Geçerli ve sonraki kodu gösteren hesap paneli" width="640" height="1428" loading="lazy">
+</div></div></div>
+</div>
+</section>
+
+<section id="demo" class="demo" aria-labelledby="demo-h">
+<div class="vglow" aria-hidden="true" style="width:900px;height:900px"></div>
+<div class="demo-in">
+<div class="demo-copy rv">
+<p class="eyebrow">Canlı demo</p>
+<h2 id="demo-h" class="h2">Dene.<br><span class="dim">Hemen burada.</span></h2>
+<ol><li>Müşteriler klasörünü aç</li><li>“bank” veya “server” ara</li><li>Kodunu kopyalamak için bir hesaba dokun</li><li>Sık kullandıklarını sabitle</li></ol>
+<p class="meta">Bu sayfadaki tüm hesaplar ve kodlar, ekran görüntüleri dahil, uydurmadır.</p>
+</div>
+<div class="dphone"><div class="dscr">
+<div class="dtop"><button type="button" class="ibtn dback" aria-label="Geri" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<label class="dsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Ara</span><input type="search" placeholder="Ara" autocomplete="off"></label></div>
+<div class="dtitle" aria-live="polite">Vault</div>
+<div class="dlist"></div>
+<div class="dfoot"><svg class="ring" width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#22262A" stroke-width="3"/><circle class="p" cx="10" cy="10" r="7" fill="none" stroke="#93B4D6" stroke-width="3" stroke-dasharray="44" stroke-dashoffset="0"/></svg><span data-left="{n} sn sonra yeni kodlar"></span></div>
+<div class="dtoast" role="status"><div class="toastchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span></span></div></div>
+</div></div>
+<script type="application/json" id="demo-data">{"t": {"d_copy": "kodu kopyala", "d_copied": "Kod kopyalandı", "d_pin": "Sabitle", "d_unpin": "Sabitlemeyi kaldır", "d_pin_done": "Sabitlendi", "d_unpin_done": "Sabitleme kaldırıldı", "d_title_search": "Arama", "d_hits": "SONUÇLAR", "d_nohits": "Sonuç yok", "d_accounts": "HESAPLAR", "d_pinned": "SABİTLENMİŞ", "d_folders": "KLASÖRLERİM"}, "pinned": ["Acme Cloud", "Contoso Mail"], "folders": [{"name": "İş", "items": [["Acme Cloud", "alex@example.com"], ["Northwind", "team@example.org"], ["Fabrikam VPN", "alex"], ["Litware CRM", "alex@example.com"], ["Proseware Git", "alexm"], ["Tailspin Tickets", "alex@example.com"]]}, {"name": "Müşteriler", "items": [["Contoso Mail", "alex@example.org"], ["Woodgrove Bank", "client-0142"], ["Coho Winery", "shop@example.net"], ["Wingtip Toys", "admin"], ["Relecloud", "alex@example.com"], ["Adventure Works", "ops@example.com"], ["Lucerne Publishing", "editor"]]}, {"name": "Sunucular", "items": [["Server 01", "root"], ["Server 02", "root"], ["NAS", "admin"], ["Router", "admin"], ["Monitoring", "alex"], ["Mail server", "postmaster"]]}, {"name": "Kişisel", "items": [["Fourth Coffee", "alex@example.com"], ["Alpine Ski House", "alex"], ["Wide World Bank", "****4711"], ["Blue Yonder Air", "alex@example.com"]]}]}</script>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="facts-h"><div class="wrap" style="padding:0"><div class="facts rv">
+<div style="flex:2 1 520px"><h2 id="facts-h" class="eyebrow">Kısaca</h2><p>OTP Valid, Android için ücretsiz ve açık kaynak bir doğrulayıcı uygulamasıdır. Tek kullanımlık kodlar (TOTP ve HOTP) üretir, bunları cihazda şifreli saklar ve hesapları klasörlerde düzenler. OTP Valid, Aegis Authenticator tabanlıdır ve GPL-3.0 ile lisanslanmıştır.</p></div>
+<dl><div><dt>Platform</dt><dd>Android 6.0+</dd></div><div><dt>Lisans</dt><dd>GPL-3.0</dd></div><div><dt>Fiyat</dt><dd>Ücretsiz</dd></div><div><dt>Yöntemler</dt><dd>TOTP, HOTP, Steam</dd></div></dl>
+</div></div></section>
+
+<section class="sec" aria-labelledby="feat-h"><div class="wrap" style="padding:0">
+<h2 id="feat-h" class="h2 rv">Her şey içinde.</h2>
+<div class="grid3"><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><h3>Klasörlerle içe aktarma</h3><p>Aegis, OTP Auth, 2FAS, Google Authenticator, Bitwarden ve daha fazlasından.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Şifreli</h3><p>Parola, parmak izi, otomatik kilit ve ekran koruması.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/></svg><h3>Yedekler</h3><p>Otomatik ve sürümlü, Aegis uyumlu biçimde.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#93B4D6"/></svg><h3>Temalar</h3><p>AMOLED siyah, koyu, açık ve Material You.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><h3>Simge paketleri</h3><p>Hizmetlerin için logolar, yalnızca istersen resmi kaynaktan indirilir.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg><h3>Açık kaynak</h3><p>GPL-3.0, kaynak kodu GitHub’da, Aegis üzerine kurulu.</p></article></div>
+</div></section>
+
+<section class="sec" aria-labelledby="priv-h"><div class="wrap" style="padding:0"><div class="privacy rv">
+<svg class="bg" viewBox="0 0 108 108" aria-hidden="true"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" fill="none" stroke="#6FA3D8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 id="priv-h" class="h2" style="position:relative">Kodların sende kalır.</h2>
+<p>Reklam yok, analiz yok, hesap yok. Uygulama yalnızca simge paketi indirmek ve izin verirsen GitHub’da güncelleme aramak için internete bağlanır.</p>
+<a href="../privacy/">Gizlilik politikası</a>
+</div></div></section>
+
+<section id="compare" class="sec" aria-labelledby="cmp-h"><div class="wrap" style="padding:0">
+<h2 id="cmp-h" class="h2 rv">Karşılaştırma</h2>
+<p class="lead mt">Android için popüler doğrulayıcı uygulamalar bir bakışta. 2026-12-11 itibarıyla.</p>
+<div class="tbl rv"><table class="cmp"><thead><tr><th scope="col">Özellik</th><th scope="col" class="us">OTP Valid</th><th scope="col">Aegis</th><th scope="col">FreeOTP+</th><th scope="col">2FAS</th><th scope="col">Ente Auth</th><th scope="col">Google Authenticator</th></tr></thead><tbody><tr><th scope="row">Açık kaynak</th><td class="us">GPL-3.0</td><td>GPL-3.0</td><td>Apache-2.0</td><td>GPL-3.0</td><td>AGPL-3.0</td><td>Hayır</td></tr><tr><th scope="row">Klasörler veya gruplar</th><td class="us">Klasör görünümü</td><td>Gruplar</td><td>Kategoriler</td><td>Gruplar</td><td>Etiketler</td><td>Hayır</td></tr><tr><th scope="row">Sabitlenmiş hesaplar</th><td class="us">Evet</td><td>Favoriler</td><td>bilgi yok</td><td>bilgi yok</td><td>Evet</td><td>bilgi yok</td></tr><tr><th scope="row">Süre dolmadan sonraki kod</th><td class="us">Evet</td><td>Hayır</td><td>bilgi yok</td><td>bilgi yok</td><td>Evet</td><td>bilgi yok</td></tr><tr><th scope="row">Şifreli depolama</th><td class="us">Evet</td><td>Evet</td><td>Evet</td><td>Evet</td><td>Evet</td><td>bilgi yok</td></tr><tr><th scope="row">Hesapsız çalışır</th><td class="us">Evet</td><td>Evet</td><td>Evet</td><td>Evet</td><td>Evet, çevrimdışı mod</td><td>Evet</td></tr><tr><th scope="row">Bulut eşitleme</th><td class="us">Hayır, yerel yedekler</td><td>Hayır, yerel yedekler</td><td>Google Drive’a dışa aktarma</td><td>İsteğe bağlı</td><td>Evet, uçtan uca şifreli</td><td>Evet, Google hesabıyla</td></tr><tr><th scope="row">Platformlar</th><td class="us">Android</td><td>Android</td><td>Android</td><td>Android, iOS</td><td>Mobil, web, masaüstü</td><td>Android, iOS</td></tr></tbody></table></div>
+<p class="note">bilgi yok: geliştiriciden bir açıklama bulamadık. Kaynaklar: <a href="https://github.com/beemdevelopment/aegis">Aegis</a> · <a href="https://f-droid.org/packages/org.liberty.android.freeotpplus/">FreeOTP+</a> · <a href="https://openalternative.co/2fas">2FAS</a> · <a href="https://ente.com/auth/">Ente Auth</a></p>
+<div class="importbar rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><p>Yeniden yazmadan geçiş: OTP Valid; Aegis, klasörleriyle OTP Auth (iOS), 2FAS, FreeOTP, FreeOTP+, Google Authenticator, Bitwarden, Ente Auth, Proton Authenticator ve daha fazlasından içe aktarır.</p><a href="../docs/other-apps/">İçe aktarma rehberi</a></div>
+<p class="note">Adı geçen uygulamalar kendi geliştiricilerinin ürünleridir. OTP Valid’in onlarla bir bağı yoktur. <a href="../vs/">Detailed comparisons</a></p>
+</div></section>
+
+<section id="faq" class="sec" aria-labelledby="faq-h"><div class="faq">
+<h2 id="faq-h" class="h2 rv">Sorular ve yanıtlar.</h2>
+<details open><summary>OTP Valid ücretsiz mi?</summary><p>Evet. OTP Valid ücretsizdir, reklamsızdır ve GPL-3.0 ile açık kaynaktır.</p></details><details><summary>iOS’taki OTP Auth’tan Android’e nasıl geçerim?</summary><p>OTP Auth’ta şifreli bir yedek (.otpauthdb) oluştur, Android telefonuna kopyala ve OTP Valid’de Ayarlar › İçe ve dışa aktar bölümünden içe aktar. Klasörler korunur.</p></details><details><summary>Aegis vault’umu kullanmaya devam edebilir miyim?</summary><p>Evet. OTP Valid, Aegis vault biçimini kullanır. Bir Aegis yedeğini içe aktarabilirsin, Aegis de OTP Valid yedeklerini açabilir.</p></details><details><summary>Aegis’ten farkı ne?</summary><p>OTP Valid, Aegis üzerine kuruludur ve tüm ayarlarını korur. Klasör görünümü, sabitlenmiş hesaplar, sonraki kod, alt paneller ve uzun listeler için daha sakin bir tasarım ekler.</p></details><details><summary>Telefonumu kaybedersem ne olur?</summary><p>Kodların yalnızca cihazda. Otomatik yedeklemeyi aç ve bir kopyayı güvenli bir yerde tut, örneğin bilgisayarında ya da kendi bulut depolamanda.</p></details>
+</div></section>
+
+<section class="sec"><div class="wrap" style="padding:0"><div class="star rv"><svg class="st" width="30" height="30" viewBox="0 0 24 24" fill="#E3B341" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z"/></svg><p>OTP Valid’i sevdin mi? GitHub’daki bir yıldız başkalarının onu bulmasına yardımcı olur.</p><a class="btn btn-w" href="https://github.com/zenfokus/otp-valid"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub’da Star ver</a></div></div></section>
+
+<section class="final" aria-labelledby="final-h">
+<div class="glow" aria-hidden="true"></div>
+<div style="position:relative"><svg width="96" height="96" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg></div>
+<h2 id="final-h">Kodların için<br><span class="shine">düzen.</span></h2>
+<div class="ctas"><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">APK’yı GitHub’dan indir</a><a class="btn btn-s" href="../docs/">Belgeleri oku</a></div>
+<p class="meta">Android 6.0+ · ücretsiz · hesap yok</p>
+</section>
+</main>
+<footer class="ftr">
+<div class="ftr-in">
+<div class="ftr-brand"><p class="brand"><svg width="28" height="28" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg>OTP Valid</p><p>Android için açık kaynak doğrulayıcı. Beem Development’ın Aegis Authenticator’ı tabanlı.</p></div>
+<div><h2>UYGULAMA</h2><ul><li><a href="https://github.com/zenfokus/otp-valid/releases/latest">İndir</a></li><li><a href="https://github.com/zenfokus/otp-valid/releases">Sürümler</a></li><li><a href="https://github.com/zenfokus/otp-valid">Kaynak kodu</a></li><li><a href="https://github.com/zenfokus/otp-valid/releases">Değişiklikler</a></li></ul></div>
+<div><h2>GEÇİŞ</h2><ul><li><a href="../docs/otp-auth/">OTP Auth’tan</a></li><li><a href="../docs/aegis/">Aegis’ten</a></li><li><a href="../docs/google-authenticator/">Google Authenticator’dan</a></li><li><a href="../docs/other-apps/">Diğer uygulamalardan</a></li><li><a href="../vs/">All comparisons</a></li></ul></div>
+<div><h2>YARDIM</h2><ul><li><a href="../docs/">Belgeler</a></li><li><a href="../tr/#faq">SSS</a></li><li><a href="../docs/backups/">Yedekler</a></li><li><a href="https://github.com/zenfokus/otp-valid/issues">Hata bildir</a></li></ul></div>
+<div><h2>YASAL</h2><ul><li><a href="../privacy/">Gizlilik</a></li><li><a href="https://github.com/zenfokus/otp-valid/blob/main/LICENSE">Lisans (GPL-3.0)</a></li></ul></div>
+</div>
+<p class="mnote">Bu sayfa yapay zekâ yardımıyla çevrildi. Bir şey tuhaf geliyorsa GitHub’da bize bildir.</p>
+<div class="ftr-bot"><span>Markalar ve logolar sahiplerine aittir. Adı geçen sağlayıcılarla bağlantı veya onların onayı yoktur.</span><span>© 2026 OTP Valid · GPL-3.0</span></div>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

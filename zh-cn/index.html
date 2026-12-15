@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTP Valid – 支持文件夹的开源 Android 双重验证器</title>
+<meta name="description" content="免费开源的 Android 双重验证应用。借助文件夹、置顶账户、搜索和下一个验证码，即使有数百个 TOTP 验证码也井井有条。基于 Aegis，GPL-3.0。">
+<link rel="canonical" href="https://otp-valid.com/zh-cn/">
+<link rel="alternate" hreflang="en" href="https://otp-valid.com/"><link rel="alternate" hreflang="de" href="https://otp-valid.com/de/"><link rel="alternate" hreflang="es" href="https://otp-valid.com/es/"><link rel="alternate" hreflang="fr" href="https://otp-valid.com/fr/"><link rel="alternate" hreflang="it" href="https://otp-valid.com/it/"><link rel="alternate" hreflang="ja" href="https://otp-valid.com/ja/"><link rel="alternate" hreflang="ko" href="https://otp-valid.com/ko/"><link rel="alternate" hreflang="nl" href="https://otp-valid.com/nl/"><link rel="alternate" hreflang="pl" href="https://otp-valid.com/pl/"><link rel="alternate" hreflang="pt-BR" href="https://otp-valid.com/pt-br/"><link rel="alternate" hreflang="ru" href="https://otp-valid.com/ru/"><link rel="alternate" hreflang="tr" href="https://otp-valid.com/tr/"><link rel="alternate" hreflang="uk" href="https://otp-valid.com/uk/"><link rel="alternate" hreflang="zh-CN" href="https://otp-valid.com/zh-cn/"><link rel="alternate" hreflang="x-default" href="https://otp-valid.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OTP Valid">
+<meta property="og:title" content="OTP Valid – 支持文件夹的开源 Android 双重验证器">
+<meta property="og:description" content="免费开源的 Android 双重验证应用。借助文件夹、置顶账户、搜索和下一个验证码，即使有数百个 TOTP 验证码也井井有条。基于 Aegis，GPL-3.0。">
+<meta property="og:url" content="https://otp-valid.com/zh-cn/">
+<meta property="og:image" content="https://otp-valid.com/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OTP Valid", "url": "https://otp-valid.com/zh-cn/", "description": "免费开源的 Android 双重验证应用。借助文件夹、置顶账户、搜索和下一个验证码，即使有数百个 TOTP 验证码也井井有条。基于 Aegis，GPL-3.0。", "applicationCategory": "SecurityApplication", "operatingSystem": "Android 6.0+", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/zenfokus/otp-valid/releases/latest", "codeRepository": "https://github.com/zenfokus/otp-valid", "image": "https://otp-valid.com/img/og.png", "inLanguage": ["en", "de", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN"], "isBasedOn": {"@type": "SoftwareApplication", "name": "Aegis Authenticator", "url": "https://github.com/beemdevelopment/aegis"}, "featureList": ["文件夹", "置顶账户", "搜索", "过期前显示下一个验证码", "连同文件夹导入", "加密", "备份"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN", "mainEntity": [{"@type": "Question", "name": "OTP Valid 免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。OTP Valid 免费、无广告，并以 GPL-3.0 开源。"}}, {"@type": "Question", "name": "如何从 iOS 上的 OTP Auth 迁移到 Android？", "acceptedAnswer": {"@type": "Answer", "text": "在 OTP Auth 中创建加密备份（.otpauthdb），复制到 Android 手机，然后在 OTP Valid 的 设置 › 导入和导出 中导入。文件夹会保留。"}}, {"@type": "Question", "name": "我还能继续使用 Aegis 的 Vault 吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。OTP Valid 使用 Aegis 的 Vault 格式。你可以导入 Aegis 备份，Aegis 也能打开 OTP Valid 的备份。"}}, {"@type": "Question", "name": "和 Aegis 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "OTP Valid 基于 Aegis，保留了它的全部设置，并新增文件夹视图、置顶账户、下一个验证码、底部面板，以及更适合长列表的简洁设计。"}}, {"@type": "Question", "name": "手机丢了怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "你的验证码只存储在设备上。请开启自动备份，并把副本放在安全的地方，例如电脑或你自己的云存储中。"}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "OTP Valid", "url": "https://otp-valid.com/", "inLanguage": "zh-CN"}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="hdr"><nav class="nav" aria-label="OTP Valid">
+<a class="brand" href="../zh-cn/"><svg width="30" height="30" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg>OTP Valid</a>
+<div class="nav-links"><a href="#views">界面</a><a href="#tour">导览</a><a href="#demo">试用</a><a href="#compare">对比</a><a href="../docs/">文档</a></div>
+<div class="nav-end"><details class="lang"><summary aria-label="选择语言: 简体中文"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>ZH-CN<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><nav class="lang-panel" aria-label="选择语言"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../tr/" hreflang="tr" lang="tr">Türkçe</a><a href="../uk/" hreflang="uk" lang="uk">Українська</a><a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文</a></nav></details><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">下载 APK</a></div>
+</nav></header>
+<main id="main">
+<section class="hero">
+<div class="hero-grid" aria-hidden="true" data-depth="-8"></div>
+<div class="hero-glow layer" aria-hidden="true" data-depth="-24"><div class="blob blob1"></div><div class="blob blob2"></div></div>
+<div class="hero-in">
+<div class="hero-copy">
+<h1>数百个验证码。<br><span class="shine">毫不混乱。</span></h1>
+<p class="lead">始终井然有序的开源 Android 验证器：文件夹、置顶账户、全局搜索，并在你需要之前显示下一个验证码。</p>
+<div class="ctas" id="download"><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">从 GitHub 下载 APK</a><a class="btn btn-s" href="#demo">在浏览器中试用</a></div>
+<p class="meta">Android 6.0+ · GPL-3.0 · 基于 Aegis · 无跟踪</p>
+</div>
+<div class="stage">
+<div class="layer l-phone" data-depth="14" data-rot="8" style="transform:perspective(1400px) rotateY(-14deg) rotateX(6deg)"><div class="bob"><div class="phone"><div class="scr"><img src="../img/screens/en/01-vault.webp" alt="带置顶账户和文件夹的 OTP Valid Vault" width="640" height="1428" fetchpriority="high"></div></div></div></div>
+<div class="layer l-card" data-depth="34"><div class="bob2"><div class="codecard" aria-hidden="true"><div class="who">Acme Cloud · alex@example.com</div>
+<div class="codes mono"><span class="now" data-code="1">000 000</span><span class="nx" data-code="1" data-next data-near>000 000</span></div>
+<div class="row"><span data-left="剩余 {n} 秒"></span><span class="nxl" data-near>下一个</span></div></div></div></div>
+<div class="layer l-badge" data-depth="46" aria-hidden="true"><div class="bob3"><div class="toastchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>验证码已复制</div></div></div>
+<div class="layer l-folder" data-depth="26" aria-hidden="true"><div class="bob4"><div class="folderchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>服务器 <span style="color:#9AA3AD">7</span></div></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-label="数说 OTP Valid"><div class="wrap" style="padding:0"><dl class="stats rv">
+<div><dt>种语言</dt><dd>41</dd></div><div><dt>跟踪器</dt><dd>0</dd></div><div><dt>需要的账户</dt><dd>0</dd></div><div><dt>永久免费</dt><dd>0 €</dd></div><div><dt>开源</dt><dd>GPL-3.0</dd></div>
+</dl></div></section>
+
+<section id="views" class="views" aria-labelledby="views-h" data-views>
+<h2 id="views-h" class="h2 rv">每个界面。<br><span class="dim">都来自真实应用。</span></h2>
+<div class="tabs" role="tablist" aria-label="界面"><button type="button" role="tab" id="tab-vault" aria-controls="view-panel" aria-selected="true" tabindex="0" data-text="置顶账户在上，下面是带数量的文件夹。">Vault</button><button type="button" role="tab" id="tab-folder" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="一个文件夹，全部验证码。轻点即可复制。">文件夹</button><button type="button" role="tab" id="tab-account" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="长按：验证码、下一个验证码、以二维码分享、置顶、编辑。">账户</button><button type="button" role="tab" id="tab-search" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="同时搜索服务、账户、备注和文件夹。">搜索</button><button type="button" role="tab" id="tab-import" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="按文件夹预览，可取消勾选单个账户。">导入</button><button type="button" role="tab" id="tab-light" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="AMOLED 纯黑、深色、浅色和 Material You。" data-light>浅色</button></div>
+<div class="vstage" id="view-panel" role="tabpanel"><div class="vglow" aria-hidden="true"></div><div class="phone"><div class="scr"><img src="../img/screens/en/01-vault.webp" alt="带置顶账户和文件夹的 OTP Valid Vault" width="640" height="1428" loading="lazy" decoding="async" class="on"><img src="../img/screens/en/02-folder.webp" alt="含七个账户和服务图标的文件夹" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/03-account-sheet.webp" alt="显示当前和下一个验证码的账户面板" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/04-search.webp" alt="跨所有文件夹的搜索结果" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/05-import.webp" alt="按文件夹分组的导入预览" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/06-vault-light.webp" alt="浅色主题下的 Vault" width="640" height="1428" loading="lazy" decoding="async"></div></div></div>
+<p class="tabtext" aria-live="polite">置顶账户在上，下面是带数量的文件夹。</p>
+</section>
+
+<section id="tour" class="tour" aria-labelledby="tour-h">
+<div class="tour-in">
+<div class="tour-copy">
+<h2 id="tour-h" class="h2">一滑。<br>一点。<br><span class="dim">完成。</span></h2>
+<div class="bar" aria-hidden="true"><i></i></div>
+<div class="steps">
+<div class="t1"><h3>Vault 一目了然</h3><p>置顶账户在上，下面是带数量的文件夹。</p></div>
+<div class="t2"><h3>打开文件夹，轻点验证码</h3><p>轻点即复制。向右滑动置顶，向左滑动移动。</p></div>
+<div class="t3"><h3>下一个验证码已就绪</h3><p>长按打开账户。临近过期时，下一个验证码会滑入。</p></div>
+</div>
+</div>
+<div class="tour-phone"><div class="phone tp" style="width:320px"><div class="scr">
+<img class="s1" src="../img/screens/en/01-vault.webp" alt="带置顶账户和文件夹的 OTP Valid Vault" width="640" height="1428" loading="lazy">
+<img class="s2" src="../img/screens/en/02-folder.webp" alt="含七个账户和服务图标的文件夹" width="640" height="1428" loading="lazy">
+<img class="s3" src="../img/screens/en/03-account-sheet.webp" alt="显示当前和下一个验证码的账户面板" width="640" height="1428" loading="lazy">
+</div></div></div>
+</div>
+</section>
+
+<section id="demo" class="demo" aria-labelledby="demo-h">
+<div class="vglow" aria-hidden="true" style="width:900px;height:900px"></div>
+<div class="demo-in">
+<div class="demo-copy rv">
+<p class="eyebrow">在线演示</p>
+<h2 id="demo-h" class="h2">试一试。<br><span class="dim">就在这里。</span></h2>
+<ol><li>打开“客户”文件夹</li><li>搜索“bank”或“server”</li><li>轻点账户复制验证码</li><li>置顶常用账户</li></ol>
+<p class="meta">本页所有账户和验证码均为虚构，截图中的也是。</p>
+</div>
+<div class="dphone"><div class="dscr">
+<div class="dtop"><button type="button" class="ibtn dback" aria-label="返回" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<label class="dsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">搜索</span><input type="search" placeholder="搜索" autocomplete="off"></label></div>
+<div class="dtitle" aria-live="polite">Vault</div>
+<div class="dlist"></div>
+<div class="dfoot"><svg class="ring" width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#22262A" stroke-width="3"/><circle class="p" cx="10" cy="10" r="7" fill="none" stroke="#93B4D6" stroke-width="3" stroke-dasharray="44" stroke-dashoffset="0"/></svg><span data-left="{n} 秒后刷新"></span></div>
+<div class="dtoast" role="status"><div class="toastchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span></span></div></div>
+</div></div>
+<script type="application/json" id="demo-data">{"t": {"d_copy": "复制验证码", "d_copied": "验证码已复制", "d_pin": "置顶", "d_unpin": "取消置顶", "d_pin_done": "已置顶", "d_unpin_done": "已取消置顶", "d_title_search": "搜索", "d_hits": "结果", "d_nohits": "无结果", "d_accounts": "账户", "d_pinned": "已置顶", "d_folders": "我的文件夹"}, "pinned": ["Acme Cloud", "Contoso Mail"], "folders": [{"name": "工作", "items": [["Acme Cloud", "alex@example.com"], ["Northwind", "team@example.org"], ["Fabrikam VPN", "alex"], ["Litware CRM", "alex@example.com"], ["Proseware Git", "alexm"], ["Tailspin Tickets", "alex@example.com"]]}, {"name": "客户", "items": [["Contoso Mail", "alex@example.org"], ["Woodgrove Bank", "client-0142"], ["Coho Winery", "shop@example.net"], ["Wingtip Toys", "admin"], ["Relecloud", "alex@example.com"], ["Adventure Works", "ops@example.com"], ["Lucerne Publishing", "editor"]]}, {"name": "服务器", "items": [["Server 01", "root"], ["Server 02", "root"], ["NAS", "admin"], ["Router", "admin"], ["Monitoring", "alex"], ["Mail server", "postmaster"]]}, {"name": "个人", "items": [["Fourth Coffee", "alex@example.com"], ["Alpine Ski House", "alex"], ["Wide World Bank", "****4711"], ["Blue Yonder Air", "alex@example.com"]]}]}</script>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="facts-h"><div class="wrap" style="padding:0"><div class="facts rv">
+<div style="flex:2 1 520px"><h2 id="facts-h" class="eyebrow">简介</h2><p>OTP Valid 是一款免费开源的 Android 验证器应用。它生成一次性验证码（TOTP 和 HOTP），在设备上加密保存，并用文件夹整理账户。OTP Valid 基于 Aegis Authenticator，采用 GPL-3.0 许可证。</p></div>
+<dl><div><dt>平台</dt><dd>Android 6.0+</dd></div><div><dt>许可证</dt><dd>GPL-3.0</dd></div><div><dt>价格</dt><dd>免费</dd></div><div><dt>方式</dt><dd>TOTP, HOTP, Steam</dd></div></dl>
+</div></div></section>
+
+<section class="sec" aria-labelledby="feat-h"><div class="wrap" style="padding:0">
+<h2 id="feat-h" class="h2 rv">应有尽有。</h2>
+<div class="grid3"><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><h3>连同文件夹导入</h3><p>支持 Aegis、OTP Auth、2FAS、Google Authenticator、Bitwarden 等。</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>加密</h3><p>密码、指纹、自动锁定和屏幕保护。</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/></svg><h3>备份</h3><p>自动且带版本，采用与 Aegis 兼容的格式。</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#93B4D6"/></svg><h3>主题</h3><p>AMOLED 纯黑、深色、浅色和 Material You。</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><h3>图标包</h3><p>为你的服务提供图标，仅在你需要时从官方来源下载。</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg><h3>开源</h3><p>GPL-3.0，源代码在 GitHub，基于 Aegis。</p></article></div>
+</div></section>
+
+<section class="sec" aria-labelledby="priv-h"><div class="wrap" style="padding:0"><div class="privacy rv">
+<svg class="bg" viewBox="0 0 108 108" aria-hidden="true"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" fill="none" stroke="#6FA3D8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 id="priv-h" class="h2" style="position:relative">你的验证码只属于你。</h2>
+<p>无广告、无统计、无需账户。应用只在下载图标包时联网，以及在你允许后去 GitHub 检查更新。</p>
+<a href="../privacy/">隐私政策</a>
+</div></div></section>
+
+<section id="compare" class="sec" aria-labelledby="cmp-h"><div class="wrap" style="padding:0">
+<h2 id="cmp-h" class="h2 rv">对比</h2>
+<p class="lead mt">热门 Android 验证器一览。截至 2026-12-11。</p>
+<div class="tbl rv"><table class="cmp"><thead><tr><th scope="col">功能</th><th scope="col" class="us">OTP Valid</th><th scope="col">Aegis</th><th scope="col">FreeOTP+</th><th scope="col">2FAS</th><th scope="col">Ente Auth</th><th scope="col">Google Authenticator</th></tr></thead><tbody><tr><th scope="row">开源</th><td class="us">GPL-3.0</td><td>GPL-3.0</td><td>Apache-2.0</td><td>GPL-3.0</td><td>AGPL-3.0</td><td>否</td></tr><tr><th scope="row">文件夹或分组</th><td class="us">文件夹视图</td><td>分组</td><td>类别</td><td>分组</td><td>标签</td><td>否</td></tr><tr><th scope="row">置顶账户</th><td class="us">是</td><td>收藏</td><td>不详</td><td>不详</td><td>是</td><td>不详</td></tr><tr><th scope="row">过期前显示下一个验证码</th><td class="us">是</td><td>否</td><td>不详</td><td>不详</td><td>是</td><td>不详</td></tr><tr><th scope="row">加密存储</th><td class="us">是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>不详</td></tr><tr><th scope="row">无需账户</th><td class="us">是</td><td>是</td><td>是</td><td>是</td><td>是，离线模式</td><td>是</td></tr><tr><th scope="row">云同步</th><td class="us">否，本地备份</td><td>否，本地备份</td><td>导出到 Google 云端硬盘</td><td>可选</td><td>是，端到端加密</td><td>是，需 Google 账户</td></tr><tr><th scope="row">平台</th><td class="us">Android</td><td>Android</td><td>Android</td><td>Android, iOS</td><td>移动端、网页、桌面</td><td>Android, iOS</td></tr></tbody></table></div>
+<p class="note">不详：未找到开发者的说明。 来源: <a href="https://github.com/beemdevelopment/aegis">Aegis</a> · <a href="https://f-droid.org/packages/org.liberty.android.freeotpplus/">FreeOTP+</a> · <a href="https://openalternative.co/2fas">2FAS</a> · <a href="https://ente.com/auth/">Ente Auth</a></p>
+<div class="importbar rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><p>无需重新输入即可迁移：OTP Valid 可从 Aegis、OTP Auth（iOS，含文件夹）、2FAS、FreeOTP、FreeOTP+、Google Authenticator、Bitwarden、Ente Auth、Proton Authenticator 等导入。</p><a href="../docs/other-apps/">导入指南</a></div>
+<p class="note">所列应用均为各自开发者的产品。OTP Valid 与它们无关联。 <a href="../vs/">Detailed comparisons</a></p>
+</div></section>
+
+<section id="faq" class="sec" aria-labelledby="faq-h"><div class="faq">
+<h2 id="faq-h" class="h2 rv">常见问题。</h2>
+<details open><summary>OTP Valid 免费吗？</summary><p>是的。OTP Valid 免费、无广告，并以 GPL-3.0 开源。</p></details><details><summary>如何从 iOS 上的 OTP Auth 迁移到 Android？</summary><p>在 OTP Auth 中创建加密备份（.otpauthdb），复制到 Android 手机，然后在 OTP Valid 的 设置 › 导入和导出 中导入。文件夹会保留。</p></details><details><summary>我还能继续使用 Aegis 的 Vault 吗？</summary><p>可以。OTP Valid 使用 Aegis 的 Vault 格式。你可以导入 Aegis 备份，Aegis 也能打开 OTP Valid 的备份。</p></details><details><summary>和 Aegis 有什么区别？</summary><p>OTP Valid 基于 Aegis，保留了它的全部设置，并新增文件夹视图、置顶账户、下一个验证码、底部面板，以及更适合长列表的简洁设计。</p></details><details><summary>手机丢了怎么办？</summary><p>你的验证码只存储在设备上。请开启自动备份，并把副本放在安全的地方，例如电脑或你自己的云存储中。</p></details>
+</div></section>
+
+<section class="sec"><div class="wrap" style="padding:0"><div class="star rv"><svg class="st" width="30" height="30" viewBox="0 0 24 24" fill="#E3B341" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z"/></svg><p>喜欢 OTP Valid？在 GitHub 上点个 Star，帮助更多人发现它。</p><a class="btn btn-w" href="https://github.com/zenfokus/otp-valid"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>在 GitHub 上 Star</a></div></div></section>
+
+<section class="final" aria-labelledby="final-h">
+<div class="glow" aria-hidden="true"></div>
+<div style="position:relative"><svg width="96" height="96" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg></div>
+<h2 id="final-h">让你的验证码<br><span class="shine">井然有序。</span></h2>
+<div class="ctas"><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">从 GitHub 下载 APK</a><a class="btn btn-s" href="../docs/">阅读文档</a></div>
+<p class="meta">Android 6.0+ · 免费 · 无需账户</p>
+</section>
+</main>
+<footer class="ftr">
+<div class="ftr-in">
+<div class="ftr-brand"><p class="brand"><svg width="28" height="28" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg>OTP Valid</p><p>开源 Android 验证器。基于 Beem Development 的 Aegis Authenticator。</p></div>
+<div><h2>应用</h2><ul><li><a href="https://github.com/zenfokus/otp-valid/releases/latest">下载</a></li><li><a href="https://github.com/zenfokus/otp-valid/releases">版本</a></li><li><a href="https://github.com/zenfokus/otp-valid">源代码</a></li><li><a href="https://github.com/zenfokus/otp-valid/releases">更新日志</a></li></ul></div>
+<div><h2>迁移</h2><ul><li><a href="../docs/otp-auth/">从 OTP Auth</a></li><li><a href="../docs/aegis/">从 Aegis</a></li><li><a href="../docs/google-authenticator/">从 Google Authenticator</a></li><li><a href="../docs/other-apps/">从其他应用</a></li><li><a href="../vs/">All comparisons</a></li></ul></div>
+<div><h2>帮助</h2><ul><li><a href="../docs/">文档</a></li><li><a href="../zh-cn/#faq">常见问题</a></li><li><a href="../docs/backups/">备份</a></li><li><a href="https://github.com/zenfokus/otp-valid/issues">报告问题</a></li></ul></div>
+<div><h2>法律</h2><ul><li><a href="../privacy/">隐私</a></li><li><a href="https://github.com/zenfokus/otp-valid/blob/main/LICENSE">许可证（GPL-3.0）</a></li></ul></div>
+</div>
+<p class="mnote">本页借助 AI 翻译。如有不通顺之处，请在 GitHub 上告诉我们。</p>
+<div class="ftr-bot"><span>商标和图标归其所有者所有。与所列提供商无关联，也未获其认可。</span><span>© 2026 OTP Valid · GPL-3.0</span></div>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTP Valid – 폴더를 지원하는 오픈 소스 Android 2FA 인증 앱</title>
+<meta name="description" content="Android용 무료 오픈 소스 2단계 인증 앱. 폴더, 고정된 계정, 검색, 다음 코드로 수백 개의 TOTP 코드도 깔끔하게. Aegis 기반, GPL-3.0.">
+<link rel="canonical" href="https://otp-valid.com/ko/">
+<link rel="alternate" hreflang="en" href="https://otp-valid.com/"><link rel="alternate" hreflang="de" href="https://otp-valid.com/de/"><link rel="alternate" hreflang="es" href="https://otp-valid.com/es/"><link rel="alternate" hreflang="fr" href="https://otp-valid.com/fr/"><link rel="alternate" hreflang="it" href="https://otp-valid.com/it/"><link rel="alternate" hreflang="ja" href="https://otp-valid.com/ja/"><link rel="alternate" hreflang="ko" href="https://otp-valid.com/ko/"><link rel="alternate" hreflang="nl" href="https://otp-valid.com/nl/"><link rel="alternate" hreflang="pl" href="https://otp-valid.com/pl/"><link rel="alternate" hreflang="pt-BR" href="https://otp-valid.com/pt-br/"><link rel="alternate" hreflang="ru" href="https://otp-valid.com/ru/"><link rel="alternate" hreflang="tr" href="https://otp-valid.com/tr/"><link rel="alternate" hreflang="uk" href="https://otp-valid.com/uk/"><link rel="alternate" hreflang="zh-CN" href="https://otp-valid.com/zh-cn/"><link rel="alternate" hreflang="x-default" href="https://otp-valid.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OTP Valid">
+<meta property="og:title" content="OTP Valid – 폴더를 지원하는 오픈 소스 Android 2FA 인증 앱">
+<meta property="og:description" content="Android용 무료 오픈 소스 2단계 인증 앱. 폴더, 고정된 계정, 검색, 다음 코드로 수백 개의 TOTP 코드도 깔끔하게. Aegis 기반, GPL-3.0.">
+<meta property="og:url" content="https://otp-valid.com/ko/">
+<meta property="og:image" content="https://otp-valid.com/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OTP Valid", "url": "https://otp-valid.com/ko/", "description": "Android용 무료 오픈 소스 2단계 인증 앱. 폴더, 고정된 계정, 검색, 다음 코드로 수백 개의 TOTP 코드도 깔끔하게. Aegis 기반, GPL-3.0.", "applicationCategory": "SecurityApplication", "operatingSystem": "Android 6.0+", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/zenfokus/otp-valid/releases/latest", "codeRepository": "https://github.com/zenfokus/otp-valid", "image": "https://otp-valid.com/img/og.png", "inLanguage": ["en", "de", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN"], "isBasedOn": {"@type": "SoftwareApplication", "name": "Aegis Authenticator", "url": "https://github.com/beemdevelopment/aegis"}, "featureList": ["폴더", "계정 고정", "검색", "만료 전 다음 코드", "폴더째 가져오기", "암호화", "백업"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "OTP Valid는 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. OTP Valid는 무료이고 광고가 없으며 GPL-3.0 오픈 소스입니다."}}, {"@type": "Question", "name": "iOS의 OTP Auth에서 Android로 어떻게 옮기나요?", "acceptedAnswer": {"@type": "Answer", "text": "OTP Auth에서 암호화된 백업(.otpauthdb)을 만들어 Android 휴대폰으로 복사한 뒤, OTP Valid의 설정 › 가져오기 및 내보내기에서 가져오세요. 폴더는 그대로 유지됩니다."}}, {"@type": "Question", "name": "Aegis Vault를 계속 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. OTP Valid는 Aegis Vault 형식을 사용합니다. Aegis 백업을 가져올 수 있고, Aegis도 OTP Valid 백업을 열 수 있습니다."}}, {"@type": "Question", "name": "Aegis와 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "OTP Valid는 Aegis를 기반으로 모든 설정을 유지합니다. 여기에 폴더 보기, 계정 고정, 다음 코드, 하단 시트, 긴 목록에 어울리는 차분한 디자인을 더했습니다."}}, {"@type": "Question", "name": "휴대폰을 잃어버리면요?", "acceptedAnswer": {"@type": "Answer", "text": "코드는 기기에만 저장됩니다. 자동 백업을 켜고 컴퓨터나 개인 클라우드 등 안전한 곳에 사본을 보관하세요."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "OTP Valid", "url": "https://otp-valid.com/", "inLanguage": "ko"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="hdr"><nav class="nav" aria-label="OTP Valid">
+<a class="brand" href="../ko/"><svg width="30" height="30" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg>OTP Valid</a>
+<div class="nav-links"><a href="#views">화면</a><a href="#tour">둘러보기</a><a href="#demo">체험</a><a href="#compare">비교</a><a href="../docs/">문서</a></div>
+<div class="nav-end"><details class="lang"><summary aria-label="언어 선택: 한국어"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>KO<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><nav class="lang-panel" aria-label="언어 선택"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../tr/" hreflang="tr" lang="tr">Türkçe</a><a href="../uk/" hreflang="uk" lang="uk">Українська</a><a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN">简体中文</a></nav></details><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">APK 다운로드</a></div>
+</nav></header>
+<main id="main">
+<section class="hero">
+<div class="hero-grid" aria-hidden="true" data-depth="-8"></div>
+<div class="hero-glow layer" aria-hidden="true" data-depth="-24"><div class="blob blob1"></div><div class="blob blob2"></div></div>
+<div class="hero-in">
+<div class="hero-copy">
+<h1>수백 개의 코드.<br><span class="shine">혼란은 제로.</span></h1>
+<p class="lead">깔끔함을 유지하는 오픈 소스 Android 인증 앱: 폴더, 고정된 계정, 전체 검색, 필요하기 전에 보여 주는 다음 코드.</p>
+<div class="ctas" id="download"><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">GitHub에서 APK 다운로드</a><a class="btn btn-s" href="#demo">브라우저에서 체험</a></div>
+<p class="meta">Android 6.0+ · GPL-3.0 · Aegis 기반 · 추적 없음</p>
+</div>
+<div class="stage">
+<div class="layer l-phone" data-depth="14" data-rot="8" style="transform:perspective(1400px) rotateY(-14deg) rotateX(6deg)"><div class="bob"><div class="phone"><div class="scr"><img src="../img/screens/en/01-vault.webp" alt="고정된 계정과 폴더가 있는 OTP Valid Vault" width="640" height="1428" fetchpriority="high"></div></div></div></div>
+<div class="layer l-card" data-depth="34"><div class="bob2"><div class="codecard" aria-hidden="true"><div class="who">Acme Cloud · alex@example.com</div>
+<div class="codes mono"><span class="now" data-code="1">000 000</span><span class="nx" data-code="1" data-next data-near>000 000</span></div>
+<div class="row"><span data-left="{n}초 남음"></span><span class="nxl" data-near>다음</span></div></div></div></div>
+<div class="layer l-badge" data-depth="46" aria-hidden="true"><div class="bob3"><div class="toastchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>코드 복사됨</div></div></div>
+<div class="layer l-folder" data-depth="26" aria-hidden="true"><div class="bob4"><div class="folderchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>서버 <span style="color:#9AA3AD">7</span></div></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-label="숫자로 보는 OTP Valid"><div class="wrap" style="padding:0"><dl class="stats rv">
+<div><dt>개 언어</dt><dd>41</dd></div><div><dt>추적기</dt><dd>0</dd></div><div><dt>필요한 계정</dt><dd>0</dd></div><div><dt>영원히</dt><dd>0 €</dd></div><div><dt>오픈 소스</dt><dd>GPL-3.0</dd></div>
+</dl></div></section>
+
+<section id="views" class="views" aria-labelledby="views-h" data-views>
+<h2 id="views-h" class="h2 rv">모든 화면을.<br><span class="dim">실제 앱 그대로.</span></h2>
+<div class="tabs" role="tablist" aria-label="화면"><button type="button" role="tab" id="tab-vault" aria-controls="view-panel" aria-selected="true" tabindex="0" data-text="위에는 고정된 계정, 아래에는 개수가 표시된 폴더.">Vault</button><button type="button" role="tab" id="tab-folder" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="폴더 하나에 모든 코드. 탭하면 복사.">폴더</button><button type="button" role="tab" id="tab-account" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="길게 누르기: 코드, 다음 코드, QR로 공유, 고정, 편집.">계정</button><button type="button" role="tab" id="tab-search" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="서비스, 계정, 메모, 폴더를 한 번에 검색.">검색</button><button type="button" role="tab" id="tab-import" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="폴더별 미리보기, 개별 계정 선택 해제.">가져오기</button><button type="button" role="tab" id="tab-light" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="AMOLED 블랙, 다크, 라이트, Material You." data-light>라이트</button></div>
+<div class="vstage" id="view-panel" role="tabpanel"><div class="vglow" aria-hidden="true"></div><div class="phone"><div class="scr"><img src="../img/screens/en/01-vault.webp" alt="고정된 계정과 폴더가 있는 OTP Valid Vault" width="640" height="1428" loading="lazy" decoding="async" class="on"><img src="../img/screens/en/02-folder.webp" alt="계정 7개와 서비스 로고가 있는 폴더" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/03-account-sheet.webp" alt="현재 코드와 다음 코드를 보여 주는 계정 시트" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/04-search.webp" alt="모든 폴더의 검색 결과" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/05-import.webp" alt="폴더별로 묶인 가져오기 미리보기" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/en/06-vault-light.webp" alt="라이트 테마의 Vault" width="640" height="1428" loading="lazy" decoding="async"></div></div></div>
+<p class="tabtext" aria-live="polite">위에는 고정된 계정, 아래에는 개수가 표시된 폴더.</p>
+</section>
+
+<section id="tour" class="tour" aria-labelledby="tour-h">
+<div class="tour-in">
+<div class="tour-copy">
+<h2 id="tour-h" class="h2">한 번 밀고.<br>한 번 탭.<br><span class="dim">끝.</span></h2>
+<div class="bar" aria-hidden="true"><i></i></div>
+<div class="steps">
+<div class="t1"><h3>Vault를 한눈에</h3><p>위에는 고정된 계정, 아래에는 개수가 표시된 폴더.</p></div>
+<div class="t2"><h3>폴더를 열고 코드를 탭</h3><p>탭하면 복사. 오른쪽으로 밀면 고정, 왼쪽으로 밀면 이동.</p></div>
+<div class="t3"><h3>다음 코드가 이미 대기 중</h3><p>길게 누르면 계정이 열립니다. 만료 직전에 다음 코드가 나타납니다.</p></div>
+</div>
+</div>
+<div class="tour-phone"><div class="phone tp" style="width:320px"><div class="scr">
+<img class="s1" src="../img/screens/en/01-vault.webp" alt="고정된 계정과 폴더가 있는 OTP Valid Vault" width="640" height="1428" loading="lazy">
+<img class="s2" src="../img/screens/en/02-folder.webp" alt="계정 7개와 서비스 로고가 있는 폴더" width="640" height="1428" loading="lazy">
+<img class="s3" src="../img/screens/en/03-account-sheet.webp" alt="현재 코드와 다음 코드를 보여 주는 계정 시트" width="640" height="1428" loading="lazy">
+</div></div></div>
+</div>
+</section>
+
+<section id="demo" class="demo" aria-labelledby="demo-h">
+<div class="vglow" aria-hidden="true" style="width:900px;height:900px"></div>
+<div class="demo-in">
+<div class="demo-copy rv">
+<p class="eyebrow">라이브 데모</p>
+<h2 id="demo-h" class="h2">체험해 보세요.<br><span class="dim">바로 여기서.</span></h2>
+<ol><li>고객 폴더 열기</li><li>“bank” 또는 “server” 검색</li><li>계정을 탭해 코드 복사</li><li>자주 쓰는 계정 고정</li></ol>
+<p class="meta">이 페이지의 모든 계정과 코드는 스크린샷을 포함해 가상의 것입니다.</p>
+</div>
+<div class="dphone"><div class="dscr">
+<div class="dtop"><button type="button" class="ibtn dback" aria-label="뒤로" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<label class="dsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">검색</span><input type="search" placeholder="검색" autocomplete="off"></label></div>
+<div class="dtitle" aria-live="polite">Vault</div>
+<div class="dlist"></div>
+<div class="dfoot"><svg class="ring" width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#22262A" stroke-width="3"/><circle class="p" cx="10" cy="10" r="7" fill="none" stroke="#93B4D6" stroke-width="3" stroke-dasharray="44" stroke-dashoffset="0"/></svg><span data-left="{n}초 후 새 코드"></span></div>
+<div class="dtoast" role="status"><div class="toastchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span></span></div></div>
+</div></div>
+<script type="application/json" id="demo-data">{"t": {"d_copy": "코드 복사", "d_copied": "코드 복사됨", "d_pin": "고정", "d_unpin": "고정 해제", "d_pin_done": "고정됨", "d_unpin_done": "고정 해제됨", "d_title_search": "검색", "d_hits": "결과", "d_nohits": "결과 없음", "d_accounts": "계정", "d_pinned": "고정됨", "d_folders": "내 폴더"}, "pinned": ["Acme Cloud", "Contoso Mail"], "folders": [{"name": "업무", "items": [["Acme Cloud", "alex@example.com"], ["Northwind", "team@example.org"], ["Fabrikam VPN", "alex"], ["Litware CRM", "alex@example.com"], ["Proseware Git", "alexm"], ["Tailspin Tickets", "alex@example.com"]]}, {"name": "고객", "items": [["Contoso Mail", "alex@example.org"], ["Woodgrove Bank", "client-0142"], ["Coho Winery", "shop@example.net"], ["Wingtip Toys", "admin"], ["Relecloud", "alex@example.com"], ["Adventure Works", "ops@example.com"], ["Lucerne Publishing", "editor"]]}, {"name": "서버", "items": [["Server 01", "root"], ["Server 02", "root"], ["NAS", "admin"], ["Router", "admin"], ["Monitoring", "alex"], ["Mail server", "postmaster"]]}, {"name": "개인", "items": [["Fourth Coffee", "alex@example.com"], ["Alpine Ski House", "alex"], ["Wide World Bank", "****4711"], ["Blue Yonder Air", "alex@example.com"]]}]}</script>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="facts-h"><div class="wrap" style="padding:0"><div class="facts rv">
+<div style="flex:2 1 520px"><h2 id="facts-h" class="eyebrow">요약</h2><p>OTP Valid는 Android용 무료 오픈 소스 인증 앱입니다. 일회용 코드(TOTP, HOTP)를 생성하고, 기기에 암호화해 저장하며, 계정을 폴더로 정리합니다. OTP Valid는 Aegis Authenticator를 기반으로 하며 GPL-3.0 라이선스를 따릅니다.</p></div>
+<dl><div><dt>플랫폼</dt><dd>Android 6.0+</dd></div><div><dt>라이선스</dt><dd>GPL-3.0</dd></div><div><dt>가격</dt><dd>무료</dd></div><div><dt>방식</dt><dd>TOTP, HOTP, Steam</dd></div></dl>
+</div></div></section>
+
+<section class="sec" aria-labelledby="feat-h"><div class="wrap" style="padding:0">
+<h2 id="feat-h" class="h2 rv">모든 것이 담겨 있습니다.</h2>
+<div class="grid3"><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><h3>폴더째 가져오기</h3><p>Aegis, OTP Auth, 2FAS, Google Authenticator, Bitwarden 등에서.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>암호화</h3><p>비밀번호, 지문, 자동 잠금, 화면 보호.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/></svg><h3>백업</h3><p>자동, 버전 관리, Aegis 호환 형식.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#93B4D6"/></svg><h3>테마</h3><p>AMOLED 블랙, 다크, 라이트, Material You.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><h3>아이콘 팩</h3><p>서비스 로고를 원할 때만 공식 출처에서 다운로드.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg><h3>오픈 소스</h3><p>GPL-3.0, GitHub에 소스 코드 공개, Aegis 기반.</p></article></div>
+</div></section>
+
+<section class="sec" aria-labelledby="priv-h"><div class="wrap" style="padding:0"><div class="privacy rv">
+<svg class="bg" viewBox="0 0 108 108" aria-hidden="true"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" fill="none" stroke="#6FA3D8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 id="priv-h" class="h2" style="position:relative">코드는 당신 곁에만.</h2>
+<p>광고 없음, 분석 없음, 계정 없음. 아이콘 팩을 다운로드할 때와, 허용한 경우 GitHub에서 업데이트를 확인할 때만 인터넷에 연결합니다.</p>
+<a href="../privacy/">개인정보 처리방침</a>
+</div></div></section>
+
+<section id="compare" class="sec" aria-labelledby="cmp-h"><div class="wrap" style="padding:0">
+<h2 id="cmp-h" class="h2 rv">비교</h2>
+<p class="lead mt">인기 Android 인증 앱 한눈에 보기. 2026-12-11 기준.</p>
+<div class="tbl rv"><table class="cmp"><thead><tr><th scope="col">기능</th><th scope="col" class="us">OTP Valid</th><th scope="col">Aegis</th><th scope="col">FreeOTP+</th><th scope="col">2FAS</th><th scope="col">Ente Auth</th><th scope="col">Google Authenticator</th></tr></thead><tbody><tr><th scope="row">오픈 소스</th><td class="us">GPL-3.0</td><td>GPL-3.0</td><td>Apache-2.0</td><td>GPL-3.0</td><td>AGPL-3.0</td><td>아니요</td></tr><tr><th scope="row">폴더 또는 그룹</th><td class="us">폴더 보기</td><td>그룹</td><td>카테고리</td><td>그룹</td><td>태그</td><td>아니요</td></tr><tr><th scope="row">계정 고정</th><td class="us">예</td><td>즐겨찾기</td><td>정보 없음</td><td>정보 없음</td><td>예</td><td>정보 없음</td></tr><tr><th scope="row">만료 전 다음 코드</th><td class="us">예</td><td>아니요</td><td>정보 없음</td><td>정보 없음</td><td>예</td><td>정보 없음</td></tr><tr><th scope="row">암호화 저장</th><td class="us">예</td><td>예</td><td>예</td><td>예</td><td>예</td><td>정보 없음</td></tr><tr><th scope="row">계정 없이 사용</th><td class="us">예</td><td>예</td><td>예</td><td>예</td><td>예, 오프라인 모드</td><td>예</td></tr><tr><th scope="row">클라우드 동기화</th><td class="us">아니요, 로컬 백업</td><td>아니요, 로컬 백업</td><td>Google Drive로 내보내기</td><td>선택</td><td>예, 종단 간 암호화</td><td>예, Google 계정 필요</td></tr><tr><th scope="row">플랫폼</th><td class="us">Android</td><td>Android</td><td>Android</td><td>Android, iOS</td><td>모바일, 웹, 데스크톱</td><td>Android, iOS</td></tr></tbody></table></div>
+<p class="note">정보 없음: 개발사의 설명을 찾지 못했습니다. 출처: <a href="https://github.com/beemdevelopment/aegis">Aegis</a> · <a href="https://f-droid.org/packages/org.liberty.android.freeotpplus/">FreeOTP+</a> · <a href="https://openalternative.co/2fas">2FAS</a> · <a href="https://ente.com/auth/">Ente Auth</a></p>
+<div class="importbar rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><p>다시 입력할 필요 없이 이전: OTP Valid는 Aegis, OTP Auth(iOS, 폴더 포함), 2FAS, FreeOTP, FreeOTP+, Google Authenticator, Bitwarden, Ente Auth, Proton Authenticator 등에서 가져올 수 있습니다.</p><a href="../docs/other-apps/">가져오기 안내</a></div>
+<p class="note">언급된 앱은 각 개발사의 제품입니다. OTP Valid는 이들과 제휴 관계가 없습니다. <a href="../vs/">Detailed comparisons</a></p>
+</div></section>
+
+<section id="faq" class="sec" aria-labelledby="faq-h"><div class="faq">
+<h2 id="faq-h" class="h2 rv">자주 묻는 질문.</h2>
+<details open><summary>OTP Valid는 무료인가요?</summary><p>네. OTP Valid는 무료이고 광고가 없으며 GPL-3.0 오픈 소스입니다.</p></details><details><summary>iOS의 OTP Auth에서 Android로 어떻게 옮기나요?</summary><p>OTP Auth에서 암호화된 백업(.otpauthdb)을 만들어 Android 휴대폰으로 복사한 뒤, OTP Valid의 설정 › 가져오기 및 내보내기에서 가져오세요. 폴더는 그대로 유지됩니다.</p></details><details><summary>Aegis Vault를 계속 쓸 수 있나요?</summary><p>네. OTP Valid는 Aegis Vault 형식을 사용합니다. Aegis 백업을 가져올 수 있고, Aegis도 OTP Valid 백업을 열 수 있습니다.</p></details><details><summary>Aegis와 무엇이 다른가요?</summary><p>OTP Valid는 Aegis를 기반으로 모든 설정을 유지합니다. 여기에 폴더 보기, 계정 고정, 다음 코드, 하단 시트, 긴 목록에 어울리는 차분한 디자인을 더했습니다.</p></details><details><summary>휴대폰을 잃어버리면요?</summary><p>코드는 기기에만 저장됩니다. 자동 백업을 켜고 컴퓨터나 개인 클라우드 등 안전한 곳에 사본을 보관하세요.</p></details>
+</div></section>
+
+<section class="sec"><div class="wrap" style="padding:0"><div class="star rv"><svg class="st" width="30" height="30" viewBox="0 0 24 24" fill="#E3B341" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z"/></svg><p>OTP Valid가 마음에 드시나요? GitHub 스타는 다른 사람들이 찾는 데 도움이 됩니다.</p><a class="btn btn-w" href="https://github.com/zenfokus/otp-valid"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub에서 Star</a></div></div></section>
+
+<section class="final" aria-labelledby="final-h">
+<div class="glow" aria-hidden="true"></div>
+<div style="position:relative"><svg width="96" height="96" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg></div>
+<h2 id="final-h">당신의 코드에<br><span class="shine">질서를.</span></h2>
+<div class="ctas"><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">GitHub에서 APK 다운로드</a><a class="btn btn-s" href="../docs/">문서 읽기</a></div>
+<p class="meta">Android 6.0+ · 무료 · 계정 불필요</p>
+</section>
+</main>
+<footer class="ftr">
+<div class="ftr-in">
+<div class="ftr-brand"><p class="brand"><svg width="28" height="28" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg>OTP Valid</p><p>Android용 오픈 소스 인증 앱. Beem Development의 Aegis Authenticator 기반.</p></div>
+<div><h2>앱</h2><ul><li><a href="https://github.com/zenfokus/otp-valid/releases/latest">다운로드</a></li><li><a href="https://github.com/zenfokus/otp-valid/releases">릴리스</a></li><li><a href="https://github.com/zenfokus/otp-valid">소스 코드</a></li><li><a href="https://github.com/zenfokus/otp-valid/releases">변경 사항</a></li></ul></div>
+<div><h2>이전하기</h2><ul><li><a href="../docs/otp-auth/">OTP Auth에서</a></li><li><a href="../docs/aegis/">Aegis에서</a></li><li><a href="../docs/google-authenticator/">Google Authenticator에서</a></li><li><a href="../docs/other-apps/">다른 앱에서</a></li><li><a href="../vs/">All comparisons</a></li></ul></div>
+<div><h2>도움말</h2><ul><li><a href="../docs/">문서</a></li><li><a href="../ko/#faq">FAQ</a></li><li><a href="../docs/backups/">백업</a></li><li><a href="https://github.com/zenfokus/otp-valid/issues">버그 신고</a></li></ul></div>
+<div><h2>법적 고지</h2><ul><li><a href="../privacy/">개인정보</a></li><li><a href="https://github.com/zenfokus/otp-valid/blob/main/LICENSE">라이선스(GPL-3.0)</a></li></ul></div>
+</div>
+<p class="mnote">이 페이지는 AI의 도움으로 번역되었습니다. 어색한 부분이 있으면 GitHub로 알려 주세요.</p>
+<div class="ftr-bot"><span>상표와 로고는 해당 소유자에게 있습니다. 언급된 제공업체와 제휴하거나 보증받지 않았습니다.</span><span>© 2026 OTP Valid · GPL-3.0</span></div>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

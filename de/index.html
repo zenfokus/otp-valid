@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTP Valid – Open-Source-Authenticator für Android mit Ordnern</title>
+<meta name="description" content="Kostenloser Open-Source-Authenticator für Android. Hält Hunderte TOTP-Codes übersichtlich: Ordner, angeheftete Konten, Suche und der nächste Code. Basiert auf Aegis, GPL-3.0.">
+<link rel="canonical" href="https://otp-valid.com/de/">
+<link rel="alternate" hreflang="en" href="https://otp-valid.com/"><link rel="alternate" hreflang="de" href="https://otp-valid.com/de/"><link rel="alternate" hreflang="es" href="https://otp-valid.com/es/"><link rel="alternate" hreflang="fr" href="https://otp-valid.com/fr/"><link rel="alternate" hreflang="it" href="https://otp-valid.com/it/"><link rel="alternate" hreflang="ja" href="https://otp-valid.com/ja/"><link rel="alternate" hreflang="ko" href="https://otp-valid.com/ko/"><link rel="alternate" hreflang="nl" href="https://otp-valid.com/nl/"><link rel="alternate" hreflang="pl" href="https://otp-valid.com/pl/"><link rel="alternate" hreflang="pt-BR" href="https://otp-valid.com/pt-br/"><link rel="alternate" hreflang="ru" href="https://otp-valid.com/ru/"><link rel="alternate" hreflang="tr" href="https://otp-valid.com/tr/"><link rel="alternate" hreflang="uk" href="https://otp-valid.com/uk/"><link rel="alternate" hreflang="zh-CN" href="https://otp-valid.com/zh-cn/"><link rel="alternate" hreflang="x-default" href="https://otp-valid.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OTP Valid">
+<meta property="og:title" content="OTP Valid – Open-Source-Authenticator für Android mit Ordnern">
+<meta property="og:description" content="Kostenloser Open-Source-Authenticator für Android. Hält Hunderte TOTP-Codes übersichtlich: Ordner, angeheftete Konten, Suche und der nächste Code. Basiert auf Aegis, GPL-3.0.">
+<meta property="og:url" content="https://otp-valid.com/de/">
+<meta property="og:image" content="https://otp-valid.com/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="de">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OTP Valid", "url": "https://otp-valid.com/de/", "description": "Kostenloser Open-Source-Authenticator für Android. Hält Hunderte TOTP-Codes übersichtlich: Ordner, angeheftete Konten, Suche und der nächste Code. Basiert auf Aegis, GPL-3.0.", "applicationCategory": "SecurityApplication", "operatingSystem": "Android 6.0+", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/zenfokus/otp-valid/releases/latest", "codeRepository": "https://github.com/zenfokus/otp-valid", "image": "https://otp-valid.com/img/og.png", "inLanguage": ["en", "de", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN"], "isBasedOn": {"@type": "SoftwareApplication", "name": "Aegis Authenticator", "url": "https://github.com/beemdevelopment/aegis"}, "featureList": ["Ordner", "Angeheftete Konten", "Suche", "Nächster Code vor Ablauf", "Import mit Ordnern", "Verschlüsselt", "Backups"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Ist OTP Valid kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. OTP Valid ist kostenlos, ohne Werbung und quelloffen unter der GPL-3.0."}}, {"@type": "Question", "name": "Wie wechsle ich von OTP Auth auf iOS zu Android?", "acceptedAnswer": {"@type": "Answer", "text": "Erstelle in OTP Auth ein verschlüsseltes Backup (.otpauthdb), kopiere es aufs Android-Handy und importiere es in OTP Valid unter Einstellungen › Importieren und exportieren. Ordner bleiben erhalten."}}, {"@type": "Question", "name": "Kann ich meinen Aegis-Vault weiter nutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. OTP Valid nutzt das Vault-Format von Aegis. Du kannst ein Aegis-Backup importieren, und Backups von OTP Valid lassen sich in Aegis öffnen."}}, {"@type": "Question", "name": "Was ist der Unterschied zu Aegis?", "acceptedAnswer": {"@type": "Answer", "text": "OTP Valid baut auf Aegis auf und behält alle Einstellungen. Dazu kommen Ordneransicht, angeheftete Konten, der nächste Code, Bottom Sheets und ein ruhigeres Design für lange Listen."}}, {"@type": "Question", "name": "Was passiert, wenn ich mein Handy verliere?", "acceptedAnswer": {"@type": "Answer", "text": "Deine Codes liegen nur auf dem Gerät. Schalte automatische Backups ein und bewahre eine Kopie sicher auf, zum Beispiel auf dem Computer oder in deinem eigenen Cloud-Speicher."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "OTP Valid", "url": "https://otp-valid.com/", "inLanguage": "de"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hdr"><nav class="nav" aria-label="OTP Valid">
+<a class="brand" href="../de/"><svg width="30" height="30" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg>OTP Valid</a>
+<div class="nav-links"><a href="#views">Ansichten</a><a href="#tour">Tour</a><a href="#demo">Ausprobieren</a><a href="#compare">Vergleich</a><a href="../de/docs/">Docs</a></div>
+<div class="nav-end"><details class="lang"><summary aria-label="Sprache wählen: Deutsch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>DE<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><nav class="lang-panel" aria-label="Sprache wählen"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../tr/" hreflang="tr" lang="tr">Türkçe</a><a href="../uk/" hreflang="uk" lang="uk">Українська</a><a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN">简体中文</a></nav></details><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">APK laden</a></div>
+</nav></header>
+<main id="main">
+<section class="hero">
+<div class="hero-grid" aria-hidden="true" data-depth="-8"></div>
+<div class="hero-glow layer" aria-hidden="true" data-depth="-24"><div class="blob blob1"></div><div class="blob blob2"></div></div>
+<div class="hero-in">
+<div class="hero-copy">
+<h1>Hunderte Codes.<br><span class="shine">Null Chaos.</span></h1>
+<p class="lead">Der Open-Source-Authenticator für Android, der übersichtlich bleibt: Ordner, angeheftete Konten, Suche über alles und der nächste Code, bevor du ihn brauchst.</p>
+<div class="ctas" id="download"><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">APK von GitHub laden</a><a class="btn btn-s" href="#demo">Im Browser ausprobieren</a></div>
+<p class="meta">Android 6.0+ · GPL-3.0 · basiert auf Aegis · kein Tracking</p>
+</div>
+<div class="stage">
+<div class="layer l-phone" data-depth="14" data-rot="8" style="transform:perspective(1400px) rotateY(-14deg) rotateX(6deg)"><div class="bob"><div class="phone"><div class="scr"><img src="../img/screens/de/01-vault.webp" alt="OTP Valid: Vault mit angehefteten Konten und Ordnern" width="640" height="1428" fetchpriority="high"></div></div></div></div>
+<div class="layer l-card" data-depth="34"><div class="bob2"><div class="codecard" aria-hidden="true"><div class="who">Acme Cloud · alex@example.com</div>
+<div class="codes mono"><span class="now" data-code="1">000 000</span><span class="nx" data-code="1" data-next data-near>000 000</span></div>
+<div class="row"><span data-left="NOCH {n} S"></span><span class="nxl" data-near>NÄCHSTER</span></div></div></div></div>
+<div class="layer l-badge" data-depth="46" aria-hidden="true"><div class="bob3"><div class="toastchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Code kopiert</div></div></div>
+<div class="layer l-folder" data-depth="26" aria-hidden="true"><div class="bob4"><div class="folderchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Server <span style="color:#9AA3AD">7</span></div></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-label="OTP Valid in Zahlen"><div class="wrap" style="padding:0"><dl class="stats rv">
+<div><dt>Sprachen</dt><dd>41</dd></div><div><dt>Tracker</dt><dd>0</dd></div><div><dt>Konten nötig</dt><dd>0</dd></div><div><dt>für immer</dt><dd>0 €</dd></div><div><dt>Open Source</dt><dd>GPL-3.0</dd></div>
+</dl></div></section>
+
+<section id="views" class="views" aria-labelledby="views-h" data-views>
+<h2 id="views-h" class="h2 rv">Jede Ansicht.<br><span class="dim">Aus der echten App.</span></h2>
+<div class="tabs" role="tablist" aria-label="Ansichten"><button type="button" role="tab" id="tab-vault" aria-controls="view-panel" aria-selected="true" tabindex="0" data-text="Angeheftete Konten oben, darunter deine Ordner mit Anzahl.">Vault</button><button type="button" role="tab" id="tab-folder" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="Ein Ordner, alle Codes. Ein Tipp kopiert.">Ordner</button><button type="button" role="tab" id="tab-account" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="Lange drücken: Code, nächster Code, QR teilen, Anheften, Bearbeiten.">Konto</button><button type="button" role="tab" id="tab-search" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="Sucht in Dienst, Konto, Notiz und Ordner gleichzeitig.">Suche</button><button type="button" role="tab" id="tab-import" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="Vorschau nach Ordnern, einzelne Konten abwählbar.">Import</button><button type="button" role="tab" id="tab-light" aria-controls="view-panel" aria-selected="false" tabindex="-1" data-text="AMOLED-Schwarz, Dunkel, Hell und Material You." data-light>Hell</button></div>
+<div class="vstage" id="view-panel" role="tabpanel"><div class="vglow" aria-hidden="true"></div><div class="phone"><div class="scr"><img src="../img/screens/de/01-vault.webp" alt="OTP Valid: Vault mit angehefteten Konten und Ordnern" width="640" height="1428" loading="lazy" decoding="async" class="on"><img src="../img/screens/de/02-folder.webp" alt="Ordner mit sieben Konten und Logos" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/de/03-account-sheet.webp" alt="Konto-Sheet mit aktuellem und nächstem Code" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/de/04-search.webp" alt="Suchergebnisse über alle Ordner" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/de/05-import.webp" alt="Import-Vorschau nach Ordnern gruppiert" width="640" height="1428" loading="lazy" decoding="async"><img src="../img/screens/de/06-vault-light.webp" alt="Vault im hellen Design" width="640" height="1428" loading="lazy" decoding="async"></div></div></div>
+<p class="tabtext" aria-live="polite">Angeheftete Konten oben, darunter deine Ordner mit Anzahl.</p>
+</section>
+
+<section id="tour" class="tour" aria-labelledby="tour-h">
+<div class="tour-in">
+<div class="tour-copy">
+<h2 id="tour-h" class="h2">Ein Wisch.<br>Ein Tipp.<br><span class="dim">Fertig.</span></h2>
+<div class="bar" aria-hidden="true"><i></i></div>
+<div class="steps">
+<div class="t1"><h3>Der Vault auf einen Blick</h3><p>Angeheftete Konten oben, darunter deine Ordner mit Anzahl.</p></div>
+<div class="t2"><h3>Ordner öffnen, Code tippen</h3><p>Ein Tipp kopiert. Wisch nach rechts heftet an, nach links verschiebt.</p></div>
+<div class="t3"><h3>Der nächste Code wartet schon</h3><p>Lange drücken öffnet das Konto. Kurz vor Ablauf gleitet der nächste Code herein.</p></div>
+</div>
+</div>
+<div class="tour-phone"><div class="phone tp" style="width:320px"><div class="scr">
+<img class="s1" src="../img/screens/de/01-vault.webp" alt="OTP Valid: Vault mit angehefteten Konten und Ordnern" width="640" height="1428" loading="lazy">
+<img class="s2" src="../img/screens/de/02-folder.webp" alt="Ordner mit sieben Konten und Logos" width="640" height="1428" loading="lazy">
+<img class="s3" src="../img/screens/de/03-account-sheet.webp" alt="Konto-Sheet mit aktuellem und nächstem Code" width="640" height="1428" loading="lazy">
+</div></div></div>
+</div>
+</section>
+
+<section id="demo" class="demo" aria-labelledby="demo-h">
+<div class="vglow" aria-hidden="true" style="width:900px;height:900px"></div>
+<div class="demo-in">
+<div class="demo-copy rv">
+<p class="eyebrow">Live-Demo</p>
+<h2 id="demo-h" class="h2">Probier es aus.<br><span class="dim">Direkt hier.</span></h2>
+<ol><li>Öffne den Ordner Kunden</li><li>Suche nach „bank“ oder „server“</li><li>Tippe ein Konto an, um den Code zu kopieren</li><li>Hefte an, was du oft brauchst</li></ol>
+<p class="meta">Alle Konten und Codes auf dieser Seite sind erfunden, auch in den Screenshots.</p>
+</div>
+<div class="dphone"><div class="dscr">
+<div class="dtop"><button type="button" class="ibtn dback" aria-label="Zurück" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<label class="dsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Suchen</span><input type="search" placeholder="Suchen" autocomplete="off"></label></div>
+<div class="dtitle" aria-live="polite">Vault</div>
+<div class="dlist"></div>
+<div class="dfoot"><svg class="ring" width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#22262A" stroke-width="3"/><circle class="p" cx="10" cy="10" r="7" fill="none" stroke="#93B4D6" stroke-width="3" stroke-dasharray="44" stroke-dashoffset="0"/></svg><span data-left="Neue Codes in {n} s"></span></div>
+<div class="dtoast" role="status"><div class="toastchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span></span></div></div>
+</div></div>
+<script type="application/json" id="demo-data">{"t": {"d_copy": "Code kopieren", "d_copied": "Code kopiert", "d_pin": "Anheften", "d_unpin": "Lösen", "d_pin_done": "Angeheftet", "d_unpin_done": "Gelöst", "d_title_search": "Suche", "d_hits": "TREFFER", "d_nohits": "Keine Treffer", "d_accounts": "KONTEN", "d_pinned": "ANGEHEFTET", "d_folders": "MEINE ORDNER"}, "pinned": ["Acme Cloud", "Contoso Mail"], "folders": [{"name": "Arbeit", "items": [["Acme Cloud", "alex@example.com"], ["Northwind", "team@example.org"], ["Fabrikam VPN", "alex"], ["Litware CRM", "alex@example.com"], ["Proseware Git", "alexm"], ["Tailspin Tickets", "alex@example.com"]]}, {"name": "Kunden", "items": [["Contoso Mail", "alex@example.org"], ["Woodgrove Bank", "client-0142"], ["Coho Winery", "shop@example.net"], ["Wingtip Toys", "admin"], ["Relecloud", "alex@example.com"], ["Adventure Works", "ops@example.com"], ["Lucerne Publishing", "editor"]]}, {"name": "Server", "items": [["Server 01", "root"], ["Server 02", "root"], ["NAS", "admin"], ["Router", "admin"], ["Monitoring", "alex"], ["Mail server", "postmaster"]]}, {"name": "Privat", "items": [["Fourth Coffee", "alex@example.com"], ["Alpine Ski House", "alex"], ["Wide World Bank", "****4711"], ["Blue Yonder Air", "alex@example.com"]]}]}</script>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="facts-h"><div class="wrap" style="padding:0"><div class="facts rv">
+<div style="flex:2 1 520px"><h2 id="facts-h" class="eyebrow">Kurz erklärt</h2><p>OTP Valid ist ein kostenloser Open-Source-Authenticator für Android. Er erzeugt Einmalcodes nach TOTP und HOTP, speichert sie verschlüsselt auf dem Gerät und sortiert Konten in Ordner. OTP Valid basiert auf Aegis Authenticator und steht unter der GPL-3.0.</p></div>
+<dl><div><dt>Plattform</dt><dd>Android 6.0+</dd></div><div><dt>Lizenz</dt><dd>GPL-3.0</dd></div><div><dt>Preis</dt><dd>Kostenlos</dd></div><div><dt>Verfahren</dt><dd>TOTP, HOTP, Steam</dd></div></dl>
+</div></div></section>
+
+<section class="sec" aria-labelledby="feat-h"><div class="wrap" style="padding:0">
+<h2 id="feat-h" class="h2 rv">Alles drin.</h2>
+<div class="grid3"><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><h3>Import mit Ordnern</h3><p>Aus Aegis, OTP Auth, 2FAS, Google Authenticator, Bitwarden und weiteren.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Verschlüsselt</h3><p>Passwort, Fingerabdruck, Auto-Sperre und Bildschirmschutz.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/></svg><h3>Backups</h3><p>Automatisch und versioniert, im Aegis-kompatiblen Format.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#93B4D6"/></svg><h3>Themes</h3><p>AMOLED-Schwarz, Dunkel, Hell und Material You.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><h3>Icon-Packs</h3><p>Logos für deine Dienste, auf Wunsch aus offizieller Quelle geladen.</p></article><article class="card rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg><h3>Open Source</h3><p>GPL-3.0, Quellcode auf GitHub, aufgebaut auf Aegis.</p></article></div>
+</div></section>
+
+<section class="sec" aria-labelledby="priv-h"><div class="wrap" style="padding:0"><div class="privacy rv">
+<svg class="bg" viewBox="0 0 108 108" aria-hidden="true"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" fill="none" stroke="#6FA3D8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 id="priv-h" class="h2" style="position:relative">Deine Codes bleiben bei dir.</h2>
+<p>Keine Werbung, keine Analyse, kein Konto. Internet nutzt die App nur für den Icon-Pack-Download und, wenn du zustimmst, für die Update-Prüfung bei GitHub.</p>
+<a href="../de/privacy/">Datenschutzerklärung</a>
+</div></div></section>
+
+<section id="compare" class="sec" aria-labelledby="cmp-h"><div class="wrap" style="padding:0">
+<h2 id="cmp-h" class="h2 rv">Im Vergleich</h2>
+<p class="lead mt">Beliebte Authenticator-Apps für Android im Überblick. Stand: 2026-12-11.</p>
+<div class="tbl rv"><table class="cmp"><thead><tr><th scope="col">Funktion</th><th scope="col" class="us">OTP Valid</th><th scope="col">Aegis</th><th scope="col">FreeOTP+</th><th scope="col">2FAS</th><th scope="col">Ente Auth</th><th scope="col">Google Authenticator</th></tr></thead><tbody><tr><th scope="row">Quelloffen</th><td class="us">GPL-3.0</td><td>GPL-3.0</td><td>Apache-2.0</td><td>GPL-3.0</td><td>AGPL-3.0</td><td>Nein</td></tr><tr><th scope="row">Ordner oder Gruppen</th><td class="us">Ordneransicht</td><td>Gruppen</td><td>Kategorien</td><td>Gruppen</td><td>Tags</td><td>Nein</td></tr><tr><th scope="row">Angeheftete Konten</th><td class="us">Ja</td><td>Favoriten</td><td>k. A.</td><td>k. A.</td><td>Ja</td><td>k. A.</td></tr><tr><th scope="row">Nächster Code vor Ablauf</th><td class="us">Ja</td><td>Nein</td><td>k. A.</td><td>k. A.</td><td>Ja</td><td>k. A.</td></tr><tr><th scope="row">Verschlüsselter Speicher</th><td class="us">Ja</td><td>Ja</td><td>Ja</td><td>Ja</td><td>Ja</td><td>k. A.</td></tr><tr><th scope="row">Ohne Konto nutzbar</th><td class="us">Ja</td><td>Ja</td><td>Ja</td><td>Ja</td><td>Ja, Offline-Modus</td><td>Ja</td></tr><tr><th scope="row">Cloud-Sync</th><td class="us">Nein, lokale Backups</td><td>Nein, lokale Backups</td><td>Export zu Google Drive</td><td>Optional</td><td>Ja, Ende-zu-Ende-verschlüsselt</td><td>Ja, mit Google-Konto</td></tr><tr><th scope="row">Plattformen</th><td class="us">Android</td><td>Android</td><td>Android</td><td>Android, iOS</td><td>Mobil, Web, Desktop</td><td>Android, iOS</td></tr></tbody></table></div>
+<p class="note">k. A.: keine Angabe des Herstellers gefunden. Quellen: <a href="https://github.com/beemdevelopment/aegis">Aegis</a> · <a href="https://f-droid.org/packages/org.liberty.android.freeotpplus/">FreeOTP+</a> · <a href="https://openalternative.co/2fas">2FAS</a> · <a href="https://ente.com/auth/">Ente Auth</a></p>
+<div class="importbar rv"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93B4D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><p>Wechsel ohne Abtippen: OTP Valid importiert aus Aegis, OTP Auth (iOS) mit Ordnern, 2FAS, FreeOTP, FreeOTP+, Google Authenticator, Bitwarden, Ente Auth, Proton Authenticator und weiteren.</p><a href="../de/docs/other-apps/">Zur Import-Anleitung</a></div>
+<p class="note">Genannte Apps sind Produkte ihrer jeweiligen Anbieter. OTP Valid steht in keiner Verbindung zu ihnen. <a href="../de/vs/">Ausführliche Vergleiche</a></p>
+</div></section>
+
+<section id="faq" class="sec" aria-labelledby="faq-h"><div class="faq">
+<h2 id="faq-h" class="h2 rv">Häufige Fragen</h2>
+<details open><summary>Ist OTP Valid kostenlos?</summary><p>Ja. OTP Valid ist kostenlos, ohne Werbung und quelloffen unter der GPL-3.0.</p></details><details><summary>Wie wechsle ich von OTP Auth auf iOS zu Android?</summary><p>Erstelle in OTP Auth ein verschlüsseltes Backup (.otpauthdb), kopiere es aufs Android-Handy und importiere es in OTP Valid unter Einstellungen › Importieren und exportieren. Ordner bleiben erhalten.</p></details><details><summary>Kann ich meinen Aegis-Vault weiter nutzen?</summary><p>Ja. OTP Valid nutzt das Vault-Format von Aegis. Du kannst ein Aegis-Backup importieren, und Backups von OTP Valid lassen sich in Aegis öffnen.</p></details><details><summary>Was ist der Unterschied zu Aegis?</summary><p>OTP Valid baut auf Aegis auf und behält alle Einstellungen. Dazu kommen Ordneransicht, angeheftete Konten, der nächste Code, Bottom Sheets und ein ruhigeres Design für lange Listen.</p></details><details><summary>Was passiert, wenn ich mein Handy verliere?</summary><p>Deine Codes liegen nur auf dem Gerät. Schalte automatische Backups ein und bewahre eine Kopie sicher auf, zum Beispiel auf dem Computer oder in deinem eigenen Cloud-Speicher.</p></details>
+</div></section>
+
+<section class="sec"><div class="wrap" style="padding:0"><div class="star rv"><svg class="st" width="30" height="30" viewBox="0 0 24 24" fill="#E3B341" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z"/></svg><p>Gefällt dir OTP Valid? Ein Stern auf GitHub hilft anderen, die App zu finden.</p><a class="btn btn-w" href="https://github.com/zenfokus/otp-valid"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>Star on GitHub</a></div></div></section>
+
+<section class="final" aria-labelledby="final-h">
+<div class="glow" aria-hidden="true"></div>
+<div style="position:relative"><svg width="96" height="96" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg></div>
+<h2 id="final-h">Ordnung für<br><span class="shine">deine Codes.</span></h2>
+<div class="ctas"><a class="btn btn-p" href="https://github.com/zenfokus/otp-valid/releases/latest">APK von GitHub laden</a><a class="btn btn-s" href="../de/docs/">Docs lesen</a></div>
+<p class="meta">Android 6.0+ · kostenlos · ohne Konto</p>
+</section>
+</main>
+<footer class="ftr">
+<div class="ftr-in">
+<div class="ftr-brand"><p class="brand"><svg width="28" height="28" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1C1F22"/><g fill="none" stroke="#6FA3D8" stroke-linecap="round" stroke-linejoin="round"><path d="M79 40 V30 L54 21 L29 30 V52 C29 69 39 81 54 87 C66 82 75 73 78 62" stroke-width="11"/><circle cx="54" cy="44" r="7" stroke-width="5.5"/><path d="M54 51 V70 M54 61 H60 M54 67.5 H59" stroke-width="5.5"/></g></svg>OTP Valid</p><p>Open-Source-Authenticator für Android. Basiert auf Aegis Authenticator von Beem Development.</p></div>
+<div><h2>APP</h2><ul><li><a href="https://github.com/zenfokus/otp-valid/releases/latest">Download</a></li><li><a href="https://github.com/zenfokus/otp-valid/releases">Releases</a></li><li><a href="https://github.com/zenfokus/otp-valid">Quellcode</a></li><li><a href="https://github.com/zenfokus/otp-valid/releases">Änderungen</a></li></ul></div>
+<div><h2>WECHSELN</h2><ul><li><a href="../de/docs/otp-auth/">Von OTP Auth</a></li><li><a href="../de/docs/aegis/">Von Aegis</a></li><li><a href="../de/docs/google-authenticator/">Von Google Authenticator</a></li><li><a href="../de/docs/other-apps/">Von anderen Apps</a></li><li><a href="../de/vs/">Alle Vergleiche</a></li></ul></div>
+<div><h2>HILFE</h2><ul><li><a href="../de/docs/">Docs</a></li><li><a href="../de/#faq">FAQ</a></li><li><a href="../de/docs/backups/">Backups</a></li><li><a href="https://github.com/zenfokus/otp-valid/issues">Fehler melden</a></li></ul></div>
+<div><h2>RECHTLICHES</h2><ul><li><a href="../de/privacy/">Datenschutz</a></li><li><a href="https://github.com/zenfokus/otp-valid/blob/main/LICENSE">Lizenz (GPL-3.0)</a></li></ul></div>
+</div>
+
+<div class="ftr-bot"><span>Genannte Marken und Logos gehören ihren Inhabern. Keine Verbindung zu den genannten Anbietern, keine Empfehlung durch sie.</span><span>© 2026 OTP Valid · GPL-3.0</span></div>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

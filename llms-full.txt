@@ -1,0 +1,285 @@
+# OTP Valid documentation (English)
+
+OTP Valid is a free, open-source authenticator app for Android. It generates one-time codes (TOTP and HOTP), stores them encrypted on the device and organizes accounts in folders. OTP Valid is based on Aegis Authenticator and licensed under the GPL-3.0.
+
+# Install OTP Valid
+
+How to install OTP Valid on Android and check that the APK is genuine.
+
+1. Download the latest APK from GitHub Releases
+2. Compare its checksum with SHA256SUMS
+3. Allow installs from this source and install
+
+OTP Valid runs on Android 6.0 and newer. The app is published as an APK on GitHub. Every version is signed with the same key, so updates install cleanly over the previous one.
+
+## Download the APK
+
+Open the [releases on GitHub](https://github.com/zenfokus/otp-valid/releases) and download `otp-valid-…-release.apk` from the latest version.
+
+## Check that it is genuine
+
+Each release comes with a `SHA256SUMS` file. Compare the checksum of your APK with the entry there, for example on a computer:
+
+```
+sha256sum otp-valid-*.apk
+```
+
+If both values match, the file is unchanged. The signing certificate fingerprint is: `fe:74:53:50:14:75:aa:15:8a:a2:07:c4:ba:91:97:90:a5:2f:25:8e:9a:55:d2:7e:ad:86:d0:5b:3f:83:61:67`.
+
+## Install
+
+Tap the APK in your downloads. The first time, Android asks whether your browser or file manager may install apps. Allow it for this install only.
+
+## Updates
+
+The GitHub version of OTP Valid can check for updates itself. On first start it asks whether it may; if you agree, it looks for a new release at most once a day when you open the app. You can also check by hand in the settings or on the About page. An update is only downloaded when you tap Update, is checked against its checksum and the OTP Valid signing key, and is installed after you confirm it in the Android installer. Without the automatic check, look at the releases now and then or let GitHub notify you about new releases.
+
+# First steps
+
+Create your vault, set a password and fingerprint unlock, and add your first accounts.
+
+1. Open the app and choose a password for the vault
+2. Optionally turn on fingerprint unlock
+3. Add accounts by QR code or import them
+
+On first launch OTP Valid creates your vault: the encrypted file that holds all your accounts.
+
+## Choose a password
+
+Pick a password you can remember. Without it the vault cannot be opened, and nobody can reset it. Afterwards you can turn on fingerprint unlock.
+
+## Already using Aegis?
+
+The welcome screen lets you import an Aegis vault right away. Backups from other apps are imported after setup under **Settings › Import & Export**.
+
+## Add your first account
+
+Tap **Add folder or account** in the vault and scan the QR code the service shows when you set up two-factor authentication. You can also enter the secret by hand.
+
+# Switch from OTP Auth (iOS) to OTP Valid
+
+Move your accounts and folders from the iOS app OTP Auth to OTP Valid on Android.
+
+1. Create a password-protected .otpauthdb backup in OTP Auth
+2. Copy the file to your Android phone
+3. In OTP Valid open Settings › Import & Export › Import from file and choose OTP Auth
+4. Enter the password, check the preview, import
+
+You export your accounts from OTP Auth as an encrypted file and import it into OTP Valid. Folders are kept.
+
+## Create a backup in OTP Auth
+
+Create a backup in the OTP Auth settings and set a password. You get a file ending in `.otpauthdb`. OTP Valid can also read single exported accounts (`.otpauth`).
+
+## Copy the file to your Android phone
+
+Transfer the file in a way you trust, for example by cable via your computer or through your own cloud storage.
+
+## Import in OTP Valid
+
+Open **Settings › Import & Export › Import from file** and choose **OTP Auth**. After the password you see a preview grouped by folder.
+
+- **Add** keeps your existing accounts.
+- **Replace all** replaces the vault after a confirmation.
+- You can deselect single accounts or whole folders before importing.
+
+If an icon pack is installed, imported accounts get matching logos where the match is unambiguous.
+
+> Delete the backup file from your computer, cloud storage and downloads after importing. It contains all your secrets.
+
+# Switch from Aegis to OTP Valid
+
+Bring an Aegis vault to OTP Valid. Groups become folders.
+
+1. In Aegis create an encrypted export under Settings › Import & Export
+2. In OTP Valid choose Import Aegis vault on the welcome screen, or later Import from file › Aegis
+3. Enter the password and import
+
+OTP Valid is built on Aegis and uses the same vault format. Switching takes a minute.
+
+## Export from Aegis
+
+In Aegis open **Settings › Import & Export › Export** and choose the encrypted export. You get a `.json` file.
+
+## Import into OTP Valid
+
+On first launch tap **Import Aegis vault**. If OTP Valid is already set up, use **Settings › Import & Export › Import from file** and choose **Aegis**.
+
+## What happens to groups
+
+Your Aegis groups appear as folders in OTP Valid. Favorites appear in the **Pinned** section. All Aegis settings remain available.
+
+## Back to Aegis
+
+Backups made by OTP Valid can be imported into Aegis, so you are not locked in.
+
+# Switch from Google Authenticator
+
+Move accounts from Google Authenticator to OTP Valid with export QR codes.
+
+1. In Google Authenticator choose Transfer accounts › Export accounts
+2. In OTP Valid add an account › scan QR code
+3. Scan every QR code shown, one after another
+
+Google Authenticator exports accounts as one or more QR codes. OTP Valid reads these export codes directly.
+
+## Start the export
+
+In Google Authenticator open the menu and choose **Transfer accounts › Export accounts**. Select the accounts. The app then shows one or more QR codes.
+
+## Scan in OTP Valid
+
+Tap **Add folder or account** in the vault and choose the QR scanner. Scan every code shown. The accounts land in the folder that is currently open, or without a folder if you are in the vault.
+
+Tip: open the target folder first.
+
+# Import from other apps
+
+Which authenticator apps OTP Valid can import from, and how.
+
+1. Create an export in your old app
+2. In OTP Valid open Settings › Import & Export › Import from file
+3. Pick the app and choose the file
+
+OTP Valid imports backups and exports from many apps under **Settings › Import & Export › Import from file**.
+
+## Supported apps
+
+- 2FAS Authenticator
+- Aegis and OTP Valid
+- andOTP
+- Authenticator Plus
+- Bitwarden
+- Ente Auth
+- FreeOTP and FreeOTP+
+- Google Authenticator (via export QR codes)
+- OTP Auth (iOS)
+- Proton Authenticator
+- Stratum
+- TOTP Authenticator
+- WinAuth
+- Text files with `otpauth://` links
+
+Some apps offer no export. For Authy, Battle.net, Duo, Microsoft Authenticator and Steam, OTP Valid reads the data straight from the app. This only works on rooted devices (**Import from app**).
+
+## Import preview
+
+Every import shows you first what will be imported. You decide whether the accounts are **added** or **replace** the vault, and you can deselect single accounts.
+
+# Folders
+
+Sort accounts into folders, create, rename and reorder folders.
+
+1. In the vault tap Add folder or account › Folder
+2. Swipe an account left › Move
+3. New accounts land in the open folder
+
+Folders are at the heart of OTP Valid. The vault shows your pinned accounts at the top, then **All accounts**, **No folder** and your own folders with the number of accounts in each.
+
+## Create a folder
+
+Tap **Add folder or account** in the vault and choose **Folder**.
+
+## Move accounts
+
+- Swipe an account left and choose **Move**.
+- Or long press an account and tap **Folder** in the sheet.
+- Several at once: tap **Select** in the sheet, then move.
+
+New accounts automatically land in the folder that is open.
+
+## Edit folders
+
+The vault menu has **Edit folders**. There you rename and delete folders and change their order by dragging.
+
+Under the hood, folders are Aegis groups, so your vault stays compatible.
+
+# Pinned, search and next code
+
+Pin frequent accounts, search everything and see the next code before it expires.
+
+1. Swipe an account right to pin it
+2. Search finds service, account, note and folder
+3. Long press shows the next code shortly before expiry
+
+## Pin
+
+Swipe an account right or tap **Pin** in the account sheet. Pinned accounts sit at the top of the vault.
+
+## Search
+
+Tap the magnifier at the top. Search matches service, account name, note and folder. Before you type, it shows your recently used accounts.
+
+## Next code
+
+Long press an account. The sheet shows the current code. Five seconds before it changes, the next code appears next to it, labelled **Next**. When the code changes it slides into place.
+
+The sheet also has **Share QR code**, **Copy**, **Edit** and **Delete**.
+
+# Icon packs
+
+Load logos for your accounts from an icon pack and assign them automatically.
+
+1. Open Settings › Icon packs
+2. Confirm the download from the official source or pick a ZIP file
+3. Logos are assigned automatically where the match is unambiguous
+
+OTP Valid itself ships no third-party logos. You can load an icon pack, for example the one from the aegis-icons project.
+
+## Load an icon pack
+
+Open **Settings › Icon packs** and start the download. OTP Valid fetches the current pack from its official source on GitHub. The download only starts after your tap.
+
+Prefer to stay offline? Download the ZIP file yourself and import it there as a file.
+
+## Automatic assignment
+
+After installing, OTP Valid assigns matching logos. It only uses unambiguous matches and never overwrites icons you chose yourself.
+
+Trademarks and logos belong to their owners.
+
+# Backups and restore
+
+Set up automatic, versioned backups and restore a vault.
+
+1. Turn on Settings › Backups › Automatically back up the vault
+2. Choose a location and how many versions to keep
+3. To restore, read the backup in via Import & Export
+
+Your codes only live on your device, so a backup is a must.
+
+## Automatic backups
+
+Under **Settings › Backups** turn on **Automatically back up the vault**. Choose a folder, for example one your own cloud storage syncs, and how many versions to keep. Backups are encrypted with your vault password.
+
+You can also allow **Android cloud backups**.
+
+## Manual export
+
+Under **Settings › Import & Export › Export** you can create a copy at any time. Choose the encrypted export unless you know exactly why you need plain text.
+
+## Restore
+
+On a new device, choose **Import Aegis vault** on the welcome screen and pick your backup. The format is compatible with Aegis.
+
+# Lock and security
+
+Password, fingerprint, auto lock and screen security in OTP Valid.
+
+1. Encrypt the vault with a password
+2. Turn on fingerprint unlock
+3. Set auto lock and screen security in the settings
+
+OTP Valid keeps the security model of Aegis.
+
+## Encryption
+
+The vault is encrypted with AES-256-GCM. The key is derived from your password with scrypt. Fingerprint unlock uses the Android Keystore.
+
+## Auto lock
+
+Under **Settings › Security** you decide when the vault locks again, for example when you leave the app or turn off the screen.
+
+## Screen security
+
+Screen security blocks screenshots and hides the app in the recent apps overview. With **Tap to reveal**, codes are only shown when you tap them.
