@@ -1,0 +1,6 @@
+type,name,url,email,username,password,note,totp,createTime,modifyTime,vault
+login,Deno,https://deno.land,mason@example.com,Mason,password1,,otpauth://totp/Deno:Mason?secret=4SJHB4GSD43FZBAI7C2HLRJGPQ&issuer=Deno&algorithm=SHA1&digits=6&period=30,1700000000,1700000000,Personal
+login,No TOTP,https://example.com,user@example.com,user,password,,,1700000001,1700000001,Personal
+login,SPDX,https://spdx.org,james@example.com,James,password2,,otpauth://totp/SPDX:James?secret=5OM4WOOGPLQEF6UGN3CPEOOLWU&issuer=SPDX&algorithm=SHA256&digits=7&period=20,1700000002,1700000002,Personal
+note,Secure Note,,,,,Some note,,1700000003,1700000003,Personal
+login,Airbnb,https://airbnb.com,elijah@example.com,Elijah,password3,,otpauth://totp/Airbnb:Elijah?secret=7ELGJSGXNCCTV3O6LKJWYFV2RA&issuer=Airbnb&algorithm=SHA512&digits=8&period=50,1700000004,1700000004,Personal

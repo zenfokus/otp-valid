@@ -46,6 +46,7 @@ public abstract class DatabaseImporter {
         _importers.add(new Definition("OTP Auth (iOS)", OtpAuthImporter.class, R.string.importer_help_otpauth, false));
         _importers.add(new Definition("Plain text", GoogleAuthUriImporter.class, R.string.importer_help_plain_text, false));
         _importers.add(new Definition("Proton Authenticator", ProtonAuthenticatorImporter.class, R.string.importer_help_proton_authenticator, false));
+        _importers.add(new Definition("Proton Pass", ProtonPassImporter.class, R.string.importer_help_protonpass, false));
         _importers.add(new Definition("Steam", SteamImporter.class, R.string.importer_help_steam, true));
         _importers.add(new Definition("Stratum (Authenticator Pro)", StratumImporter.class, R.string.importer_help_stratum, true));
         _importers.add(new Definition("TOTP Authenticator", TotpAuthenticatorImporter.class, R.string.importer_help_totp_authenticator, true));

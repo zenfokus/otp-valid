@@ -26,8 +26,10 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 
@@ -412,6 +414,33 @@ public class DatabaseImporterTest {
             } else {
                 checkImportedEntry(entry);
             }
+        }
+    }
+
+    @Test
+    public void testImportProtonPassJson() throws IOException, DatabaseImporterException, OtpInfoException {
+        List<VaultEntry> entries = importPlain(ProtonPassImporter.class, "proton_pass.json");
+        assertEquals(3, entries.size());
+        checkImportedEntries(entries);
+    }
+
+    @Test
+    public void testImportProtonPassCsv() throws IOException, DatabaseImporterException, OtpInfoException {
+        List<VaultEntry> entries = importPlain(ProtonPassImporter.class, "proton_pass.csv");
+        assertEquals(3, entries.size());
+        checkImportedEntries(entries);
+    }
+
+    @Test
+    public void testImportProtonPassPgpRejected() {
+        Context context = ApplicationProvider.getApplicationContext();
+        DatabaseImporter importer = DatabaseImporter.create(context, ProtonPassImporter.class);
+        byte[] pgpBytes = "-----BEGIN PGP MESSAGE-----\n\nwcBMA...\n-----END PGP MESSAGE-----\n".getBytes(StandardCharsets.UTF_8);
+        try {
+            importer.read(new ByteArrayInputStream(pgpBytes), false);
+            fail("Expected DatabaseImporterException for PGP-encrypted export");
+        } catch (DatabaseImporterException e) {
+            assertTrue(e.getMessage().contains("PGP"));
         }
     }
 
