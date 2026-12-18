@@ -210,9 +210,20 @@ parameters.
     "n": 32768,
     "r": 8,
     "p": 1,
-    "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    "salt": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "is_backup": false,
+    "is_recovery": false
 }
 ```
+
+Optional boolean flags on password slots:
+
+- ``is_backup`` (default ``false``): marks a backup password slot. When present in
+  a vault, regular password slots are stripped during export.
+- ``is_recovery`` (default ``false``): marks a recovery passphrase slot.
+  Recovery slots are excluded from regular and backup password slot queries and
+  are always preserved during export. Older files without this field are treated
+  as regular slots.
 
 ### Vault content
 

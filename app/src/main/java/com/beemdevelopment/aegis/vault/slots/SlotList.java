@@ -58,14 +58,21 @@ public class SlotList extends UUIDMap<Slot> {
     public List<PasswordSlot> findBackupPasswordSlots() {
         return findAll(PasswordSlot.class)
                 .stream()
-                .filter(PasswordSlot::isBackup)
+                .filter(s -> s.isBackup() && !s.isRecovery())
                 .collect(Collectors.toList());
     }
 
     public List<PasswordSlot> findRegularPasswordSlots() {
         return findAll(PasswordSlot.class)
                 .stream()
-                .filter(s -> !s.isBackup())
+                .filter(s -> !s.isBackup() && !s.isRecovery())
+                .collect(Collectors.toList());
+    }
+
+    public List<PasswordSlot> findRecoverySlots() {
+        return findAll(PasswordSlot.class)
+                .stream()
+                .filter(PasswordSlot::isRecovery)
                 .collect(Collectors.toList());
     }
 
@@ -77,13 +84,17 @@ public class SlotList extends UUIDMap<Slot> {
      * Returns a copy of this SlotList that is suitable for exporting.
      * Strips biometric slots.
      * In case there's a backup password slot, any regular password slots are stripped.
+     * Recovery password slots are always kept.
      */
     public SlotList exportable() {
         boolean hasBackupSlots = false;
         for (Slot slot : this) {
-            if (slot instanceof PasswordSlot && ((PasswordSlot) slot).isBackup()) {
-                hasBackupSlots = true;
-                break;
+            if (slot instanceof PasswordSlot) {
+                PasswordSlot passwordSlot = (PasswordSlot) slot;
+                if (passwordSlot.isBackup() && !passwordSlot.isRecovery()) {
+                    hasBackupSlots = true;
+                    break;
+                }
             }
         }
         SlotList slots = new SlotList();
@@ -91,8 +102,11 @@ public class SlotList extends UUIDMap<Slot> {
             if (slot instanceof BiometricSlot) {
                 continue;
             }
-            if (hasBackupSlots && slot instanceof PasswordSlot && !((PasswordSlot) slot).isBackup()) {
-                continue;
+            if (hasBackupSlots && slot instanceof PasswordSlot) {
+                PasswordSlot passwordSlot = (PasswordSlot) slot;
+                if (!passwordSlot.isBackup() && !passwordSlot.isRecovery()) {
+                    continue;
+                }
             }
             slots.add(slot);
         }

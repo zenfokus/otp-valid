@@ -141,7 +141,8 @@ public abstract class Slot extends UUIDMap.Value {
                     );
                     boolean repaired = obj.optBoolean("repaired", false);
                     boolean isBackup = obj.optBoolean("is_backup", false);
-                    slot = new PasswordSlot(uuid, key, keyParams, scryptParams, repaired, isBackup);
+                    boolean isRecovery = obj.optBoolean("is_recovery", false);
+                    slot = new PasswordSlot(uuid, key, keyParams, scryptParams, repaired, isBackup, isRecovery);
                     break;
                 case Slot.TYPE_BIOMETRIC:
                     slot = new BiometricSlot(uuid, key, keyParams);

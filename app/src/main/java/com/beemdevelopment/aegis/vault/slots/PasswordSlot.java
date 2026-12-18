@@ -17,6 +17,7 @@ import javax.crypto.SecretKey;
 public class PasswordSlot extends RawSlot {
     private boolean _repaired;
     private boolean _isBackup;
+    private boolean _isRecovery;
 
     private SCryptParameters _params;
 
@@ -24,11 +25,12 @@ public class PasswordSlot extends RawSlot {
         super();
     }
 
-    protected PasswordSlot(UUID uuid, byte[] key, CryptParameters keyParams, SCryptParameters scryptParams, boolean repaired, boolean isBackup) {
+    protected PasswordSlot(UUID uuid, byte[] key, CryptParameters keyParams, SCryptParameters scryptParams, boolean repaired, boolean isBackup, boolean isRecovery) {
         super(uuid, key, keyParams);
         _params = scryptParams;
         _repaired = repaired;
         _isBackup = isBackup;
+        _isRecovery = isRecovery;
     }
 
     @Override
@@ -41,6 +43,7 @@ public class PasswordSlot extends RawSlot {
             obj.put("salt", Hex.encode(_params.getSalt()));
             obj.put("repaired", _repaired);
             obj.put("is_backup", _isBackup);
+            obj.put("is_recovery", _isRecovery);
             return obj;
         } catch (JSONException e) {
             throw new RuntimeException(e);
@@ -83,6 +86,17 @@ public class PasswordSlot extends RawSlot {
 
     public void setIsBackup(boolean isBackup) {
         _isBackup = isBackup;
+    }
+
+    /**
+     * Reports whether this slot is a recovery passphrase slot.
+     */
+    public boolean isRecovery() {
+        return _isRecovery;
+    }
+
+    public void setIsRecovery(boolean isRecovery) {
+        _isRecovery = isRecovery;
     }
 
     @Override
