@@ -170,6 +170,8 @@ Some parts use other licenses:
   described by [decrypt-otpauth-files](https://github.com/CooperRS/decrypt-otpauth-files)
   (MIT, Copyright (c) 2017 Roland Moers). OTP Valid is not affiliated with
   OTP Auth or its developer.
+- [EFF's Long Wordlist](https://www.eff.org/dice) (`app/src/main/res/raw/eff_large_wordlist.txt`,
+  [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/), Electronic Frontier Foundation)
 
 The app icon is an original design. The screenshots show made-up example
 accounts only.
