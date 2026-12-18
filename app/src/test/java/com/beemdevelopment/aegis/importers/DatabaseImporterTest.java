@@ -26,8 +26,10 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 
@@ -412,6 +414,33 @@ public class DatabaseImporterTest {
             } else {
                 checkImportedEntry(entry);
             }
+        }
+    }
+
+    @Test
+    public void testImportLastPassJson() throws IOException, DatabaseImporterException, OtpInfoException {
+        List<VaultEntry> entries = importPlain(LastPassImporter.class, "lastpass_export.json");
+        assertEquals(3, entries.size());
+        checkImportedEntries(entries);
+    }
+
+    @Test
+    public void testImportLastPassCsv() throws IOException, DatabaseImporterException, OtpInfoException {
+        List<VaultEntry> entries = importPlain(LastPassImporter.class, "lastpass_vault.csv");
+        assertEquals(3, entries.size());
+        checkImportedEntries(entries);
+    }
+
+    @Test
+    public void testImportLastPassCsvWithoutTotpColumnRejected() {
+        Context context = ApplicationProvider.getApplicationContext();
+        DatabaseImporter importer = DatabaseImporter.create(context, LastPassImporter.class);
+        byte[] csvBytes = "url,username,password,name\nhttps://example.com,user,pass,Example\n".getBytes(StandardCharsets.UTF_8);
+        try {
+            importer.read(new ByteArrayInputStream(csvBytes), false);
+            fail("Expected DatabaseImporterException for CSV without totp column");
+        } catch (DatabaseImporterException e) {
+            assertTrue(e.getMessage().contains("totp"));
         }
     }
 
