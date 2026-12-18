@@ -1,0 +1,65 @@
+{
+  "version": 3,
+  "accounts": [
+    {
+      "lpaAccountId": "11111111-1111-1111-1111-111111111111",
+      "issuerName": "Deno",
+      "originalIssuerName": "Deno",
+      "userName": "Mason",
+      "originalUserName": "Mason",
+      "pushNotification": false,
+      "secret": "4SJHB4GSD43FZBAI7C2HLRJGPQ",
+      "timeStep": 30,
+      "digits": 6,
+      "creationTimestamp": 1700000000000,
+      "isFavorite": false,
+      "algorithm": "SHA1"
+    },
+    {
+      "lpaAccountId": "22222222-2222-2222-2222-222222222222",
+      "issuerName": "MissingSecret",
+      "userName": "Nobody",
+      "secret": "",
+      "timeStep": 30,
+      "digits": 6,
+      "algorithm": "SHA1"
+    },
+    {
+      "lpaAccountId": "33333333-3333-3333-3333-333333333333",
+      "issuerName": "InvalidSecret",
+      "userName": "Nobody",
+      "secret": "NOT!VALID!BASE32",
+      "timeStep": 30,
+      "digits": 6,
+      "algorithm": "SHA1"
+    },
+    {
+      "lpaAccountId": "44444444-4444-4444-4444-444444444444",
+      "issuerName": "SPDX",
+      "originalIssuerName": "SPDX",
+      "userName": "James",
+      "originalUserName": "James",
+      "pushNotification": false,
+      "secret": "5OM4WOOGPLQEF6UGN3CPEOOLWU",
+      "timeStep": 20,
+      "digits": 7,
+      "creationTimestamp": 1700000002000,
+      "isFavorite": true,
+      "algorithm": "SHA256"
+    },
+    {
+      "lpaAccountId": "55555555-5555-5555-5555-555555555555",
+      "issuerName": "Airbnb",
+      "originalIssuerName": "Airbnb",
+      "userName": "Elijah",
+      "originalUserName": "Elijah",
+      "pushNotification": false,
+      "secret": "7ELGJSGXNCCTV3O6LKJWYFV2RA",
+      "timeStep": 50,
+      "digits": 8,
+      "creationTimestamp": 1700000004000,
+      "isFavorite": false,
+      "algorithm": "SHA512"
+    }
+  ]
+}

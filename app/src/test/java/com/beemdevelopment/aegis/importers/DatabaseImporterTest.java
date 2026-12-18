@@ -429,8 +429,22 @@ public class DatabaseImporterTest {
     }
 
     @Test
+    public void testImportLastPassJson() throws IOException, DatabaseImporterException, OtpInfoException {
+        List<VaultEntry> entries = importPlain(LastPassImporter.class, "lastpass_export.json");
+        assertEquals(3, entries.size());
+        checkImportedEntries(entries);
+    }
+
+    @Test
     public void testImport1PasswordJson() throws IOException, DatabaseImporterException, OtpInfoException {
         List<VaultEntry> entries = importPlain(OnePasswordImporter.class, "1password.json");
+        assertEquals(3, entries.size());
+        checkImportedEntries(entries);
+    }
+
+    @Test
+    public void testImportLastPassCsv() throws IOException, DatabaseImporterException, OtpInfoException {
+        List<VaultEntry> entries = importPlain(LastPassImporter.class, "lastpass_vault.csv");
         assertEquals(3, entries.size());
         checkImportedEntries(entries);
     }
@@ -496,6 +510,18 @@ public class DatabaseImporterTest {
         checkImportedEntries(entries);
     }
 
+    @Test
+    public void testImportLastPassCsvWithoutTotpColumnRejected() {
+        Context context = ApplicationProvider.getApplicationContext();
+        DatabaseImporter importer = DatabaseImporter.create(context, LastPassImporter.class);
+        byte[] csvBytes = "url,username,password,name\nhttps://example.com,user,pass,Example\n".getBytes(StandardCharsets.UTF_8);
+        try {
+            importer.read(new ByteArrayInputStream(csvBytes), false);
+            fail("Expected DatabaseImporterException for CSV without totp column");
+        } catch (DatabaseImporterException e) {
+            assertTrue(e.getMessage().contains("totp"));
+        }
+    }
     private List<VaultEntry> importPlain(Class<? extends DatabaseImporter> type, String resName)
             throws IOException, DatabaseImporterException {
         return importPlain(type, resName, false);

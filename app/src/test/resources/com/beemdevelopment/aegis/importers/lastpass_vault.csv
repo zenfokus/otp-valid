@@ -1,0 +1,6 @@
+url,username,password,totp,extra,name,grouping,fav
+https://deno.land,Mason,password1,"otpauth://totp/Deno:Mason?secret=4SJHB4GSD43FZBAI7C2HLRJGPQ&issuer=Deno&algorithm=SHA1&digits=6&period=30",note1,Deno,Work,0
+https://example.com,user,password,,,No TOTP,,0
+https://invalid.example,user,password,"otpauth://totp/Invalid:user?secret=INVALID!@#",,Invalid TOTP,,0
+https://spdx.org,James,password2,"otpauth://totp/SPDX:James?secret=5OM4WOOGPLQEF6UGN3CPEOOLWU&issuer=SPDX&algorithm=SHA256&digits=7&period=20",note2,SPDX,Work,1
+https://airbnb.com,Elijah,password3,"otpauth://totp/Airbnb:Elijah?secret=7ELGJSGXNCCTV3O6LKJWYFV2RA&issuer=Airbnb&algorithm=SHA512&digits=8&period=50",note3,Airbnb,Personal,0
