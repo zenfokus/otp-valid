@@ -806,4 +806,22 @@
     <string name="read_code_aloud">Read code aloud</string>
     <string name="tts_unavailable">Text-to-speech is not available</string>
     <string name="tts_language_unavailable">Text-to-speech language is not available</string>
+    <!-- Recovery passphrase -->
+    <string name="pref_recovery_passphrase_title">Recovery passphrase</string>
+    <string name="pref_recovery_passphrase_summary_unset">Set up a 12-word recovery passphrase in case you forget your password</string>
+    <string name="pref_recovery_passphrase_summary_set">Recovery passphrase is set. Tap to replace or remove it.</string>
+    <string name="recovery_passphrase_replace">Replace recovery passphrase</string>
+    <string name="recovery_passphrase_remove">Remove recovery passphrase</string>
+    <string name="recovery_passphrase_remove_title">Remove recovery passphrase?</string>
+    <string name="recovery_passphrase_remove_message">You will no longer be able to unlock your vault with this recovery passphrase.</string>
+    <string name="recovery_passphrase_display_title">Recovery passphrase</string>
+    <string name="recovery_passphrase_display_description">Write down these 12 words in order and store them in a safe place. They will only be shown once and cannot be copied.</string>
+    <string name="recovery_passphrase_next">Next</string>
+    <string name="recovery_passphrase_verify_title">Confirm recovery passphrase</string>
+    <string name="recovery_passphrase_verify_description">To confirm you saved the passphrase, enter the requested words below.</string>
+    <string name="recovery_passphrase_word_hint">Word #%1$d</string>
+    <string name="recovery_passphrase_confirm">Confirm</string>
+    <string name="recovery_passphrase_verify_error">One or more words do not match. Please check your notes and try again.</string>
+    <string name="recovery_passphrase_generate_error">An error occurred while generating the recovery passphrase.</string>
+    <string name="recovery_passphrase_set_error">An error occurred while saving the recovery passphrase.</string>
 </resources>

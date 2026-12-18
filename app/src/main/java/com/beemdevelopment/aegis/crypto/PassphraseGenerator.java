@@ -82,6 +82,22 @@ public class PassphraseGenerator {
     }
 
     /**
+     * Generates {@code words} randomly selected words as separate {@code char[]} buffers.
+     */
+    public char[][] generateWords(int words) {
+        if (words <= 0) {
+            throw new IllegalArgumentException("Word count must be positive");
+        }
+
+        char[][] result = new char[words][];
+        for (int i = 0; i < words; i++) {
+            String word = _words.get(_random.nextInt(WORDLIST_SIZE));
+            result[i] = word.toCharArray();
+        }
+        return result;
+    }
+
+    /**
      * Returns the Shannon entropy in bits for {@code words} uniformly chosen words.
      */
     public static double entropyBits(int words) {

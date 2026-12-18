@@ -19,6 +19,13 @@
             android:dependency="pref_encryption"
             app:iconSpaceReserved="false"/>
 
+        <Preference
+            android:key="pref_recovery_passphrase"
+            android:title="@string/pref_recovery_passphrase_title"
+            android:summary="@string/pref_recovery_passphrase_summary_unset"
+            android:dependency="pref_encryption"
+            app:iconSpaceReserved="false"/>
+
         <com.beemdevelopment.aegis.ui.preferences.SwitchPreference
             android:key="pref_biometrics"
             android:title="@string/pref_biometrics_title"

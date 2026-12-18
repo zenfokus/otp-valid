@@ -4,6 +4,7 @@ import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
@@ -280,6 +281,57 @@ public class SlotTest {
         assertTrue(result.getSlot() instanceof PasswordSlot);
         assertTrue(((PasswordSlot) result.getSlot()).isRecovery());
         assertArrayEquals(_masterKey.getBytes(), result.getKey().getBytes());
+    }
+
+    @Test
+    public void testPasswordChangeAndRecoveryReplaceKeepOtherSlotsIntact() throws
+            InvalidAlgorithmParameterException, NoSuchAlgorithmException,
+            InvalidKeyException, NoSuchPaddingException,
+            SlotException {
+        PasswordSlot regularSlot = createInitializedPasswordSlot("old-password".toCharArray());
+        PasswordSlot backupSlot = createInitializedPasswordSlot("backup-password".toCharArray());
+        backupSlot.setIsBackup(true);
+        PasswordSlot recoverySlot = createInitializedPasswordSlot("recovery-one".toCharArray());
+        recoverySlot.setIsRecovery(true);
+
+        SlotList slots = new SlotList();
+        slots.add(regularSlot);
+        slots.add(backupSlot);
+        slots.add(recoverySlot);
+
+        // Multi-password lock must only count regular password slots
+        assertEquals(1, slots.findRegularPasswordSlots().size());
+
+        // Simulate SetPasswordListener: remove regular slot by index 0 and add new regular slot
+        List<PasswordSlot> passSlots = slots.findRegularPasswordSlots();
+        assertEquals(1, passSlots.size());
+        slots.remove(passSlots.get(0));
+        PasswordSlot newRegularSlot = createInitializedPasswordSlot("new-password".toCharArray());
+        slots.add(newRegularSlot);
+
+        assertEquals(1, slots.findRegularPasswordSlots().size());
+        assertEquals(1, slots.findBackupPasswordSlots().size());
+        assertEquals(1, slots.findRecoverySlots().size());
+        assertEquals(recoverySlot, slots.findRecoverySlots().get(0));
+        assertNull(PasswordSlotDecryptTask.decrypt(slots.findAll(PasswordSlot.class), "old-password".toCharArray()));
+        assertNotNull(PasswordSlotDecryptTask.decrypt(slots.findAll(PasswordSlot.class), "new-password".toCharArray()));
+        assertNotNull(PasswordSlotDecryptTask.decrypt(slots.findAll(PasswordSlot.class), "recovery-one".toCharArray()));
+
+        // Simulate replacing all recovery slots
+        for (PasswordSlot oldRecovery : slots.findRecoverySlots()) {
+            slots.remove(oldRecovery);
+        }
+        PasswordSlot newRecoverySlot = createInitializedPasswordSlot("recovery-two".toCharArray());
+        newRecoverySlot.setIsRecovery(true);
+        slots.add(newRecoverySlot);
+
+        assertEquals(1, slots.findRegularPasswordSlots().size());
+        assertEquals(newRegularSlot, slots.findRegularPasswordSlots().get(0));
+        assertEquals(1, slots.findBackupPasswordSlots().size());
+        assertEquals(1, slots.findRecoverySlots().size());
+        assertEquals(newRecoverySlot, slots.findRecoverySlots().get(0));
+        assertNull(PasswordSlotDecryptTask.decrypt(slots.findAll(PasswordSlot.class), "recovery-one".toCharArray()));
+        assertNotNull(PasswordSlotDecryptTask.decrypt(slots.findAll(PasswordSlot.class), "recovery-two".toCharArray()));
     }
 
     private PasswordSlot createInitializedPasswordSlot(char[] password) throws
