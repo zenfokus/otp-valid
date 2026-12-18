@@ -155,6 +155,10 @@
     <string name="event_description_vault_unlock_failed_password">An attempt to unlock the vault with a password failed</string>
     <string name="event_title_vault_unlock_failed_biometrics">Vault unlock failed (biometrics)</string>
     <string name="event_description_vault_unlock_failed_biometrics">An attempt to unlock the vault with biometrics failed</string>
+    <string name="event_title_vault_unlocked_recovery">Vault unlocked with recovery passphrase</string>
+    <string name="event_description_vault_unlocked_recovery">The vault was unlocked using the recovery passphrase</string>
+    <string name="recovery_unlock_notice_title">Recovery passphrase used</string>
+    <string name="recovery_unlock_notice_message">Your vault was unlocked with your recovery passphrase. Please renew your recovery passphrase under Settings &gt; Security.</string>
     <string name="event_unknown">Unknown event type</string>
     <string name="audit_log_entry_deleted">(deleted)</string>
 
