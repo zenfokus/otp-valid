@@ -171,6 +171,10 @@ public class EntrySheet {
         ViewGroup cards = view.findViewById(R.id.sheet_cards);
         ViewGroup rows = SheetViews.addCard(cards);
         addRow(rows, R.drawable.ic_outline_folder_24, R.string.group, _folderName, SheetViews.END_CHEVRON, false, () -> _listener.onMoveToFolder(_entry));
+        if (_prefs.isReadCodeAloudEnabled()) {
+            addRow(rows, R.drawable.ic_outline_volume_up_24, R.string.read_code_aloud, null, SheetViews.END_NONE, false,
+                    () -> _listener.onReadAloud(_entry, _code.getText().toString()));
+        }
         if (_entry.hasRecoveryCodes()) {
             // OTP Valid: the recovery codes of the service, with a warning when few are left
             String remaining = _activity.getString(R.string.recovery_codes_remaining,
@@ -423,5 +427,6 @@ public class EntrySheet {
         void onDelete(VaultEntry entry);
         void onCounterIncrement(VaultEntry entry);
         void onShowRecoveryCodes(VaultEntry entry);
+        void onReadAloud(VaultEntry entry, String code);
     }
 }

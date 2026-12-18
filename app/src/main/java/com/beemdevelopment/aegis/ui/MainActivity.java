@@ -46,6 +46,7 @@ import com.beemdevelopment.aegis.helpers.DropdownHelper;
 import com.beemdevelopment.aegis.helpers.FabMenuHelper;
 import com.beemdevelopment.aegis.helpers.FabScrollHelper;
 import com.beemdevelopment.aegis.helpers.PermissionHelper;
+import com.beemdevelopment.aegis.helpers.TtsCodeSpeaker;
 import com.beemdevelopment.aegis.helpers.ViewHelper;
 import com.beemdevelopment.aegis.icons.IconType;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfo;
@@ -122,6 +123,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     private Menu _menu;
     private SearchSheet _searchSheet;
     private EntryListView _entryListView;
+    private TtsCodeSpeaker _ttsCodeSpeaker;
 
     private Collection<VaultGroup> _groups;
     private ChipGroup _groupChip;
@@ -631,6 +633,17 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
             public void onShowRecoveryCodes(VaultEntry entry) {
                 // OTP Valid: marking a code as used changes the entry in place, then the vault is saved
                 RecoveryCodesSheet.show(MainActivity.this, entry, e -> saveAndBackupVault());
+            }
+
+            @Override
+            public void onReadAloud(VaultEntry entry, String code) {
+                if (!_prefs.isReadCodeAloudEnabled() || code == null || code.equals(getString(R.string.error_all_caps))) {
+                    return;
+                }
+                if (_ttsCodeSpeaker == null) {
+                    _ttsCodeSpeaker = new TtsCodeSpeaker(MainActivity.this);
+                }
+                _ttsCodeSpeaker.speak(code);
             }
         });
     }
@@ -1529,6 +1542,9 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         super.onStop();
 
         _entryListView.onRefreshStop();
+        if (_ttsCodeSpeaker != null) {
+            _ttsCodeSpeaker.shutdown();
+        }
     }
 
     @Override

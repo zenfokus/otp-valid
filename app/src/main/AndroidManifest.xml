@@ -198,6 +198,9 @@
         <package android:name="com.authenticator.authservice2" />
         <package android:name="com.duosecurity.duomobile" />
         <package android:name="com.blizzard.messenger" />
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
 </manifest>
