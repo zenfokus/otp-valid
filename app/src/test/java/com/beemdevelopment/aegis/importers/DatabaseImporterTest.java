@@ -16,6 +16,7 @@ import com.beemdevelopment.aegis.otp.OtpInfo;
 import com.beemdevelopment.aegis.otp.OtpInfoException;
 import com.beemdevelopment.aegis.otp.SteamInfo;
 import com.beemdevelopment.aegis.otp.TotpInfo;
+import com.beemdevelopment.aegis.util.IOUtils;
 import com.beemdevelopment.aegis.util.UUIDMap;
 import com.beemdevelopment.aegis.vault.VaultEntry;
 import com.beemdevelopment.aegis.vectors.VaultEntries;
@@ -26,10 +27,15 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 @RunWith(RobolectricTestRunner.class)
 public class DatabaseImporterTest {
@@ -413,6 +419,54 @@ public class DatabaseImporterTest {
                 checkImportedEntry(entry);
             }
         }
+    }
+
+    @Test
+    public void testImport1PasswordJson() throws IOException, DatabaseImporterException, OtpInfoException {
+        List<VaultEntry> entries = importPlain(OnePasswordImporter.class, "1password.json");
+        assertEquals(3, entries.size());
+        checkImportedEntries(entries);
+    }
+
+    @Test
+    public void testImport1Password1puxZip() throws IOException, DatabaseImporterException, OtpInfoException {
+        byte[] jsonBytes;
+        try (InputStream stream = openResource("1password.json")) {
+            jsonBytes = IOUtils.readAll(stream);
+        }
+
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        try (ZipOutputStream zos = new ZipOutputStream(baos)) {
+            zos.putNextEntry(new ZipEntry("export.attributes"));
+            zos.write("{\"version\":1}".getBytes(StandardCharsets.UTF_8));
+            zos.closeEntry();
+
+            zos.putNextEntry(new ZipEntry("export.data"));
+            zos.write(jsonBytes);
+            zos.closeEntry();
+        }
+
+        Context context = ApplicationProvider.getApplicationContext();
+        DatabaseImporter importer = DatabaseImporter.create(context, OnePasswordImporter.class);
+        DatabaseImporter.State state = importer.read(new ByteArrayInputStream(baos.toByteArray()), false);
+        assertFalse(state.isEncrypted());
+        List<VaultEntry> entries = Lists.newArrayList(getEntries(state.convert()));
+        assertEquals(3, entries.size());
+        checkImportedEntries(entries);
+    }
+
+    @Test
+    public void testImport1Password1pif() throws IOException, DatabaseImporterException, OtpInfoException {
+        String pif = "{\"uuid\":\"1\",\"title\":\"Deno\",\"secureContents\":{\"sections\":[{\"fields\":[{\"n\":\"TOTP_1\",\"v\":\"otpauth://totp/Deno:Mason?secret=4SJHB4GSD43FZBAI7C2HLRJGPQ&issuer=Deno&algorithm=SHA1&digits=6&period=30\"}]}]}}\n"
+                + "***5642bee8-a5ff-11dc-8314-0800200c9a66***\n"
+                + "{\"uuid\":\"2\",\"title\":\"NoOTP\",\"secureContents\":{\"sections\":[{\"fields\":[{\"n\":\"note\",\"v\":\"hello\"}]}]}}\n";
+        Context context = ApplicationProvider.getApplicationContext();
+        DatabaseImporter importer = DatabaseImporter.create(context, OnePasswordImporter.class);
+        DatabaseImporter.State state = importer.read(new ByteArrayInputStream(pif.getBytes(StandardCharsets.UTF_8)), false);
+        assertFalse(state.isEncrypted());
+        List<VaultEntry> entries = Lists.newArrayList(getEntries(state.convert()));
+        assertEquals(1, entries.size());
+        checkImportedEntries(entries);
     }
 
     private List<VaultEntry> importPlain(Class<? extends DatabaseImporter> type, String resName)
