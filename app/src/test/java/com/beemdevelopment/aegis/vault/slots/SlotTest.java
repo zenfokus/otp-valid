@@ -1,18 +1,26 @@
 package com.beemdevelopment.aegis.vault.slots;
 
 import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
 import com.beemdevelopment.aegis.crypto.CryptoUtils;
 import com.beemdevelopment.aegis.crypto.MasterKey;
 import com.beemdevelopment.aegis.crypto.SCryptParameters;
+import com.beemdevelopment.aegis.ui.tasks.PasswordSlotDecryptTask;
 
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.junit.Before;
 import org.junit.Test;
 
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
+import java.util.List;
 
 import javax.crypto.Cipher;
 import javax.crypto.NoSuchPaddingException;
@@ -175,5 +183,119 @@ public class SlotTest {
         expected = new SlotList();
         expected.add(passwordSlot);
         assertArrayEquals(expected.getValues().toArray(), actual.getValues().toArray());
+
+        // If a recovery slot, regular password slot, backup password slot and biometric slot are present:
+        // -> The regular password slot and biometric slot get stripped, backup and recovery slots are kept
+        PasswordSlot recoverySlot = new PasswordSlot();
+        recoverySlot.setIsRecovery(true);
+        slots = new SlotList();
+        slots.add(passwordSlot);
+        slots.add(biometricSlot);
+        slots.add(backupSlot);
+        slots.add(recoverySlot);
+        actual = slots.exportable();
+        expected = new SlotList();
+        expected.add(backupSlot);
+        expected.add(recoverySlot);
+        assertArrayEquals(expected.getValues().toArray(), actual.getValues().toArray());
+
+        // If a recovery slot, regular password slot and biometric slot are present (no backup slot):
+        // -> The biometric slot gets stripped, regular and recovery slots are kept
+        slots = new SlotList();
+        slots.add(passwordSlot);
+        slots.add(biometricSlot);
+        slots.add(recoverySlot);
+        actual = slots.exportable();
+        expected = new SlotList();
+        expected.add(passwordSlot);
+        expected.add(recoverySlot);
+        assertArrayEquals(expected.getValues().toArray(), actual.getValues().toArray());
+    }
+
+    @Test
+    public void testRecoverySlotJsonRoundTripAndBackwardsCompatibility() throws
+            InvalidAlgorithmParameterException, NoSuchAlgorithmException,
+            InvalidKeyException, NoSuchPaddingException,
+            SlotException, JSONException {
+        PasswordSlot slot = createInitializedPasswordSlot("recovery-passphrase".toCharArray());
+        slot.setIsRecovery(true);
+
+        JSONObject json = slot.toJson();
+        assertTrue(json.getBoolean("is_recovery"));
+
+        Slot parsed = Slot.fromJson(json);
+        assertTrue(parsed instanceof PasswordSlot);
+        PasswordSlot parsedPasswordSlot = (PasswordSlot) parsed;
+        assertTrue(parsedPasswordSlot.isRecovery());
+        assertFalse(parsedPasswordSlot.isBackup());
+
+        // Legacy file without is_recovery field must default to regular slot
+        json.remove("is_recovery");
+        Slot legacyParsed = Slot.fromJson(json);
+        assertTrue(legacyParsed instanceof PasswordSlot);
+        PasswordSlot legacyPasswordSlot = (PasswordSlot) legacyParsed;
+        assertFalse(legacyPasswordSlot.isRecovery());
+        assertFalse(legacyPasswordSlot.isBackup());
+
+        SlotList legacyList = new SlotList();
+        legacyList.add(legacyPasswordSlot);
+        assertEquals(1, legacyList.findRegularPasswordSlots().size());
+        assertEquals(0, legacyList.findBackupPasswordSlots().size());
+        assertEquals(0, legacyList.findRecoverySlots().size());
+    }
+
+    @Test
+    public void testRecoverySlotFindersAndDecrypt() throws
+            InvalidAlgorithmParameterException, NoSuchAlgorithmException,
+            InvalidKeyException, NoSuchPaddingException,
+            SlotException {
+        PasswordSlot regularSlot = createInitializedPasswordSlot("regular-password".toCharArray());
+        PasswordSlot backupSlot = createInitializedPasswordSlot("backup-password".toCharArray());
+        backupSlot.setIsBackup(true);
+        PasswordSlot recoverySlot = createInitializedPasswordSlot("recovery-passphrase".toCharArray());
+        recoverySlot.setIsRecovery(true);
+
+        SlotList slots = new SlotList();
+        slots.add(regularSlot);
+        slots.add(backupSlot);
+        slots.add(recoverySlot);
+
+        List<PasswordSlot> regularSlots = slots.findRegularPasswordSlots();
+        assertEquals(1, regularSlots.size());
+        assertEquals(regularSlot, regularSlots.get(0));
+
+        List<PasswordSlot> backupSlots = slots.findBackupPasswordSlots();
+        assertEquals(1, backupSlots.size());
+        assertEquals(backupSlot, backupSlots.get(0));
+
+        List<PasswordSlot> recoverySlots = slots.findRecoverySlots();
+        assertEquals(1, recoverySlots.size());
+        assertEquals(recoverySlot, recoverySlots.get(0));
+
+        PasswordSlotDecryptTask.Result result = PasswordSlotDecryptTask.decrypt(
+                slots.findAll(PasswordSlot.class),
+                "recovery-passphrase".toCharArray()
+        );
+        assertNotNull(result);
+        assertTrue(result.getSlot() instanceof PasswordSlot);
+        assertTrue(((PasswordSlot) result.getSlot()).isRecovery());
+        assertArrayEquals(_masterKey.getBytes(), result.getKey().getBytes());
+    }
+
+    private PasswordSlot createInitializedPasswordSlot(char[] password) throws
+            InvalidAlgorithmParameterException, NoSuchAlgorithmException,
+            InvalidKeyException, NoSuchPaddingException,
+            SlotException {
+        SCryptParameters scryptParams = new SCryptParameters(
+                CryptoUtils.CRYPTO_SCRYPT_N,
+                CryptoUtils.CRYPTO_SCRYPT_p,
+                CryptoUtils.CRYPTO_SCRYPT_r,
+                new byte[CryptoUtils.CRYPTO_AEAD_KEY_SIZE]
+        );
+        PasswordSlot slot = new PasswordSlot();
+        SecretKey key = slot.deriveKey(password, scryptParams);
+        Cipher cipher = CryptoUtils.createEncryptCipher(key);
+        slot.setKey(_masterKey, cipher);
+        return slot;
     }
 }
