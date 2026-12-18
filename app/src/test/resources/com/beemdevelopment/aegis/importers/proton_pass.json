@@ -1,0 +1,120 @@
+{
+  "version": "1.26.0",
+  "userId": "k3Jx8vQzW0pN5tYbR2mL",
+  "vaults": {
+    "Hq7cT1nZ4wKe9sVdA6fU": {
+      "name": "Personal",
+      "description": "Personal vault",
+      "display": {
+        "color": 0,
+        "icon": 0
+      },
+      "items": [
+        {
+          "itemId": "item-1",
+          "shareId": "Hq7cT1nZ4wKe9sVdA6fU",
+          "createTime": 1700000000,
+          "modifyTime": 1700000000,
+          "data": {
+            "metadata": {
+              "name": "Deno",
+              "note": "",
+              "itemUuid": "uuid-1"
+            },
+            "extraFields": [],
+            "type": "login",
+            "content": {
+              "itemEmail": "mason@example.com",
+              "itemUsername": "Mason",
+              "password": "password1",
+              "urls": ["https://deno.land"],
+              "totpUri": "otpauth://totp/Deno:Mason?secret=4SJHB4GSD43FZBAI7C2HLRJGPQ&issuer=Deno&algorithm=SHA1&digits=6&period=30"
+            }
+          }
+        },
+        {
+          "itemId": "item-2",
+          "shareId": "Hq7cT1nZ4wKe9sVdA6fU",
+          "createTime": 1700000001,
+          "modifyTime": 1700000001,
+          "data": {
+            "metadata": {
+              "name": "SPDX",
+              "note": "",
+              "itemUuid": "uuid-2"
+            },
+            "extraFields": [],
+            "type": "login",
+            "content": {
+              "itemEmail": "james@example.com",
+              "itemUsername": "James",
+              "password": "password2",
+              "urls": ["https://spdx.org"],
+              "totpUri": "otpauth://totp/SPDX:James?secret=5OM4WOOGPLQEF6UGN3CPEOOLWU&issuer=SPDX&algorithm=SHA256&digits=7&period=20"
+            }
+          }
+        },
+        {
+          "itemId": "item-no-totp",
+          "shareId": "Hq7cT1nZ4wKe9sVdA6fU",
+          "createTime": 1700000002,
+          "modifyTime": 1700000002,
+          "data": {
+            "metadata": {
+              "name": "No TOTP Login",
+              "note": "",
+              "itemUuid": "uuid-no-totp"
+            },
+            "extraFields": [],
+            "type": "login",
+            "content": {
+              "itemEmail": "user@example.com",
+              "itemUsername": "user",
+              "password": "password",
+              "urls": ["https://example.com"],
+              "totpUri": ""
+            }
+          }
+        },
+        {
+          "itemId": "item-note",
+          "shareId": "Hq7cT1nZ4wKe9sVdA6fU",
+          "createTime": 1700000003,
+          "modifyTime": 1700000003,
+          "data": {
+            "metadata": {
+              "name": "Secure Note",
+              "note": "Some note",
+              "itemUuid": "uuid-note"
+            },
+            "extraFields": [],
+            "type": "note",
+            "content": {}
+          }
+        },
+        {
+          "itemId": "item-3",
+          "shareId": "Hq7cT1nZ4wKe9sVdA6fU",
+          "createTime": 1700000004,
+          "modifyTime": 1700000004,
+          "data": {
+            "metadata": {
+              "name": "Airbnb",
+              "note": "",
+              "itemUuid": "uuid-3"
+            },
+            "extraFields": [],
+            "type": "login",
+            "content": {
+              "itemEmail": "elijah@example.com",
+              "itemUsername": "Elijah",
+              "password": "password3",
+              "urls": ["https://airbnb.com"],
+              "totpUri": "otpauth://totp/Airbnb:Elijah?secret=7ELGJSGXNCCTV3O6LKJWYFV2RA&issuer=Airbnb&algorithm=SHA512&digits=8&period=50"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
