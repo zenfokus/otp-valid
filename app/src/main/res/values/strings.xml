@@ -801,4 +801,9 @@
     <string name="recovery_code_mark_used_message">Each recovery code works only once.</string>
     <string name="recovery_code_mark_used">Mark as used</string>
     <string name="recovery_code_not_now">Not now</string>
+    <string name="pref_read_code_aloud_title">Read codes aloud</string>
+    <string name="pref_read_code_aloud_summary">Show an action to read the current code aloud. Warning: spoken codes can be heard by others nearby.</string>
+    <string name="read_code_aloud">Read code aloud</string>
+    <string name="tts_unavailable">Text-to-speech is not available</string>
+    <string name="tts_language_unavailable">Text-to-speech language is not available</string>
 </resources>

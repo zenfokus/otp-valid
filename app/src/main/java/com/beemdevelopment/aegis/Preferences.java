@@ -106,6 +106,10 @@ public class Preferences {
         return _prefs.getBoolean("pref_haptic_feedback", true);
     }
 
+    public boolean isReadCodeAloudEnabled() {
+        return _prefs.getBoolean("pref_read_code_aloud", false);
+    }
+
     public boolean isPauseFocusedEnabled() {
         boolean dependenciesEnabled = isTapToRevealEnabled() || isEntryHighlightEnabled();
         if (!dependenciesEnabled) return false;
