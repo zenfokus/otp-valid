@@ -30,8 +30,18 @@ public class CryptoUtils {
     public static final byte CRYPTO_AEAD_NONCE_SIZE = 12;
 
     public static final int CRYPTO_SCRYPT_N = 1 << 15;
+    public static final int CRYPTO_SCRYPT_N_NEW = 1 << 16;
     public static final int CRYPTO_SCRYPT_r = 8;
     public static final int CRYPTO_SCRYPT_p = 1;
+
+    public static SCryptParameters createNewSCryptParameters() {
+        return new SCryptParameters(
+                CRYPTO_SCRYPT_N_NEW,
+                CRYPTO_SCRYPT_r,
+                CRYPTO_SCRYPT_p,
+                generateSalt()
+        );
+    }
 
     public static SecretKey deriveKey(byte[] input, SCryptParameters params) {
         byte[] keyBytes = SCrypt.generate(input, params.getSalt(), params.getN(), params.getR(), params.getP(), CRYPTO_AEAD_KEY_SIZE);

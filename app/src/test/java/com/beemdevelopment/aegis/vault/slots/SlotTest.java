@@ -282,6 +282,64 @@ public class SlotTest {
         assertArrayEquals(_masterKey.getBytes(), result.getKey().getBytes());
     }
 
+    @Test
+    public void testNewPasswordSlotUsesHardenedKdf() throws
+            InvalidAlgorithmParameterException, NoSuchAlgorithmException,
+            InvalidKeyException, NoSuchPaddingException,
+            SlotException, JSONException {
+        SCryptParameters scryptParams = CryptoUtils.createNewSCryptParameters();
+        assertEquals(1 << 16, scryptParams.getN());
+        assertEquals(8, scryptParams.getR());
+        assertEquals(1, scryptParams.getP());
+        assertEquals(CryptoUtils.CRYPTO_AEAD_KEY_SIZE, scryptParams.getSalt().length);
+
+        char[] password = "hardened-password".toCharArray();
+        PasswordSlot slot = new PasswordSlot();
+        SecretKey key = slot.deriveKey(password, scryptParams);
+        Cipher cipher = CryptoUtils.createEncryptCipher(key);
+        slot.setKey(_masterKey, cipher);
+
+        JSONObject json = slot.toJson();
+        assertEquals(1 << 16, json.getInt("n"));
+        assertEquals(8, json.getInt("r"));
+        assertEquals(1, json.getInt("p"));
+
+        PasswordSlot parsed = (PasswordSlot) Slot.fromJson(json);
+        PasswordSlotDecryptTask.Result result = PasswordSlotDecryptTask.decrypt(
+                List.of(parsed),
+                password
+        );
+        assertNotNull(result);
+        assertArrayEquals(_masterKey.getBytes(), result.getKey().getBytes());
+    }
+
+    @Test
+    public void testLegacyN15PasswordSlotUnlocks() throws JSONException, SlotException {
+        JSONObject slotJson = new JSONObject()
+                .put("type", Slot.TYPE_PASSWORD)
+                .put("uuid", "a8325752-c1be-458a-9b3e-5e0a8154d9ec")
+                .put("key", "491d44550430ba248986b904b8cffd3a6c5755d176ac877bd11b82c934225017")
+                .put("key_params", new JSONObject()
+                        .put("nonce", "e9705513ba4951fa7a0608d2")
+                        .put("tag", "931237af257b83c693ddb8f9a7eddaf0"))
+                .put("n", 32768)
+                .put("r", 8)
+                .put("p", 1)
+                .put("salt", "27ea9ae53fa2f08a8dcd201615a8229422647b3058f9f36b08f9457e62888be1")
+                .put("repaired", true);
+
+        PasswordSlot slot = (PasswordSlot) Slot.fromJson(slotJson);
+        assertEquals(32768, slot.toJson().getInt("n"));
+
+        PasswordSlotDecryptTask.Result result = PasswordSlotDecryptTask.decrypt(
+                List.of(slot),
+                "test".toCharArray()
+        );
+        assertNotNull(result);
+        assertNotNull(result.getKey());
+        assertFalse(result.isSlotRepaired());
+    }
+
     private PasswordSlot createInitializedPasswordSlot(char[] password) throws
             InvalidAlgorithmParameterException, NoSuchAlgorithmException,
             InvalidKeyException, NoSuchPaddingException,
