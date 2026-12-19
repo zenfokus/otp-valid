@@ -178,7 +178,7 @@
     <string name="authentication_method_none_description">Der Vault wird nicht verschlüsselt und es wird kein Passwort zum Entschlüsseln benötigt. <b>Diese Option wird nicht empfohlen</b>.</string>
     <string name="authentication_method_password">Passwort</string>
     <string name="authentication_method_password_description">Zur Freischaltung des Vaults wird ein Passwort benötigt.</string>
-    <string name="authentication_method_password_explanation">Warnung: Wenn du dein Passwort vergisst, verlierst du dauerhaft den Zugriff auf deine Token. Es gibt keine Möglichkeit, diese ohne das Passwort wiederherzustellen.</string>
+    <string name="authentication_method_password_explanation">Warnung: Wenn du dein Passwort vergisst, verlierst du den Zugriff auf deine Token, sofern du keine Wiederherstellungs-Passphrase in den Sicherheits-Einstellungen angelegt hast. Lege sie direkt nach der Einrichtung an.</string>
     <string name="authentication_method_biometrics">Biometrie</string>
     <string name="authentication_method_biometrics_description">Zusätzlich zu einem Passwort können biometrische Daten, die auf diesem Gerät registriert sind, wie ein Fingerabdruck oder dein Gesicht, verwendet werden, um den Vault zu entsperren.</string>
     <string name="authentication">Vault entsperren</string>
