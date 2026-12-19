@@ -100,6 +100,33 @@ password. Disabling sync, disabling encryption, and changing the sync target
 do not delete the cloud file. Delete old files and version history at the
 storage provider when needed.
 
+### How do I connect a second device to my cloud sync file?
+
+- **New device (fresh install):** On the welcome screen, tap **Restore from
+  cloud file**, select the existing sync file in your cloud provider app, and
+  enter the cloud vault password.
+- **Device with an existing vault:** Open **Settings -> Backups -> Connect to
+  existing cloud file**, select the cloud file, and enter its password. The
+  local vault adopts the cloud vault (a local pre-join copy is saved first),
+  both vaults are merged, your password afterwards is the cloud password, and
+  you will need to re-enable biometric unlock in **Settings -> Security**.
+
+Note that a newly connected device has no prior sync history yet and therefore
+cannot detect a provider rollback or old password slots until after its first
+sync.
+
+### How are sync conflicts and rollbacks handled?
+
+Changes to different fields of an entry are merged automatically. If the same
+field was changed on two devices since the last sync, your local version stays
+and the remote version is added as a copy in the **Sync-Konflikte** group so
+nothing is lost.
+
+If the cloud provider delivers an older version (a rollback), OTP Valid does not
+adopt the older data or old password slots; it rewrites the current local vault
+to the cloud and shows a notice. Three consecutive rollbacks indicate an
+obsolete provider cache.
+
 ### What happens if I forget my password while cloud sync is enabled?
 
 If you set up a 12-word recovery passphrase in **Settings -> Security**, you

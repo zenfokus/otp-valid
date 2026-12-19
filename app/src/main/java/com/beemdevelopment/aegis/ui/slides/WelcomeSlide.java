@@ -1,5 +1,6 @@
 package com.beemdevelopment.aegis.ui.slides;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -18,15 +19,28 @@ import com.beemdevelopment.aegis.importers.DatabaseImporterException;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.intro.SlideFragment;
 import com.beemdevelopment.aegis.ui.tasks.ImportFileTask;
+import com.beemdevelopment.aegis.ui.tasks.SyncJoinTask;
 import com.beemdevelopment.aegis.vault.VaultFileCredentials;
+import com.beemdevelopment.aegis.vault.VaultManager;
 import com.beemdevelopment.aegis.vault.VaultRepository;
+import com.beemdevelopment.aegis.vault.sync.SyncJoin;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.Arrays;
 
+import javax.inject.Inject;
+
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class WelcomeSlide extends SlideFragment {
+    @Inject
+    VaultManager _vaultManager;
+
     private boolean _imported;
+    private boolean _cloudImported;
     private VaultFileCredentials _creds;
 
     private final ActivityResultLauncher<Intent> vaultImportResultLauncher =
@@ -34,6 +48,15 @@ public class WelcomeSlide extends SlideFragment {
                 Intent data = activityResult.getData();
                 if (data != null && data.getData() != null) {
                     startImportVault(data.getData());
+                }
+            });
+
+    private final ActivityResultLauncher<Intent> cloudImportResultLauncher =
+            registerForActivityResult(new StartActivityForResult(), activityResult -> {
+                Intent data = activityResult.getData();
+                if (activityResult.getResultCode() == Activity.RESULT_OK
+                        && data != null && data.getData() != null) {
+                    onSelectCloudFile(data.getData());
                 }
             });
 
@@ -45,13 +68,66 @@ public class WelcomeSlide extends SlideFragment {
             intent.setType("*/*");
             vaultImportResultLauncher.launch(intent);
         });
+        view.findViewById(R.id.btnImportCloud).setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("*/*")
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+            cloudImportResultLauncher.launch(intent);
+        });
         return view;
     }
 
     @Override
     public void onSaveIntroState(@NonNull Bundle introState) {
         introState.putBoolean("imported", _imported);
+        introState.putBoolean("cloudImported", _cloudImported);
         introState.putSerializable("creds", _creds);
+    }
+
+    private void onSelectCloudFile(Uri uri) {
+        int flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+        try {
+            requireContext().getContentResolver().takePersistableUriPermission(uri, flags);
+        } catch (SecurityException e) {
+            Dialogs.showErrorDialog(requireContext(), R.string.intro_import_cloud_error_title, e);
+            return;
+        }
+
+        Dialogs.showPasswordInputDialog(requireContext(), R.string.sync_join_password_title,
+                R.string.sync_join_password_message, password -> startImportCloud(uri, password), null);
+    }
+
+    private void startImportCloud(Uri uri, char[] password) {
+        SyncJoinTask task = new SyncJoinTask(requireContext(), getString(R.string.intro_import_cloud_progress), result -> {
+            if (result.error != null || result.prepared == null) {
+                SyncJoinTask.showError(requireContext(), R.string.intro_import_cloud_error_title,
+                        result.error != null ? result.error : new IllegalStateException("Cloud import failed"));
+                return;
+            }
+            commitCloudImport(uri, result.prepared);
+        });
+        try {
+            task.execute(getLifecycle(), new SyncJoinTask.Params(uri, password, null, null));
+        } catch (RuntimeException e) {
+            Arrays.fill(password, '\0');
+            Dialogs.showErrorDialog(requireContext(), R.string.intro_import_cloud_error_title, e);
+        }
+    }
+
+    private void commitCloudImport(Uri uri, SyncJoin.Prepared prepared) {
+        try {
+            _vaultManager.importCloud(prepared, uri);
+        } catch (Exception e) {
+            SyncJoinTask.showError(requireContext(), R.string.intro_import_cloud_error_title, e);
+            return;
+        }
+
+        _imported = true;
+        _cloudImported = true;
+        goToNextSlide();
     }
 
     private void startImportVault(Uri uri) {

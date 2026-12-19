@@ -867,4 +867,24 @@
     <string name="sync_provider_old">Provider repeatedly returns an obsolete file.</string>
     <string name="sync_slots_rejected">Remote password changes rejected by security policy. Local passwords retained.</string>
     <string name="sync_password_history_warning">Changing the password does not change the master key. Old passwords still open old cloud versions and backups.</string>
+    <string name="pref_sync_join_title">Connect to existing cloud file</string>
+    <string name="pref_sync_join_summary">Merge this vault with an existing cloud sync file from another device</string>
+    <string name="sync_join_password_title">Cloud password</string>
+    <string name="sync_join_password_message">Enter the password of the cloud vault (backup password if set, otherwise vault password, or recovery passphrase).</string>
+    <string name="sync_join_progress">Preparing cloud join…</string>
+    <string name="sync_join_confirm_title">Join cloud vault?</string>
+    <string name="sync_join_confirm_message">The local vault will adopt the cloud vault. Your password afterwards will be the cloud password, and biometrics must be set up again. %1$d entries will be merged.</string>
+    <string name="sync_join_confirm_same_message">This cloud file belongs to the same vault. %1$d entries will be merged.</string>
+    <string name="sync_join_confirm_positive">Connect</string>
+    <string name="sync_join_success_title">Cloud vault connected</string>
+    <string name="sync_join_biometrics_hint">Your vault now uses the cloud password. Please re-enable biometric unlock in Security settings.</string>
+    <string name="sync_join_cleanup_failed">Cloud vault connected, but removing the old biometric key from the Android Keystore failed. Please re-enable biometrics in Security settings.</string>
+    <string name="sync_join_error">An error occurred while connecting to the cloud file</string>
+    <string name="sync_join_error_password">The cloud password is incorrect.</string>
+    <string name="sync_join_error_tampered">The cloud file is invalid, unencrypted, or its header authentication failed.</string>
+    <string name="sync_join_error_policy">The cloud file does not meet the security requirements for cloud sync.</string>
+    <string name="sync_join_error_unresolved_passwords">The cloud file contains unresolved password changes. Please sync normally first.</string>
+    <string name="import_cloud">Restore from cloud file</string>
+    <string name="intro_import_cloud_progress">Importing cloud vault…</string>
+    <string name="intro_import_cloud_error_title">An error occurred while importing the cloud file</string>
 </resources>

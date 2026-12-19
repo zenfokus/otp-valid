@@ -47,8 +47,10 @@ browser. The app itself sends nothing when you tap them.
 ## Cloud sync (optional)
 
 - Cloud sync is off by default and has no servers of its own.
-- When enabled, OTP Valid writes only the encrypted vault file to the file you
-  choose in your cloud provider app (via Android Storage Access Framework).
+- When enabled, two-way cloud sync reads and writes only the encrypted vault file
+  in the folder or file you choose in your cloud provider app (via Android
+  Storage Access Framework). Joining from another device also only reads and
+  merges that encrypted file.
 - Plaintext passwords and unwrapped encryption keys are not uploaded.
   The encrypted file contains password-protected key slots and your recovery
   slot (if set). It opens with your backup password if set, otherwise your vault

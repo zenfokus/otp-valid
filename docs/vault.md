@@ -480,8 +480,13 @@ immediately.
 ##### Sync in everyday use
 
 Use Settings → Backups → Cloud sync → Sync now to start a cycle manually.
+To connect an existing vault to a cloud sync file, use Settings → Backups →
+Connect to existing cloud file; on a new device, use Restore from cloud file on
+the welcome screen. After joining another vault, re-enable biometric unlock in
+Settings → Security (if removing the old biometric key from the Android Keystore
+fails, a notice is shown).
 The conflict card opens the “Sync-Konflikte” group; resolve or remove copies
 there. A parallel password-change notice means both new passwords remain valid.
 Rollback notices explain automatic restoration of the local vault to the cloud.
 Incomplete files without pending require explicit confirmation on the error
-card. Joining another vault remains a separate feature (B7).
+card.

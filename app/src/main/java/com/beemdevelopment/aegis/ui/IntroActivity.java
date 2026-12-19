@@ -103,7 +103,7 @@ public class IntroActivity extends IntroBaseActivity {
                 Dialogs.showErrorDialog(this, R.string.vault_init_error, e);
                 return;
             }
-        } else {
+        } else if (!state.getBoolean("cloudImported")) {
             VaultFile vaultFile;
             try {
                 vaultFile = VaultRepository.readVaultFile(this);

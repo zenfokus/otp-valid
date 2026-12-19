@@ -79,6 +79,10 @@
             android:title="@string/pref_sync_location_title"
             android:summary="@string/pref_sync_location_summary" />
         <Preference
+            android:key="pref_sync_join"
+            android:title="@string/pref_sync_join_title"
+            android:summary="@string/pref_sync_join_summary" />
+        <Preference
             android:key="pref_sync_trigger"
             android:title="@string/pref_sync_trigger_title"
             android:summary="@string/pref_sync_trigger_summary" />

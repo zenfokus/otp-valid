@@ -23,13 +23,17 @@ import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.tasks.PasswordSlotDecryptTask;
+import com.beemdevelopment.aegis.ui.tasks.SyncJoinTask;
 import com.beemdevelopment.aegis.vault.VaultBackupManager;
 import com.beemdevelopment.aegis.vault.VaultFileCredentials;
 import com.beemdevelopment.aegis.vault.VaultRepositoryException;
 import com.beemdevelopment.aegis.vault.slots.PasswordSlot;
+import com.beemdevelopment.aegis.vault.sync.SyncJoin;
 import com.beemdevelopment.aegis.vault.sync.SyncPolicy;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import org.json.JSONObject;
 
 import java.util.Arrays;
 import java.util.List;
@@ -49,6 +53,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
 
     private SwitchPreferenceCompat _syncPreference;
     private Preference _syncLocationPreference;
+    private Preference _syncJoinPreference;
     private Preference _syncTriggerPreference;
     private Preference _syncStatusPreference;
     private final SyncPolicy _syncPolicy = new SyncPolicy();
@@ -68,6 +73,15 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
                 int resultCode = activityResult.getResultCode();
                 if (data != null) {
                     onSelectSyncLocationResult(resultCode, data);
+                }
+            });
+
+    private final ActivityResultLauncher<Intent> syncJoinResultLauncher =
+            registerForActivityResult(new StartActivityForResult(), activityResult -> {
+                Intent data = activityResult.getData();
+                int resultCode = activityResult.getResultCode();
+                if (data != null) {
+                    onSelectSyncJoinResult(resultCode, data);
                 }
             });
 
@@ -217,6 +231,12 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         _syncLocationPreference = requirePreference("pref_sync_location");
         _syncLocationPreference.setOnPreferenceClickListener(preference -> {
             createSyncFile();
+            return true;
+        });
+
+        _syncJoinPreference = requirePreference("pref_sync_join");
+        _syncJoinPreference.setOnPreferenceClickListener(preference -> {
+            openSyncJoinFile();
             return true;
         });
 
@@ -494,6 +514,113 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         scheduleSyncPush();
     }
 
+    private void openSyncJoinFile() {
+        if (!_vaultManager.getVault().isEncryptionEnabled()) {
+            showSyncPolicyError(SyncPolicy.Status.VAULT_NOT_ENCRYPTED);
+            return;
+        }
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("*/*")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                        | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        _vaultManager.fireIntentLauncher(this, intent, syncJoinResultLauncher);
+    }
+
+    private void onSelectSyncJoinResult(int resultCode, Intent data) {
+        Uri uri = data == null ? null : data.getData();
+        if (resultCode != Activity.RESULT_OK || uri == null) {
+            return;
+        }
+
+        int flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+        try {
+            requireContext().getContentResolver().takePersistableUriPermission(uri, flags);
+        } catch (SecurityException e) {
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
+            return;
+        }
+
+        Dialogs.showPasswordInputDialog(requireContext(), R.string.sync_join_password_title,
+                R.string.sync_join_password_message, password -> prepareSyncJoin(uri, password), null);
+    }
+
+    private void prepareSyncJoin(Uri uri, char[] password) {
+        JSONObject localSnapshot;
+        VaultFileCredentials localCredentials;
+        try {
+            localSnapshot = _vaultManager.getVault().snapshotForSync();
+            localCredentials = _vaultManager.getVault().getCredentials().clone();
+        } catch (Exception e) {
+            Arrays.fill(password, '\0');
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
+            return;
+        }
+
+        SyncJoinTask task = new SyncJoinTask(requireContext(), getString(R.string.sync_join_progress), result -> {
+            if (result.error != null || result.prepared == null) {
+                SyncJoinTask.showError(requireContext(), R.string.sync_join_error,
+                        result.error != null ? result.error : new IllegalStateException("Join preparation failed"));
+                return;
+            }
+            confirmSyncJoin(uri, result.prepared);
+        });
+        try {
+            task.execute(getLifecycle(), new SyncJoinTask.Params(uri, password, localSnapshot, localCredentials));
+        } catch (RuntimeException e) {
+            Arrays.fill(password, '\0');
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
+        }
+    }
+
+    private void confirmSyncJoin(Uri uri, SyncJoin.Prepared prepared) {
+        int entryCount;
+        try {
+            entryCount = prepared.getContents().getJSONArray("entries").length();
+        } catch (Exception e) {
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
+            return;
+        }
+
+        int messageRes = prepared.isSameVault()
+                ? R.string.sync_join_confirm_same_message
+                : R.string.sync_join_confirm_message;
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.sync_join_confirm_title)
+                .setMessage(getString(messageRes, entryCount))
+                .setPositiveButton(R.string.sync_join_confirm_positive, (dialog, which) -> commitSyncJoin(uri, prepared))
+                .setNegativeButton(android.R.string.cancel, null)
+                .create());
+    }
+
+    private void commitSyncJoin(Uri uri, SyncJoin.Prepared prepared) {
+        try {
+            _vaultManager.joinCloud(prepared, uri);
+        } catch (Exception e) {
+            SyncJoinTask.showError(requireContext(), R.string.sync_join_error, e);
+            return;
+        }
+
+        updateSyncPreference();
+        if ("join_cleanup_failed".equals(_prefs.getSyncNotice())) {
+            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Aegis_AlertDialog_Warning)
+                    .setTitle(R.string.sync_join_success_title)
+                    .setMessage(R.string.sync_join_cleanup_failed)
+                    .setIconAttribute(android.R.attr.alertDialogIcon)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .create());
+        } else if (!prepared.isSameVault()) {
+            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.sync_join_success_title)
+                    .setMessage(R.string.sync_join_biometrics_hint)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .create());
+        } else {
+            Toast.makeText(requireContext(), R.string.sync_push_scheduled, Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void scheduleSyncPush() {
         try {
             _vaultManager.scheduleSyncPush();
@@ -511,6 +638,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         boolean syncEnabled = _prefs.isSyncEnabled() && encrypted;
         _syncPreference.setChecked(syncEnabled);
         _syncPreference.setEnabled(encrypted);
+        _syncJoinPreference.setEnabled(encrypted);
         _syncLocationPreference.setVisible(syncEnabled);
         _syncTriggerPreference.setVisible(syncEnabled);
         _syncStatusPreference.setVisible(syncEnabled);

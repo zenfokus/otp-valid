@@ -2,7 +2,7 @@
 
 Entscheidungen (Nutzer, 2026-12-19): 1a alle Passwort-Slots in der Sync-Datei, 2a feldweiser Merge, Kopie nur bei gleichem Feld, 3a beide neuen Passwörter gültig plus Hinweiskarte, 4a Rollback: nichts übernehmen, lokal neu schreiben plus Hinweiskarte.
 
-Stand: Etappe 3: B7a Beitrittslogik umgesetzt · 2026-12-20 · nächster Schritt: Review B7a, danach B7b Oberfläche und Doku
+Stand: Etappe 3: B7b Oberfläche und Doku umgesetzt · 2026-12-20 · nächster Schritt: Review B7b und Ende-zu-Ende-Gerätetest
 
 ## Kontext
 
@@ -187,6 +187,14 @@ Stand: Etappe 3: B7a Beitrittslogik umgesetzt · 2026-12-20 · nächster Schritt
 - `FAQ.md` (zweites Gerät, Konflikte, Rollback-Hinweis, neues Gerät erkennt keinen Rollback), `PRIVACY.md` (Zwei-Wege, weiterhin nur verschlüsselte Datei), `docs/vault.md`.
 - Prüfung: Lint `:app:lintGithubDebug`, manuell beide Beitrittswege.
 - Profil: Gemini.
+
+#### B7b Umsetzung (2026-12-20)
+
+- `BackupsPreferencesFragment` + `res/xml/preferences_backups.xml`: Eintrag „Mit vorhandener Cloud-Datei verbinden“ (`ACTION_OPEN_DOCUMENT`, persistente Lese-/Schreibrechte mit `SecurityException`-Schutz), Cloud-Passwortabfrage, Hintergrund-Vorbereitung über `SyncJoinTask` (Passwort-`char[]` wird stets genullt), Bestätigungsdialog mit konkreter Eintragsanzahl (`n` zusammengeführte Einträge), Fortschritts- und Fehleranzeige (falsches Passwort, Manipulation/Header-Fehler, Slot-Policy-Gate, ungeklärte Passwortänderungen) sowie `VaultManager.joinCloud`.
+- Nach dem Beitritt: Hinweisdialog zur Neueinrichtung der Biometrie in den Sicherheitseinstellungen; bei `join_cleanup_failed` gezielter Warnhinweis nach dem Beitritt sowie Unterstützung in `MainActivity.updateErrorCard()`.
+- `WelcomeSlide` + `fragment_welcome_slide.xml` + `IntroActivity`: Option „Aus Cloud-Datei übernehmen“ (`ACTION_OPEN_DOCUMENT`, persistente Rechte) über `SyncJoin.importCloud` / `VaultManager.importCloud` mit übersprungenem doppeltem `loadFrom` in `IntroActivity`.
+- Doku & Strings: `FAQ.md` (zweites Gerät, Konflikte, Rollback-Hinweis, neues Gerät erkennt keinen Rollback), `PRIVACY.md` (Zwei-Wege-Sync, weiterhin nur verschlüsselte Datei im gewählten Ordner), `docs/vault.md` und Übersetzungen in `values/strings.xml` und `values-de-rDE/strings.xml`.
+- Prüfung: 376 Unit-Tests grün (375 Bestand + 1 `SyncJoinTaskTest`), `assembleGithubDebug` erfolgreich; `:app:lintGithubDebug` und manuelle Gerätetests nicht ausgeführt (kein Gerät vorhanden).
 
 ### Reihenfolge
 B4 → B5 → B6 → B7a → B7b, je eigener Branch, je Paket ein Chat. B7b kann nach B7a-Schnittstelle parallel zu B7a-Review laufen.
