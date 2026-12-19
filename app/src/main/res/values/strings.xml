@@ -193,7 +193,7 @@
     <string name="authentication_method_none_description">No password is needed to unlock the vault and it will not be encrypted. <b>This option is not recommended</b>.</string>
     <string name="authentication_method_password">Password</string>
     <string name="authentication_method_password_description">A password is needed to unlock the vault.</string>
-    <string name="authentication_method_password_explanation">Warning: If you forget your password, you will permanently lose access to your tokens. There is no way to recover them without the password.</string>
+    <string name="authentication_method_password_explanation">Warning: If you forget your password, you will lose access to your tokens unless you have set up a recovery passphrase in Security settings. Set one up right after setup.</string>
     <string name="authentication_method_biometrics">Biometrics</string>
     <string name="authentication_method_biometrics_description">In addition to a password, biometrics registered on this device, like a fingerprint or your face, can be used to unlock the vault.</string>
     <string name="authentication">Unlock the vault</string>
