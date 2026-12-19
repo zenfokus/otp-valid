@@ -145,7 +145,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     private FolderListBuilder.FolderLink _openFolder;
 
     // OTP Valid: notices hidden until the next launch (kept as long as the app process lives)
-    private enum ErrorCardType { BACKUP_ERROR, SYNC_ERROR, BACKUP_REMINDER, PLAINTEXT_WARNING }
+    private enum ErrorCardType { BACKUP_ERROR, SYNC_ERROR, SYNC_CONFLICTS, SYNC_NOTICE, BACKUP_REMINDER, PLAINTEXT_WARNING }
     private static final Set<ErrorCardType> _hiddenErrorCards = EnumSet.noneOf(ErrorCardType.class);
     // OTP Valid: the support notice was hidden until the next launch of the app
     private static boolean _supportHintHidden;
@@ -1552,6 +1552,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         if (_loaded && _vaultManager.isVaultLoaded()) {
             setGroups(_vaultManager.getVault().getUsedGroups());
             _entryListView.setEntries(_vaultManager.getVault().getEntries());
+            updateErrorCard();
         }
     };
 
@@ -1786,10 +1787,42 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
            }, view -> showHideErrorCardDialog(ErrorCardType.BACKUP_ERROR));
        } else if (_prefs.isSyncEnabled() && syncRes != null && !syncRes.isSuccessful() && !_hiddenErrorCards.contains(ErrorCardType.SYNC_ERROR)) {
            info = new ErrorCardInfo(getString(R.string.sync_error_bar_message), view -> {
+               if (syncRes.getError() != null && syncRes.getError().startsWith(
+                       com.beemdevelopment.aegis.vault.sync.VaultSyncManager.IncompleteRemoteException.class.getName())) {
+                   Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                           .setMessage(R.string.sync_incomplete_confirm)
+                           .setPositiveButton(R.string.sync_overwrite_local, (dialog, which) ->
+                                   _vaultManager.scheduleSyncOverwrite())
+                           .setNegativeButton(android.R.string.cancel, null).create());
+                   return;
+               }
                Dialogs.showSyncErrorDialog(this, syncRes, (dialog, which) -> {
                    startPreferencesActivity(BackupsPreferencesFragment.class, "pref_sync");
                });
            }, view -> showHideErrorCardDialog(ErrorCardType.SYNC_ERROR));
+       } else if (_prefs.isSyncEnabled() && _prefs.getSyncConflicts() > 0
+               && !_hiddenErrorCards.contains(ErrorCardType.SYNC_CONFLICTS)) {
+           info = new ErrorCardInfo(getString(R.string.sync_conflicts, _prefs.getSyncConflicts()), view -> {
+               UUID group = com.beemdevelopment.aegis.vault.sync.VaultMerger.CONFLICT_GROUP_ID;
+               if (_folderNavigation) {
+                   openFolder(new FolderListBuilder.FolderLink(FolderListBuilder.FolderLink.Type.GROUP,
+                           group, "Sync-Konflikte", 0));
+               } else {
+                   _groupFilter = new HashSet<>(java.util.Collections.singleton(group));
+                   _entryListView.setGroupFilter(_groupFilter);
+                   setGroups(_vaultManager.getVault().getUsedGroups());
+               }
+           }, view -> showHideErrorCardDialog(ErrorCardType.SYNC_CONFLICTS));
+       } else if (_prefs.isSyncEnabled() && _prefs.getSyncNotice() != null
+               && !_hiddenErrorCards.contains(ErrorCardType.SYNC_NOTICE)) {
+           int message = "password_both".equals(_prefs.getSyncNotice())
+                   ? R.string.sync_password_both : "provider_old".equals(_prefs.getSyncNotice())
+                   ? R.string.sync_provider_old : "slots_rejected".equals(_prefs.getSyncNotice())
+                   ? R.string.sync_slots_rejected : R.string.sync_rollback_notice;
+           info = new ErrorCardInfo(getString(message), view -> {
+               _prefs.setSyncNotice(null);
+               updateErrorCard();
+           }, view -> showHideErrorCardDialog(ErrorCardType.SYNC_NOTICE));
        } else if (_prefs.isBackupsReminderNeeded() && _prefs.isBackupReminderEnabled() && !_hiddenErrorCards.contains(ErrorCardType.BACKUP_REMINDER)) {
            String text;
            Date date = _prefs.getLatestBackupOrExportTime();
@@ -1828,7 +1861,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                     _hiddenErrorCards.add(type);
                     updateErrorCard();
                 });
-        if (type != ErrorCardType.SYNC_ERROR) {
+        if (type != ErrorCardType.SYNC_ERROR && type != ErrorCardType.SYNC_CONFLICTS
+                && type != ErrorCardType.SYNC_NOTICE) {
             sheet.addOption(R.drawable.ic_otp_eye_off, R.string.hide_permanently, () -> {
                 switch (type) {
                     case BACKUP_ERROR:

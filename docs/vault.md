@@ -443,30 +443,45 @@ Sync exports contain **all password slots**, including regular, backup and
 recovery slots. Biometric and other device-local slots are omitted. Normal backup
 exports still omit regular password slots when a backup password exists.
 
-##### Current sync workflow (B5)
+##### Current sync workflow (B6)
 
-Unlocking and resuming the main activity trigger a read, at most once per 30
-seconds. Only a remote descendant of the current basis can be adopted, and only
-when both local content and password slots still match that basis. Application
-happens on the main thread after checking that the vault remains unlocked and
-unchanged. Local biometric slots survive adoption. The visible list refreshes.
+Unlocking starts a full sync cycle. Resuming the main activity triggers it at
+most once per 30 seconds; saving and “Sync now” also schedule a cycle. The main
+thread captures detached content, credentials and a local version. Background
+work reads, decrypts and validates the remote before three-way merging content
+and, for authenticated fast-forwards only, password slots. Local biometric slots
+survive. The main thread accepts results only for the same unlocked repository,
+version, content and slots, saves the result and schedules enabled backups.
 
-Before **every write**, remote content is read, decrypted, validated and
-classified. A new empty target without a known basis or an unchanged remote is
-safe to write. A changed remote must first be pulled or merged. A final read
-checks that the remote bytes have not changed before writing; SAF has no atomic
-compare-and-swap, so a concurrent write after this check can still cause a fork.
-The written file is read back before committing the new basis.
+Every write follows a second remote read and byte comparison. A changed remote
+or rejected local version restarts with a fresh snapshot, at most three attempts
+per cycle. Exhaustion keeps dirty set. SAF has no atomic compare-and-swap; writes
+after the last comparison can still fork and are merged in a later cycle.
+A successful read-back is required before committing a new basis. New local
+changes after application remain local and keep the cycle dirty.
 
 Encrypted basis files live in `filesDir/sync/base-<id>.json` (three snapshots).
 `pending.json` holds an attempted write. An exact, validated remote match recovers
-that pending write as a basis; malformed remote content is never automatically
-overwritten. Legacy sync files become a revision-zero basis only when their bytes
-match the previously stored sync hash. Clearing sync state removes these files
-and all sync preferences, including notices and the last success time.
+that pending write as a basis. Malformed outer JSON/Base64 with a validated local
+pending file is repaired against the basis. Without pending, three failures
+show a confirmation to replace the incomplete file with local content. This
+action still reads first and never bypasses authentication or header checks.
+Empty files are initialized from local content. Legacy sync files become a
+revision-zero basis only when matching the previously stored hash. Clearing sync
+state removes snapshots, pending, counters, notices and success preferences.
 
-Rollback, forks, unknown ancestry, newer formats, invalid files, authentication
-errors and unexpected empty targets are preserved and reported as sync errors;
-dirty remains set. A rollback additionally records a notice. B5 never repairs or
-merges these states automatically. B6 adds the full merge/write cycle, tombstone
-generation, bounded retries, rollback rewriting and the conflict/notice cards.
+Rollback content and slots are never adopted: the local vault is rewritten once
+per cycle and a notice appears. Three consecutive rollback cycles identify an
+obsolete provider cache. Authentication failures, unsupported versions and
+header hash mismatches block writes. Offline read failures retain dirty and
+report an error only after 24 hours without success; permission errors report
+immediately.
+
+##### Sync in everyday use
+
+Use Settings → Backups → Cloud sync → Sync now to start a cycle manually.
+The conflict card opens the “Sync-Konflikte” group; resolve or remove copies
+there. A parallel password-change notice means both new passwords remain valid.
+Rollback notices explain automatic restoration of the local vault to the cloud.
+Incomplete files without pending require explicit confirmation on the error
+card. Joining another vault remains a separate feature (B7).

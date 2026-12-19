@@ -23,7 +23,6 @@ import com.beemdevelopment.aegis.database.AuditLogRepository;
 import com.beemdevelopment.aegis.services.NotificationService;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.vault.slots.SlotList;
-import com.beemdevelopment.aegis.vault.sync.SlotMerger;
 import com.beemdevelopment.aegis.vault.sync.SyncCanonical;
 import com.beemdevelopment.aegis.vault.sync.SyncPolicy;
 import com.beemdevelopment.aegis.vault.sync.VaultSyncManager;
@@ -103,10 +102,8 @@ public class VaultManager {
             startNotificationService();
         }
 
-        scheduleSyncPull();
-        if (_prefs.isSyncEnabled() && _prefs.isSyncDirty()) {
-            scheduleSyncPush();
-        }
+        lastSyncPull = android.os.SystemClock.elapsedRealtime();
+        scheduleSync();
         return getVault();
     }
 
@@ -153,7 +150,10 @@ public class VaultManager {
         stopNotificationService();
     }
 
+    private long localVersion;
+
     public void save() throws VaultRepositoryException {
+        localVersion++;
         getVault().save();
     }
 
@@ -177,11 +177,7 @@ public class VaultManager {
             }
 
             if (_prefs.isSyncEnabled()) {
-                try {
-                    scheduleSyncPush();
-                } catch (VaultRepositoryException e) {
-                    _prefs.setSyncLastResult(new Preferences.BackupResult(e));
-                }
+                scheduleSync();
             }
         }
 
@@ -226,39 +222,71 @@ public class VaultManager {
                     new IllegalStateException(_context.getString(R.string.sync_policy_push_blocked))));
             return;
         }
-        _sync.schedulePush(_repo.snapshotForSync(), _repo.getCredentials());
+        scheduleSync();
     }
 
-    public void scheduleSyncPull() {
+    public void scheduleSync() { scheduleSync(false); }
+
+    public void scheduleSyncOverwrite() { scheduleSync(true); }
+
+    private void scheduleSync(boolean allowRepair) {
         if (!isVaultLoaded() || !getVault().isEncryptionEnabled() || !_prefs.isSyncEnabled()) { return; }
-        VaultRepository original = _repo;
-        JSONObject snapshot = original.snapshotForSync();
-        VaultFileCredentials creds = original.getCredentials().clone();
-        _sync.schedulePull(snapshot, creds, (remote, valid, accepted) ->
-                new Handler(Looper.getMainLooper()).post(() -> {
-            try {
-                if (!valid.getAsBoolean() || _repo != original
-                        || !SyncCanonical.hash(snapshot)
-                        .equals(SyncCanonical.hash(_repo.snapshotForSync()))
-                        || !SyncCanonical.slotsHash(creds.syncable().getSlots())
-                        .equals(SyncCanonical.slotsHash(_repo.getCredentials().syncable().getSlots()))) {
-                    return;
-                }
-                SlotList slots =
-                        new SlotMerger().merge(
-                                creds.getSlots(), creds.getSlots(), remote.file.getHeader().getSlots(),
-                                true, remote.meta.getSlotsHash()).getSlots();
-                VaultRepository replacement = VaultRepository.fromFile(_context, remote.file,
-                        new VaultFileCredentials(creds.getKey(), slots));
-                replacement.save();
-                _repo = replacement;
-                accepted.run();
-                for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
-            } catch (Exception e) {
-                _prefs.setSyncDirty(true);
-                _prefs.setSyncLastResult(new Preferences.BackupResult(e));
+        final VaultRepository original = _repo;
+        Handler main = new Handler(Looper.getMainLooper());
+        _sync.scheduleSync(new VaultSyncManager.CycleHandler() {
+            public void finished() {
+                main.post(() -> {
+                    if (_repo == original) {
+                        for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
+                    }
+                });
             }
-        }));
+            public java.util.concurrent.CompletableFuture<VaultSyncManager.Snapshot> snapshot(
+                    java.util.function.BooleanSupplier valid) {
+                java.util.concurrent.CompletableFuture<VaultSyncManager.Snapshot> result =
+                        new java.util.concurrent.CompletableFuture<>();
+                main.post(() -> {
+                    try {
+                        result.complete(valid.getAsBoolean() && _repo == original
+                                ? new VaultSyncManager.Snapshot(_repo.snapshotForSync(),
+                                _repo.getCredentials(), localVersion) : null);
+                    } catch (Exception e) { result.completeExceptionally(e); }
+                });
+                return result;
+            }
+            public java.util.concurrent.CompletableFuture<Boolean> apply(
+                    VaultSyncManager.Snapshot snapshot, JSONObject merged,
+                    VaultFileCredentials credentials, java.util.function.BooleanSupplier valid) {
+                java.util.concurrent.CompletableFuture<Boolean> result =
+                        new java.util.concurrent.CompletableFuture<>();
+                main.post(() -> {
+                    try {
+                        if (!valid.getAsBoolean() || _repo != original
+                                || snapshot.version != localVersion
+                                || !SyncCanonical.hash(snapshot.content).equals(SyncCanonical.hash(_repo.snapshotForSync()))
+                                || !SyncCanonical.slotsHash(snapshot.credentials.syncable().getSlots()).equals(
+                                        SyncCanonical.slotsHash(_repo.getCredentials().syncable().getSlots()))) {
+                            result.complete(false);
+                            return;
+                        }
+                        _repo.replaceContents(merged, credentials);
+                        save();
+                        if (_prefs.isBackupsEnabled()) { scheduleBackup(); }
+                        for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
+                        result.complete(true);
+                    } catch (Exception e) { result.completeExceptionally(e); }
+                });
+                return result;
+            }
+        }, allowRepair);
+    }
+
+    private long lastSyncPull = -30000;
+    public void scheduleSyncPull() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now - lastSyncPull < 30000) { return; }
+        lastSyncPull = now;
+        scheduleSync();
     }
 
     private final List<Runnable> _syncListeners = new ArrayList<>();

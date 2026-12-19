@@ -40,7 +40,7 @@ public class VaultRepository {
     public static final String FILENAME_PREFIX_EXPORT_HTML = "aegis-export-html";
 
     @NonNull
-    private final Vault _vault;
+    private Vault _vault;
 
     @Nullable
     private VaultFileCredentials _creds;
@@ -115,6 +115,15 @@ public class VaultRepository {
         }
 
         return new VaultRepository(context, vault, creds);
+    }
+
+    public void replaceContents(JSONObject content, VaultFileCredentials credentials) throws VaultException {
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
+            throw new IllegalStateException("Vault replacement requires main thread");
+        }
+        Vault replacement = Vault.fromJson(content);
+        _vault = replacement;
+        _creds = credentials.clone();
     }
 
     public JSONObject snapshotForSync() {

@@ -751,7 +751,7 @@
     <string name="recovery_code_not_now">Jetzt nicht</string>
     <string name="pref_cat_sync">Cloud-Sync</string>
     <string name="pref_sync_title">Cloud-Sync</string>
-    <string name="pref_sync_summary">Verschlüsselten Tresor automatisch in eine Datei deiner Cloud-App schreiben</string>
+    <string name="pref_sync_summary">Verschlüsselten Tresor automatisch mit einer Datei der Cloud-Anbieter-App zusammenführen</string>
     <string name="pref_sync_location_title">Sync-Datei</string>
     <string name="pref_sync_location_summary">Speicherort der Sync-Datei</string>
     <string name="pref_sync_trigger_title">Jetzt synchronisieren</string>
@@ -775,4 +775,11 @@
     <string name="sync_backup_password_confirm_message">Gib dein Backup-Passwort ein, um es für Cloud-Sync zu prüfen.</string>
     <string name="sync_policy_push_blocked">Cloud-Sync blockiert: Tresor-Verschlüsselung oder Passwort-Schlüsselableitung erfüllt die Mindestanforderungen nicht.</string>
     <string name="sync_old_file_remains">Die alte Cloud-Datei bleibt erhalten. Bei Bedarf Datei und Versionshistorie beim Speicheranbieter löschen.</string>
+    <string name="sync_conflicts">%1$d Sync-Konflikte</string>
+    <string name="sync_password_both">Passwort auf zwei Geräten geändert</string>
+    <string name="sync_rollback_notice">Ältere Cloud-Datei erkannt. Lokaler Tresor erneut geschrieben.</string>
+    <string name="sync_overwrite_local">Mit lokalem Stand überschreiben</string>
+    <string name="sync_incomplete_confirm">Cloud-Datei nach drei Versuchen unvollständig. Durch lokalen Tresor ersetzen?</string>
+    <string name="sync_provider_old">Anbieter liefert veraltete Datei</string>
+    <string name="sync_slots_rejected">Passwortänderungen der Gegenseite durch Sicherheitsregel abgelehnt. Lokale Passwörter beibehalten.</string>
 </resources>

@@ -789,6 +789,8 @@ public class Preferences {
     public void setSyncBaseId(String id) { _prefs.edit().putString("pref_sync_base_id", id).apply(); }
     public long getSyncLastSuccess() { return _prefs.getLong("pref_sync_last_success", 0); }
     public void setSyncLastSuccess(long time) { _prefs.edit().putLong("pref_sync_last_success", time).apply(); }
+    public int getSyncRollbacks() { return _prefs.getInt("pref_sync_rollbacks", 0); }
+    public void setSyncRollbacks(int count) { _prefs.edit().putInt("pref_sync_rollbacks", count).apply(); }
     public int getSyncConflicts() { return _prefs.getInt("pref_sync_conflicts", 0); }
     public void setSyncConflicts(int count) { _prefs.edit().putInt("pref_sync_conflicts", count).apply(); }
     public String getSyncNotice() { return _prefs.getString("pref_sync_notice", null); }
@@ -806,7 +808,7 @@ public class Preferences {
                     .remove("pref_sync_base_id")
                     .remove("pref_sync_last_success")
                     .remove("pref_sync_conflicts")
-                    .remove("pref_sync_notice")
+                    .remove("pref_sync_notice").remove("pref_sync_rollbacks")
                     .remove("pref_sync_last_result")
                     .apply();
         }

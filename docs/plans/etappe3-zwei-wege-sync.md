@@ -2,7 +2,7 @@
 
 Entscheidungen (Nutzer, 2026-12-19): 1a alle Passwort-Slots in der Sync-Datei, 2a feldweiser Merge, Kopie nur bei gleichem Feld, 3a beide neuen Passwörter gültig plus Hinweiskarte, 4a Rollback: nichts übernehmen, lokal neu schreiben plus Hinweiskarte.
 
-Stand: Etappe 3: B5 (Paket 2/4) gebaut und getestet · 2026-12-19 · nächster Schritt: Review B5, danach B6
+Stand: Etappe 3: B6 (Paket 3/4) gebaut und getestet · 2026-12-19 · nächster Schritt: Review B6, danach B7a
 
 ## Kontext
 
@@ -144,6 +144,17 @@ Stand: Etappe 3: B5 (Paket 2/4) gebaut und getestet · 2026-12-19 · nächster S
 - Prüfkriterien: kein Schreiben ohne vorherigen Lesevorgang; lokale Änderung während Zyklus geht nie verloren; Basis nur nach erfolgreichem Rücklesen.
 - Tests: Wettlauf Remote ändert sich zwischen Lesen und Schreiben, lokale Änderung während Merge, 3 Fehlversuche → dirty, Sperren während Zyklus, Rollback → Neuschreiben einmal je Zyklus, abgebrochenes Schreiben + Reparatur über `pending`.
 - Profil: Codex, mit Review (Karten/Strings folgen vorhandenem Muster).
+
+#### B6 Umsetzung (2026-12-19)
+
+- Vollständiger Zyklus über `scheduleSync`: Snapshot und Anwendung auf Main, Merge im Executor, Versions-/Inhalts-/Slotprüfung, erneutes Remote-Lesen, Pending, Schreiben und Rücklesen vor Basisübernahme. Höchstens drei Versuche; neue lokale Änderungen bleiben dirty. Sperren und Zielwechsel entwerten Arbeit über Generation/Sitzung.
+- `VaultRepository.replaceContents` übernimmt Inhalt und Credentials ausschließlich auf Main. `saveAndBackup`, Entsperren, Rückkehr und manuelles Synchronisieren verwenden den Zyklus. Übernahme speichert und erstellt aktivierte Backups; Listen und Karten werden anschließend aktualisiert.
+- Löschmarker entstehen gegen die letzte lokale Basis, auch bei unbekannter gemeinsamer Abstammung. Rollback übernimmt keine Remote-Daten/-Slots, schreibt höchstens einmal je Zyklus und meldet veralteten Anbieter nach drei aufeinanderfolgenden Rollbacks. Fast-Forward verwendet SlotMerger; parallele Passwortwechsel erhalten beide Passwörter.
+- Pending repariert ausschließlich beschädigtes äußeres JSON/Base64; authentifizierte Inhalts-/Headerfehler bleiben geschützt. Ohne Pending nach drei Versuchen explizite Überschreibaktion auf Fehlerkarte. Offline-Lesefehler erst nach 24 Stunden, Rechtefehler sofort.
+- Karten für Konfliktgruppe, Rollback, parallelen Passwortwechsel und abgelehnte Slots; englische/deutsche Strings. Einstellungen bezeichneten die Aktion im Ist-Code bereits als „Jetzt synchronisieren“; Beschreibung auf Zusammenführen aktualisiert.
+- Präzisierungen im Plansinn: leere bekannte Ziele gemäß Fehlerpfad neu schreiben (B5 blockierte sie); Slot-Policy-Verstoß verwirft Remote-Slots und zeigt Hinweis, während Daten weiter synchronisieren. Alte lesende B5-API bleibt für bestehende Aufrufer kompatibel, produktive Auslöser verwenden den vollständigen Zyklus. SAF-Zeitfenster ohne Compare-and-Swap bleibt bestehen; kein B7, keine Gerätetests.
+
+- Prüfung: 377 Unit-Tests grün (19 zusätzliche Zyklus-/Integrationsfälle gegenüber B5; VaultSyncManagerTest 65), `assembleGithubDebug` erfolgreich. Geprüft: gültiger Remote-Wettlauf, lokale Versionsänderung während Lesen/Merge, Änderungen nach Anwendung, drei erfolglose Versuche, Generation-Abbruch, Rollback mit Rücklesefehler, Pending-Reparatur, Offline-Frist, Header-/Schlüsselschutz, Tombstones, Konfliktanzahl, parallele Passwortwechsel und dirty neuerer Aufträge. Keine Gerätetests.
 
 ### B7a Beitritt – Logik
 - Neu `vault/sync/SyncJoin.java`:

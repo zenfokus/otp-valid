@@ -835,7 +835,7 @@
     <string name="recovery_passphrase_set_error">An error occurred while saving the recovery passphrase.</string>
     <string name="pref_cat_sync">Cloud sync</string>
     <string name="pref_sync_title">Cloud sync</string>
-    <string name="pref_sync_summary">Automatically push the encrypted vault to a file in your cloud provider app</string>
+    <string name="pref_sync_summary">Automatically merge the encrypted vault with a file in your cloud provider app</string>
     <string name="pref_sync_location_title">Sync file</string>
     <string name="pref_sync_location_summary">Sync file location</string>
     <string name="pref_sync_trigger_title">Sync now</string>
@@ -859,4 +859,11 @@
     <string name="sync_backup_password_confirm_message">Enter your backup password to verify it for cloud sync.</string>
     <string name="sync_policy_push_blocked">Cloud sync blocked: vault encryption or password key derivation does not meet the minimum requirements.</string>
     <string name="sync_old_file_remains">The old cloud file remains. Delete it and its version history in your storage provider if needed.</string>
+    <string name="sync_conflicts">%1$d sync conflicts</string>
+    <string name="sync_password_both">Password changed on two devices</string>
+    <string name="sync_rollback_notice">Older cloud file detected. Local vault restored to cloud.</string>
+    <string name="sync_overwrite_local">Overwrite with local vault</string>
+    <string name="sync_incomplete_confirm">Cloud file is incomplete after three attempts. Replace it with the local vault?</string>
+    <string name="sync_provider_old">Provider repeatedly returns an obsolete file.</string>
+    <string name="sync_slots_rejected">Remote password changes rejected by security policy. Local passwords retained.</string>
 </resources>
