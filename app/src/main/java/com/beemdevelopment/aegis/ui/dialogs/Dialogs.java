@@ -44,6 +44,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.util.Arrays;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
@@ -126,7 +128,13 @@ public class Dialogs {
     }
 
     public static void showSetPasswordDialog(ComponentActivity activity, PasswordSlotListener listener) {
-        FormSheet sheet = new FormSheet(activity).setTitle(R.string.set_password);
+        showSetPasswordDialog(activity, true, listener);
+    }
+
+    public static void showSetPasswordDialog(ComponentActivity activity, boolean cancelable, PasswordSlotListener listener) {
+        FormSheet sheet = new FormSheet(activity)
+                .setTitle(R.string.set_password)
+                .setCancelable(cancelable);
         View view = sheet.inflate(R.layout.dialog_password);
         EditText textPassword = view.findViewById(R.id.text_password);
         EditText textPasswordConfirm = view.findViewById(R.id.text_password_confirm);
@@ -157,6 +165,7 @@ public class Dialogs {
                 char[] password = EditTextHelper.getEditTextChars(textPassword);
                 PasswordSlot slot = new PasswordSlot();
                 KeyDerivationTask task = new KeyDerivationTask(activity, (passSlot, key) -> {
+                    Arrays.fill(password, '\0');
                     Cipher cipher;
                     try {
                         cipher = Slot.createEncryptCipher(key);

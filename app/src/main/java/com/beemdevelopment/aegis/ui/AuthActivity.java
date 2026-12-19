@@ -37,6 +37,7 @@ import com.beemdevelopment.aegis.vault.VaultRepository;
 import com.beemdevelopment.aegis.vault.VaultRepositoryException;
 import com.beemdevelopment.aegis.vault.slots.BiometricSlot;
 import com.beemdevelopment.aegis.vault.slots.PasswordSlot;
+import com.beemdevelopment.aegis.vault.slots.RecoveryUnlockHelper;
 import com.beemdevelopment.aegis.vault.slots.Slot;
 import com.beemdevelopment.aegis.vault.slots.SlotException;
 import com.beemdevelopment.aegis.vault.slots.SlotIntegrityException;
@@ -310,6 +311,52 @@ public class AuthActivity extends AegisActivity {
         finish();
     }
 
+    private void showRecoveryPasswordResetDialog(MasterKey key) {
+        Dialogs.showSetPasswordDialog(this, false, new Dialogs.PasswordSlotListener() {
+            @Override
+            public void onSlotResult(PasswordSlot slot, Cipher cipher) {
+                try {
+                    slot.setKey(key, cipher);
+                    RecoveryUnlockHelper.replaceRegularPasswordSlots(_slots, slot);
+                } catch (SlotException e) {
+                    onException(e);
+                    return;
+                }
+
+                VaultFileCredentials creds = new VaultFileCredentials(key, _slots);
+                try {
+                    _vaultManager.loadFrom(_vaultFile, creds);
+                } catch (VaultRepositoryException e) {
+                    e.printStackTrace();
+                    Dialogs.showErrorDialog(AuthActivity.this, R.string.decryption_corrupt_error, e);
+                    return;
+                }
+
+                saveAndBackupVault();
+                showRecoveryRenewNoticeDialog();
+            }
+
+            @Override
+            public void onException(Exception e) {
+                e.printStackTrace();
+                _decryptButton.setEnabled(true);
+                Dialogs.showErrorDialog(AuthActivity.this, R.string.encryption_set_password_error, e);
+            }
+        });
+    }
+
+    private void showRecoveryRenewNoticeDialog() {
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.recovery_unlock_notice_title)
+                .setMessage(R.string.recovery_unlock_notice_message)
+                .setCancelable(false)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    setResult(RESULT_OK);
+                    finish();
+                })
+                .create());
+    }
+
     private void onInvalidPassword() {
         Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(AuthActivity.this, R.style.ThemeOverlay_Aegis_AlertDialog_Error)
                 .setTitle(getString(R.string.unlock_vault_error))
@@ -351,6 +398,12 @@ public class AuthActivity extends AegisActivity {
 
                 if (result.getSlot().getType() == Slot.TYPE_PASSWORD) {
                     _prefs.resetPasswordReminderTimestamp();
+                }
+
+                if (RecoveryUnlockHelper.requiresPasswordReset(result.getSlot())) {
+                    _auditLogRepository.addVaultUnlockedRecoveryEvent();
+                    showRecoveryPasswordResetDialog(result.getKey());
+                    return;
                 }
 
                 finish(result.getKey(), result.isSlotRepaired());

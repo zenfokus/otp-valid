@@ -57,6 +57,11 @@ public class AuditLogRepository {
         insert(auditLogEntry);
     }
 
+    public void addVaultUnlockedRecoveryEvent() {
+        AuditLogEntry auditLogEntry = new AuditLogEntry(EventType.VAULT_UNLOCKED_RECOVERY);
+        insert(auditLogEntry);
+    }
+
     public void insert(AuditLogEntry auditLogEntry) {
         _executor.execute(() -> {
             _auditLogDao.insert(auditLogEntry);
