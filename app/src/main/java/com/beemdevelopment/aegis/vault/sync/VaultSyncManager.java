@@ -28,6 +28,7 @@ public class VaultSyncManager {
         SyncTarget create(Uri uri);
     }
 
+    private long _generation;
     private final Preferences _prefs;
     private final ExecutorService _executor;
     private final TargetFactory _targetFactory;
@@ -54,17 +55,18 @@ public class VaultSyncManager {
      * Schedules an asynchronous push of the given exported encrypted vault bytes
      * if sync is currently enabled.
      */
-    public void schedulePush(byte[] exportedVaultBytes) {
+    public synchronized void schedulePush(byte[] exportedVaultBytes) {
         Uri uri = _prefs.getSyncUri();
         if (uri == null) {
             return;
         }
 
         _prefs.setSyncDirty(true);
-        _executor.execute(() -> pushInternal(uri, exportedVaultBytes));
+        long generation = ++_generation;
+        _executor.execute(() -> pushInternal(uri, exportedVaultBytes, generation));
     }
 
-    private void pushInternal(Uri uri, byte[] exportedVaultBytes) {
+    private void pushInternal(Uri uri, byte[] exportedVaultBytes, long generation) {
         try {
             if (exportedVaultBytes == null || exportedVaultBytes.length == 0) {
                 throw new IllegalArgumentException("Exported vault payload is empty");
@@ -74,16 +76,39 @@ public class VaultSyncManager {
                 throw new IllegalStateException("Refusing to sync unencrypted vault");
             }
 
+            if (!new SyncPolicy().checkSlots(vaultFile.getHeader().getSlots()).isAllowed()) {
+                throw new IllegalStateException("Cloud sync blocked: password encryption is too weak");
+            }
             SyncTarget target = _targetFactory.create(uri);
-            target.write(exportedVaultBytes);
+            for (int attempt = 0; ; attempt++) {
+                if (!uri.equals(_prefs.getSyncUri())) {
+                    return;
+                }
+                try {
+                    target.write(exportedVaultBytes);
+                    break;
+                } catch (IOException e) {
+                    if (attempt == 1) {
+                        throw e;
+                    }
+                }
+            }
 
-            _prefs.setSyncBaseHash(sha256Hex(exportedVaultBytes));
-            _prefs.setSyncDirty(false);
-            _prefs.setSyncLastResult(new Preferences.BackupResult(null));
+            synchronized (this) {
+                if (generation == _generation && uri.equals(_prefs.getSyncUri())) {
+                    _prefs.setSyncBaseHash(sha256Hex(exportedVaultBytes));
+                    _prefs.setSyncDirty(false);
+                    _prefs.setSyncLastResult(new Preferences.BackupResult(null));
+                }
+            }
         } catch (IOException | VaultFileException | RuntimeException e) {
             Log.e(TAG, "Unable to push vault sync: " + e.getClass().getSimpleName());
-            _prefs.setSyncDirty(true);
-            _prefs.setSyncLastResult(new Preferences.BackupResult(e));
+            synchronized (this) {
+                if (uri.equals(_prefs.getSyncUri())) {
+                    _prefs.setSyncDirty(true);
+                    _prefs.setSyncLastResult(new Preferences.BackupResult(e));
+                }
+            }
         }
     }
 

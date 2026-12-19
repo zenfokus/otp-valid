@@ -1,6 +1,6 @@
 # Passphrase und Cloud-Sync
 
-Stand: Etappe 2/3 Bau fertig · 2026-12-19 · nächster Schritt: Review
+Stand: Etappe 2/3 Sicherheitstest · 2026-12-19 · nächster Schritt: Gerätetest
 
 Feature-Notizen: `work/features/wiederherstellungs-passphrase.md`, `work/features/cloud-sync.md`.
 
@@ -117,7 +117,7 @@ Transport: Storage Access Framework (Einzeldatei über `ACTION_CREATE_DOCUMENT`/
 
 ### B3 Einstellungen, Doku, Datenschutz
 - `res/xml/preferences_backups.xml` (oder eigene Seite „Cloud-Sync"), Strings in `res/values/strings.xml`.
-- `PRIVACY.md`: Abschnitt „Cloud-Sync (optional)": nur das verschlüsselte Tresor-File geht an den vom Nutzer gewählten Anbieter, über dessen App; Schlüssel und Passwörter verlassen das Gerät nie; Anbieter sieht Dateigröße, Zeitpunkte, IP (über die Anbieter-App); Sicherheit hängt an Passwort/Passphrase. Abschnitt „Permissions" unverändert.
+- `PRIVACY.md`: Abschnitt „Cloud-Sync (optional)": nur das verschlüsselte Tresor-File geht an den vom Nutzer gewählten Anbieter, über dessen App; Klartext-Passwörter und unverschlüsselte Schlüssel werden nicht hochgeladen; verschlüsselte Schlüssel-Slots sind enthalten; Anbieter sieht Dateigröße, Zeitpunkte, IP (über die Anbieter-App); Sicherheit hängt an Passwort/Passphrase. Abschnitt „Permissions" unverändert.
 - `FAQ.md`: Einrichtung mit Nextcloud, Verhalten bei Passwortverlust (Recovery-Passphrase).
 - Prüfung: Durchsicht; Lint `./gradlew :app:lintGithubDebug`.
 - Profil: Gemini.
@@ -184,3 +184,42 @@ Transport: Storage Access Framework (Einzeldatei über `ACTION_CREATE_DOCUMENT`/
 8. Panic-Trigger: nur lokal löschen und Sync abschalten ⭐ – Cloud-Datei bleibt (bewusst als Rettung).
 9. Beitritt mit eigenem Tresor: entfernten Masterkey übernehmen, lokale Einträge einmischen ⭐.
 10. Passwort-Slots zwischen Geräten synchronisieren (gemeinsame Zugangsdaten) ⭐ – gerätelokale Passwörter machen die Cloud-Datei für neue Geräte unklar.
+
+### Sicherheitsreview Etappe 2 – Nachprüfung
+
+- Dauerhaftes Gate vor Export und Schreiben; Passwortdialoge erzwingen Score 3.
+- Rücklesen mit Länge und Hash; Schreibfehler erhalten genau einen Sofort-Retry.
+- Dirty-Retry beim Laden/Entsperren; Generation schützt neuere Aufträge.
+- URI-Prüfung vor jedem Schreibversuch; alte persistente Rechte freigeben.
+- Rechtefehler beim Aktivieren: Fehlerdialog, Sync aus.
+- Aktivierungspasswörter nach Entschlüsselung auch bei Fehler überschreiben.
+- FAQ, Datenschutz und Aktivierungsdialog nennen Backup-Passwort und Altdateien.
+- Unit-Tests: KDF-/Slot-Gate, Retry, Generation, Zielwechsel.
+- Gerätetest offen: SAF-Provider, Rechteentzug, Dialogabbruch, Start-Retry.
+- Kein Rollout; kein Merge. UI-/Providerfälle ohne neue Unit-Tests.
+
+#### Alltag nach Passwort- oder Zielwechsel
+
+Die Sync-Datei mit Backup-Passwort öffnen, falls gesetzt, sonst mit
+Tresor-Passwort, alternativ mit Wiederherstellungs-Passphrase.
+Nach Passwortwechsel alte Dateiversionen beim Speicheranbieter prüfen und
+gegebenenfalls löschen. Sync-Aus, Verschlüsselung-Aus und Zielwechsel
+entfernen weder alte Cloud-Dateien noch deren Versionshistorie.
+
+#### Geänderte Dateien im Sicherheitsfix
+
+- Java: Preferences, Dialogs, BackupsPreferencesFragment, VaultManager.
+- Sync: SafSyncTarget, SyncPolicy, VaultSyncManager.
+- Tests: VaultSyncManagerTest (fünf zusätzliche Regressionstests).
+- Texte: values/strings.xml und values-de-rDE/strings.xml.
+- Dokumentation: FAQ.md, PRIVACY.md, dieser Plan.
+
+Abweichung: Passwort-Gate zentral in Dialogs statt doppelt in
+SecurityPreferencesFragment; gilt für beide Passwortdialoge.
+Rücklese-Hashprüfung war bereits vorhanden; Länge und Retry ergänzt.
+Screenshots und local.properties bleiben außerhalb des Commits.
+
+Validierung 2026-12-19: 220 Unit-Tests, keine Fehler; GithubDebug-APK
+erfolgreich gebaut. Gradle-Läufe sequenziell; erster Start am
+schreibgeschützten Cache blockiert, anschließend mit Cache-Zugriff.
+Letzter Lauf prüft sämtliche Codeänderungen. Kein Gerätetest.

@@ -49,11 +49,18 @@ browser. The app itself sends nothing when you tap them.
 - Cloud sync is off by default and has no servers of its own.
 - When enabled, OTP Valid writes only the encrypted vault file to the file you
   choose in your cloud provider app (via Android Storage Access Framework).
-- Your keys and passwords never leave the device. The synced file includes your
-  recovery slot (if set), so anyone who has both the file and your password or
-  recovery passphrase can open the vault.
+- Plaintext passwords and unwrapped encryption keys are not uploaded.
+  The encrypted file contains password-protected key slots and your recovery
+  slot (if set). It opens with your backup password if set, otherwise your vault
+  password, or with your recovery passphrase. Anyone with the file and one of
+  these credentials can open the vault.
 - Your cloud provider sees the encrypted file, its size, timestamps, and your
   IP address through its own app according to its privacy policy.
+
+The storage provider may retain older versions that still open with the old
+password. Disabling sync, disabling encryption, and changing the sync target
+do not delete the cloud file. Delete old files and version history at the
+storage provider when needed.
 
 ## Permissions
 

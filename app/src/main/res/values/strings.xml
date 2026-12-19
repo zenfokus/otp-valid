@@ -296,7 +296,7 @@
     <string name="biometric_decrypt_error">An error occurred while trying to decrypt the vault with biometric authentication. This usually only happens if the security settings of your device were changed. Please unlock the vault with your password and reconfigure biometric authentication in the settings of OTP Valid.</string>
     <string name="biometric_init_error">An error occurred while trying to prepare biometric authentication. This usually only happens if the security settings of your device were changed. Please unlock the vault with your password and reconfigure biometric authentication in the settings of OTP Valid.</string>
     <string name="disable_encryption">Disable encryption</string>
-    <string name="disable_encryption_description">Are you sure you want to disable encryption? This will cause the vault to be stored in plain text. <b>Automatic backups will also be disabled</b>.</string>
+    <string name="disable_encryption_description">Are you sure you want to disable encryption? This will cause the vault to be stored in plain text. <b>Automatic backups will also be disabled</b>. The cloud file remains.</string>
     <string name="enable_encryption_error">An error occurred while enabling encryption</string>
     <string name="disable_encryption_error">An error occurred while disabling encryption</string>
     <string name="backup_successful">The backup was scheduled successfully</string>
@@ -855,6 +855,8 @@
     <string name="sync_policy_password_too_weak">Your password is too weak for cloud sync. Please set a stronger password or passphrase in the Security settings.</string>
     <string name="sync_policy_backup_password_required">Please enter your backup password to verify its strength for cloud sync.</string>
     <string name="sync_policy_backup_password_too_weak">Your backup password is too weak for cloud sync. Please set a stronger backup password before enabling cloud sync.</string>
-    <string name="sync_password_confirm_message">Enter your current password to verify it for cloud sync.</string>
+    <string name="sync_password_confirm_message">Enter your current password to verify it for cloud sync. The file opens with your backup password if set, otherwise your vault password, or your recovery passphrase. Provider version history may retain copies that still open with old passwords. Disabling sync or encryption, or changing the target, does not delete the cloud file.</string>
     <string name="sync_backup_password_confirm_message">Enter your backup password to verify it for cloud sync.</string>
+    <string name="sync_policy_push_blocked">Cloud sync blocked: vault encryption or password key derivation does not meet the minimum requirements.</string>
+    <string name="sync_old_file_remains">The old cloud file remains. Delete it and its version history in your storage provider if needed.</string>
 </resources>

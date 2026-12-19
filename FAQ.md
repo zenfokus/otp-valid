@@ -92,8 +92,13 @@ In **Settings -> Backups -> Cloud sync**, turn on **Cloud sync**, confirm your
 vault password (a strong password or passphrase is required), and choose a
 target file in your cloud provider app (such as Nextcloud) via Android's file
 picker. OTP Valid pushes the encrypted vault file there automatically on save;
-there are no OTP Valid servers, and anyone who has the file and your password or
-recovery passphrase can open the vault.
+there are no OTP Valid servers, and anyone who has the file and your backup password (if set), otherwise your vault password, or
+your recovery passphrase can open the vault.
+
+The storage provider may retain older versions that still open with the old
+password. Disabling sync, disabling encryption, and changing the sync target
+do not delete the cloud file. Delete old files and version history at the
+storage provider when needed.
 
 ### What happens if I forget my password while cloud sync is enabled?
 

@@ -164,6 +164,13 @@ public class Dialogs {
                 }
 
                 char[] password = EditTextHelper.getEditTextChars(textPassword);
+                if (new com.beemdevelopment.aegis.Preferences(activity).isSyncEnabled()
+                        && !new com.beemdevelopment.aegis.vault.sync.SyncPolicy()
+                        .checkPassword(password, false).isAllowed()) {
+                    Arrays.fill(password, '\0');
+                    textPasswordWrapper.setError(activity.getString(R.string.sync_policy_password_too_weak));
+                    return;
+                }
                 PasswordSlot slot = new PasswordSlot();
                 KeyDerivationTask task = new KeyDerivationTask(activity, new KeyDerivationTask.Callback() {
                     @Override

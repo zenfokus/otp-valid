@@ -96,6 +96,9 @@ public class VaultManager {
             startNotificationService();
         }
 
+        if (_prefs.isSyncEnabled() && _prefs.isSyncDirty()) {
+            scheduleSyncPush();
+        }
         return getVault();
     }
 
@@ -207,6 +210,13 @@ public class VaultManager {
     }
 
     public void scheduleSyncPush() throws VaultRepositoryException {
+        if (!new com.beemdevelopment.aegis.vault.sync.SyncPolicy()
+                .checkVault(getVault().isEncryptionEnabled(), getVault().getCredentials()).isAllowed()) {
+            _prefs.setSyncDirty(true);
+            _prefs.setSyncLastResult(new Preferences.BackupResult(
+                    new IllegalStateException(_context.getString(R.string.sync_policy_push_blocked))));
+            return;
+        }
         ByteArrayOutputStream outStream = new ByteArrayOutputStream();
         _repo.export(outStream);
         _sync.schedulePush(outStream.toByteArray());

@@ -56,7 +56,7 @@ public class SafSyncTarget implements SyncTarget {
 
         byte[] readBack = read();
         String actualHash = VaultSyncManager.sha256Hex(readBack);
-        if (!expectedHash.equals(actualHash)) {
+        if (readBack.length != data.length || !expectedHash.equals(actualHash)) {
             throw new IOException("Sync write verification failed: read-back hash mismatch");
         }
     }

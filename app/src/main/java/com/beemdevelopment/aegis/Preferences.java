@@ -60,7 +60,10 @@ public class Preferences {
 
     private SharedPreferences _prefs;
 
+    private final Context _syncContext;
+
     public Preferences(Context context) {
+        _syncContext = context.getApplicationContext();
         _prefs = PreferenceManager.getDefaultSharedPreferences(context);
 
         if (getPasswordReminderTimestamp().getTime() == 0) {
@@ -719,6 +722,16 @@ public class Preferences {
     }
 
     public void setSyncUri(@Nullable Uri uri) {
+        Uri oldUri = getSyncUri();
+        if (oldUri != null && !oldUri.equals(uri)) {
+            try {
+                _syncContext.getContentResolver().releasePersistableUriPermission(oldUri,
+                        android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                | android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            } catch (SecurityException ignored) {
+                // Permission may already have been revoked by the provider.
+            }
+        }
         _prefs.edit().putString("pref_sync_uri", uri == null ? null : uri.toString()).apply();
     }
 
@@ -762,6 +775,7 @@ public class Preferences {
     }
 
     public void clearSyncState() {
+        setSyncUri(null);
         _prefs.edit()
                 .remove("pref_sync_uri")
                 .remove("pref_sync_base_hash")

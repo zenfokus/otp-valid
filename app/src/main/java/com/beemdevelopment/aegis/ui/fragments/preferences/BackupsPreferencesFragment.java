@@ -208,6 +208,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
                 startEnableSyncFlow();
             } else {
                 _prefs.clearSyncState();
+                Toast.makeText(requireContext(), R.string.sync_old_file_remains, Toast.LENGTH_LONG).show();
                 updateSyncPreference();
             }
             return false;
@@ -237,7 +238,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     }
 
     private void onSelectBackupsLocationResult(int resultCode, Intent data) {
-        Uri uri = data.getData();
+        Uri uri = data == null ? null : data.getData();
         if (resultCode != Activity.RESULT_OK || uri == null) {
             return;
         }
@@ -337,6 +338,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         }
 
         Dialogs.showPasswordInputDialog(requireContext(), R.string.set_password_confirm, R.string.sync_password_confirm_message, password -> {
+            SyncPolicy.Status primaryStatus = _syncPolicy.checkPassword(password, false);
             List<PasswordSlot> slots = creds.getSlots().findRegularPasswordSlots();
             PasswordSlotDecryptTask.Params params = new PasswordSlotDecryptTask.Params(slots, password);
             PasswordSlotDecryptTask task = new PasswordSlotDecryptTask(requireContext(), result -> {
@@ -346,11 +348,19 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
                     return;
                 }
 
+                SyncPolicy.Status passwordStatus = primaryStatus;
+                if (!passwordStatus.isAllowed()) {
+                    Arrays.fill(password, '\0');
+                    showSyncPolicyError(passwordStatus);
+                    return;
+                }
                 List<PasswordSlot> backupSlots = creds.getSlots().findBackupPasswordSlots();
                 if (backupSlots.isEmpty()) {
-                    evaluateSyncActivationAndPickFile(encrypted, creds, password, null);
+                    createSyncFile();
                 } else {
+                    Arrays.fill(password, '\0');
                     Dialogs.showPasswordInputDialog(requireContext(), R.string.set_password_confirm, R.string.sync_backup_password_confirm_message, backupPassword -> {
+                        SyncPolicy.Status backupStatus = _syncPolicy.checkPassword(backupPassword, false);
                         PasswordSlotDecryptTask.Params backupParams = new PasswordSlotDecryptTask.Params(backupSlots, backupPassword);
                         PasswordSlotDecryptTask backupTask = new PasswordSlotDecryptTask(requireContext(), backupResult -> {
                             if (backupResult == null) {
@@ -359,38 +369,56 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
                                 showSimpleErrorDialog(R.string.unlock_vault_error, R.string.invalid_password);
                                 return;
                             }
-                            evaluateSyncActivationAndPickFile(encrypted, creds, password, backupPassword);
-                        });
-                        backupTask.execute(getLifecycle(), backupParams);
+                            SyncPolicy.Status status;
+                            try {
+                                status = backupStatus;
+                            } finally {
+                                Arrays.fill(backupPassword, '\0');
+                            }
+                            if (status.isAllowed()) {
+                                createSyncFile();
+                            } else {
+                                showSyncPolicyError(SyncPolicy.Status.BACKUP_PASSWORD_TOO_WEAK);
+                            }
+                        }) {
+                            @Override
+                            protected Result doInBackground(Params... args) {
+                                try {
+                                    return super.doInBackground(args);
+                                } catch (RuntimeException e) {
+                                    return null;
+                                } finally {
+                                    Arrays.fill(backupPassword, '\0');
+                                }
+                            }
+                        };
+                        executeSyncPasswordTask(backupTask, backupParams, backupPassword);
                     }, dialog -> Arrays.fill(password, '\0'));
                 }
-            });
-            task.execute(getLifecycle(), params);
+            }) {
+                @Override
+                protected Result doInBackground(Params... args) {
+                    try {
+                        return super.doInBackground(args);
+                    } catch (RuntimeException e) {
+                        return null;
+                    } finally {
+                        Arrays.fill(password, '\0');
+                    }
+                }
+            };
+            executeSyncPasswordTask(task, params, password);
         }, null);
     }
 
-    private void evaluateSyncActivationAndPickFile(
-            boolean encrypted,
-            VaultFileCredentials creds,
-            char[] password,
-            @Nullable char[] backupPassword
-    ) {
-        SyncPolicy.Status status;
+    private void executeSyncPasswordTask(PasswordSlotDecryptTask task,
+            PasswordSlotDecryptTask.Params params, char[] password) {
         try {
-            status = _syncPolicy.evaluateForActivation(encrypted, creds, password, false, backupPassword, false);
-        } finally {
+            task.execute(getLifecycle(), params);
+        } catch (RuntimeException e) {
             Arrays.fill(password, '\0');
-            if (backupPassword != null) {
-                Arrays.fill(backupPassword, '\0');
-            }
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_push_error, e);
         }
-
-        if (!status.isAllowed()) {
-            showSyncPolicyError(status);
-            return;
-        }
-
-        createSyncFile();
     }
 
     private void showSyncPolicyError(SyncPolicy.Status status) {
@@ -443,14 +471,24 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     }
 
     private void onSelectSyncLocationResult(int resultCode, Intent data) {
-        Uri uri = data.getData();
+        Uri uri = data == null ? null : data.getData();
         if (resultCode != Activity.RESULT_OK || uri == null) {
             return;
         }
 
         int flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
-        requireContext().getContentResolver().takePersistableUriPermission(uri, flags);
+        try {
+            requireContext().getContentResolver().takePersistableUriPermission(uri, flags);
+        } catch (SecurityException e) {
+            _prefs.clearSyncState();
+            updateSyncPreference();
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_push_error, e);
+            return;
+        }
 
+        if (_prefs.getSyncUri() != null && !_prefs.getSyncUri().equals(uri)) {
+            Toast.makeText(requireContext(), R.string.sync_old_file_remains, Toast.LENGTH_LONG).show();
+        }
         _prefs.setSyncUri(uri);
         updateSyncPreference();
         scheduleSyncPush();

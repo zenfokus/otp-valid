@@ -49,7 +49,11 @@ public class SyncPolicy {
             return Status.VAULT_NOT_ENCRYPTED;
         }
 
-        SlotList exportable = creds.getSlots().exportable();
+        return checkSlots(creds.getSlots());
+    }
+
+    public Status checkSlots(SlotList slots) {
+        SlotList exportable = slots.exportable();
         List<PasswordSlot> passwordSlots = exportable.findAll(PasswordSlot.class);
         if (passwordSlots.isEmpty()) {
             return Status.NO_PASSWORD_SLOT;

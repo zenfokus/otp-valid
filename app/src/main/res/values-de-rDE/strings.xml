@@ -279,7 +279,7 @@
     <string name="biometric_decrypt_error">Beim Versuch, den Vault mit biometrischer Authentifizierung zu entschlüsseln, ist ein Fehler aufgetreten. Dies geschieht in der Regel nur, wenn die Sicherheitseinstellungen deines Geräts geändert wurden. Bitte entsperre den Vault mit deinem Passwort und konfiguriere die biometrische Authentifizierung in den Einstellungen von OTP Valid neu.</string>
     <string name="biometric_init_error">Beim Versuch, die biometrische Authentifizierung vorzubereiten, ist ein Fehler aufgetreten. Dies geschieht in der Regel nur, wenn die Sicherheitseinstellungen deines Geräts geändert wurden. Bitte entsperre den Vault mit deinem Passwort und konfiguriere die biometrische Authentifizierung in den Einstellungen von OTP Valid neu.</string>
     <string name="disable_encryption">Verschlüsselung deaktivieren</string>
-    <string name="disable_encryption_description">Möchtest du die Verschlüsselung wirklich deaktivieren? Dadurch wird der Vault im Klartext gespeichert. <b>Automatische Sicherungen werden ebenfalls deaktiviert</b>.</string>
+    <string name="disable_encryption_description">Möchtest du die Verschlüsselung wirklich deaktivieren? Dadurch wird der Vault im Klartext gespeichert. <b>Automatische Sicherungen werden ebenfalls deaktiviert</b>. Die Cloud-Datei bleibt erhalten.</string>
     <string name="enable_encryption_error">Bei der Aktivierung der Verschlüsselung ist ein Fehler aufgetreten</string>
     <string name="disable_encryption_error">Bei der Deaktivierung der Verschlüsselung ist ein Fehler aufgetreten</string>
     <string name="backup_successful">Die Sicherung wurde erfolgreich durchgeführt</string>
@@ -771,6 +771,8 @@
     <string name="sync_policy_password_too_weak">Dein Passwort ist für Cloud-Sync zu schwach. Bitte wähle in den Sicherheitseinstellungen ein stärkeres Passwort oder eine Passphrase.</string>
     <string name="sync_policy_backup_password_required">Bitte gib dein Backup-Passwort ein, um dessen Stärke für Cloud-Sync zu prüfen.</string>
     <string name="sync_policy_backup_password_too_weak">Dein Backup-Passwort ist für Cloud-Sync zu schwach. Bitte wähle vor dem Cloud-Sync ein stärkeres Backup-Passwort.</string>
-    <string name="sync_password_confirm_message">Gib dein aktuelles Passwort ein, um es für Cloud-Sync zu prüfen.</string>
+    <string name="sync_password_confirm_message">Aktuelles Passwort für Cloud-Sync bestätigen. Die Datei öffnet sich mit dem Backup-Passwort, falls gesetzt, sonst mit dem Tresor-Passwort, oder mit der Wiederherstellungs-Passphrase. Die Versionshistorie des Anbieters kann Fassungen behalten, die sich weiterhin mit alten Passwörtern öffnen. Sync-Aus, Verschlüsselung-Aus und Zielwechsel löschen die Cloud-Datei nicht.</string>
     <string name="sync_backup_password_confirm_message">Gib dein Backup-Passwort ein, um es für Cloud-Sync zu prüfen.</string>
+    <string name="sync_policy_push_blocked">Cloud-Sync blockiert: Tresor-Verschlüsselung oder Passwort-Schlüsselableitung erfüllt die Mindestanforderungen nicht.</string>
+    <string name="sync_old_file_remains">Die alte Cloud-Datei bleibt erhalten. Bei Bedarf Datei und Versionshistorie beim Speicheranbieter löschen.</string>
 </resources>

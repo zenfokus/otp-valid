@@ -103,7 +103,7 @@ public class VaultSyncManagerTest {
 
         _syncManager.schedulePush(encryptedBytes);
 
-        assertEquals(1, _fakeTarget.writeCount);
+        assertEquals(2, _fakeTarget.writeCount);
         assertEquals("previous-hash", _prefs.getSyncBaseHash());
         assertTrue(_prefs.isSyncDirty());
         Preferences.BackupResult result = _prefs.getSyncLastResult();
@@ -126,12 +126,86 @@ public class VaultSyncManagerTest {
         assertTrue(result.isPermissionError());
     }
 
+    @Test
+    public void testQueuedPushDiscardsOldTarget() throws VaultFileException {
+        java.util.ArrayList<Runnable> queue = new java.util.ArrayList<>();
+        _syncManager = new VaultSyncManager(_prefs, new DirectExecutorService() {
+            @Override
+            public void execute(Runnable command) { queue.add(command); }
+        }, uri -> _fakeTarget);
+        _prefs.setSyncUri(Uri.parse("content://sync/old"));
+        _syncManager.schedulePush(createEncryptedVaultBytes());
+        _prefs.setSyncUri(Uri.parse("content://sync/new"));
+        queue.get(0).run();
+        assertEquals(0, _fakeTarget.writeCount);
+        assertTrue(_prefs.isSyncDirty());
+    }
+
+    @Test
+    public void testOlderPushDoesNotClearNewerDirty() throws VaultFileException {
+        java.util.ArrayList<Runnable> queue = new java.util.ArrayList<>();
+        _syncManager = new VaultSyncManager(_prefs, new DirectExecutorService() {
+            @Override
+            public void execute(Runnable command) { queue.add(command); }
+        }, uri -> _fakeTarget);
+        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
+        byte[] bytes = createEncryptedVaultBytes();
+        _syncManager.schedulePush(bytes);
+        _syncManager.schedulePush(bytes);
+        queue.get(0).run();
+        assertTrue(_prefs.isSyncDirty());
+        queue.get(1).run();
+        assertFalse(_prefs.isSyncDirty());
+    }
+
+    @Test
+    public void testTransientWriteFailureRetriesImmediately() throws VaultFileException {
+        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
+        _syncManager = new VaultSyncManager(_prefs, new DirectExecutorService(), uri -> new FakeSyncTarget() {
+            @Override
+            public void write(byte[] bytes) throws IOException {
+                _fakeTarget.writeCount++;
+                if (_fakeTarget.writeCount == 1) { throw new IOException("Partial write"); }
+                _fakeTarget.stored = bytes;
+            }
+        });
+        _syncManager.schedulePush(createEncryptedVaultBytes());
+        assertEquals(2, _fakeTarget.writeCount);
+        assertFalse(_prefs.isSyncDirty());
+        assertTrue(_prefs.getSyncLastResult().isSuccessful());
+    }
+
+    @Test
+    public void testPushRefusesMissingPasswordSlot() throws VaultFileException {
+        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
+        VaultFile file = new VaultFile();
+        file.setContent(new Vault().toJson(),
+                new VaultFileCredentials(MasterKey.generate(), new SlotList()));
+        _syncManager.schedulePush(file.toBytes());
+        assertEquals(0, _fakeTarget.writeCount);
+        assertTrue(_prefs.isSyncDirty());
+        assertFalse(_prefs.getSyncLastResult().isSuccessful());
+    }
+
+    @Test
+    public void testPushRefusesWeakKdf() throws VaultFileException {
+        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
+        _syncManager.schedulePush(createEncryptedVaultBytes(CryptoUtils.CRYPTO_SCRYPT_N));
+        assertEquals(0, _fakeTarget.writeCount);
+        assertTrue(_prefs.isSyncDirty());
+        assertFalse(_prefs.getSyncLastResult().isSuccessful());
+    }
+
     private static byte[] createEncryptedVaultBytes() throws VaultFileException {
+        return createEncryptedVaultBytes(CryptoUtils.CRYPTO_SCRYPT_N_NEW);
+    }
+
+    private static byte[] createEncryptedVaultBytes(int n) throws VaultFileException {
         try {
             VaultFileCredentials creds = new VaultFileCredentials(MasterKey.generate(), new SlotList());
             PasswordSlot slot = new PasswordSlot();
             SCryptParameters params = new SCryptParameters(
-                    CryptoUtils.CRYPTO_SCRYPT_N_NEW,
+                    n,
                     CryptoUtils.CRYPTO_SCRYPT_r,
                     CryptoUtils.CRYPTO_SCRYPT_p,
                     CryptoUtils.generateSalt()
