@@ -873,8 +873,8 @@
     <string name="sync_join_password_message">Enter the password of the cloud vault (backup password if set, otherwise vault password, or recovery passphrase).</string>
     <string name="sync_join_progress">Preparing cloud join…</string>
     <string name="sync_join_confirm_title">Join cloud vault?</string>
-    <string name="sync_join_confirm_message">The local vault will adopt the cloud vault. Your password afterwards will be the cloud password, and biometrics must be set up again. %1$d entries will be merged.</string>
-    <string name="sync_join_confirm_same_message">This cloud file belongs to the same vault. %1$d entries will be merged.</string>
+    <string name="sync_join_confirm_message">The local vault will adopt the cloud vault. Your password afterwards will be the cloud password, and biometrics must be set up again. %1$d entries will be merged. %2$d duplicates discarded; %3$d conflict copies. The local backup password and local recovery passphrase become invalid. Without a cloud recovery slot, recovery is no longer possible.</string>
+    <string name="sync_join_confirm_same_message">This cloud file belongs to the same vault. %1$d entries will be merged. %2$d duplicates discarded; %3$d conflict copies.</string>
     <string name="sync_join_confirm_positive">Connect</string>
     <string name="sync_join_success_title">Cloud vault connected</string>
     <string name="sync_join_biometrics_hint">Your vault now uses the cloud password. Please re-enable biometric unlock in Security settings.</string>
@@ -887,4 +887,7 @@
     <string name="import_cloud">Restore from cloud file</string>
     <string name="intro_import_cloud_progress">Importing cloud vault…</string>
     <string name="intro_import_cloud_error_title">An error occurred while importing the cloud file</string>
+<string name="sync_recovery_export">Export pre-join copy</string>
+<string name="sync_recovery_none">No pre-join copy available</string>
+    <string name="sync_policy_too_many_password_slots">Cloud sync supports at most 16 password slots.</string>
 </resources>

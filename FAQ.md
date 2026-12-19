@@ -110,6 +110,18 @@ storage provider when needed.
   local vault adopts the cloud vault (a local pre-join copy is saved first),
   both vaults are merged, your password afterwards is the cloud password, and
   you will need to re-enable biometric unlock in **Settings -> Security**.
+  When joining a different vault, the old local backup password and recovery
+  passphrase no longer unlock the
+  joined vault. Recovery requires a recovery slot in the cloud vault.
+  Matching OTP identities keep local fields under the remote UUID; differing
+  fields produce conflict copies rather than discarding local entries.
+
+The encrypted pre-join copy still opens with the old local credentials.
+Export it via **Settings -> Backups -> Export pre-join copy**, choose a copy,
+and select a destination in the system file picker. Disconnecting sync keeps
+these copies. Panic deletes them; clearing app data or uninstalling also loses
+unexported copies. They are local safety copies, not an external backup.
+Joining the currently connected URI is rejected; use normal sync instead.
 
 Note that a newly connected device has no prior sync history yet and therefore
 cannot detect a provider rollback or old password slots until after its first

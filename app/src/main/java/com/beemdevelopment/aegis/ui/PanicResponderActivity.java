@@ -37,7 +37,7 @@ public class PanicResponderActivity extends AegisActivity {
         }
 
         if (intent != null && PANIC_TRIGGER_ACTION.equals(intent.getAction())) {
-            try { _prefs.clearSyncState(); }
+            try { _prefs.clearSyncState(true); }
             catch (RuntimeException e) { /* Continue panic deletion even if cleanup fails. */ }
             VaultRepository.deleteFile(this);
             _vaultManager.lock(false);

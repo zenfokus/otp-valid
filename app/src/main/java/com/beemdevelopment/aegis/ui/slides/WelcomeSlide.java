@@ -87,6 +87,12 @@ public class WelcomeSlide extends SlideFragment {
         introState.putSerializable("creds", _creds);
     }
 
+    private void releaseJoinPermission(android.content.ContentResolver resolver, Uri uri) {
+        try { resolver.releasePersistableUriPermission(uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION); }
+        catch (SecurityException ignored) { }
+    }
+
     private void onSelectCloudFile(Uri uri) {
         int flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
         try {
@@ -97,12 +103,16 @@ public class WelcomeSlide extends SlideFragment {
         }
 
         Dialogs.showPasswordInputDialog(requireContext(), R.string.sync_join_password_title,
-                R.string.sync_join_password_message, password -> startImportCloud(uri, password), null);
+                R.string.sync_join_password_message, password -> startImportCloud(uri, password),
+                dialog -> releaseJoinPermission(requireContext().getContentResolver(), uri));
     }
 
     private void startImportCloud(Uri uri, char[] password) {
+        android.content.ContentResolver resolver = requireContext().getContentResolver();
         SyncJoinTask task = new SyncJoinTask(requireContext(), getString(R.string.intro_import_cloud_progress), result -> {
+            if (!isAdded()) { releaseJoinPermission(resolver, uri); return; }
             if (result.error != null || result.prepared == null) {
+                releaseJoinPermission(resolver, uri);
                 SyncJoinTask.showError(requireContext(), R.string.intro_import_cloud_error_title,
                         result.error != null ? result.error : new IllegalStateException("Cloud import failed"));
                 return;
@@ -112,6 +122,7 @@ public class WelcomeSlide extends SlideFragment {
         try {
             task.execute(getLifecycle(), new SyncJoinTask.Params(uri, password, null, null));
         } catch (RuntimeException e) {
+            releaseJoinPermission(resolver, uri);
             Arrays.fill(password, '\0');
             Dialogs.showErrorDialog(requireContext(), R.string.intro_import_cloud_error_title, e);
         }
@@ -121,6 +132,7 @@ public class WelcomeSlide extends SlideFragment {
         try {
             _vaultManager.importCloud(prepared, uri);
         } catch (Exception e) {
+            releaseJoinPermission(requireContext().getContentResolver(), uri);
             SyncJoinTask.showError(requireContext(), R.string.intro_import_cloud_error_title, e);
             return;
         }

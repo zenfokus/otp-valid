@@ -295,10 +295,19 @@ public class VaultManager {
                 getVault(), _prefs, uri, this::scheduleBackup,
                 () -> new KeyStoreHandle().clear(), () -> {
                     localVersion++;
+                    scheduleJoinedBackups();
                     scheduleSync();
                 });
         for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
         return recovery;
+    }
+
+    private void scheduleJoinedBackups() {
+        scheduleAndroidBackup();
+        if (_prefs.isBackupsEnabled()) {
+            try { scheduleBackup(); }
+            catch (VaultRepositoryException e) { _prefs.setBuiltInBackupResult(new Preferences.BackupResult(e)); }
+        }
     }
 
     /** B7a Intro interface; only valid before a local vault has been created. */
@@ -310,6 +319,7 @@ public class VaultManager {
                 _context, _prefs, uri, () -> {});
         localVersion++;
         startNotificationService();
+        scheduleJoinedBackups();
         scheduleSync();
         return _repo;
     }

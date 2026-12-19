@@ -789,8 +789,8 @@
     <string name="sync_join_password_message">Passwort des Cloud-Tresors eingeben (Backup-Passwort, falls gesetzt, sonst Tresor-Passwort oder Wiederherstellungs-Passphrase).</string>
     <string name="sync_join_progress">Cloud-Beitritt wird vorbereitet…</string>
     <string name="sync_join_confirm_title">Cloud-Tresor übernehmen?</string>
-    <string name="sync_join_confirm_message">Lokaler Tresor übernimmt Cloud-Tresor; Passwort danach = Cloud-Passwort; Biometrie in den Sicherheitseinstellungen neu einrichten; %1$d Einträge werden zusammengeführt.</string>
-    <string name="sync_join_confirm_same_message">Diese Cloud-Datei gehört zum selben Tresor. %1$d Einträge werden zusammengeführt.</string>
+    <string name="sync_join_confirm_message">Lokaler Tresor übernimmt Cloud-Tresor; Passwort danach = Cloud-Passwort; Biometrie in den Sicherheitseinstellungen neu einrichten; %1$d Einträge werden zusammengeführt. %2$d Dubletten verworfen; %3$d Konfliktkopien. Lokales Backup-Passwort und lokale Recovery-Passphrase werden ungültig. Ohne Recovery-Slot im Cloud-Tresor ist keine Recovery mehr möglich.</string>
+    <string name="sync_join_confirm_same_message">Diese Cloud-Datei gehört zum selben Tresor. %1$d Einträge werden zusammengeführt. %2$d Dubletten verworfen; %3$d Konfliktkopien.</string>
     <string name="sync_join_confirm_positive">Verbinden</string>
     <string name="sync_join_success_title">Cloud-Tresor verbunden</string>
     <string name="sync_join_biometrics_hint">Dein Tresor nutzt jetzt das Cloud-Passwort. Bitte aktiviere die Biometrie in den Sicherheitseinstellungen neu.</string>
@@ -803,4 +803,7 @@
     <string name="import_cloud">Aus Cloud-Datei übernehmen</string>
     <string name="intro_import_cloud_progress">Cloud-Tresor wird übernommen…</string>
     <string name="intro_import_cloud_error_title">Beim Übernehmen der Cloud-Datei ist ein Fehler aufgetreten</string>
+<string name="sync_recovery_export">Kopie vor Sync-Beitritt exportieren</string>
+<string name="sync_recovery_none">Keine Kopie vor Sync-Beitritt vorhanden</string>
+    <string name="sync_policy_too_many_password_slots">Cloud-Sync unterstützt höchstens 16 Passwort-Slots.</string>
 </resources>

@@ -33,7 +33,7 @@ public class SyncJoinTest {
 
     @Before public void setup() throws Exception {
         context = ApplicationProvider.getApplicationContext();
-        prefs = new Preferences(context); prefs.clearSyncState();
+        prefs = new Preferences(context); prefs.clearSyncState(true);
         VaultRepository.deleteFile(context);
         old = credentials(); cloud = credentials();
         repo = new VaultRepository(context, new Vault(), old);
@@ -81,11 +81,56 @@ public class SyncJoinTest {
         assertEquals(SyncCanonical.slotsHash(cloud.getSlots()), SyncCanonical.slotsHash(repo.getCredentials().getSlots()));
         assertEquals(2, VaultRepository.readVaultFile(context).getContent(cloud).getJSONArray("entries").length());
     }
-    @Test public void duplicateLocalIdentityDiscardedButRemoteNotePreserved() throws Exception {
+    @Test public void duplicateIdentityPreservesBothNotes() throws Exception {
         JSONObject duplicate = entry("local").toJson(); duplicate.put("note", "cloud note");
         remote.getJSONArray("entries").put(duplicate); bytes = encode(remote, cloud);
-        commit(prepare()); assertEquals(2, repo.getEntries().size());
-        assertEquals("cloud note", repo.getEntryByUUID(UUID.fromString(duplicate.getString("uuid"))).getNote());
+        JSONObject local = repo.snapshotForSync();
+        local.getJSONArray("entries").getJSONObject(0).put("note", "local note")
+                .put("recovery_codes", new JSONArray().put(new JSONObject().put("code", "keep-me").put("used", false)));
+        repo.replaceAndSave(local, old);
+        SyncJoin.Prepared prepared = prepare();
+        assertEquals(1, prepared.getConflictCount());
+        commit(prepared); assertEquals(3, repo.getEntries().size());
+        assertEquals("local note", repo.getEntryByUUID(UUID.fromString(duplicate.getString("uuid"))).getNote());
+        assertTrue(repo.snapshotForSync().toString().contains("keep-me"));
+        assertTrue(repo.snapshotForSync().toString().contains("cloud note"));
+    }
+    @Test public void clearPreservesRecoveryExceptPanic() throws Exception {
+        File recovery = commit(prepare());
+        prefs.clearSyncState(); assertTrue(recovery.isFile());
+        prefs.clearSyncState(true); assertFalse(recovery.exists());
+    }
+    @Test public void activeSameVaultJoinRejected() throws Exception {
+        bytes = encode(remote, old); prefs.setSyncUri(uri);
+        assertThrows(IllegalStateException.class, () -> commit(prepare()));
+        assertEquals(uri, prefs.getSyncUri());
+    }
+    @Test public void trackingClearedBeforeFailedReplacement() throws Exception {
+        SyncJoin.Prepared prepared = prepare();
+        prefs.setSyncUri(Uri.parse("content://join/previous")); prefs.setSyncBaseId(UUID.randomUUID().toString());
+        File blocked = File.createTempFile("blocked", ".tmp", context.getCacheDir());
+        Context failing = new android.content.ContextWrapper(context) {
+            @Override public File getFilesDir() { return blocked; }
+        };
+        repo = new VaultRepository(failing, Vault.fromJson(repo.snapshotForSync()), old);
+        assertThrows(IOException.class, () -> commit(prepared));
+        assertNull(prefs.getSyncUri()); assertNull(prefs.getSyncBaseId());
+    }
+    @Test public void excessivePasswordSlotsRejected() throws Exception {
+        SlotList slots = new SlotList();
+        for (int i = 0; i < 17; i++) { slots.add(new PasswordSlot()); }
+        assertEquals(SyncPolicy.Status.TOO_MANY_PASSWORD_SLOTS, new SyncPolicy().checkSlots(slots));
+    }
+    @Test public void recoveryInputNormalizedOnSecondAttempt() throws Exception {
+        PasswordSlot slot = new PasswordSlot(); slot.setIsRecovery(true);
+        slot.setKey(cloud.getKey(), CryptoUtils.createEncryptCipher(slot.deriveKey(PASSWORD.toCharArray(),
+                new SCryptParameters(CryptoUtils.CRYPTO_SCRYPT_N_NEW, CryptoUtils.CRYPTO_SCRYPT_r,
+                        CryptoUtils.CRYPTO_SCRYPT_p, CryptoUtils.generateSalt()))));
+        SlotList slots = new SlotList(); slots.add(slot);
+        cloud = new VaultFileCredentials(cloud.getKey(), slots); bytes = encode(remote, cloud);
+        char[] input = "  CORRECT horse__BATTERY staple  ".toCharArray();
+        assertNotNull(SyncJoin.prepare(bytes, repo.snapshotForSync(), old, input));
+        assertArrayEquals(new char[input.length], input);
     }
     @Test public void differingIssuerIsNotDuplicate() throws Exception {
         JSONObject other = entry("local").toJson().put("issuer", "other");

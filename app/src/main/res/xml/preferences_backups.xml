@@ -2,6 +2,7 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/pref_section_backups_title">
+    <Preference android:key="pref_sync_recovery_export" android:title="@string/sync_recovery_export" />
     <Preference
         android:key="pref_backups_warning_password"
         android:persistent="false"

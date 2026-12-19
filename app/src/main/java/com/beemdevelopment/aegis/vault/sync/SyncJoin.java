@@ -44,6 +44,8 @@ public final class SyncJoin {
             this.conflicts = conflicts;
         }
         public boolean isSameVault() { return sameVault; }
+        public int getConflictCount() { return conflicts; }
+        public int getDiscardedCount() { return 0; }
         public JSONObject getContents() throws Exception { return new JSONObject(merged.toString()); }
     }
 
@@ -99,7 +101,7 @@ public final class SyncJoin {
         int conflicts = 0;
         if (local != null) {
             JSONObject filtered = new JSONObject(local.toString());
-            if (!same) { discardLocalDuplicates(filtered, state.content); }
+            if (!same) { alignLocalDuplicates(filtered, state.content); }
             MergeResult result = new VaultMerger().merge(null, filtered, state.content,
                     System.currentTimeMillis() / 1000);
             merged = result.getVaultJson();
@@ -125,26 +127,40 @@ public final class SyncJoin {
                 } finally { Arrays.fill(legacy, (byte) 0); }
             }
         }
+        char[] normalized = RecoveryUnlockHelper.normalizeRecoveryInput(password);
+        try {
+            if (!Arrays.equals(password, normalized)) {
+                for (PasswordSlot slot : slots.findAll(PasswordSlot.class)) {
+                    if (!slot.isRecovery()) { continue; }
+                    try { return PasswordSlotDecryptTask.decryptPasswordSlot(slot, slot.deriveKey(normalized)); }
+                    catch (SlotIntegrityException ignored) { }
+                }
+            }
+        } finally { Arrays.fill(normalized, '\0'); }
         throw new IllegalArgumentException("Cloud password rejected");
     }
 
-    private static void discardLocalDuplicates(JSONObject local, JSONObject remote) throws Exception {
-        JSONArray kept = new JSONArray(), entries = local.getJSONArray("entries");
-        JSONArray others = remote.getJSONArray("entries");
+    private static void alignLocalDuplicates(JSONObject local, JSONObject remote) throws Exception {
+        JSONArray entries = local.getJSONArray("entries"), others = remote.getJSONArray("entries");
+        java.util.Set<String> remoteIds = new java.util.HashSet<>();
+        for (int i = 0; i < others.length(); i++) { remoteIds.add(others.getJSONObject(i).getString("uuid")); }
+        java.util.Set<String> used = new java.util.HashSet<>();
+        for (int i = 0; i < entries.length(); i++) { used.add(entries.getJSONObject(i).getString("uuid")); }
         for (int i = 0; i < entries.length(); i++) {
             JSONObject entry = entries.getJSONObject(i);
-            boolean duplicate = false, sharedUuid = false;
+            if (remoteIds.contains(entry.getString("uuid"))) { continue; }
             for (int j = 0; j < others.length(); j++) {
                 JSONObject other = others.getJSONObject(j);
-                sharedUuid |= entry.getString("uuid").equals(other.getString("uuid"));
-                duplicate |= entry.getString("name").equals(other.getString("name"))
+                String id = other.getString("uuid");
+                if (!used.contains(id) && entry.getString("name").equals(other.getString("name"))
                         && entry.getString("issuer").equals(other.getString("issuer"))
                         && entry.getString("type").equals(other.getString("type"))
-                        && SyncCanonical.equal(entry.getJSONObject("info"), other.getJSONObject("info"));
+                        && SyncCanonical.equal(entry.getJSONObject("info"), other.getJSONObject("info"))) {
+                    used.remove(entry.getString("uuid"));
+                    entry.put("uuid", id); used.add(id); break;
+                }
             }
-            if (sharedUuid || !duplicate) { kept.put(entry); }
         }
-        local.put("entries", kept);
     }
 
     /** Local commit boundary. Failures after replaceAndSave are reported, never rolled back.
@@ -168,8 +184,15 @@ public final class SyncJoin {
                         SyncCanonical.slotsHash(repository.getCredentials().getSlots()))) {
             throw new IllegalStateException("Local vault changed during join");
         }
+        if (uri.equals(prefs.getSyncUri())) {
+            throw new IllegalStateException("Already connected; use normal sync");
+        }
         File recovery = saveRecovery(prepared, prefs);
         if (prefs.isBackupsEnabled()) { backup.run(); }
+        synchronized (SyncBaseStore.class) {
+            prefs.setSyncUri(null);
+            new SyncBaseStore(prefs).resetTracking();
+        }
         repository.replaceAndSave(prepared.merged, prepared.credentials);
         afterCommit(prepared, prefs, uri, cleanup, schedule, false);
         return recovery;
@@ -185,6 +208,10 @@ public final class SyncJoin {
             throw new IllegalStateException("Sync policy rejected import");
         }
         VaultRepository repository = new VaultRepository(context, new Vault(), prepared.credentials);
+        synchronized (SyncBaseStore.class) {
+            prefs.setSyncUri(null);
+            new SyncBaseStore(prefs).resetTracking();
+        }
         repository.replaceAndSave(prepared.merged, prepared.credentials);
         afterCommit(prepared, prefs, uri, () -> {}, schedule, true);
         return repository;
@@ -219,7 +246,6 @@ public final class SyncJoin {
         try {
             synchronized (SyncBaseStore.class) {
                 SyncBaseStore store = new SyncBaseStore(prefs);
-                store.resetTracking();
                 prefs.setSyncUri(uri);
                 prefs.setSyncConflicts(prepared.conflicts);
                 prefs.setSyncLastSuccess(0);

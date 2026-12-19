@@ -490,3 +490,17 @@ there. A parallel password-change notice means both new passwords remain valid.
 Rollback notices explain automatic restoration of the local vault to the cloud.
 Incomplete files without pending require explicit confirmation on the error
 card.
+
+### Pre-join recovery copies
+
+Before joining, an encrypted local copy retains the old vault credentials.
+Settings → Backups → Export pre-join copy exports a selected copy through SAF.
+Disconnecting sync preserves copies; Panic, clearing app data and uninstalling
+remove them. Export externally before relying on them for disaster recovery.
+When joining a different vault, cloud credentials replace local credentials:
+local backup passwords and recovery
+passphrases cease to apply. Without a cloud recovery slot there is no recovery.
+Matching OTP entries adopt the remote UUID; differing fields become conflict
+copies. Joining the active URI is rejected: use normal sync to retain its base.
+Tracking and the old URI are cleared before replacing the vault. New-state
+backups and Android backup are scheduled after commit.
