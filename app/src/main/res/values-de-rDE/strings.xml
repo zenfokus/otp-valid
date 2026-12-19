@@ -782,4 +782,5 @@
     <string name="sync_incomplete_confirm">Cloud-Datei nach drei Versuchen unvollständig. Durch lokalen Tresor ersetzen?</string>
     <string name="sync_provider_old">Anbieter liefert veraltete Datei</string>
     <string name="sync_slots_rejected">Passwortänderungen der Gegenseite durch Sicherheitsregel abgelehnt. Lokale Passwörter beibehalten.</string>
+    <string name="sync_password_history_warning">Ein Passwortwechsel ändert den Masterkey nicht. Alte Passwörter öffnen alte Cloud-Versionen und Sicherungen weiterhin.</string>
 </resources>

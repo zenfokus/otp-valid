@@ -762,7 +762,9 @@ public class Preferences {
     }
 
     public void setSyncLastResult(@Nullable BackupResult res) {
-        String json = res == null ? null : res.toJson();
+        String json = res == null ? null : new BackupResult(res._time,
+                res._error == null ? null : res._errorClass + ": Sync failed",
+                res._isPermissionError).toJson();
         _prefs.edit().putString("pref_sync_last_result", json).apply();
     }
 
@@ -917,16 +919,24 @@ public class Preferences {
         private final Date _time;
         private boolean _isBuiltIn;
         private final String _error;
+        private String _errorClass;
         private final boolean _isPermissionError;
 
         public BackupResult(@Nullable Exception e) {
             this(new Date(), e == null ? null : e.toString(),
                     e instanceof VaultBackupPermissionException || e instanceof SyncPermissionException);
+            _errorClass = e == null ? null : e.getClass().getName();
+        }
+
+        public static BackupResult syncFailure(Throwable e) {
+            return new BackupResult(new Date(), e.getClass().getName() + ": Sync failed",
+                    e instanceof SyncPermissionException);
         }
 
         private BackupResult(Date time, @Nullable String error, boolean isPermissionError) {
             _time = time;
             _error = error;
+            _errorClass = error == null ? null : error.split(":", 2)[0];
             _isPermissionError = isPermissionError;
         }
 

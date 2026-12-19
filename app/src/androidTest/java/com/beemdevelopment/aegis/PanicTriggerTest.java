@@ -39,7 +39,13 @@ public class PanicTriggerTest extends AegisTest {
     }
 
     @Test
-    public void testPanicTriggerEnabled() {
+    public void testPanicTriggerEnabled() throws Exception {
+        _prefs.setSyncUri(android.net.Uri.parse("content://sync/vault"));
+        java.io.File directory = _prefs.getSyncDirectory();
+        assertTrue(directory.mkdirs() || directory.isDirectory());
+        try (java.io.FileOutputStream out = new java.io.FileOutputStream(new java.io.File(directory, "pending"))) {
+            out.write(1);
+        }
         _prefs.setIsPanicTriggerEnabled(true);
         assertTrue(_prefs.isPanicTriggerEnabled());
         assertTrue(_vaultManager.isVaultLoaded());
@@ -47,6 +53,8 @@ public class PanicTriggerTest extends AegisTest {
         assertFalse(_vaultManager.isVaultLoaded());
         assertThrows(IllegalStateException.class, () -> _vaultManager.getVault());
         assertFalse(VaultRepository.fileExists(getApp()));
+        assertFalse(_prefs.getSyncDirectory().exists());
+        org.junit.Assert.assertNull(_prefs.getSyncUri());
     }
 
     private void launchPanic() {

@@ -866,4 +866,5 @@
     <string name="sync_incomplete_confirm">Cloud file is incomplete after three attempts. Replace it with the local vault?</string>
     <string name="sync_provider_old">Provider repeatedly returns an obsolete file.</string>
     <string name="sync_slots_rejected">Remote password changes rejected by security policy. Local passwords retained.</string>
+    <string name="sync_password_history_warning">Changing the password does not change the master key. Old passwords still open old cloud versions and backups.</string>
 </resources>

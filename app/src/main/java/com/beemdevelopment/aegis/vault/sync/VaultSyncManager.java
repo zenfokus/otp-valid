@@ -2,7 +2,6 @@ package com.beemdevelopment.aegis.vault.sync;
 
 import android.content.Context;
 import android.net.Uri;
-import android.os.SystemClock;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.encoding.Hex;
 import com.beemdevelopment.aegis.vault.*;
@@ -10,7 +9,6 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.Collections;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -19,11 +17,9 @@ import java.util.function.BooleanSupplier;
 /** Serialized remote IO. Pull application is delegated to the main thread. */
 public class VaultSyncManager {
     public interface TargetFactory { SyncTarget create(Uri uri); }
-    public interface PullHandler { void apply(RemoteState remote, BooleanSupplier valid, Runnable accepted); }
     private volatile long generation;
     private long pushSequence;
     private volatile String sessionId;
-    private long lastPull = -30000;
     private final Preferences prefs;
     private final ExecutorService executor;
     private final TargetFactory factory;
@@ -42,32 +38,6 @@ public class VaultSyncManager {
     }
 
     public synchronized void cancel() { generation++; }
-
-    public void schedulePush(JSONObject snapshot, VaultFileCredentials creds) {
-        schedule(snapshot, creds, null, true);
-    }
-
-    public synchronized void schedulePull(JSONObject snapshot, VaultFileCredentials creds, PullHandler handler) {
-        refreshSession();
-        long now = SystemClock.elapsedRealtime();
-        if (now - lastPull < 30000 || prefs.getSyncUri() == null) { return; }
-        lastPull = now;
-        schedule(snapshot, creds, handler, false);
-    }
-
-    private synchronized void schedule(JSONObject snapshot, VaultFileCredentials creds, PullHandler handler, boolean push) {
-        refreshSession();
-        Uri uri = prefs.getSyncUri();
-        if (uri == null) { return; }
-        if (push) { prefs.setSyncDirty(true); }
-        long token = generation;
-        long request = push ? ++pushSequence : pushSequence;
-        try {
-            VaultFileCredentials copy = Objects.requireNonNull(creds, "Encrypted credentials required").clone();
-            JSONObject local = new JSONObject(snapshot.toString());
-            executor.execute(() -> run(uri, token, request, local, copy, handler, push));
-        } catch (Exception e) { fail(uri, token, e); }
-    }
 
     /** Main-thread bridge: each retry captures a fresh local version. */
     public interface CycleHandler {
@@ -101,14 +71,17 @@ public class VaultSyncManager {
         prefs.setSyncDirty(true);
         long token = generation;
         long request = ++pushSequence;
-        executor.execute(() -> {
-            try { cycle(uri, token, request, handler, allowRepair); }
-            finally { handler.finished(); }
-        });
+        try {
+            executor.execute(() -> {
+                try { cycle(uri, token, request, handler, allowRepair); }
+                catch (Throwable e) { fail(uri, token, e); }
+                finally { handler.finished(); }
+            });
+        } catch (Throwable e) { fail(uri, token, e); handler.finished(); }
     }
 
     private void cycle(Uri uri, long token, long request, CycleHandler handler, boolean allowRepair) {
-        Exception failure = new IOException("Sync retry limit reached");
+        Throwable failure = new IOException("Sync retry limit reached");
         boolean readFailed = false;
         boolean rollbackWritten = false;
         boolean rollbackObserved = false;
@@ -176,17 +149,24 @@ public class VaultSyncManager {
                         System.currentTimeMillis() / 1000);
                 VaultFileCredentials mergedCreds = creds;
                 SlotMerger.Notice notice = SlotMerger.Notice.NONE;
-                if (state.kind == RemoteState.Kind.FAST_FORWARD) {
+                if (state.kind == RemoteState.Kind.FAST_FORWARD || state.kind == RemoteState.Kind.FORK) {
                     SlotMerger.Result slots = new SlotMerger().merge(
-                            VaultFile.fromBytes(base).getHeader().getSlots(), creds.getSlots(),
+                            VaultFile.fromBytes(mergeBase).getHeader().getSlots(), creds.getSlots(),
                             state.file.getHeader().getSlots(), true, state.meta.getSlotsHash());
                     mergedCreds = new VaultFileCredentials(creds.getKey(), slots.getSlots());
                     notice = slots.getNotice();
                 }
+                if (notice == SlotMerger.Notice.REMOTE_REJECTED
+                        || (state.kind == RemoteState.Kind.UNKNOWN && state.file != null
+                        && !SyncCanonical.slotsHash(creds.syncable().getSlots()).equals(
+                                SyncCanonical.slotsHash(state.file.getHeader().getSlots())))) {
+                    prefs.setSyncNotice("slots_rejected");
+                    throw new IllegalStateException("Unresolved remote password changes");
+                }
                 if (!new SyncPolicy().checkSlots(mergedCreds.syncable().getSlots()).isAllowed()) {
                     throw new IllegalStateException("Cloud sync blocked by slot policy");
                 }
-                if (!handler.apply(local, merged.getVaultJson(), mergedCreds,
+                if (!handler.apply(local, merged.isLocalChanged() ? merged.getVaultJson() : local.content, mergedCreds,
                         () -> active(uri, token)).get()) { continue; }
                 if (!active(uri, token)) { return; }
                 synchronized (SyncBaseStore.class) {
@@ -205,6 +185,26 @@ public class VaultSyncManager {
                     }
                 }
                 if (!sha256Hex(remote).equals(sha256Hex(target.read()))) { continue; }
+                boolean slotsChanged = state.file == null || !SyncCanonical.slotsHash(
+                        mergedCreds.syncable().getSlots()).equals(
+                        SyncCanonical.slotsHash(state.file.getHeader().getSlots()));
+                boolean tombstonesChanged = state.meta == null || !SyncCanonical.equal(
+                        SyncMeta.next(null, null, SyncCanonical.slotsHash(mergedCreds.syncable().getSlots()), merged.getTombstones(), System.currentTimeMillis() / 1000).toJson().getJSONArray("tombstones"),
+                        state.meta.toJson().getJSONArray("tombstones"));
+                if (!repair && state.kind == RemoteState.Kind.UNCHANGED
+                        && !merged.isRemoteChanged() && !slotsChanged && !tombstonesChanged) {
+                    Snapshot latest = handler.snapshot(() -> active(uri, token)).get();
+                    if (latest == null || latest.version != local.version
+                            || !SyncCanonical.hash(latest.content).equals(SyncCanonical.hash(local.content))
+                            || !SyncCanonical.slotsHash(latest.credentials.syncable().getSlots()).equals(
+                                    SyncCanonical.slotsHash(mergedCreds.syncable().getSlots()))) { continue; }
+                    synchronized (this) {
+                        if (!active(uri, token)) { return; }
+                        if (request == pushSequence) { prefs.setSyncDirty(false); }
+                        success(uri, token);
+                    }
+                    return;
+                }
                 SyncMeta parent = base == null ? null : RemoteState.metadata(VaultFile.fromBytes(base).getContent(creds));
                 SyncMeta next = SyncMeta.next(parent, rollback ? null : state.meta,
                         SyncCanonical.slotsHash(mergedCreds.syncable().getSlots()),
@@ -234,7 +234,7 @@ public class VaultSyncManager {
                     }
                 }
                 return;
-            } catch (Exception e) { failure = e; }
+            } catch (Throwable e) { failure = e; if (e instanceof Error) { break; } }
         }
         if (readFailed && failure instanceof IOException && !(failure instanceof SyncPermissionException)
                 && System.currentTimeMillis() - prefs.getSyncLastSuccess() < 24L * 60 * 60 * 1000) { return; }
@@ -257,125 +257,12 @@ public class VaultSyncManager {
         if (!Objects.equals(sessionId, prefs.getSyncSessionId())) {
             generation++;
             sessionId = prefs.getSyncSessionId();
-            lastPull = -30000;
         }
     }
 
     private boolean active(Uri uri, long token) {
         return token == generation && uri.equals(prefs.getSyncUri())
                 && Objects.equals(sessionId, prefs.getSyncSessionId());
-    }
-
-    private void run(Uri uri, long token, long request, JSONObject local, VaultFileCredentials creds,
-                     PullHandler handler, boolean push) {
-        try {
-            if (!active(uri, token)) { return; }
-            SyncTarget target = factory.create(uri);
-            byte[] remote;
-            try { remote = target.read(); }
-            catch (IOException e) {
-                synchronized (SyncBaseStore.class) {
-                    if (active(uri, token)) {
-                        prefs.setSyncDirty(true);
-                        if (push || e instanceof SyncPermissionException
-                                || System.currentTimeMillis() - prefs.getSyncLastSuccess() >= 24L * 60 * 60 * 1000) {
-                            prefs.setSyncLastResult(new Preferences.BackupResult(e));
-                        }
-                    }
-                }
-                return;
-            }
-            byte[] base = store.current();
-            RemoteState state = RemoteState.inspect(remote, base, creds, store);
-            if (!active(uri, token)) { return; }
-            synchronized (SyncBaseStore.class) {
-                if (!active(uri, token)) { return; }
-                if (store.migrate(remote, state.meta)) {
-                    base = remote;
-                    state = RemoteState.inspect(remote, base, creds, store);
-                }
-                byte[] pending = store.pending();
-                if (pending != null && state.kind != RemoteState.Kind.ROLLBACK
-                        && sha256Hex(pending).equals(sha256Hex(remote))) {
-                    store.commit(remote, state.meta);
-                    base = remote;
-                    state = RemoteState.inspect(remote, base, creds, store);
-                }
-            }
-            if (state.kind == RemoteState.Kind.ROLLBACK) {
-                synchronized (SyncBaseStore.class) {
-                    if (active(uri, token)) { prefs.setSyncNotice("rollback"); }
-                }
-                throw new IllegalStateException("Remote rollback: merge cycle required");
-            }
-            if (state.kind == RemoteState.Kind.FORK || state.kind == RemoteState.Kind.UNKNOWN) {
-                throw new IllegalStateException("Remote divergence: merge cycle required");
-            }
-            if (!push) {
-                if (state.kind == RemoteState.Kind.FAST_FORWARD) {
-                    if (!RemoteState.sameLocal(local, creds, base)) {
-                        throw new IllegalStateException("Local changes: merge cycle required");
-                    }
-                    if (!new SyncPolicy().checkSlots(state.file.getHeader().getSlots()).isAllowed()) {
-                        throw new IllegalStateException("Remote slots rejected by policy");
-                    }
-                    final RemoteState acceptedState = state;
-                    handler.apply(state, () -> active(uri, token), () -> {
-                        synchronized (this) {
-                            if (!active(uri, token)) { return; }
-                            try {
-                                synchronized (SyncBaseStore.class) {
-                                    if (!active(uri, token)) { return; }
-                                    store.commit(remote, acceptedState.meta);
-                                    prefs.setSyncDirty(false);
-                                    success(uri, token);
-                                    generation++; // Invalidate snapshots captured before this pull.
-                                }
-                            }
-                            catch (IOException e) { fail(uri, token, e); }
-                        }
-                    });
-                } else { success(uri, token); }
-                return;
-            }
-            // A changed remote always needs a pull/merge, even if its ancestry is valid.
-            if (state.kind == RemoteState.Kind.FAST_FORWARD) {
-                throw new IllegalStateException("Pull required before push");
-            }
-            if (state.kind == RemoteState.Kind.EMPTY && (base != null || prefs.getSyncBaseHash() != null)) {
-                throw new IllegalStateException("Remote unexpectedly empty");
-            }
-            if (!new SyncPolicy().checkSlots(creds.syncable().getSlots()).isAllowed()) {
-                throw new IllegalStateException("Cloud sync blocked by slot policy");
-            }
-            SyncMeta parent = base == null ? null : RemoteState.metadata(VaultFile.fromBytes(base).getContent(creds));
-            SyncMeta next = SyncMeta.next(parent, state.meta,
-                    SyncCanonical.slotsHash(creds.syncable().getSlots()),
-                    parent == null ? Collections.emptyList() : parent.getTombstones(), System.currentTimeMillis() / 1000);
-            byte[] bytes = VaultRepository.encodeForSync(local, next, creds);
-            synchronized (SyncBaseStore.class) {
-                if (!active(uri, token)) { return; }
-                store.stage(bytes);
-            }
-            // No SAF compare-and-swap exists; narrow the race with a final read.
-            if (!sha256Hex(remote).equals(sha256Hex(target.read()))) {
-                throw new IOException("Remote changed before write");
-            }
-            if (!active(uri, token)) { return; }
-            target.write(bytes);
-            if (!sha256Hex(bytes).equals(sha256Hex(target.read()))) {
-                throw new IOException("Read-back mismatch");
-            }
-            synchronized (this) {
-                if (!active(uri, token)) { return; }
-                synchronized (SyncBaseStore.class) {
-                    if (!active(uri, token)) { return; }
-                    store.commit(bytes, next);
-                    if (request == pushSequence) { prefs.setSyncDirty(false); }
-                    success(uri, token);
-                }
-            }
-        } catch (Exception e) { fail(uri, token, e); }
     }
 
     private void success(Uri uri, long token) {
@@ -386,11 +273,11 @@ public class VaultSyncManager {
         }
     }
 
-    private synchronized void fail(Uri uri, long token, Exception e) {
+    private synchronized void fail(Uri uri, long token, Throwable e) {
         synchronized (SyncBaseStore.class) {
             if (active(uri, token)) {
                 prefs.setSyncDirty(true);
-                prefs.setSyncLastResult(new Preferences.BackupResult(e));
+                prefs.setSyncLastResult(Preferences.BackupResult.syncFailure(e));
             }
         }
     }

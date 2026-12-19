@@ -250,7 +250,7 @@ public class VaultManager {
                         result.complete(valid.getAsBoolean() && _repo == original
                                 ? new VaultSyncManager.Snapshot(_repo.snapshotForSync(),
                                 _repo.getCredentials(), localVersion) : null);
-                    } catch (Exception e) { result.completeExceptionally(e); }
+                    } catch (Throwable e) { result.completeExceptionally(e); }
                 });
                 return result;
             }
@@ -269,12 +269,18 @@ public class VaultManager {
                             result.complete(false);
                             return;
                         }
+                        if (SyncCanonical.hash(snapshot.content).equals(SyncCanonical.hash(merged))
+                                && SyncCanonical.slotsHash(snapshot.credentials.syncable().getSlots()).equals(
+                                SyncCanonical.slotsHash(credentials.syncable().getSlots()))) {
+                            result.complete(true);
+                            return;
+                        }
                         _repo.replaceContents(merged, credentials);
                         save();
                         if (_prefs.isBackupsEnabled()) { scheduleBackup(); }
                         for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
                         result.complete(true);
-                    } catch (Exception e) { result.completeExceptionally(e); }
+                    } catch (Throwable e) { result.completeExceptionally(e); }
                 });
                 return result;
             }

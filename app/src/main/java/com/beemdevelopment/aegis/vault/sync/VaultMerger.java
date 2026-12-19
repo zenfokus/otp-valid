@@ -53,11 +53,11 @@ public final class VaultMerger {
                 }
             }
         }
-        Map<String, JSONObject> groups = mergeObjects(bg, lg, rg, false, lt, rt, tombstones, now);
+        Map<String, JSONObject> groups = mergeObjects(bg, lg, rg, false, tombstones, now);
         Map<String, JSONObject> be = index(b.getJSONArray("entries"));
         Map<String, JSONObject> le = index(l.getJSONArray("entries"));
         Map<String, JSONObject> re = index(r.getJSONArray("entries"));
-        Map<String, JSONObject> entries = mergeObjects(be, le, re, true, lt, rt, tombstones, now);
+        Map<String, JSONObject> entries = mergeObjects(be, le, re, true, tombstones, now);
         boolean hasConflicts = false;
         int conflicts = 0;
         for (JSONObject entry : entries.values()) {
@@ -106,7 +106,6 @@ public final class VaultMerger {
 
     private static Map<String, JSONObject> mergeObjects(Map<String, JSONObject> base,
             Map<String, JSONObject> local, Map<String, JSONObject> remote, boolean entries,
-            List<SyncMeta.Tombstone> localTombs, List<SyncMeta.Tombstone> remoteTombs,
             List<SyncMeta.Tombstone> tombstones, long now) throws JSONException {
         Map<String, JSONObject> result = new LinkedHashMap<>();
         Map<String, JSONObject> copies = new LinkedHashMap<>();
@@ -123,8 +122,8 @@ public final class VaultMerger {
                     if (b != null && objectEqual(survivor, b, entries)) {
                         tombstones.add(new SyncMeta.Tombstone(UUID.fromString(id), kind,
                                 SyncCanonical.hash(b), now));
-                    } else if (b != null || !deleted(survivor, kind,
-                            l == null ? localTombs : remoteTombs)) {
+                    } else {
+                        // No base object: surviving UUID is a restoration, even if its hash matches a tombstone.
                         merged = SyncCanonical.copy(survivor);
                     }
                 } else if (b != null) {
@@ -175,15 +174,6 @@ public final class VaultMerger {
     public static UUID conflictId(String originalId, JSONObject remote) throws JSONException {
         return UUID.nameUUIDFromBytes((originalId + ":" + SyncCanonical.entryHash(remote))
                 .getBytes(StandardCharsets.UTF_8));
-    }
-
-    private static boolean deleted(JSONObject obj, String kind, List<SyncMeta.Tombstone> tombs)
-            throws JSONException {
-        for (SyncMeta.Tombstone t : tombs) {
-            if (t.kind.equals(kind) && t.uuid.toString().equals(obj.getString("uuid"))
-                    && t.hash.equals(SyncCanonical.hash(obj))) { return true; }
-        }
-        return false;
     }
 
     /** Null denotes a conflicting field; preserve both complete input versions then. */

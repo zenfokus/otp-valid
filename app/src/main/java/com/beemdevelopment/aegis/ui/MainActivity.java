@@ -1786,7 +1786,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                });
            }, view -> showHideErrorCardDialog(ErrorCardType.BACKUP_ERROR));
        } else if (_prefs.isSyncEnabled() && syncRes != null && !syncRes.isSuccessful() && !_hiddenErrorCards.contains(ErrorCardType.SYNC_ERROR)) {
-           info = new ErrorCardInfo(getString(R.string.sync_error_bar_message), view -> {
+           info = new ErrorCardInfo(getString("slots_rejected".equals(_prefs.getSyncNotice())
+                       ? R.string.sync_slots_rejected : R.string.sync_error_bar_message), view -> {
                if (syncRes.getError() != null && syncRes.getError().startsWith(
                        com.beemdevelopment.aegis.vault.sync.VaultSyncManager.IncompleteRemoteException.class.getName())) {
                    Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)

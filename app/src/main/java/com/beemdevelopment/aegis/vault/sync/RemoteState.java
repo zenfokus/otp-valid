@@ -46,6 +46,7 @@ public final class RemoteState {
                 kind = Kind.UNCHANGED;
             } else {
                 SyncMeta b = metadata(VaultFile.fromBytes(base).getContent(creds));
+                if (b != null && meta == null) { kind = Kind.ROLLBACK; }
                 if (b != null && meta != null) {
                     if (meta.getAncestors().contains(b.getId())) { kind = Kind.FAST_FORWARD; }
                     else if (b.getAncestors().contains(meta.getId()) || b.getId().equals(meta.getId())) {
@@ -64,6 +65,7 @@ public final class RemoteState {
                             }
                         }
                     }
+                    if (kind == Kind.UNKNOWN && meta.getRev() <= b.getRev()) { kind = Kind.ROLLBACK; }
                 }
             }
         }
@@ -74,13 +76,4 @@ public final class RemoteState {
         return content.has("sync") ? SyncMeta.fromJson(content.getJSONObject("sync")) : null;
     }
 
-    public static boolean sameLocal(JSONObject local, VaultFileCredentials creds, byte[] base) throws Exception {
-        if (base == null) { return false; }
-        VaultFile file = VaultFile.fromBytes(base);
-        JSONObject content = file.getContent(creds);
-        content.remove("sync");
-        return SyncCanonical.hash(local).equals(SyncCanonical.hash(content))
-                && SyncCanonical.slotsHash(creds.syncable().getSlots())
-                .equals(SyncCanonical.slotsHash(file.getHeader().getSlots()));
-    }
 }

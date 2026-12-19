@@ -2,7 +2,7 @@
 
 Entscheidungen (Nutzer, 2026-12-19): 1a alle Passwort-Slots in der Sync-Datei, 2a feldweiser Merge, Kopie nur bei gleichem Feld, 3a beide neuen Passwörter gültig plus Hinweiskarte, 4a Rollback: nichts übernehmen, lokal neu schreiben plus Hinweiskarte.
 
-Stand: Etappe 3: B6 (Paket 3/4) gebaut und getestet · 2026-12-19 · nächster Schritt: Review B6, danach B7a
+Stand: Etappe 3: B6 Sicherheitsreview umgesetzt · 2026-12-19 · nächster Schritt: abschließender Review; B7 separat
 
 ## Kontext
 
@@ -221,3 +221,38 @@ B4 → B5 → B6 → B7a → B7b, je eigener Branch, je Paket ein Chat. B7b kann
 2. Konflikt am selben Eintrag: feldweise zusammenführen, Kopie nur bei gleichem Feld ⭐ – oder strikt Entscheidung 7: jede beidseitige Änderung erzeugt Kopie (mehr Kopien).
 3. Beidseitiger Passwortwechsel: beide neuen Passwörter gültig + Hinweiskarte ⭐ – oder Dialog „Nutzer wählt" (Planstand B5; blockiert Sync bis Auswahl).
 4. Rollback erkannt: nichts übernehmen, lokalen Stand automatisch neu schreiben + Hinweiskarte ⭐ – oder Sync anhalten bis Nutzer entscheidet (Planstand B5).
+
+## Sicherheitsreview B6 (2026-12-19)
+
+- H1: Unveränderte Zyklen validieren den lokalen Snapshot, speichern und sichern
+  ihn aber nicht erneut; keine Cloud-Schreibung und keine neue Revision.
+- H2: FORK verwendet gemeinsame Snapshot-Slots als Basis. UNKNOWN mit anderen
+  Slots und REMOTE_REJECTED blockieren mit Hinweiskarte; Remote-ID wird nicht
+  als übernommener Vorfahr quittiert. Bewusste Entscheidung für Blockieren.
+- H3: Überlebende UUID ohne Basisobjekt gilt als Wiederherstellung; zugehörige
+  Tombstones verwerfen, auch bei identischem Inhalt. Ohne gemeinsame Basis
+  hat Erhalten Vorrang vor erneutem Löschen.
+- H4: Panic räumt vor Tresorlöschung Sync-Zustand samt filesDir/sync auf;
+  Cleanup-Fehler verhindern Tresorlöschung nicht. Gerätetest ergänzt.
+- M1: Fehlende Remote-Metadaten bei bekannter Basis sowie kleinere/gleiche
+  Revision ohne verfügbaren gemeinsamen Vorfahren gelten als Rollback.
+- M2: SAF liest höchstens 64 MiB; Worker fängt auch OOM/StackOverflow ab.
+- M3: FAQ und Passwortdialog erklären unveränderten Masterkey und Altversionen.
+- N1: Unbenutzten B5-Push/Pull-Pfad samt ausschließlich zugehörigen Tests entfernt.
+- N2: Sync-Fehler speichern nur Ausnahmeklasse und feste Meldung.
+- B7 unverändert außerhalb dieses Auftrags. Panic-Gerätetest benötigt Gerät;
+  Unit-Tests prüfen die vollständige Sync-State-Bereinigung.
+
+### Dateien und Validierung des Review-Fixes
+
+- Sync: `VaultSyncManager.java`, `VaultManager.java`, `VaultMerger.java`,
+  `RemoteState.java`, `SafSyncTarget.java`.
+- Einstellungen/UI: `Preferences.java`, `PanicResponderActivity.java`,
+  `MainActivity.java`, `Dialogs.java`, `values/strings.xml`,
+  `values-de-rDE/strings.xml`.
+- Tests: `VaultSyncManagerTest.java`, `VaultMergerTest.java`,
+  `SafSyncTargetTest.java`, `PanicTriggerTest.java`.
+- Doku: `FAQ.md`, dieser Plan.
+- 352 Unit-Tests (377 vorher, 38 reine B5-Tests entfernt,
+  13 neue Regressionstests); Github-Debug-APK gebaut.
+- Panic-Gerätetest nicht ausgeführt: einzig sichtbarer Emulator offline.

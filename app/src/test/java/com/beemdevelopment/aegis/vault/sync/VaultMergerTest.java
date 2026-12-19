@@ -147,13 +147,13 @@ public class VaultMergerTest {
                 UUID.fromString(deleted.getString("uuid")), kind, SyncCanonical.hash(deleted), 100)));
         return v.put("sync", meta.toJson());
     }
-    @Test public void unknownBaseMatchingRemoteTombstoneDeletes() throws Exception {
+    @Test public void restoredEntryDiscardsRemoteTombstone() throws Exception {
         JSONObject e = entry(1), r = withTombstone(vault(), e, "entry");
-        assertEquals(0, merge(null, vault(e), r).getJSONArray("entries").length());
+        assertEquals(1, merge(null, vault(e), r).getJSONArray("entries").length());
     }
-    @Test public void unknownBaseMatchingLocalTombstoneDeletes() throws Exception {
+    @Test public void restoredEntryDiscardsLocalTombstone() throws Exception {
         JSONObject e = entry(1), l = withTombstone(vault(), e, "entry");
-        assertEquals(0, merge(null, l, vault(e)).getJSONArray("entries").length());
+        assertEquals(1, merge(null, l, vault(e)).getJSONArray("entries").length());
     }
     @Test public void unknownBaseDifferentHashKeepsAndDropsTombstone() throws Exception {
         JSONObject e = entry(1), r = withTombstone(vault(), e, "entry");
@@ -237,8 +237,8 @@ public class VaultMergerTest {
     @Test public void unknownBaseGroupTombstone() throws Exception {
         JSONObject l = grouped(), r = withTombstone(vault(), group(10, "a"), "group");
         JSONObject m = merge(null, l, r);
-        assertEquals(2, m.getJSONArray("groups").length());
-        assertEquals(0, first(m).getJSONArray("groups").length());
+        assertEquals(3, m.getJSONArray("groups").length());
+        assertEquals(1, first(m).getJSONArray("groups").length());
     }
     @Test public void remoteReorderSelectedWhenLocalUnchanged() throws Exception {
         JSONObject b = vault(entry(1), entry(2)), r = vault(entry(2), entry(1));
@@ -417,11 +417,11 @@ public class VaultMergerTest {
         assertEquals(id(3), m.getJSONArray("entries").getJSONObject(2).getString("uuid"));
     }
 
-    @Test public void baseTombstoneWorksWithoutLocalSyncObject() throws Exception {
+    @Test public void baseTombstoneDiscardedForRestoredEntry() throws Exception {
         JSONObject e = entry(1), b = withTombstone(vault(), e, "entry");
         MergeResult m = result(b, vault(), vault(e));
-        assertEquals(0, m.getVaultJson().getJSONArray("entries").length());
-        assertEquals(1, m.getTombstones().size());
+        assertEquals(1, m.getVaultJson().getJSONArray("entries").length());
+        assertEquals(0, m.getTombstones().size());
     }
     @Test public void baseTombstoneDoesNotDiscardRemoteEdit() throws Exception {
         JSONObject e = entry(1), b = withTombstone(vault(), e, "entry");
