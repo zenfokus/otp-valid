@@ -2,7 +2,7 @@
 
 Entscheidungen (Nutzer, 2026-12-19): 1a alle Passwort-Slots in der Sync-Datei, 2a feldweiser Merge, Kopie nur bei gleichem Feld, 3a beide neuen Passwörter gültig plus Hinweiskarte, 4a Rollback: nichts übernehmen, lokal neu schreiben plus Hinweiskarte.
 
-Stand: Etappe 3: B6 Sicherheitsreview umgesetzt · 2026-12-19 · nächster Schritt: abschließender Review; B7 separat
+Stand: Etappe 3: B7a Beitrittslogik umgesetzt · 2026-12-20 · nächster Schritt: Review B7a, danach B7b Oberfläche und Doku
 
 ## Kontext
 
@@ -168,6 +168,17 @@ Stand: Etappe 3: B6 Sicherheitsreview umgesetzt · 2026-12-19 · nächster Schri
 - Neues Gerät (Intro): Import aus Cloud-Datei → Basis = importierte Bytes, `pref_sync_uri` setzen.
 - Tests: Join mit leerer Basis, Dublettenregel, gleicher Tresor erkannt, falsches Passwort, manipulierter Header, Biometrie-Slots entfernt, pre-join-Datei mit alten Creds lesbar.
 - Profil: Codex, mit Review.
+
+#### B7a Umsetzung (2026-12-20)
+
+- `SyncJoin.prepare(remoteBytes, localSnapshot, oldCredentials, password)` läuft im Worker ohne lokale Änderungen. `Prepared` hält getrennte Kopien; Commit auf Main lehnt zwischenzeitliche Inhalts-/Slotänderungen ab. `VaultManager.joinCloud` bricht alte Sync-Aufträge ab, übernimmt lokal und startet den bestehenden Zyklus. B7b übernimmt SAF-Auswahl, dauerhafte Rechte und Worker/Main-Aufruf.
+- Lokaler Masterkey erkennt denselben Tresor; Merge mit unbekannter Basis, lokale Credentials einschließlich Biometrie bleiben erhalten. UNKNOWN mit abweichenden Passwort-Slots bleibt gemäß B6b blockiert. Fremder Masterkey: Passwortentschlüsselung inklusive Legacy-Encoding-Fallback, ohne Slot-Reparatur; Prüfung des authentifizierten Header-Hashs vor Anwendung. Fehlendes `slots_hash` beim Fremdbeitritt/Intro wird sicherheitshalber abgelehnt. Policy-Gate prüft alle Remote-Passwort-Slots, auch vor der Schlüsselableitung und nochmals vor Übernahme. Passwortarrays und Legacy-Bytes werden gewipt.
+- Fremdbeitritt: Dubletten ohne gemeinsame UUID nach Typ, vollständigem `info`, Name und Aussteller entfernen nur die lokale Fassung; gemeinsame UUIDs bleiben beim normalen Merge. Gruppen nach Namen über vorhandenen Merger zusammenlegen. Nur Remote-Passwort-Slots unter Remote-Masterkey werden gespeichert; alte Passwort-/Biometrie-Slots entfallen. Kein eigener Biometrie-Schalter im Ist-Code: aktiv ausschließlich bei vorhandenem Biometrie-Slot.
+- Vor Übernahme: vollständiger alter Tresor mit sämtlichen alten Credentials nach `filesDir/sync/pre-join-<Zeit>-<Zufall>.json`, atomar schreiben, zurücklesen, mit alten Credentials entschlüsseln, Vault validieren und Inhalt vergleichen. Zufallssuffix verhindert Überschreiben bei gleichen Zeitstempeln. Aktivierte Backups werden vor Übernahme mit altem Stand angesetzt; Fehler brechen ab. Recovery-Dateien bleiben beim Zurücksetzen der bisherigen Basis/Pending-Dateien erhalten.
+- Nutzerentscheidung a (2026-12-20): unveränderter lokaler Tresor nur bis zum lokalen Commit. `VaultRepository.replaceAndSave` validiert und schreibt Inhalt plus Credentials atomar vor Austausch des Arbeitsspeichers. Alte Biometrie-Slots bereits im gespeicherten Credential-Satz ausgeschlossen; erst nach erfolgreichem Speichern KeyStore best effort leeren. Cleanup-Fehler melden `join_cleanup_failed`/Sync-Fehler, kein Rollback. Nachgelagerte Cloud-Fehler lassen Beitritt bestehen und dirty gesetzt; normaler Retry, Pending, Rücklesen und Basis-Commit bleiben im bestehenden geprüften Zyklus.
+- Neues Gerät: `SyncJoin.importCloud` bereitet vor; `VaultManager.importCloud`/`SyncJoin.commitImport` erlauben ausschließlich ein uninitialisiertes Gerät. URI setzen und exakte importierte Bytes als Basis speichern; anschließender normaler Sync. Bestehende Tresordatei wird nie durch Intro-Import überschrieben.
+- Validierung: 375 Unit-Tests grün (352 Bestand plus 23 neue `SyncJoinTest`-Fälle), `assembleGithubDebug` erfolgreich. Zwei anfängliche Testfixture-Fehler behoben: Policy-Test mit parsergültigem schwachem N=2^15; Schreibfehler deterministisch über blockiertes Elternverzeichnis statt von AtomicFile umbenanntem Zielverzeichnis. Geprüft: Join/leere Basis, Dubletten und gemeinsame UUID, Gruppenverweise, gleicher Tresor, UNKNOWN-Slotblockade, Passwort-Wipe, falsches Passwort, Header-Manipulation/fehlender Hash, Slot-Gate, entfernte lokale Biometrie, alle Remote-Passwörter, lesbare Recovery mit alten Credentials, Backup-Reihenfolge/Fehler, lokale Änderung, Sicherungs-/Speicherfehler vor Übernahme, Cleanup-/Cloud-Fehler danach, tatsächlicher Zyklus mit erfolgreichem Retry und exakter geschriebener Basis, Intro-Basis/URI und Überschreibschutz.
+- Paketgrenze: ausschließlich Logik, Tests und Plan-Stand; Oberfläche, UI-Texte für Cleanup-Hinweis und Alltagsdokumentation bleiben B7b. Kein Merge nach main, keine Gerätetests. SAF bietet weiterhin kein atomares Compare-and-Swap.
 
 ### B7b Beitritt – Oberfläche und Doku
 - `BackupsPreferencesFragment` + `res/xml/preferences_backups.xml`: „Mit vorhandener Cloud-Datei verbinden" (`ACTION_OPEN_DOCUMENT`, persistente Rechte), Bestätigungsdialog „Lokaler Tresor übernimmt Cloud-Tresor; Passwort danach = Cloud-Passwort; Biometrie neu einrichten; n Einträge werden zusammengeführt".

@@ -126,6 +126,21 @@ public class VaultRepository {
         _creds = credentials.clone();
     }
 
+    /** Persist first; neither in-memory contents nor credentials change on write failure. */
+    public void replaceAndSave(JSONObject content, VaultFileCredentials credentials)
+            throws VaultException, VaultFileException, IOException {
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
+            throw new IllegalStateException("Vault replacement requires main thread");
+        }
+        Vault replacement = Vault.fromJson(content);
+        VaultFileCredentials detached = credentials.clone();
+        VaultFile file = new VaultFile();
+        file.setContent(replacement.toJson(), detached);
+        writeToFile(_context, new ByteArrayInputStream(file.toBytes()));
+        _vault = replacement;
+        _creds = detached;
+    }
+
     public JSONObject snapshotForSync() {
         return _vault.toJson();
     }
