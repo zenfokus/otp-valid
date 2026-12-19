@@ -366,6 +366,14 @@ public class VaultRepository {
         return getCredentials().getSlots().findBackupPasswordSlots().size() > 0;
     }
 
+    public boolean isRecoveryPassphraseSet() {
+        if (!isEncryptionEnabled()) {
+            return false;
+        }
+
+        return getCredentials().getSlots().findRecoverySlots().size() > 0;
+    }
+
     public interface EntryEditor {
         void edit(VaultEntry entry);
     }

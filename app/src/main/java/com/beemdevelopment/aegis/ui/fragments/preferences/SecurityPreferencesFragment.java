@@ -22,6 +22,7 @@ import com.beemdevelopment.aegis.helpers.BiometricsHelper;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.dialogs.FormSheet;
 import com.beemdevelopment.aegis.ui.dialogs.OptionsBottomSheet;
+import com.beemdevelopment.aegis.ui.dialogs.RecoveryPassphraseDialog;
 import com.beemdevelopment.aegis.ui.preferences.SwitchPreference;
 import com.beemdevelopment.aegis.ui.tasks.PasswordSlotDecryptTask;
 import com.beemdevelopment.aegis.vault.VaultFileCredentials;
@@ -43,6 +44,7 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
     private SwitchPreference _biometricsPreference;
     private Preference _autoLockPreference;
     private Preference _setPasswordPreference;
+    private Preference _recoveryPassphrasePreference;
     private Preference _passwordReminderPreference;
     private SwitchPreferenceCompat _pinKeyboardPreference;
     private SwitchPreference _backupPasswordPreference;
@@ -149,6 +151,21 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
             return false;
         });
 
+        _recoveryPassphrasePreference = requirePreference("pref_recovery_passphrase");
+        _recoveryPassphrasePreference.setOnPreferenceClickListener(preference -> {
+            if (_vaultManager.getVault().isRecoveryPassphraseSet()) {
+                new OptionsBottomSheet(requireContext())
+                        .setTitle(R.string.pref_recovery_passphrase_title)
+                        .addOption(R.drawable.ic_outline_refresh_24, R.string.recovery_passphrase_replace, () ->
+                                RecoveryPassphraseDialog.show(requireActivity(), new SetRecoveryPassphraseListener()))
+                        .addDestructiveOption(R.drawable.ic_outline_delete_24, R.string.recovery_passphrase_remove, this::confirmRemoveRecoveryPassphrase)
+                        .show();
+            } else {
+                RecoveryPassphraseDialog.show(requireActivity(), new SetRecoveryPassphraseListener());
+            }
+            return true;
+        });
+
         _pinKeyboardPreference = requirePreference("pref_pin_keyboard");
         _pinKeyboardPreference.setOnPreferenceChangeListener((preference, newValue) -> {
             if (!(boolean) newValue) {
@@ -250,6 +267,7 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
         boolean backupPasswordSet = _vaultManager.getVault().isBackupPasswordSet();
         _encryptionPreference.setChecked(encrypted, true);
         _setPasswordPreference.setVisible(encrypted);
+        _recoveryPassphrasePreference.setVisible(encrypted);
         _biometricsPreference.setVisible(encrypted);
         _autoLockPreference.setVisible(encrypted);
         _pinKeyboardPreference.setVisible(encrypted);
@@ -264,12 +282,17 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
             boolean multiBio = slots.findAll(BiometricSlot.class).size() > 1;
             boolean canUseBio = BiometricsHelper.isAvailable(requireContext());
             _setPasswordPreference.setEnabled(!multiPassword);
+            _recoveryPassphrasePreference.setEnabled(true);
+            _recoveryPassphrasePreference.setSummary(_vaultManager.getVault().isRecoveryPassphraseSet()
+                    ? R.string.pref_recovery_passphrase_summary_set
+                    : R.string.pref_recovery_passphrase_summary_unset);
             _biometricsPreference.setEnabled(canUseBio && !multiBio);
             _biometricsPreference.setChecked(slots.has(BiometricSlot.class), true);
             _passwordReminderPreference.setVisible(slots.has(BiometricSlot.class));
             _backupPasswordChangePreference.setEnabled(!multiBackupPassword);
         } else {
             _setPasswordPreference.setEnabled(false);
+            _recoveryPassphrasePreference.setEnabled(false);
             _biometricsPreference.setEnabled(false);
             _biometricsPreference.setChecked(false, true);
             _passwordReminderPreference.setVisible(false);
@@ -346,6 +369,59 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
             e.printStackTrace();
             updateEncryptionPreferences();
             Dialogs.showErrorDialog(requireContext(), R.string.encryption_set_password_error, e);
+        }
+    }
+
+    private void confirmRemoveRecoveryPassphrase() {
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Aegis_AlertDialog_Warning)
+                .setTitle(R.string.recovery_passphrase_remove_title)
+                .setMessage(R.string.recovery_passphrase_remove_message)
+                .setIconAttribute(android.R.attr.alertDialogIcon)
+                .setPositiveButton(android.R.string.yes, (dialog, which) -> {
+                    VaultFileCredentials creds = _vaultManager.getVault().getCredentials();
+                    SlotList slots = creds.getSlots();
+                    for (PasswordSlot slot : slots.findRecoverySlots()) {
+                        slots.remove(slot);
+                    }
+                    _vaultManager.getVault().setCredentials(creds);
+                    saveAndBackupVault();
+                    updateEncryptionPreferences();
+                })
+                .setNegativeButton(android.R.string.no, null)
+                .create());
+    }
+
+    private class SetRecoveryPassphraseListener implements Dialogs.PasswordSlotListener {
+        @Override
+        public void onSlotResult(PasswordSlot slot, Cipher cipher) {
+            slot.setIsRecovery(true);
+
+            VaultFileCredentials creds = _vaultManager.getVault().getCredentials();
+            SlotList slots = creds.getSlots();
+
+            try {
+                slot.setKey(creds.getKey(), cipher);
+
+                for (PasswordSlot oldSlot : slots.findRecoverySlots()) {
+                    slots.remove(oldSlot);
+                }
+
+                slots.add(slot);
+            } catch (SlotException e) {
+                onException(e);
+                return;
+            }
+
+            _vaultManager.getVault().setCredentials(creds);
+            saveAndBackupVault();
+            updateEncryptionPreferences();
+        }
+
+        @Override
+        public void onException(Exception e) {
+            e.printStackTrace();
+            updateEncryptionPreferences();
+            Dialogs.showErrorDialog(requireContext(), R.string.recovery_passphrase_set_error, e);
         }
     }
 

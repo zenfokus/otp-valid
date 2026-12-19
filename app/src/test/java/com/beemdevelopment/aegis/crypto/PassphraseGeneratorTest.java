@@ -166,10 +166,29 @@ public class PassphraseGeneratorTest {
     }
 
     @Test
+    public void testGenerateWords() throws IOException {
+        List<String> wordlist = loadWordlist();
+        Set<String> wordSet = new HashSet<>(wordlist);
+
+        PassphraseGenerator generator;
+        try (InputStream in = new FileInputStream(resolveWordlistFile())) {
+            generator = PassphraseGenerator.fromInputStream(in);
+        }
+
+        char[][] words = generator.generateWords(12);
+        assertEquals(12, words.length);
+        for (char[] word : words) {
+            assertTrue(wordSet.contains(new String(word)));
+        }
+    }
+
+    @Test
     public void testInvalidArgumentsThrow() {
         PassphraseGenerator generator = new PassphraseGenerator(buildValidSyntheticList());
         assertThrows(IllegalArgumentException.class, () -> generator.generate(0));
         assertThrows(IllegalArgumentException.class, () -> generator.generate(-3));
+        assertThrows(IllegalArgumentException.class, () -> generator.generateWords(0));
+        assertThrows(IllegalArgumentException.class, () -> generator.generateWords(-3));
         assertThrows(IllegalArgumentException.class, () -> PassphraseGenerator.entropyBits(-1));
     }
 }
