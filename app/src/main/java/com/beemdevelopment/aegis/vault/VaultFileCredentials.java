@@ -49,6 +49,10 @@ public class VaultFileCredentials implements Serializable {
         return new VaultFileCredentials(_key, _slots.exportable());
     }
 
+    public VaultFileCredentials syncable() {
+        return new VaultFileCredentials(_key, _slots.syncable());
+    }
+
     @NonNull
     @Override
     public VaultFileCredentials clone() {

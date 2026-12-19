@@ -418,3 +418,55 @@ Example:
     "name": "Personal"
 }
 ```
+
+#### Sync metadata
+
+Cloud sync files add an optional `sync` object beside `entries` in the encrypted
+vault content. It is authenticated by the existing vault encryption and is not
+stored in the regular local vault model. Normal backup exports remain unchanged.
+
+| Field | Type | Meaning |
+|:------|:-----|:--------|
+| `v` | integer | Sync format version, currently 1; unsupported versions block sync. |
+| `rev` | integer | Maximum parent revision plus one; legacy files start at revision 0. |
+| `id` | UUID string | New random identity for each write. |
+| `ancestors` | UUID array | At most 32 distinct ancestors, newest first. |
+| `slots_hash` | hex string | SHA-256 of canonical header slots, sorted by UUID. |
+| `tombstones` | object array | Deletion markers: `uuid`, `kind`, `h`, `at`. |
+
+Canonical JSON sorts object keys recursively and contains no insignificant
+whitespace. Slot array order is normalized by UUID. The hash is checked after
+decryption and before accepting header slots, including when a file matches the
+stored base hash. A mismatched hash blocks both pull and push.
+
+Sync exports contain **all password slots**, including regular, backup and
+recovery slots. Biometric and other device-local slots are omitted. Normal backup
+exports still omit regular password slots when a backup password exists.
+
+##### Current sync workflow (B5)
+
+Unlocking and resuming the main activity trigger a read, at most once per 30
+seconds. Only a remote descendant of the current basis can be adopted, and only
+when both local content and password slots still match that basis. Application
+happens on the main thread after checking that the vault remains unlocked and
+unchanged. Local biometric slots survive adoption. The visible list refreshes.
+
+Before **every write**, remote content is read, decrypted, validated and
+classified. A new empty target without a known basis or an unchanged remote is
+safe to write. A changed remote must first be pulled or merged. A final read
+checks that the remote bytes have not changed before writing; SAF has no atomic
+compare-and-swap, so a concurrent write after this check can still cause a fork.
+The written file is read back before committing the new basis.
+
+Encrypted basis files live in `filesDir/sync/base-<id>.json` (three snapshots).
+`pending.json` holds an attempted write. An exact, validated remote match recovers
+that pending write as a basis; malformed remote content is never automatically
+overwritten. Legacy sync files become a revision-zero basis only when their bytes
+match the previously stored sync hash. Clearing sync state removes these files
+and all sync preferences, including notices and the last success time.
+
+Rollback, forks, unknown ancestry, newer formats, invalid files, authentication
+errors and unexpected empty targets are preserved and reported as sync errors;
+dirty remains set. A rollback additionally records a notice. B5 never repairs or
+merges these states automatically. B6 adds the full merge/write cycle, tombstone
+generation, bounded retries, rollback rewriting and the conflict/notice cards.

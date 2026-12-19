@@ -2,7 +2,7 @@
 
 Entscheidungen (Nutzer, 2026-12-19): 1a alle Passwort-Slots in der Sync-Datei, 2a feldweiser Merge, Kopie nur bei gleichem Feld, 3a beide neuen Passwörter gültig plus Hinweiskarte, 4a Rollback: nichts übernehmen, lokal neu schreiben plus Hinweiskarte.
 
-Stand: Etappe 3: B4 gebaut und getestet · 2026-12-19 · nächster Schritt: Review B4, danach B5
+Stand: Etappe 3: B5 (Paket 2/4) gebaut und getestet · 2026-12-19 · nächster Schritt: Review B5, danach B6
 
 ## Kontext
 
@@ -119,6 +119,18 @@ Stand: Etappe 3: B4 gebaut und getestet · 2026-12-19 · nächster Schritt: Revi
 - Prüfkriterien: manipulierter Header (alter Passwort-Slot bei aktuellem Inhalt) wird nie übernommen; Rollback übernimmt nichts; fremder Schlüssel stoppt ohne Schreiben.
 - Tests (Fake-`SyncTarget`): unverändert, nur remote geändert, Rollback, Gabelung mit/ohne Snapshot, falscher Schlüssel, manipulierter Header, `v` zu neu, Migration mit/ohne passendem Hash, `clearSyncState` löscht Basis.
 - Profil: Codex, mit Review.
+
+#### B5 Umsetzung (2026-12-19)
+
+- Sync-Export: `VaultRepository.exportForSync` und gemeinsame Snapshot-Kodierung schreiben `sync` vor der Verschlüsselung. `syncable()` enthält sämtliche Passwort-Slots einschließlich Backup und Recovery, keine gerätelokalen Slots. Normale Backups behalten `exportable()` unverändert.
+- `SyncBaseStore`: verschlüsselte AtomicFile-Snapshots, Ringpuffer mit drei Ständen, `pending.json`, Übernahme eines nachweislich angekommenen Pending-Schreibvorgangs und hashgebundene Migration aus Etappe 2 (ohne Metadaten = Revision 0). Neue Prefs und `filesDir/sync/` werden durch `clearSyncState()` gelöscht. Eine beim Zielwechsel erneuerte Sitzungskennung entwertet alte Arbeit auch nach Löschen und sofortiger Neuaktivierung derselben URI; Löschen und Basis-Schreibvorgänge sind koordiniert.
+- `RemoteState`: Entschlüsselung, Vault-/Metadatenvalidierung und Header-Hash-Prüfung vor jeder Einordnung, auch bei unverändertem Datei-Hash. Fast-Forward, Rollback, Gabelung mit geprüftem gemeinsamem Snapshot; ohne verfügbaren Snapshot gemäß Tabelle unbekannte Basis. GCM-Authentifizierungsfehler stoppen den Vorgang.
+- Pull bei Entsperren und Rückkehr zur MainActivity, höchstens alle 30 Sekunden, ohne Remote-Schreiben. Nur Fast-Forward bei unverändertem Inhalt und unveränderten Passwort-Slots wird übernommen. Main-Thread-Prüfung verhindert Übernahme nach lokaler Bearbeitung, Sperren oder Zielwechsel; Speicherung und Listenaktualisierung inklusive. Lokale Biometrie bleibt erhalten.
+- Nutzerfreigabe zur Sicherheits-Erweiterung: Push und dirty-Retry lesen Remote vor jedem Schreiben und nutzen dieselbe Einordnung. Nur neue leere Ziele ohne bekannte Basis oder unveränderte Remote-Dateien werden geschrieben; Remote-Fast-Forward erfordert zunächst Pull. Rollback, unbekannte Basis, Gabelung, fremder Schlüssel, zu neue Version, beschädigter Inhalt und manipulierter Header blockieren mit Fehlerergebnis und dirty. Auch ein unerwartet geleertes bekanntes Ziel wird geschützt.
+- Vor dem Schreiben erneuter Bytevergleich; Rücklesen vor Basisübernahme. Keine blinde Wiederholung nach Schreibfehlern. Bereits wartende Push-Snapshots werden nach erfolgreicher Pull-Übernahme ungültig; ältere Pushes löschen kein neueres dirty. Netzwerkzugriffe halten keine Sperre, die das Sperren des Tresors auf dem Main-Thread blockiert.
+- Präzisierung der Paketgrenze entsprechend Nutzerfreigabe: automatisches Neuschreiben bei Rollback sowie Reparatur beschädigter Remote-Dateien bleiben B6 vorbehalten. In B5 kein Drei-Wege-Merge, keine neuen Karten, keine Beitrittsfunktion. Offline-Pull meldet Lesefehler erst nach 24 Stunden ohne Erfolg; Rechtefehler und blockierte Schreibversuche sofort.
+- Prüfung: 358 Unit-Tests grün (36 mehr als B4; `VaultSyncManagerTest` jetzt 46 statt 10 Fälle), `assembleGithubDebug` erfolgreich. Fake-SyncTarget deckt Migration, Rollback, Gabelungen mit/ohne Snapshot, fremden Schlüssel, manipulierten Header, neuere Version, JSON/Base64-/Inhaltsfehler, Pending, Rücklesefehler, Zielwechsel, dirty-Reihenfolge und Sperren ab. Robolectric prüft außerdem tatsächliches Speichern, Benachrichtigung und Ablehnung veralteter Main-Thread-Übernahmen. Keine Gerätetests.
+- Verbleibende Plattformgrenze: SAF bietet kein atomares Compare-and-Swap. Zwischen letztem Lesen und Schreiben bleibt ein Zeitfenster; B6 muss daraus entstehende Gabelungen zusammenführen.
 
 ### B6 Zusammenführen und Zurückschreiben
 - Sync-Zyklus in `VaultSyncManager` (ersetzt blinden Push):

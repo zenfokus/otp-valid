@@ -886,6 +886,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
 
     @Override
     protected void onPause() {
+        _vaultManager.unregisterSyncListener(_syncRefresh);
         Map<UUID, Integer> usageMap = _entryListView.getUsageCounts();
         if (usageMap != null) {
             _prefs.setUsageCount(usageMap);
@@ -1545,6 +1546,22 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
         if (_ttsCodeSpeaker != null) {
             _ttsCodeSpeaker.shutdown();
         }
+    }
+
+    private final Runnable _syncRefresh = () -> {
+        if (_loaded && _vaultManager.isVaultLoaded()) {
+            setGroups(_vaultManager.getVault().getUsedGroups());
+            _entryListView.setEntries(_vaultManager.getVault().getEntries());
+        }
+    };
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        _vaultManager.unregisterSyncListener(_syncRefresh);
+        _vaultManager.registerSyncListener(_syncRefresh);
+        _syncRefresh.run();
+        _vaultManager.scheduleSyncPull();
     }
 
     @Override

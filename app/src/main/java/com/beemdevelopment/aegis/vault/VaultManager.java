@@ -6,6 +6,8 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
@@ -20,10 +22,15 @@ import com.beemdevelopment.aegis.crypto.KeyStoreHandleException;
 import com.beemdevelopment.aegis.database.AuditLogRepository;
 import com.beemdevelopment.aegis.services.NotificationService;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.vault.slots.SlotList;
+import com.beemdevelopment.aegis.vault.sync.SlotMerger;
+import com.beemdevelopment.aegis.vault.sync.SyncCanonical;
+import com.beemdevelopment.aegis.vault.sync.SyncPolicy;
 import com.beemdevelopment.aegis.vault.sync.VaultSyncManager;
 import com.beemdevelopment.aegis.widgets.PinnedWidget;
 
-import java.io.ByteArrayOutputStream;
+import org.json.JSONObject;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -96,6 +103,7 @@ public class VaultManager {
             startNotificationService();
         }
 
+        scheduleSyncPull();
         if (_prefs.isSyncEnabled() && _prefs.isSyncDirty()) {
             scheduleSyncPush();
         }
@@ -112,6 +120,7 @@ public class VaultManager {
      * @param userInitiated whether or not the user initiated the lock in MainActivity.
      */
     public void lock(boolean userInitiated) {
+        _sync.cancel();
         _repo = null;
 
         for (LockListener listener : _lockListeners) {
@@ -210,17 +219,51 @@ public class VaultManager {
     }
 
     public void scheduleSyncPush() throws VaultRepositoryException {
-        if (!new com.beemdevelopment.aegis.vault.sync.SyncPolicy()
+        if (!new SyncPolicy()
                 .checkVault(getVault().isEncryptionEnabled(), getVault().getCredentials()).isAllowed()) {
             _prefs.setSyncDirty(true);
             _prefs.setSyncLastResult(new Preferences.BackupResult(
                     new IllegalStateException(_context.getString(R.string.sync_policy_push_blocked))));
             return;
         }
-        ByteArrayOutputStream outStream = new ByteArrayOutputStream();
-        _repo.export(outStream);
-        _sync.schedulePush(outStream.toByteArray());
+        _sync.schedulePush(_repo.snapshotForSync(), _repo.getCredentials());
     }
+
+    public void scheduleSyncPull() {
+        if (!isVaultLoaded() || !getVault().isEncryptionEnabled() || !_prefs.isSyncEnabled()) { return; }
+        VaultRepository original = _repo;
+        JSONObject snapshot = original.snapshotForSync();
+        VaultFileCredentials creds = original.getCredentials().clone();
+        _sync.schedulePull(snapshot, creds, (remote, valid, accepted) ->
+                new Handler(Looper.getMainLooper()).post(() -> {
+            try {
+                if (!valid.getAsBoolean() || _repo != original
+                        || !SyncCanonical.hash(snapshot)
+                        .equals(SyncCanonical.hash(_repo.snapshotForSync()))
+                        || !SyncCanonical.slotsHash(creds.syncable().getSlots())
+                        .equals(SyncCanonical.slotsHash(_repo.getCredentials().syncable().getSlots()))) {
+                    return;
+                }
+                SlotList slots =
+                        new SlotMerger().merge(
+                                creds.getSlots(), creds.getSlots(), remote.file.getHeader().getSlots(),
+                                true, remote.meta.getSlotsHash()).getSlots();
+                VaultRepository replacement = VaultRepository.fromFile(_context, remote.file,
+                        new VaultFileCredentials(creds.getKey(), slots));
+                replacement.save();
+                _repo = replacement;
+                accepted.run();
+                for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
+            } catch (Exception e) {
+                _prefs.setSyncDirty(true);
+                _prefs.setSyncLastResult(new Preferences.BackupResult(e));
+            }
+        }));
+    }
+
+    private final List<Runnable> _syncListeners = new ArrayList<>();
+    public void registerSyncListener(Runnable listener) { _syncListeners.add(listener); }
+    public void unregisterSyncListener(Runnable listener) { _syncListeners.remove(listener); }
 
     public boolean isAutoLockEnabled(int autoLockType) {
         return _prefs.isAutoLockTypeEnabled(autoLockType)
