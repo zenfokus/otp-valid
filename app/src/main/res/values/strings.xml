@@ -157,6 +157,10 @@
     <string name="event_description_vault_unlock_failed_biometrics">An attempt to unlock the vault with biometrics failed</string>
     <string name="event_title_vault_unlocked_recovery">Vault unlocked with recovery passphrase</string>
     <string name="event_description_vault_unlocked_recovery">The vault was unlocked using the recovery passphrase</string>
+    <string name="event_title_recovery_set">Recovery passphrase set</string>
+    <string name="event_description_recovery_set">A recovery passphrase was set or replaced</string>
+    <string name="event_title_recovery_removed">Recovery passphrase removed</string>
+    <string name="event_description_recovery_removed">The recovery passphrase was removed</string>
     <string name="recovery_unlock_notice_title">Recovery passphrase used</string>
     <string name="recovery_unlock_notice_message">Your vault was unlocked with your recovery passphrase. Please renew your recovery passphrase under Settings &gt; Security.</string>
     <string name="event_unknown">Unknown event type</string>
@@ -819,7 +823,8 @@
     <string name="recovery_passphrase_remove_title">Remove recovery passphrase?</string>
     <string name="recovery_passphrase_remove_message">You will no longer be able to unlock your vault with this recovery passphrase.</string>
     <string name="recovery_passphrase_display_title">Recovery passphrase</string>
-    <string name="recovery_passphrase_display_description">Write down these 12 words in order and store them in a safe place. They will only be shown once and cannot be copied.</string>
+    <string name="recovery_passphrase_display_description">Write down these 12 words in order and store them in a safe place. They will only be shown once and cannot be copied. To unlock, enter them as word-word-… (spaces or uppercase letters are also accepted).</string>
+    <string name="recovery_passphrase_password_confirm_message">Enter your current password to continue.</string>
     <string name="recovery_passphrase_next">Next</string>
     <string name="recovery_passphrase_verify_title">Confirm recovery passphrase</string>
     <string name="recovery_passphrase_verify_description">To confirm you saved the passphrase, enter the requested words below.</string>

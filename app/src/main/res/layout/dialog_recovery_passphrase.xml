@@ -59,7 +59,7 @@
                     android:id="@+id/recovery_verify_input_1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:imeOptions="actionNext"
+                    android:imeOptions="actionNext|flagNoPersonalizedLearning"
                     android:importantForAutofill="no"
                     android:inputType="textNoSuggestions|textVisiblePassword" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -74,7 +74,7 @@
                     android:id="@+id/recovery_verify_input_2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:imeOptions="actionNext"
+                    android:imeOptions="actionNext|flagNoPersonalizedLearning"
                     android:importantForAutofill="no"
                     android:inputType="textNoSuggestions|textVisiblePassword" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -89,7 +89,7 @@
                     android:id="@+id/recovery_verify_input_3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:imeOptions="actionDone"
+                    android:imeOptions="actionDone|flagNoPersonalizedLearning"
                     android:importantForAutofill="no"
                     android:inputType="textNoSuggestions|textVisiblePassword" />
             </com.google.android.material.textfield.TextInputLayout>

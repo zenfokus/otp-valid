@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.crypto.Cipher;
+import javax.crypto.SecretKey;
 
 /**
  * Displays a newly generated 12-word recovery passphrase once in a FLAG_SECURE
@@ -246,17 +247,26 @@ public final class RecoveryPassphraseDialog {
 
         PasswordSlot slot = new PasswordSlot();
         slot.setIsRecovery(true);
-        KeyDerivationTask task = new KeyDerivationTask(_activity, (passSlot, key) -> {
-            RecoveryPassphraseVerifier.wipe(passphrase);
-            wipeWords();
-            Cipher cipher;
-            try {
-                cipher = Slot.createEncryptCipher(key);
-            } catch (SlotException e) {
-                _listener.onException(e);
-                return;
+        KeyDerivationTask task = new KeyDerivationTask(_activity, new KeyDerivationTask.Callback() {
+            @Override
+            public void onTaskFinished(PasswordSlot passSlot, SecretKey key) {
+                RecoveryPassphraseVerifier.wipe(passphrase);
+                wipeWords();
+                Cipher cipher;
+                try {
+                    cipher = Slot.createEncryptCipher(key);
+                } catch (SlotException e) {
+                    _listener.onException(e);
+                    return;
+                }
+                _listener.onSlotResult(passSlot, cipher);
             }
-            _listener.onSlotResult(passSlot, cipher);
+
+            @Override
+            public void onException(Throwable error) {
+                RecoveryPassphraseVerifier.wipe(passphrase);
+                wipeWords();
+            }
         });
         KeyDerivationTask.Params params = new KeyDerivationTask.Params(slot, passphrase);
         task.execute(_activity.getLifecycle(), params);

@@ -392,14 +392,62 @@ public class SlotTest {
         assertFalse(result.isSlotRepaired());
     }
 
+    @Test
+    public void testFromJsonValidatesSCryptParameters() throws JSONException, SlotException {
+        JSONObject base = new JSONObject()
+                .put("type", Slot.TYPE_PASSWORD)
+                .put("uuid", "a8325752-c1be-458a-9b3e-5e0a8154d9ec")
+                .put("salt", "27ea9ae53fa2f08a8dcd201615a8229422647b3058f9f36b08f9457e62888be1")
+                .put("key", "491d44550430ba248986b904b8cffd3a6c5755d176ac877bd11b82c934225017")
+                .put("key_params", new JSONObject()
+                        .put("nonce", "e9705513ba4951fa7a0608d2")
+                        .put("tag", "931237af257b83c693ddb8f9a7eddaf0"));
+
+        // Valid boundaries: n = 2^14, n = 2^17, r = 8, p = 1..4
+        for (int n : new int[]{1 << 14, 1 << 15, 1 << 16, 1 << 17}) {
+            JSONObject valid = new JSONObject(base.toString())
+                    .put("n", n)
+                    .put("r", 8)
+                    .put("p", 4);
+            assertNotNull(Slot.fromJson(valid));
+        }
+
+        // Invalid n: too small, too large, not power of two
+        for (int badN : new int[]{0, 1 << 13, (1 << 15) + 1, 1 << 18}) {
+            JSONObject invalid = new JSONObject(base.toString())
+                    .put("n", badN)
+                    .put("r", 8)
+                    .put("p", 1);
+            assertThrows(SlotException.class, () -> Slot.fromJson(invalid));
+        }
+
+        // Invalid r != 8
+        for (int badR : new int[]{0, 4, 16}) {
+            JSONObject invalid = new JSONObject(base.toString())
+                    .put("n", 1 << 15)
+                    .put("r", badR)
+                    .put("p", 1);
+            assertThrows(SlotException.class, () -> Slot.fromJson(invalid));
+        }
+
+        // Invalid p: < 1 or > 4
+        for (int badP : new int[]{0, 5, 16}) {
+            JSONObject invalid = new JSONObject(base.toString())
+                    .put("n", 1 << 15)
+                    .put("r", 8)
+                    .put("p", badP);
+            assertThrows(SlotException.class, () -> Slot.fromJson(invalid));
+        }
+    }
+
     private PasswordSlot createInitializedPasswordSlot(char[] password) throws
             InvalidAlgorithmParameterException, NoSuchAlgorithmException,
             InvalidKeyException, NoSuchPaddingException,
             SlotException {
         SCryptParameters scryptParams = new SCryptParameters(
                 CryptoUtils.CRYPTO_SCRYPT_N,
-                CryptoUtils.CRYPTO_SCRYPT_p,
                 CryptoUtils.CRYPTO_SCRYPT_r,
+                CryptoUtils.CRYPTO_SCRYPT_p,
                 new byte[CryptoUtils.CRYPTO_AEAD_KEY_SIZE]
         );
         PasswordSlot slot = new PasswordSlot();

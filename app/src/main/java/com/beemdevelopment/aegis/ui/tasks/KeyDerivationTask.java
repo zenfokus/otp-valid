@@ -8,6 +8,8 @@ import com.beemdevelopment.aegis.crypto.SCryptParameters;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.vault.slots.PasswordSlot;
 
+import java.util.Arrays;
+
 import javax.crypto.SecretKey;
 
 public class KeyDerivationTask extends ProgressDialogTask<KeyDerivationTask.Params, KeyDerivationTask.Result> {
@@ -26,13 +28,19 @@ public class KeyDerivationTask extends ProgressDialogTask<KeyDerivationTask.Para
 
         Params params = args[0];
         SCryptParameters scryptParams = CryptoUtils.createNewSCryptParameters();
+        return deriveKey(params.getSlot(), params.getPassword(), scryptParams);
+    }
 
-        PasswordSlot slot = params.getSlot();
+    public static Result deriveKey(PasswordSlot slot, char[] password, SCryptParameters scryptParams) {
         try {
-            SecretKey key = slot.deriveKey(params.getPassword(), scryptParams);
+            SecretKey key = slot.deriveKey(password, scryptParams);
             return new Result(slot, key);
         } catch (OutOfMemoryError e) {
             return new Result(slot, null, e);
+        } finally {
+            if (password != null) {
+                Arrays.fill(password, '\0');
+            }
         }
     }
 
@@ -41,6 +49,7 @@ public class KeyDerivationTask extends ProgressDialogTask<KeyDerivationTask.Para
         super.onPostExecute(result);
         if (result.getError() != null) {
             Dialogs.showErrorDialog(_context, R.string.enable_encryption_error, result.getError().toString());
+            _cb.onException(result.getError());
             return;
         }
         _cb.onTaskFinished(result.getSlot(), result.getKey());
@@ -94,5 +103,8 @@ public class KeyDerivationTask extends ProgressDialogTask<KeyDerivationTask.Para
 
     public interface Callback {
         void onTaskFinished(PasswordSlot slot, SecretKey key);
+
+        default void onException(Throwable error) {
+        }
     }
 }

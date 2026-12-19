@@ -100,6 +100,10 @@ public class AuditLogHolder extends RecyclerView.ViewHolder {
                 return R.string.event_description_vault_unlock_failed_biometrics;
             case VAULT_UNLOCKED_RECOVERY:
                 return R.string.event_description_vault_unlocked_recovery;
+            case RECOVERY_SET:
+                return R.string.event_description_recovery_set;
+            case RECOVERY_REMOVED:
+                return R.string.event_description_recovery_removed;
             default:
                 return R.string.event_unknown;
         }
@@ -119,6 +123,8 @@ public class AuditLogHolder extends RecyclerView.ViewHolder {
                 return R.drawable.ic_share;
             case VAULT_UNLOCK_FAILED_PASSWORD:
             case VAULT_UNLOCK_FAILED_BIOMETRICS:
+            case RECOVERY_SET:
+            case RECOVERY_REMOVED:
                 return R.drawable.ic_lock;
         }
 
