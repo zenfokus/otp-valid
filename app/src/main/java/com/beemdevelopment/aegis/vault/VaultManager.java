@@ -20,8 +20,10 @@ import com.beemdevelopment.aegis.crypto.KeyStoreHandleException;
 import com.beemdevelopment.aegis.database.AuditLogRepository;
 import com.beemdevelopment.aegis.services.NotificationService;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.vault.sync.VaultSyncManager;
 import com.beemdevelopment.aegis.widgets.PinnedWidget;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -36,6 +38,7 @@ public class VaultManager {
     private VaultRepository _repo;
 
     private final VaultBackupManager _backups;
+    private final VaultSyncManager _sync;
     private final BackupManager _androidBackups;
 
     private final List<LockListener> _lockListeners;
@@ -47,6 +50,7 @@ public class VaultManager {
         _context = context;
         _prefs = new Preferences(_context);
         _backups = new VaultBackupManager(_context, auditLogRepository);
+        _sync = new VaultSyncManager(_context);
         _androidBackups = new BackupManager(context);
         _lockListeners = new ArrayList<>();
         _auditLogRepository = auditLogRepository;
@@ -92,6 +96,9 @@ public class VaultManager {
             startNotificationService();
         }
 
+        if (_prefs.isSyncEnabled() && _prefs.isSyncDirty()) {
+            scheduleSyncPush();
+        }
         return getVault();
     }
 
@@ -123,6 +130,7 @@ public class VaultManager {
     public void disableEncryption() throws VaultRepositoryException {
         getVault().setCredentials(null);
         save();
+        _prefs.clearSyncState();
 
         // remove any keys that are stored in the KeyStore
         try {
@@ -158,6 +166,14 @@ public class VaultManager {
                 backedUp = true;
                 scheduleAndroidBackup();
             }
+
+            if (_prefs.isSyncEnabled()) {
+                try {
+                    scheduleSyncPush();
+                } catch (VaultRepositoryException e) {
+                    _prefs.setSyncLastResult(new Preferences.BackupResult(e));
+                }
+            }
         }
 
         if (!backedUp) {
@@ -191,6 +207,19 @@ public class VaultManager {
     public void scheduleAndroidBackup() {
         _prefs.setIsBackupReminderNeeded(false);
         _androidBackups.dataChanged();
+    }
+
+    public void scheduleSyncPush() throws VaultRepositoryException {
+        if (!new com.beemdevelopment.aegis.vault.sync.SyncPolicy()
+                .checkVault(getVault().isEncryptionEnabled(), getVault().getCredentials()).isAllowed()) {
+            _prefs.setSyncDirty(true);
+            _prefs.setSyncLastResult(new Preferences.BackupResult(
+                    new IllegalStateException(_context.getString(R.string.sync_policy_push_blocked))));
+            return;
+        }
+        ByteArrayOutputStream outStream = new ByteArrayOutputStream();
+        _repo.export(outStream);
+        _sync.schedulePush(outStream.toByteArray());
     }
 
     public boolean isAutoLockEnabled(int autoLockType) {

@@ -15,6 +15,7 @@ import com.beemdevelopment.aegis.helpers.SearchHistory;
 import com.beemdevelopment.aegis.util.JsonUtils;
 import com.beemdevelopment.aegis.util.TimeUtils;
 import com.beemdevelopment.aegis.vault.VaultBackupPermissionException;
+import com.beemdevelopment.aegis.vault.sync.SyncPermissionException;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -59,7 +60,10 @@ public class Preferences {
 
     private SharedPreferences _prefs;
 
+    private final Context _syncContext;
+
     public Preferences(Context context) {
+        _syncContext = context.getApplicationContext();
         _prefs = PreferenceManager.getDefaultSharedPreferences(context);
 
         if (getPasswordReminderTimestamp().getTime() == 0) {
@@ -711,6 +715,75 @@ public class Preferences {
         return isBuiltInBackup ? "pref_backups_result_builtin": "pref_backups_result_android";
     }
 
+    @Nullable
+    public Uri getSyncUri() {
+        String str = _prefs.getString("pref_sync_uri", null);
+        return str != null ? Uri.parse(str) : null;
+    }
+
+    public void setSyncUri(@Nullable Uri uri) {
+        Uri oldUri = getSyncUri();
+        if (oldUri != null && !oldUri.equals(uri)) {
+            try {
+                _syncContext.getContentResolver().releasePersistableUriPermission(oldUri,
+                        android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                | android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            } catch (SecurityException ignored) {
+                // Permission may already have been revoked by the provider.
+            }
+        }
+        _prefs.edit().putString("pref_sync_uri", uri == null ? null : uri.toString()).apply();
+    }
+
+    public boolean isSyncEnabled() {
+        return getSyncUri() != null;
+    }
+
+    @Nullable
+    public String getSyncBaseHash() {
+        return _prefs.getString("pref_sync_base_hash", null);
+    }
+
+    public void setSyncBaseHash(@Nullable String hash) {
+        _prefs.edit().putString("pref_sync_base_hash", hash).apply();
+    }
+
+    public boolean isSyncDirty() {
+        return _prefs.getBoolean("pref_sync_dirty", false);
+    }
+
+    public void setSyncDirty(boolean dirty) {
+        _prefs.edit().putBoolean("pref_sync_dirty", dirty).apply();
+    }
+
+    public void setSyncLastResult(@Nullable BackupResult res) {
+        String json = res == null ? null : res.toJson();
+        _prefs.edit().putString("pref_sync_last_result", json).apply();
+    }
+
+    @Nullable
+    public BackupResult getSyncLastResult() {
+        String json = _prefs.getString("pref_sync_last_result", null);
+        if (json == null) {
+            return null;
+        }
+        try {
+            return BackupResult.fromJson(json);
+        } catch (JSONException e) {
+            return null;
+        }
+    }
+
+    public void clearSyncState() {
+        setSyncUri(null);
+        _prefs.edit()
+                .remove("pref_sync_uri")
+                .remove("pref_sync_base_hash")
+                .remove("pref_sync_dirty")
+                .remove("pref_sync_last_result")
+                .apply();
+    }
+
     public void setIsBackupReminderNeeded(boolean needed) {
         if (isBackupsReminderNeeded() != needed) {
             _prefs.edit().putBoolean("pref_backups_reminder_needed", needed).apply();
@@ -817,7 +890,8 @@ public class Preferences {
         private final boolean _isPermissionError;
 
         public BackupResult(@Nullable Exception e) {
-            this(new Date(), e == null ? null : e.toString(), e instanceof VaultBackupPermissionException);
+            this(new Date(), e == null ? null : e.toString(),
+                    e instanceof VaultBackupPermissionException || e instanceof SyncPermissionException);
         }
 
         private BackupResult(Date time, @Nullable String error, boolean isPermissionError) {

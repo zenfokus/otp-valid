@@ -164,6 +164,13 @@ public class Dialogs {
                 }
 
                 char[] password = EditTextHelper.getEditTextChars(textPassword);
+                if (new com.beemdevelopment.aegis.Preferences(activity).isSyncEnabled()
+                        && !new com.beemdevelopment.aegis.vault.sync.SyncPolicy()
+                        .checkPassword(password, false).isAllowed()) {
+                    Arrays.fill(password, '\0');
+                    textPasswordWrapper.setError(activity.getString(R.string.sync_policy_password_too_weak));
+                    return;
+                }
                 PasswordSlot slot = new PasswordSlot();
                 KeyDerivationTask task = new KeyDerivationTask(activity, new KeyDerivationTask.Callback() {
                     @Override
@@ -411,6 +418,13 @@ public class Dialogs {
         @StringRes int details = backupRes.isPermissionError() ? R.string.backup_permission_error_dialog_details : R.string.backup_error_dialog_details;
         String message = context.getString(details, system, backupRes.getElapsedSince(context));
         Dialogs.showErrorDialog(context, message, backupRes.getError(), listener);
+    }
+
+    public static void showSyncErrorDialog(Context context, Preferences.BackupResult syncRes, DialogInterface.OnClickListener listener) {
+        String system = context.getString(R.string.sync_system_cloud);
+        @StringRes int details = syncRes.isPermissionError() ? R.string.backup_permission_error_dialog_details : R.string.backup_error_dialog_details;
+        String message = context.getString(details, system, syncRes.getElapsedSince(context));
+        Dialogs.showErrorDialog(context, message, syncRes.getError(), listener);
     }
 
     public static void showMultiErrorDialog(

@@ -14,6 +14,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 import androidx.preference.SwitchPreferenceCompat;
 
@@ -21,9 +22,17 @@ import com.beemdevelopment.aegis.BackupsVersioningStrategy;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.tasks.PasswordSlotDecryptTask;
 import com.beemdevelopment.aegis.vault.VaultBackupManager;
+import com.beemdevelopment.aegis.vault.VaultFileCredentials;
 import com.beemdevelopment.aegis.vault.VaultRepositoryException;
+import com.beemdevelopment.aegis.vault.slots.PasswordSlot;
+import com.beemdevelopment.aegis.vault.sync.SyncPolicy;
 import com.google.android.material.color.MaterialColors;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import java.util.Arrays;
+import java.util.List;
 
 public class BackupsPreferencesFragment extends PreferencesFragment {
     private SwitchPreferenceCompat _androidBackupsPreference;
@@ -38,6 +47,12 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     private Preference _builtinBackupStatusPreference;
     private Preference _androidBackupStatusPreference;
 
+    private SwitchPreferenceCompat _syncPreference;
+    private Preference _syncLocationPreference;
+    private Preference _syncTriggerPreference;
+    private Preference _syncStatusPreference;
+    private final SyncPolicy _syncPolicy = new SyncPolicy();
+
     private final ActivityResultLauncher<Intent> backupsResultLauncher =
             registerForActivityResult(new StartActivityForResult(), activityResult -> {
                 Intent data = activityResult.getData();
@@ -47,10 +62,20 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
                 }
             });
 
+    private final ActivityResultLauncher<Intent> syncResultLauncher =
+            registerForActivityResult(new StartActivityForResult(), activityResult -> {
+                Intent data = activityResult.getData();
+                int resultCode = activityResult.getResultCode();
+                if (data != null) {
+                    onSelectSyncLocationResult(resultCode, data);
+                }
+            });
+
     @Override
     public void onResume() {
         super.onResume();
         updateBackupPreference();
+        updateSyncPreference();
     }
 
     @Override
@@ -167,6 +192,42 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
             });
             return false;
         });
+
+        _syncStatusPreference = requirePreference("pref_status_sync");
+        _syncStatusPreference.setOnPreferenceClickListener(preference -> {
+            Preferences.BackupResult syncRes = _prefs.getSyncLastResult();
+            if (syncRes != null && !syncRes.isSuccessful()) {
+                Dialogs.showSyncErrorDialog(requireContext(), syncRes, null);
+            }
+            return true;
+        });
+
+        _syncPreference = requirePreference("pref_sync");
+        _syncPreference.setOnPreferenceChangeListener((preference, newValue) -> {
+            if ((boolean) newValue) {
+                startEnableSyncFlow();
+            } else {
+                _prefs.clearSyncState();
+                Toast.makeText(requireContext(), R.string.sync_old_file_remains, Toast.LENGTH_LONG).show();
+                updateSyncPreference();
+            }
+            return false;
+        });
+
+        _syncLocationPreference = requirePreference("pref_sync_location");
+        _syncLocationPreference.setOnPreferenceClickListener(preference -> {
+            createSyncFile();
+            return true;
+        });
+
+        _syncTriggerPreference = requirePreference("pref_sync_trigger");
+        _syncTriggerPreference.setOnPreferenceClickListener(preference -> {
+            if (_prefs.isSyncEnabled()) {
+                scheduleSyncPush();
+                _syncStatusPreference.setVisible(false);
+            }
+            return true;
+        });
     }
 
     private void saveAndDisableBackupReminder(boolean understand) {
@@ -177,7 +238,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     }
 
     private void onSelectBackupsLocationResult(int resultCode, Intent data) {
-        Uri uri = data.getData();
+        Uri uri = data == null ? null : data.getData();
         if (resultCode != Activity.RESULT_OK || uri == null) {
             return;
         }
@@ -219,12 +280,22 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     }
 
     private void updateBackupStatus(Preference pref, Preferences.BackupResult res) {
-        boolean backupFailed = res != null && !res.isSuccessful();
-        pref.setSummary(getBackupStatusMessage(res));
-        pref.setSelectable(backupFailed);
+        updateStatusPreference(pref, res, R.string.backup_status_none, R.string.backup_status_success, R.string.backup_status_failed);
+    }
+
+    private void updateStatusPreference(
+            Preference pref,
+            @Nullable Preferences.BackupResult res,
+            @StringRes int noneRes,
+            @StringRes int successRes,
+            @StringRes int failedRes
+    ) {
+        boolean failed = res != null && !res.isSuccessful();
+        pref.setSummary(getStatusMessage(res, noneRes, successRes, failedRes));
+        pref.setSelectable(failed);
 
         // TODO: Find out why setting the tint of the icon doesn't work
-        if (backupFailed) {
+        if (failed) {
             pref.setIcon(R.drawable.ic_outline_error_24);
         } else if (res != null) {
             pref.setIcon(R.drawable.ic_outline_check_24);
@@ -233,16 +304,21 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         }
     }
 
-    private CharSequence getBackupStatusMessage(@Nullable Preferences.BackupResult res) {
+    private CharSequence getStatusMessage(
+            @Nullable Preferences.BackupResult res,
+            @StringRes int noneRes,
+            @StringRes int successRes,
+            @StringRes int failedRes
+    ) {
         String message;
         int colorAttr = androidx.appcompat.R.attr.colorError;
         if (res == null) {
-            message = getString(R.string.backup_status_none);
+            message = getString(noneRes);
         } else if (res.isSuccessful()) {
             colorAttr = R.attr.colorSuccess;
-            message = getString(R.string.backup_status_success, res.getElapsedSince(requireContext()));
+            message = getString(successRes, res.getElapsedSince(requireContext()));
         } else {
-            message = getString(R.string.backup_status_failed, res.getElapsedSince(requireContext()));
+            message = getString(failedRes, res.getElapsedSince(requireContext()));
         }
 
         int color = MaterialColors.getColor(requireContext(), colorAttr, getClass().getCanonicalName());
@@ -250,6 +326,203 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         spannable.setSpan(new ForegroundColorSpan(color), 0, message.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         spannable.setSpan(new StyleSpan(Typeface.BOLD), 0, message.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         return spannable;
+    }
+
+    private void startEnableSyncFlow() {
+        boolean encrypted = _vaultManager.getVault().isEncryptionEnabled();
+        VaultFileCredentials creds = _vaultManager.getVault().getCredentials();
+        SyncPolicy.Status vaultStatus = _syncPolicy.checkVault(encrypted, creds);
+        if (!vaultStatus.isAllowed()) {
+            showSyncPolicyError(vaultStatus);
+            return;
+        }
+
+        Dialogs.showPasswordInputDialog(requireContext(), R.string.set_password_confirm, R.string.sync_password_confirm_message, password -> {
+            SyncPolicy.Status primaryStatus = _syncPolicy.checkPassword(password, false);
+            List<PasswordSlot> slots = creds.getSlots().findRegularPasswordSlots();
+            PasswordSlotDecryptTask.Params params = new PasswordSlotDecryptTask.Params(slots, password);
+            PasswordSlotDecryptTask task = new PasswordSlotDecryptTask(requireContext(), result -> {
+                if (result == null) {
+                    Arrays.fill(password, '\0');
+                    showSimpleErrorDialog(R.string.unlock_vault_error, R.string.invalid_password);
+                    return;
+                }
+
+                SyncPolicy.Status passwordStatus = primaryStatus;
+                if (!passwordStatus.isAllowed()) {
+                    Arrays.fill(password, '\0');
+                    showSyncPolicyError(passwordStatus);
+                    return;
+                }
+                List<PasswordSlot> backupSlots = creds.getSlots().findBackupPasswordSlots();
+                if (backupSlots.isEmpty()) {
+                    createSyncFile();
+                } else {
+                    Arrays.fill(password, '\0');
+                    Dialogs.showPasswordInputDialog(requireContext(), R.string.set_password_confirm, R.string.sync_backup_password_confirm_message, backupPassword -> {
+                        SyncPolicy.Status backupStatus = _syncPolicy.checkPassword(backupPassword, false);
+                        PasswordSlotDecryptTask.Params backupParams = new PasswordSlotDecryptTask.Params(backupSlots, backupPassword);
+                        PasswordSlotDecryptTask backupTask = new PasswordSlotDecryptTask(requireContext(), backupResult -> {
+                            if (backupResult == null) {
+                                Arrays.fill(password, '\0');
+                                Arrays.fill(backupPassword, '\0');
+                                showSimpleErrorDialog(R.string.unlock_vault_error, R.string.invalid_password);
+                                return;
+                            }
+                            SyncPolicy.Status status;
+                            try {
+                                status = backupStatus;
+                            } finally {
+                                Arrays.fill(backupPassword, '\0');
+                            }
+                            if (status.isAllowed()) {
+                                createSyncFile();
+                            } else {
+                                showSyncPolicyError(SyncPolicy.Status.BACKUP_PASSWORD_TOO_WEAK);
+                            }
+                        }) {
+                            @Override
+                            protected Result doInBackground(Params... args) {
+                                try {
+                                    return super.doInBackground(args);
+                                } catch (RuntimeException e) {
+                                    return null;
+                                } finally {
+                                    Arrays.fill(backupPassword, '\0');
+                                }
+                            }
+                        };
+                        executeSyncPasswordTask(backupTask, backupParams, backupPassword);
+                    }, dialog -> Arrays.fill(password, '\0'));
+                }
+            }) {
+                @Override
+                protected Result doInBackground(Params... args) {
+                    try {
+                        return super.doInBackground(args);
+                    } catch (RuntimeException e) {
+                        return null;
+                    } finally {
+                        Arrays.fill(password, '\0');
+                    }
+                }
+            };
+            executeSyncPasswordTask(task, params, password);
+        }, null);
+    }
+
+    private void executeSyncPasswordTask(PasswordSlotDecryptTask task,
+            PasswordSlotDecryptTask.Params params, char[] password) {
+        try {
+            task.execute(getLifecycle(), params);
+        } catch (RuntimeException e) {
+            Arrays.fill(password, '\0');
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_push_error, e);
+        }
+    }
+
+    private void showSyncPolicyError(SyncPolicy.Status status) {
+        @StringRes int messageRes;
+        switch (status) {
+            case VAULT_NOT_ENCRYPTED:
+                messageRes = R.string.sync_policy_vault_not_encrypted;
+                break;
+            case NO_PASSWORD_SLOT:
+                messageRes = R.string.sync_policy_no_password_slot;
+                break;
+            case SLOT_KDF_TOO_WEAK:
+                messageRes = R.string.sync_policy_slot_kdf_too_weak;
+                break;
+            case PASSWORD_EMPTY:
+                messageRes = R.string.sync_policy_password_empty;
+                break;
+            case PASSWORD_TOO_WEAK:
+                messageRes = R.string.sync_policy_password_too_weak;
+                break;
+            case BACKUP_PASSWORD_REQUIRED:
+                messageRes = R.string.sync_policy_backup_password_required;
+                break;
+            case BACKUP_PASSWORD_TOO_WEAK:
+            default:
+                messageRes = R.string.sync_policy_backup_password_too_weak;
+                break;
+        }
+        showSimpleErrorDialog(R.string.sync_policy_error_title, messageRes);
+    }
+
+    private void showSimpleErrorDialog(@StringRes int titleRes, @StringRes int messageRes) {
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Aegis_AlertDialog_Error)
+                .setTitle(titleRes)
+                .setMessage(messageRes)
+                .setIconAttribute(android.R.attr.alertDialogIcon)
+                .setPositiveButton(android.R.string.ok, null)
+                .create());
+    }
+
+    private void createSyncFile() {
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("application/json")
+                .putExtra(Intent.EXTRA_TITLE, "otp-valid-sync.json")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                        | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        _vaultManager.fireIntentLauncher(this, intent, syncResultLauncher);
+    }
+
+    private void onSelectSyncLocationResult(int resultCode, Intent data) {
+        Uri uri = data == null ? null : data.getData();
+        if (resultCode != Activity.RESULT_OK || uri == null) {
+            return;
+        }
+
+        int flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+        try {
+            requireContext().getContentResolver().takePersistableUriPermission(uri, flags);
+        } catch (SecurityException e) {
+            _prefs.clearSyncState();
+            updateSyncPreference();
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_push_error, e);
+            return;
+        }
+
+        if (_prefs.getSyncUri() != null && !_prefs.getSyncUri().equals(uri)) {
+            Toast.makeText(requireContext(), R.string.sync_old_file_remains, Toast.LENGTH_LONG).show();
+        }
+        _prefs.setSyncUri(uri);
+        updateSyncPreference();
+        scheduleSyncPush();
+    }
+
+    private void scheduleSyncPush() {
+        try {
+            _vaultManager.scheduleSyncPush();
+            Toast.makeText(requireContext(), R.string.sync_push_scheduled, Toast.LENGTH_LONG).show();
+        } catch (VaultRepositoryException e) {
+            e.printStackTrace();
+            _prefs.setSyncLastResult(new Preferences.BackupResult(e));
+            updateSyncPreference();
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_push_error, e);
+        }
+    }
+
+    private void updateSyncPreference() {
+        boolean encrypted = _vaultManager.getVault().isEncryptionEnabled();
+        boolean syncEnabled = _prefs.isSyncEnabled() && encrypted;
+        _syncPreference.setChecked(syncEnabled);
+        _syncPreference.setEnabled(encrypted);
+        _syncLocationPreference.setVisible(syncEnabled);
+        _syncTriggerPreference.setVisible(syncEnabled);
+        _syncStatusPreference.setVisible(syncEnabled);
+        if (syncEnabled) {
+            Uri syncUri = _prefs.getSyncUri();
+            if (syncUri != null) {
+                String summary = String.format("%s: %s", getString(R.string.pref_sync_location_summary), Uri.decode(syncUri.toString()));
+                _syncLocationPreference.setSummary(summary);
+            }
+            updateStatusPreference(_syncStatusPreference, _prefs.getSyncLastResult(),
+                    R.string.sync_status_none, R.string.sync_status_success, R.string.sync_status_failed);
+        }
     }
 
     private void createBackupFile() {

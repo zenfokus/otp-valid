@@ -50,6 +50,10 @@ public class PasswordSlot extends RawSlot {
         }
     }
 
+    public SCryptParameters getScryptParameters() {
+        return _params;
+    }
+
     public SecretKey deriveKey(char[] password, SCryptParameters params) {
         SecretKey key = CryptoUtils.deriveKey(password, params);
         _params = params;
