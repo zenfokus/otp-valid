@@ -1,6 +1,6 @@
 # Passphrase und Cloud-Sync
 
-Stand: Etappe 2/3 Sicherheitstest · 2026-12-19 · nächster Schritt: Gerätetest
+Stand: Etappe 2/3 Sicherheitstest · 2026-12-19 · nächster Schritt: Gerätetest · Etappe 3 siehe etappe3-zwei-wege-sync.md
 
 Feature-Notizen: `work/features/wiederherstellungs-passphrase.md`, `work/features/cloud-sync.md`.
 

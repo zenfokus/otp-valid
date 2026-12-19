@@ -90,11 +90,11 @@ public class SyncPolicyTest {
     }
 
     @Test
-    public void testWeakRegularSlotIgnoredWhenBackupSlotOverridesExportable() {
+    public void testWeakRegularSlotRejectedEvenWithStrongBackupSlot() {
         VaultFileCredentials creds = createCredsWithPasswordSlot(CryptoUtils.CRYPTO_SCRYPT_N, false, false);
         addPasswordSlot(creds, CryptoUtils.CRYPTO_SCRYPT_N_NEW, true, false);
 
-        assertEquals(SyncPolicy.Status.OK, _policy.checkVault(true, creds));
+        assertEquals(SyncPolicy.Status.SLOT_KDF_TOO_WEAK, _policy.checkVault(true, creds));
     }
 
     @Test
@@ -103,6 +103,33 @@ public class SyncPolicyTest {
         addPasswordSlot(creds, CryptoUtils.CRYPTO_SCRYPT_N, false, true);
 
         assertEquals(SyncPolicy.Status.SLOT_KDF_TOO_WEAK, _policy.checkVault(true, creds));
+    }
+
+    @Test
+    public void testWeakBackupSlotRejected() {
+        VaultFileCredentials creds = createCredsWithPasswordSlot(CryptoUtils.CRYPTO_SCRYPT_N_NEW, false, false);
+        addPasswordSlot(creds, CryptoUtils.CRYPTO_SCRYPT_N, true, false);
+        assertEquals(SyncPolicy.Status.SLOT_KDF_TOO_WEAK, _policy.checkSlots(creds.getSlots()));
+    }
+
+    @Test
+    public void testRawAndBiometricSlotsNotPasswordSlots() {
+        SlotList slots = new SlotList();
+        slots.add(new com.beemdevelopment.aegis.vault.slots.RawSlot());
+        slots.add(new BiometricSlot());
+        assertEquals(SyncPolicy.Status.NO_PASSWORD_SLOT, _policy.checkSlots(slots));
+        slots.add(new PasswordSlot());
+        assertEquals(SyncPolicy.Status.SLOT_KDF_TOO_WEAK, _policy.checkSlots(slots));
+    }
+
+    @Test
+    public void testAllStrongPasswordCategoriesAccepted() {
+        VaultFileCredentials creds = createCredsWithPasswordSlot(CryptoUtils.CRYPTO_SCRYPT_N_NEW, false, false);
+        addPasswordSlot(creds, CryptoUtils.CRYPTO_SCRYPT_N_NEW, true, false);
+        addPasswordSlot(creds, CryptoUtils.CRYPTO_SCRYPT_N_NEW, false, true);
+        creds.getSlots().add(new BiometricSlot());
+        creds.getSlots().add(new com.beemdevelopment.aegis.vault.slots.RawSlot());
+        assertEquals(SyncPolicy.Status.OK, _policy.checkSlots(creds.getSlots()));
     }
 
     private static VaultFileCredentials createCredsWithPasswordSlot(int n, boolean isBackup, boolean isRecovery) {
