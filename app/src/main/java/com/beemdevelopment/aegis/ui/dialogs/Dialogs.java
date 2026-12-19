@@ -413,6 +413,13 @@ public class Dialogs {
         Dialogs.showErrorDialog(context, message, backupRes.getError(), listener);
     }
 
+    public static void showSyncErrorDialog(Context context, Preferences.BackupResult syncRes, DialogInterface.OnClickListener listener) {
+        String system = context.getString(R.string.sync_system_cloud);
+        @StringRes int details = syncRes.isPermissionError() ? R.string.backup_permission_error_dialog_details : R.string.backup_error_dialog_details;
+        String message = context.getString(details, system, syncRes.getElapsedSince(context));
+        Dialogs.showErrorDialog(context, message, syncRes.getError(), listener);
+    }
+
     public static void showMultiErrorDialog(
             Context context, @StringRes int title, String message, List<CharSequence> messages, DialogInterface.OnClickListener listener) {
         Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_Aegis_AlertDialog_Error)

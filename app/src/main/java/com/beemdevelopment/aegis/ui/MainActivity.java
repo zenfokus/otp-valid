@@ -145,7 +145,7 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
     private FolderListBuilder.FolderLink _openFolder;
 
     // OTP Valid: notices hidden until the next launch (kept as long as the app process lives)
-    private enum ErrorCardType { BACKUP_ERROR, BACKUP_REMINDER, PLAINTEXT_WARNING }
+    private enum ErrorCardType { BACKUP_ERROR, SYNC_ERROR, BACKUP_REMINDER, PLAINTEXT_WARNING }
     private static final Set<ErrorCardType> _hiddenErrorCards = EnumSet.noneOf(ErrorCardType.class);
     // OTP Valid: the support notice was hidden until the next launch of the app
     private static boolean _supportHintHidden;
@@ -1760,12 +1760,19 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
        ErrorCardInfo info = null;
 
        Preferences.BackupResult backupRes = _prefs.getErroredBackupResult();
+       Preferences.BackupResult syncRes = _prefs.getSyncLastResult();
        if (backupRes != null && _prefs.isBackupErrorCardEnabled() && !_hiddenErrorCards.contains(ErrorCardType.BACKUP_ERROR)) {
            info = new ErrorCardInfo(getString(R.string.backup_error_bar_message), view -> {
                Dialogs.showBackupErrorDialog(this, backupRes, (dialog, which) -> {
                    startPreferencesActivity(BackupsPreferencesFragment.class, "pref_backups");
                });
            }, view -> showHideErrorCardDialog(ErrorCardType.BACKUP_ERROR));
+       } else if (_prefs.isSyncEnabled() && syncRes != null && !syncRes.isSuccessful() && !_hiddenErrorCards.contains(ErrorCardType.SYNC_ERROR)) {
+           info = new ErrorCardInfo(getString(R.string.sync_error_bar_message), view -> {
+               Dialogs.showSyncErrorDialog(this, syncRes, (dialog, which) -> {
+                   startPreferencesActivity(BackupsPreferencesFragment.class, "pref_sync");
+               });
+           }, view -> showHideErrorCardDialog(ErrorCardType.SYNC_ERROR));
        } else if (_prefs.isBackupsReminderNeeded() && _prefs.isBackupReminderEnabled() && !_hiddenErrorCards.contains(ErrorCardType.BACKUP_REMINDER)) {
            String text;
            Date date = _prefs.getLatestBackupOrExportTime();
@@ -1798,27 +1805,29 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
      * permanently. A permanently hidden notice is turned on again in the backup settings.
      */
     private void showHideErrorCardDialog(ErrorCardType type) {
-        new OptionsBottomSheet(this)
+        OptionsBottomSheet sheet = new OptionsBottomSheet(this)
                 .setTitle(R.string.hide_notice)
                 .addOption(R.drawable.ic_otp_clock, R.string.hide_until_next_launch, () -> {
                     _hiddenErrorCards.add(type);
                     updateErrorCard();
-                })
-                .addOption(R.drawable.ic_otp_eye_off, R.string.hide_permanently, () -> {
-                    switch (type) {
-                        case BACKUP_ERROR:
-                            _prefs.setIsBackupErrorCardEnabled(false);
-                            break;
-                        case BACKUP_REMINDER:
-                            _prefs.setIsBackupReminderEnabled(false);
-                            break;
-                        case PLAINTEXT_WARNING:
-                            _prefs.setIsPlaintextBackupWarningDisabled(true);
-                            break;
-                    }
-                    updateErrorCard();
-                })
-                .show();
+                });
+        if (type != ErrorCardType.SYNC_ERROR) {
+            sheet.addOption(R.drawable.ic_otp_eye_off, R.string.hide_permanently, () -> {
+                switch (type) {
+                    case BACKUP_ERROR:
+                        _prefs.setIsBackupErrorCardEnabled(false);
+                        break;
+                    case BACKUP_REMINDER:
+                        _prefs.setIsBackupReminderEnabled(false);
+                        break;
+                    case PLAINTEXT_WARNING:
+                        _prefs.setIsPlaintextBackupWarningDisabled(true);
+                        break;
+                }
+                updateErrorCard();
+            });
+        }
+        sheet.show();
     }
 
     private void showPlaintextExportWarningOptions() {

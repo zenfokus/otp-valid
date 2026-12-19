@@ -1,6 +1,6 @@
 # Passphrase und Cloud-Sync
 
-Stand: Etappe 0/3 Plan fertig · Entscheidungen 1–10 nach Empfehlung freigegeben, 2026-12-18 · nächster Schritt: Paket A1
+Stand: Etappe 2/3 Bau fertig · 2026-12-19 · nächster Schritt: Review
 
 Feature-Notizen: `work/features/wiederherstellungs-passphrase.md`, `work/features/cloud-sync.md`.
 

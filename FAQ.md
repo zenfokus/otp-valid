@@ -86,6 +86,22 @@ Another common setup is to configure Aegis to back up to a folder on local
 storage of your device and then have a separate app (like
 [Syncthing](https://syncthing.net/)) sync that folder anywhere you want.
 
+### How do I set up cloud sync (e.g. with Nextcloud)?
+
+In **Settings -> Backups -> Cloud sync**, turn on **Cloud sync**, confirm your
+vault password (a strong password or passphrase is required), and choose a
+target file in your cloud provider app (such as Nextcloud) via Android's file
+picker. OTP Valid pushes the encrypted vault file there automatically on save;
+there are no OTP Valid servers, and anyone who has the file and your password or
+recovery passphrase can open the vault.
+
+### What happens if I forget my password while cloud sync is enabled?
+
+If you set up a 12-word recovery passphrase in **Settings -> Security**, you
+can unlock the vault with it, because the recovery slot is included in the
+synced vault file. Without your password or recovery passphrase, the encrypted
+sync file cannot be opened.
+
 ### Are the recovery codes of my accounts included in backups?
 
 Yes. The recovery codes you store with an account in OTP Valid are part of the

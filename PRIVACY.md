@@ -44,6 +44,17 @@ browser. The app itself sends nothing when you tap them.
 - Exports are written only where you save them. Unencrypted exports contain your
   secrets in plain text; keep them safe.
 
+## Cloud sync (optional)
+
+- Cloud sync is off by default and has no servers of its own.
+- When enabled, OTP Valid writes only the encrypted vault file to the file you
+  choose in your cloud provider app (via Android Storage Access Framework).
+- Your keys and passwords never leave the device. The synced file includes your
+  recovery slot (if set), so anyone who has both the file and your password or
+  recovery passphrase can open the vault.
+- Your cloud provider sees the encrypted file, its size, timestamps, and your
+  IP address through its own app according to its privacy policy.
+
 ## Permissions
 
 - Camera: to scan QR codes. Images are processed on the device and not saved.
