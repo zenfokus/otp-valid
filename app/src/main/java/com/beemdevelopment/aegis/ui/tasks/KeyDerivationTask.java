@@ -5,15 +5,18 @@ import android.content.Context;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.crypto.CryptoUtils;
 import com.beemdevelopment.aegis.crypto.SCryptParameters;
+import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.vault.slots.PasswordSlot;
 
 import javax.crypto.SecretKey;
 
 public class KeyDerivationTask extends ProgressDialogTask<KeyDerivationTask.Params, KeyDerivationTask.Result> {
-    private Callback _cb;
+    private final Context _context;
+    private final Callback _cb;
 
     public KeyDerivationTask(Context context, Callback cb) {
         super(context, context.getString(R.string.encrypting_vault));
+        _context = context;
         _cb = cb;
     }
 
@@ -22,22 +25,24 @@ public class KeyDerivationTask extends ProgressDialogTask<KeyDerivationTask.Para
         setPriority();
 
         Params params = args[0];
-        byte[] salt = CryptoUtils.generateSalt();
-        SCryptParameters scryptParams = new SCryptParameters(
-                CryptoUtils.CRYPTO_SCRYPT_N,
-                CryptoUtils.CRYPTO_SCRYPT_r,
-                CryptoUtils.CRYPTO_SCRYPT_p,
-                salt
-        );
+        SCryptParameters scryptParams = CryptoUtils.createNewSCryptParameters();
 
         PasswordSlot slot = params.getSlot();
-        SecretKey key = slot.deriveKey(params.getPassword(), scryptParams);
-        return new Result(slot, key);
+        try {
+            SecretKey key = slot.deriveKey(params.getPassword(), scryptParams);
+            return new Result(slot, key);
+        } catch (OutOfMemoryError e) {
+            return new Result(slot, null, e);
+        }
     }
 
     @Override
     protected void onPostExecute(Result result) {
         super.onPostExecute(result);
+        if (result.getError() != null) {
+            Dialogs.showErrorDialog(_context, R.string.enable_encryption_error, result.getError().toString());
+            return;
+        }
         _cb.onTaskFinished(result.getSlot(), result.getKey());
     }
 
@@ -60,12 +65,18 @@ public class KeyDerivationTask extends ProgressDialogTask<KeyDerivationTask.Para
     }
 
     public static class Result {
-        private PasswordSlot _slot;
-        private SecretKey _key;
+        private final PasswordSlot _slot;
+        private final SecretKey _key;
+        private final Throwable _error;
 
         public Result(PasswordSlot slot, SecretKey key) {
+            this(slot, key, null);
+        }
+
+        public Result(PasswordSlot slot, SecretKey key, Throwable error) {
             _slot = slot;
             _key = key;
+            _error = error;
         }
 
         public PasswordSlot getSlot() {
@@ -74,6 +85,10 @@ public class KeyDerivationTask extends ProgressDialogTask<KeyDerivationTask.Para
 
         public SecretKey getKey() {
             return _key;
+        }
+
+        public Throwable getError() {
+            return _error;
         }
     }
 
