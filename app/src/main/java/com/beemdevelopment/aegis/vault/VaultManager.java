@@ -6,6 +6,8 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
@@ -20,10 +22,14 @@ import com.beemdevelopment.aegis.crypto.KeyStoreHandleException;
 import com.beemdevelopment.aegis.database.AuditLogRepository;
 import com.beemdevelopment.aegis.services.NotificationService;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.vault.slots.SlotList;
+import com.beemdevelopment.aegis.vault.sync.SyncCanonical;
+import com.beemdevelopment.aegis.vault.sync.SyncPolicy;
 import com.beemdevelopment.aegis.vault.sync.VaultSyncManager;
 import com.beemdevelopment.aegis.widgets.PinnedWidget;
 
-import java.io.ByteArrayOutputStream;
+import org.json.JSONObject;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -96,9 +102,8 @@ public class VaultManager {
             startNotificationService();
         }
 
-        if (_prefs.isSyncEnabled() && _prefs.isSyncDirty()) {
-            scheduleSyncPush();
-        }
+        lastSyncPull = android.os.SystemClock.elapsedRealtime();
+        scheduleSync();
         return getVault();
     }
 
@@ -112,6 +117,7 @@ public class VaultManager {
      * @param userInitiated whether or not the user initiated the lock in MainActivity.
      */
     public void lock(boolean userInitiated) {
+        _sync.cancel();
         _repo = null;
 
         for (LockListener listener : _lockListeners) {
@@ -144,7 +150,10 @@ public class VaultManager {
         stopNotificationService();
     }
 
+    private long localVersion;
+
     public void save() throws VaultRepositoryException {
+        localVersion++;
         getVault().save();
     }
 
@@ -168,11 +177,7 @@ public class VaultManager {
             }
 
             if (_prefs.isSyncEnabled()) {
-                try {
-                    scheduleSyncPush();
-                } catch (VaultRepositoryException e) {
-                    _prefs.setSyncLastResult(new Preferences.BackupResult(e));
-                }
+                scheduleSync();
             }
         }
 
@@ -210,17 +215,89 @@ public class VaultManager {
     }
 
     public void scheduleSyncPush() throws VaultRepositoryException {
-        if (!new com.beemdevelopment.aegis.vault.sync.SyncPolicy()
+        if (!new SyncPolicy()
                 .checkVault(getVault().isEncryptionEnabled(), getVault().getCredentials()).isAllowed()) {
             _prefs.setSyncDirty(true);
             _prefs.setSyncLastResult(new Preferences.BackupResult(
                     new IllegalStateException(_context.getString(R.string.sync_policy_push_blocked))));
             return;
         }
-        ByteArrayOutputStream outStream = new ByteArrayOutputStream();
-        _repo.export(outStream);
-        _sync.schedulePush(outStream.toByteArray());
+        scheduleSync();
     }
+
+    public void scheduleSync() { scheduleSync(false); }
+
+    public void scheduleSyncOverwrite() { scheduleSync(true); }
+
+    private void scheduleSync(boolean allowRepair) {
+        if (!isVaultLoaded() || !getVault().isEncryptionEnabled() || !_prefs.isSyncEnabled()) { return; }
+        final VaultRepository original = _repo;
+        Handler main = new Handler(Looper.getMainLooper());
+        _sync.scheduleSync(new VaultSyncManager.CycleHandler() {
+            public void finished() {
+                main.post(() -> {
+                    if (_repo == original) {
+                        for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
+                    }
+                });
+            }
+            public java.util.concurrent.CompletableFuture<VaultSyncManager.Snapshot> snapshot(
+                    java.util.function.BooleanSupplier valid) {
+                java.util.concurrent.CompletableFuture<VaultSyncManager.Snapshot> result =
+                        new java.util.concurrent.CompletableFuture<>();
+                main.post(() -> {
+                    try {
+                        result.complete(valid.getAsBoolean() && _repo == original
+                                ? new VaultSyncManager.Snapshot(_repo.snapshotForSync(),
+                                _repo.getCredentials(), localVersion) : null);
+                    } catch (Throwable e) { result.completeExceptionally(e); }
+                });
+                return result;
+            }
+            public java.util.concurrent.CompletableFuture<Boolean> apply(
+                    VaultSyncManager.Snapshot snapshot, JSONObject merged,
+                    VaultFileCredentials credentials, java.util.function.BooleanSupplier valid) {
+                java.util.concurrent.CompletableFuture<Boolean> result =
+                        new java.util.concurrent.CompletableFuture<>();
+                main.post(() -> {
+                    try {
+                        if (!valid.getAsBoolean() || _repo != original
+                                || snapshot.version != localVersion
+                                || !SyncCanonical.hash(snapshot.content).equals(SyncCanonical.hash(_repo.snapshotForSync()))
+                                || !SyncCanonical.slotsHash(snapshot.credentials.syncable().getSlots()).equals(
+                                        SyncCanonical.slotsHash(_repo.getCredentials().syncable().getSlots()))) {
+                            result.complete(false);
+                            return;
+                        }
+                        if (SyncCanonical.hash(snapshot.content).equals(SyncCanonical.hash(merged))
+                                && SyncCanonical.slotsHash(snapshot.credentials.syncable().getSlots()).equals(
+                                SyncCanonical.slotsHash(credentials.syncable().getSlots()))) {
+                            result.complete(true);
+                            return;
+                        }
+                        _repo.replaceContents(merged, credentials);
+                        save();
+                        if (_prefs.isBackupsEnabled()) { scheduleBackup(); }
+                        for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
+                        result.complete(true);
+                    } catch (Throwable e) { result.completeExceptionally(e); }
+                });
+                return result;
+            }
+        }, allowRepair);
+    }
+
+    private long lastSyncPull = -30000;
+    public void scheduleSyncPull() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now - lastSyncPull < 30000) { return; }
+        lastSyncPull = now;
+        scheduleSync();
+    }
+
+    private final List<Runnable> _syncListeners = new ArrayList<>();
+    public void registerSyncListener(Runnable listener) { _syncListeners.add(listener); }
+    public void unregisterSyncListener(Runnable listener) { _syncListeners.remove(listener); }
 
     public boolean isAutoLockEnabled(int autoLockType) {
         return _prefs.isAutoLockTypeEnabled(autoLockType)

@@ -418,3 +418,70 @@ Example:
     "name": "Personal"
 }
 ```
+
+#### Sync metadata
+
+Cloud sync files add an optional `sync` object beside `entries` in the encrypted
+vault content. It is authenticated by the existing vault encryption and is not
+stored in the regular local vault model. Normal backup exports remain unchanged.
+
+| Field | Type | Meaning |
+|:------|:-----|:--------|
+| `v` | integer | Sync format version, currently 1; unsupported versions block sync. |
+| `rev` | integer | Maximum parent revision plus one; legacy files start at revision 0. |
+| `id` | UUID string | New random identity for each write. |
+| `ancestors` | UUID array | At most 32 distinct ancestors, newest first. |
+| `slots_hash` | hex string | SHA-256 of canonical header slots, sorted by UUID. |
+| `tombstones` | object array | Deletion markers: `uuid`, `kind`, `h`, `at`. |
+
+Canonical JSON sorts object keys recursively and contains no insignificant
+whitespace. Slot array order is normalized by UUID. The hash is checked after
+decryption and before accepting header slots, including when a file matches the
+stored base hash. A mismatched hash blocks both pull and push.
+
+Sync exports contain **all password slots**, including regular, backup and
+recovery slots. Biometric and other device-local slots are omitted. Normal backup
+exports still omit regular password slots when a backup password exists.
+
+##### Current sync workflow (B6)
+
+Unlocking starts a full sync cycle. Resuming the main activity triggers it at
+most once per 30 seconds; saving and “Sync now” also schedule a cycle. The main
+thread captures detached content, credentials and a local version. Background
+work reads, decrypts and validates the remote before three-way merging content
+and, for authenticated fast-forwards only, password slots. Local biometric slots
+survive. The main thread accepts results only for the same unlocked repository,
+version, content and slots, saves the result and schedules enabled backups.
+
+Every write follows a second remote read and byte comparison. A changed remote
+or rejected local version restarts with a fresh snapshot, at most three attempts
+per cycle. Exhaustion keeps dirty set. SAF has no atomic compare-and-swap; writes
+after the last comparison can still fork and are merged in a later cycle.
+A successful read-back is required before committing a new basis. New local
+changes after application remain local and keep the cycle dirty.
+
+Encrypted basis files live in `filesDir/sync/base-<id>.json` (three snapshots).
+`pending.json` holds an attempted write. An exact, validated remote match recovers
+that pending write as a basis. Malformed outer JSON/Base64 with a validated local
+pending file is repaired against the basis. Without pending, three failures
+show a confirmation to replace the incomplete file with local content. This
+action still reads first and never bypasses authentication or header checks.
+Empty files are initialized from local content. Legacy sync files become a
+revision-zero basis only when matching the previously stored hash. Clearing sync
+state removes snapshots, pending, counters, notices and success preferences.
+
+Rollback content and slots are never adopted: the local vault is rewritten once
+per cycle and a notice appears. Three consecutive rollback cycles identify an
+obsolete provider cache. Authentication failures, unsupported versions and
+header hash mismatches block writes. Offline read failures retain dirty and
+report an error only after 24 hours without success; permission errors report
+immediately.
+
+##### Sync in everyday use
+
+Use Settings → Backups → Cloud sync → Sync now to start a cycle manually.
+The conflict card opens the “Sync-Konflikte” group; resolve or remove copies
+there. A parallel password-change notice means both new passwords remain valid.
+Rollback notices explain automatic restoration of the local vault to the cloud.
+Incomplete files without pending require explicit confirmation on the error
+card. Joining another vault remains a separate feature (B7).

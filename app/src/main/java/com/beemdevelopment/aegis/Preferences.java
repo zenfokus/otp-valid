@@ -732,7 +732,12 @@ public class Preferences {
                 // Permission may already have been revoked by the provider.
             }
         }
-        _prefs.edit().putString("pref_sync_uri", uri == null ? null : uri.toString()).apply();
+        SharedPreferences.Editor editor = _prefs.edit()
+                .putString("pref_sync_uri", uri == null ? null : uri.toString());
+        if (!java.util.Objects.equals(oldUri, uri)) {
+            editor.putString("pref_sync_session_id", uri == null ? null : java.util.UUID.randomUUID().toString());
+        }
+        editor.apply();
     }
 
     public boolean isSyncEnabled() {
@@ -757,7 +762,9 @@ public class Preferences {
     }
 
     public void setSyncLastResult(@Nullable BackupResult res) {
-        String json = res == null ? null : res.toJson();
+        String json = res == null ? null : new BackupResult(res._time,
+                res._error == null ? null : res._errorClass + ": Sync failed",
+                res._isPermissionError).toJson();
         _prefs.edit().putString("pref_sync_last_result", json).apply();
     }
 
@@ -774,14 +781,39 @@ public class Preferences {
         }
     }
 
+    public String getSyncSessionId() { return _prefs.getString("pref_sync_session_id", null); }
+
+    public java.io.File getSyncDirectory() {
+        return new java.io.File(_syncContext.getFilesDir(), "sync");
+    }
+
+    public String getSyncBaseId() { return _prefs.getString("pref_sync_base_id", null); }
+    public void setSyncBaseId(String id) { _prefs.edit().putString("pref_sync_base_id", id).apply(); }
+    public long getSyncLastSuccess() { return _prefs.getLong("pref_sync_last_success", 0); }
+    public void setSyncLastSuccess(long time) { _prefs.edit().putLong("pref_sync_last_success", time).apply(); }
+    public int getSyncRollbacks() { return _prefs.getInt("pref_sync_rollbacks", 0); }
+    public void setSyncRollbacks(int count) { _prefs.edit().putInt("pref_sync_rollbacks", count).apply(); }
+    public int getSyncConflicts() { return _prefs.getInt("pref_sync_conflicts", 0); }
+    public void setSyncConflicts(int count) { _prefs.edit().putInt("pref_sync_conflicts", count).apply(); }
+    public String getSyncNotice() { return _prefs.getString("pref_sync_notice", null); }
+    public void setSyncNotice(String notice) { _prefs.edit().putString("pref_sync_notice", notice).apply(); }
+
     public void clearSyncState() {
-        setSyncUri(null);
-        _prefs.edit()
-                .remove("pref_sync_uri")
-                .remove("pref_sync_base_hash")
-                .remove("pref_sync_dirty")
-                .remove("pref_sync_last_result")
-                .apply();
+        synchronized (com.beemdevelopment.aegis.vault.sync.SyncBaseStore.class) {
+            setSyncUri(null);
+            com.beemdevelopment.aegis.vault.sync.SyncBaseStore.clear(getSyncDirectory());
+            _prefs.edit()
+                    .remove("pref_sync_uri")
+                    .remove("pref_sync_base_hash")
+                    .remove("pref_sync_dirty")
+                    .remove("pref_sync_session_id")
+                    .remove("pref_sync_base_id")
+                    .remove("pref_sync_last_success")
+                    .remove("pref_sync_conflicts")
+                    .remove("pref_sync_notice").remove("pref_sync_rollbacks")
+                    .remove("pref_sync_last_result")
+                    .apply();
+        }
     }
 
     public void setIsBackupReminderNeeded(boolean needed) {
@@ -887,16 +919,24 @@ public class Preferences {
         private final Date _time;
         private boolean _isBuiltIn;
         private final String _error;
+        private String _errorClass;
         private final boolean _isPermissionError;
 
         public BackupResult(@Nullable Exception e) {
             this(new Date(), e == null ? null : e.toString(),
                     e instanceof VaultBackupPermissionException || e instanceof SyncPermissionException);
+            _errorClass = e == null ? null : e.getClass().getName();
+        }
+
+        public static BackupResult syncFailure(Throwable e) {
+            return new BackupResult(new Date(), e.getClass().getName() + ": Sync failed",
+                    e instanceof SyncPermissionException);
         }
 
         private BackupResult(Date time, @Nullable String error, boolean isPermissionError) {
             _time = time;
             _error = error;
+            _errorClass = error == null ? null : error.split(":", 2)[0];
             _isPermissionError = isPermissionError;
         }
 

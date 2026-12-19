@@ -42,7 +42,7 @@ public class SyncPolicy {
     }
 
     /**
-     * Checks whether the vault's encryption state and exportable password slots meet sync requirements.
+     * Checks whether the vault's encryption state and all password slots meet sync requirements.
      */
     public Status checkVault(boolean encryptionEnabled, @Nullable VaultFileCredentials creds) {
         if (!encryptionEnabled || creds == null) {
@@ -53,8 +53,7 @@ public class SyncPolicy {
     }
 
     public Status checkSlots(SlotList slots) {
-        SlotList exportable = slots.exportable();
-        List<PasswordSlot> passwordSlots = exportable.findAll(PasswordSlot.class);
+        List<PasswordSlot> passwordSlots = slots.findAll(PasswordSlot.class);
         if (passwordSlots.isEmpty()) {
             return Status.NO_PASSWORD_SLOT;
         }

@@ -80,11 +80,18 @@ public class SlotList extends UUIDMap<Slot> {
         return find(type) != null;
     }
 
+    /** Returns all password slots, including recovery; excludes device-local slots. */
+    public SlotList syncable() {
+        SlotList slots = new SlotList();
+        for (Slot slot : this) {
+            if (slot instanceof PasswordSlot) { slots.add(slot); }
+        }
+        return slots;
+    }
+
     /**
-     * Returns a copy of this SlotList that is suitable for exporting.
-     * Strips biometric slots.
-     * In case there's a backup password slot, any regular password slots are stripped.
-     * Recovery password slots are always kept.
+     * Returns slots suitable for normal backups. Strips biometric slots and, when a
+     * backup password exists, regular password slots. Recovery slots are retained.
      */
     public SlotList exportable() {
         boolean hasBackupSlots = false;

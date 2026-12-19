@@ -8,8 +8,6 @@ import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.beemdevelopment.aegis.util.IOUtils;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -35,8 +33,21 @@ public class SafSyncTarget implements SyncTarget {
             if (inStream == null) {
                 throw new IOException("openInputStream returned null");
             }
-            return IOUtils.readAll(inStream);
+            return readLimited(inStream);
         }
+    }
+
+    static final int MAX_BYTES = 64 * 1024 * 1024;
+
+    static byte[] readLimited(InputStream input) throws IOException {
+        java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        int count;
+        while ((count = input.read(buffer)) != -1) {
+            if (count > MAX_BYTES - output.size()) { throw new IOException("Cloud file exceeds 64 MB"); }
+            output.write(buffer, 0, count);
+        }
+        return output.toByteArray();
     }
 
     @Override

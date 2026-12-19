@@ -1,285 +1,449 @@
 package com.beemdevelopment.aegis.vault.sync;
 
-import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
-
+import static org.junit.Assert.*;
 import android.content.Context;
 import android.net.Uri;
-
 import androidx.test.core.app.ApplicationProvider;
-
 import com.beemdevelopment.aegis.Preferences;
-import com.beemdevelopment.aegis.crypto.CryptoUtils;
-import com.beemdevelopment.aegis.crypto.MasterKey;
-import com.beemdevelopment.aegis.crypto.SCryptParameters;
-import com.beemdevelopment.aegis.vault.Vault;
-import com.beemdevelopment.aegis.vault.VaultFile;
-import com.beemdevelopment.aegis.vault.VaultFileCredentials;
-import com.beemdevelopment.aegis.vault.VaultFileException;
-import com.beemdevelopment.aegis.vault.slots.PasswordSlot;
-import com.beemdevelopment.aegis.vault.slots.SlotException;
-import com.beemdevelopment.aegis.vault.slots.SlotList;
-
-import org.junit.Before;
-import org.junit.Test;
+import com.beemdevelopment.aegis.crypto.*;
+import com.beemdevelopment.aegis.vault.*;
+import com.beemdevelopment.aegis.vault.slots.*;
+import org.json.*;
+import org.junit.*;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
-
 import java.io.IOException;
-import java.util.Collections;
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.TimeUnit;
-
+import java.util.*;
+import java.util.concurrent.*;
 import javax.crypto.Cipher;
 import javax.crypto.SecretKey;
 
 @RunWith(RobolectricTestRunner.class)
+@org.robolectric.annotation.LooperMode(org.robolectric.annotation.LooperMode.Mode.PAUSED)
 public class VaultSyncManagerTest {
-    private Preferences _prefs;
-    private FakeSyncTarget _fakeTarget;
-    private VaultSyncManager _syncManager;
+    private Preferences prefs;
+    private SyncBaseStore store;
+    private FakeSyncTarget target;
+    private VaultSyncManager manager;
+    private VaultFileCredentials creds;
+    private JSONObject local;
+    private int applied;
+    private Context context;
 
-    @Before
-    public void setUp() {
-        Context context = ApplicationProvider.getApplicationContext();
-        _prefs = new Preferences(context);
-        _prefs.clearSyncState();
-        _fakeTarget = new FakeSyncTarget();
-        _syncManager = new VaultSyncManager(_prefs, new DirectExecutorService(), uri -> _fakeTarget);
+    @Before public void setup() throws Exception {
+        context = ApplicationProvider.getApplicationContext();
+        prefs = new Preferences(context);
+        prefs.clearSyncState();
+        prefs.setSyncUri(Uri.parse("content://sync/vault"));
+        store = new SyncBaseStore(prefs);
+        target = new FakeSyncTarget();
+        manager = new VaultSyncManager(prefs, new DirectExecutor(), uri -> target);
+        creds = credentials();
+        local = new Vault().toJson();
     }
 
-    @Test
-    public void testPushSkippedWhenSyncDisabled() throws VaultFileException {
-        byte[] encryptedBytes = createEncryptedVaultBytes();
-        _syncManager.schedulePush(encryptedBytes);
-
-        assertEquals(0, _fakeTarget.writeCount);
-        assertFalse(_prefs.isSyncDirty());
-        assertNull(_prefs.getSyncLastResult());
+    private static VaultFileCredentials credentials() throws Exception {
+        VaultFileCredentials creds = new VaultFileCredentials();
+        PasswordSlot slot = new PasswordSlot();
+        SCryptParameters params = new SCryptParameters(CryptoUtils.CRYPTO_SCRYPT_N_NEW,
+                CryptoUtils.CRYPTO_SCRYPT_r, CryptoUtils.CRYPTO_SCRYPT_p, CryptoUtils.generateSalt());
+        SecretKey key = slot.deriveKey("correct-horse-battery-staple".toCharArray(), params);
+        Cipher cipher = CryptoUtils.createEncryptCipher(key);
+        slot.setKey(creds.getKey(), cipher);
+        creds.getSlots().add(slot);
+        return creds;
     }
 
-    @Test
-    public void testPushRefusesUnencryptedVault() {
-        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
-        VaultFile plain = new VaultFile();
-        plain.setContent(new Vault().toJson());
-
-        _syncManager.schedulePush(plain.toBytes());
-
-        assertEquals(0, _fakeTarget.writeCount);
-        assertTrue(_prefs.isSyncDirty());
-        Preferences.BackupResult result = _prefs.getSyncLastResult();
-        assertNotNull(result);
-        assertFalse(result.isSuccessful());
+    private SyncMeta next(SyncMeta parent) throws Exception {
+        return SyncMeta.next(parent, null, SyncCanonical.slotsHash(creds.syncable().getSlots()),
+                Collections.emptyList(), 1);
+    }
+    private byte[] bytes(JSONObject content, SyncMeta meta) throws Exception {
+        return VaultRepository.encodeForSync(content, meta, creds);
+    }
+    private SyncMeta base() throws Exception {
+        SyncMeta meta = next(null);
+        target.stored = bytes(local, meta);
+        store.commit(target.stored, meta);
+        return meta;
+    }
+    private void blocked() {
+        assertEquals(0, target.writes);
+        assertTrue(prefs.isSyncDirty());
+        assertFalse(prefs.getSyncLastResult().isSuccessful());
+    }
+    private RemoteState inspect() throws Exception {
+        return RemoteState.inspect(target.stored, store.current(), creds, store);
     }
 
-    @Test
-    public void testPushSuccessUpdatesHashAndClearsDirty() throws VaultFileException {
-        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
-        byte[] encryptedBytes = createEncryptedVaultBytes();
-
-        _syncManager.schedulePush(encryptedBytes);
-
-        assertEquals(1, _fakeTarget.writeCount);
-        assertArrayEquals(encryptedBytes, _fakeTarget.stored);
-        assertEquals(VaultSyncManager.sha256Hex(encryptedBytes), _prefs.getSyncBaseHash());
-        assertFalse(_prefs.isSyncDirty());
-        Preferences.BackupResult result = _prefs.getSyncLastResult();
-        assertNotNull(result);
-        assertTrue(result.isSuccessful());
+    @Test public void ringKeepsThreeAndPendingIsEncrypted() throws Exception {
+        SyncMeta meta = base();
+        for (int i = 0; i < 5; i++) { meta = next(meta); store.commit(bytes(local, meta), meta); }
+        assertEquals(3, prefs.getSyncDirectory().listFiles((dir, name) -> name.endsWith(".json")).length);
+        store.stage(target.stored); assertArrayEquals(target.stored, store.pending());
     }
 
-    @Test
-    public void testPushReadBackMismatchErrorKeepsDirty() throws VaultFileException {
-        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
-        _prefs.setSyncBaseHash("previous-hash");
-        _fakeTarget.nextWriteException = new IOException("Sync write verification failed: read-back hash mismatch");
-        byte[] encryptedBytes = createEncryptedVaultBytes();
-
-        _syncManager.schedulePush(encryptedBytes);
-
-        assertEquals(2, _fakeTarget.writeCount);
-        assertEquals("previous-hash", _prefs.getSyncBaseHash());
-        assertTrue(_prefs.isSyncDirty());
-        Preferences.BackupResult result = _prefs.getSyncLastResult();
-        assertNotNull(result);
-        assertFalse(result.isSuccessful());
-        assertFalse(result.isPermissionError());
+    @Test public void clearSyncStateRemovesAllFilesAndPrefs() throws Exception {
+        base(); store.stage(target.stored); prefs.setSyncNotice("rollback"); prefs.setSyncConflicts(2); prefs.setSyncLastSuccess(42);
+        prefs.clearSyncState(); assertFalse(prefs.getSyncDirectory().exists()); assertNull(prefs.getSyncBaseId());
+        assertNull(prefs.getSyncBaseHash()); assertNull(prefs.getSyncNotice()); assertEquals(0, prefs.getSyncLastSuccess());
+        assertEquals(0, prefs.getSyncConflicts()); assertNull(prefs.getSyncUri());
     }
 
-    @Test
-    public void testPushPermissionErrorFlagged() throws VaultFileException {
-        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
-        _fakeTarget.nextWriteException = new SyncPermissionException("No persisted URI permissions");
-        byte[] encryptedBytes = createEncryptedVaultBytes();
-
-        _syncManager.schedulePush(encryptedBytes);
-
-        Preferences.BackupResult result = _prefs.getSyncLastResult();
-        assertNotNull(result);
-        assertFalse(result.isSuccessful());
-        assertTrue(result.isPermissionError());
+    @Test public void syncableKeepsAllPasswordsBackupStillFilters() throws Exception {
+        PasswordSlot regular = (PasswordSlot) creds.getSlots().iterator().next();
+        PasswordSlot backup = new PasswordSlot(); backup.setIsBackup(true);
+        PasswordSlot recovery = new PasswordSlot(); recovery.setIsRecovery(true);
+        creds.getSlots().add(backup); creds.getSlots().add(recovery);
+        assertNotNull(creds.syncable().getSlots().getByUUID(regular.getUUID()));
+        assertFalse(creds.exportable().getSlots().has(regular.getUUID()));
+        assertEquals(3, creds.syncable().getSlots().findAll(PasswordSlot.class).size());
+    }
+    @Test public void repositoryExportContainsSyncAndAllPasswordSlots() throws Exception {
+        PasswordSlot backup = (PasswordSlot) credentials().getSlots().iterator().next(); backup.setIsBackup(true);
+        PasswordSlot recovery = (PasswordSlot) credentials().getSlots().iterator().next(); recovery.setIsRecovery(true);
+        creds.getSlots().add(backup); creds.getSlots().add(recovery);
+        VaultRepository repository = new VaultRepository(context, new Vault(), creds);
+        SyncMeta meta = next(null);
+        VaultFile exported = VaultFile.fromBytes(repository.exportForSync(meta, creds));
+        assertEquals(3, exported.getHeader().getSlots().findAll(PasswordSlot.class).size());
+        assertEquals(meta.getId(), RemoteState.metadata(exported.getContent(creds)).getId());
+        java.io.ByteArrayOutputStream normal = new java.io.ByteArrayOutputStream(); repository.export(normal);
+        assertEquals(2, VaultFile.fromBytes(normal.toByteArray()).getHeader().getSlots().findAll(PasswordSlot.class).size());
     }
 
-    @Test
-    public void testQueuedPushDiscardsOldTarget() throws VaultFileException {
-        java.util.ArrayList<Runnable> queue = new java.util.ArrayList<>();
-        _syncManager = new VaultSyncManager(_prefs, new DirectExecutorService() {
-            @Override
-            public void execute(Runnable command) { queue.add(command); }
-        }, uri -> _fakeTarget);
-        _prefs.setSyncUri(Uri.parse("content://sync/old"));
-        _syncManager.schedulePush(createEncryptedVaultBytes());
-        _prefs.setSyncUri(Uri.parse("content://sync/new"));
-        queue.get(0).run();
-        assertEquals(0, _fakeTarget.writeCount);
-        assertTrue(_prefs.isSyncDirty());
+    private final List<Runnable> cycles = new ArrayList<>();
+    private void drainCycle() throws Exception {
+        Thread worker = new Thread(cycles.remove(0));
+        worker.start();
+        long deadline = System.currentTimeMillis() + 10000;
+        while (worker.isAlive() && System.currentTimeMillis() < deadline) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            worker.join(10);
+        }
+        assertFalse("Cycle hung", worker.isAlive());
     }
 
-    @Test
-    public void testOlderPushDoesNotClearNewerDirty() throws VaultFileException {
-        java.util.ArrayList<Runnable> queue = new java.util.ArrayList<>();
-        _syncManager = new VaultSyncManager(_prefs, new DirectExecutorService() {
-            @Override
-            public void execute(Runnable command) { queue.add(command); }
-        }, uri -> _fakeTarget);
-        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
-        byte[] bytes = createEncryptedVaultBytes();
-        _syncManager.schedulePush(bytes);
-        _syncManager.schedulePush(bytes);
-        queue.get(0).run();
-        assertTrue(_prefs.isSyncDirty());
-        queue.get(1).run();
-        assertFalse(_prefs.isSyncDirty());
+    private VaultManager prepareManagerPull() throws Exception {
+        SyncMeta b = base();
+        JSONObject remote = new JSONObject(local.toString()).put("icons_optimized", false);
+        target.stored = bytes(remote, next(b));
+        manager = new VaultSyncManager(prefs, new DirectExecutor() {
+            @Override public void execute(Runnable r) { cycles.add(r); }
+        }, uri -> target);
+        VaultManager vaults = new VaultManager(context, null);
+        org.robolectric.util.ReflectionHelpers.setField(vaults, "_sync", manager);
+        vaults.loadFrom(VaultFile.fromBytes(store.current()), creds);
+        return vaults;
+    }
+    @Test public void actualPullSavesVaultAndNotifiesList() throws Exception {
+        VaultManager vaults = prepareManagerPull();
+        int[] notifications = {0}; vaults.registerSyncListener(() -> notifications[0]++);
+        drainCycle();
+        assertFalse(vaults.getVault().areIconsOptimized()); assertTrue(notifications[0] >= 1);
+        assertArrayEquals(target.stored, store.current()); assertEquals(1, target.writes);
+        assertFalse(VaultRepository.readVaultFile(context).getContent(creds).getBoolean("icons_optimized"));
+    }
+    @Test public void actualPullPreservesEditsMadeWhileReading() throws Exception {
+        VaultManager vaults = prepareManagerPull();
+        VaultRepository original = vaults.getVault(); original.setIconsOptimized(false);
+        drainCycle();
+        assertSame(original, vaults.getVault()); assertFalse(vaults.getVault().areIconsOptimized());
+    }
+    @Test public void actualPullDoesNotUnlockLockedVault() throws Exception {
+        VaultManager vaults = prepareManagerPull(); vaults.lock(false);
+        drainCycle();
+        assertFalse(vaults.isVaultLoaded()); assertFalse(Arrays.equals(target.stored, store.current()));
+    }
+    @Test public void actualPullCancelledWhenTargetChanges() throws Exception {
+        VaultManager vaults = prepareManagerPull(); VaultRepository original = vaults.getVault();
+        prefs.setSyncUri(Uri.parse("content://sync/other"));
+        drainCycle();
+        assertSame(original, vaults.getVault());
     }
 
-    @Test
-    public void testTransientWriteFailureRetriesImmediately() throws VaultFileException {
-        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
-        _syncManager = new VaultSyncManager(_prefs, new DirectExecutorService(), uri -> new FakeSyncTarget() {
-            @Override
-            public void write(byte[] bytes) throws IOException {
-                _fakeTarget.writeCount++;
-                if (_fakeTarget.writeCount == 1) { throw new IOException("Partial write"); }
-                _fakeTarget.stored = bytes;
+    private void cycle(java.util.function.BooleanSupplier accept) {
+        manager.scheduleSync(new VaultSyncManager.CycleHandler() {
+            public CompletableFuture<VaultSyncManager.Snapshot> snapshot(java.util.function.BooleanSupplier valid) {
+                return CompletableFuture.completedFuture(valid.getAsBoolean()
+                        ? new VaultSyncManager.Snapshot(local, creds, 0) : null);
+            }
+            public CompletableFuture<Boolean> apply(VaultSyncManager.Snapshot original, JSONObject merged,
+                    VaultFileCredentials credentials, java.util.function.BooleanSupplier valid) {
+                applied++;
+                boolean ok = valid.getAsBoolean() && accept.getAsBoolean();
+                if (ok) { local = merged; creds = credentials; }
+                return CompletableFuture.completedFuture(ok);
             }
         });
-        _syncManager.schedulePush(createEncryptedVaultBytes());
-        assertEquals(2, _fakeTarget.writeCount);
-        assertFalse(_prefs.isSyncDirty());
-        assertTrue(_prefs.getSyncLastResult().isSuccessful());
+    }
+    @Test public void cycleInitialWriteReadsAndCommits() throws Exception {
+        cycle(() -> true);
+        assertEquals(1, target.writes); assertTrue(target.reads >= 3);
+        assertArrayEquals(target.stored, store.current()); assertFalse(prefs.isSyncDirty());
+    }
+    @Test public void cycleThreeLocalRacesLeaveDirty() {
+        cycle(() -> false);
+        assertEquals(3, applied); assertEquals(0, target.writes); assertTrue(prefs.isSyncDirty());
+    }
+    @Test public void cycleLockDuringApplyNeverWrites() {
+        cycle(() -> { manager.cancel(); return true; });
+        assertEquals(0, target.writes); assertTrue(prefs.isSyncDirty());
+    }
+    @Test public void cycleRollbackRewritesOnce() throws Exception {
+        SyncMeta b = base(); byte[] old = target.stored;
+        SyncMeta newer = next(b); store.commit(bytes(local, newer), newer); target.stored = old;
+        cycle(() -> true);
+        assertEquals(1, target.writes); assertEquals("rollback", prefs.getSyncNotice());
+        assertArrayEquals(target.stored, store.current());
+    }
+    @Test public void cycleInterruptedWriteRepairsPending() throws Exception {
+        base(); local.put("icons_optimized", false); target.corruptWrite = true; cycle(() -> true);
+        assertTrue(prefs.isSyncDirty()); assertNotNull(store.pending());
+        target.corruptWrite = false; cycle(() -> true);
+        assertFalse(prefs.isSyncDirty()); assertNull(store.pending());
+        assertArrayEquals(target.stored, store.current());
+    }
+    @Test public void cycleRemoteRaceRetriesWithoutBlindWrite() throws Exception {
+        base(); target.changeOnSecondRead = true; cycle(() -> true);
+        assertEquals(0, target.writes); assertTrue(prefs.isSyncDirty());
     }
 
-    @Test
-    public void testPushRefusesMissingPasswordSlot() throws VaultFileException {
-        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
-        VaultFile file = new VaultFile();
-        file.setContent(new Vault().toJson(),
-                new VaultFileCredentials(MasterKey.generate(), new SlotList()));
-        _syncManager.schedulePush(file.toBytes());
-        assertEquals(0, _fakeTarget.writeCount);
-        assertTrue(_prefs.isSyncDirty());
-        assertFalse(_prefs.getSyncLastResult().isSuccessful());
+    @Test public void cycleForeignKeyNeverWrites() throws Exception {
+        VaultFileCredentials foreign = credentials();
+        SyncMeta meta = SyncMeta.next(null, null, SyncCanonical.slotsHash(foreign.syncable().getSlots()),
+                Collections.emptyList(), 1);
+        target.stored = VaultRepository.encodeForSync(local, meta, foreign);
+        cycle(() -> true); blocked(); assertEquals(0, applied);
+    }
+    @Test public void cycleTamperedHeaderNeverWritesEvenWithPending() throws Exception {
+        base(); store.stage(target.stored);
+        JSONObject envelope = VaultFile.fromBytes(target.stored).toJson();
+        envelope.getJSONObject("header").put("slots", credentials().getSlots().toJson());
+        target.stored = envelope.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        cycle(() -> true); blocked(); assertEquals(0, applied);
+    }
+    @Test public void cycleIncompleteWithoutPendingRequiresExplicitAction() {
+        target.stored = new byte[]{'{'}; cycle(() -> true);
+        blocked(); assertEquals(3, target.reads);
+        assertTrue(prefs.getSyncLastResult().getError().contains("IncompleteRemoteException"));
+    }
+    @Test public void cycleReadFailureNeverWritesAndDefersOfflineNotice() {
+        prefs.setSyncLastSuccess(System.currentTimeMillis());
+        target.readException = new IOException("offline"); cycle(() -> true);
+        assertEquals(0, target.writes); assertTrue(prefs.isSyncDirty());
+        assertNull(prefs.getSyncLastResult()); assertEquals(3, target.reads);
+    }
+    @Test public void cycleLocalRaceRecapturesAndSucceeds() {
+        cycle(() -> applied > 1);
+        assertEquals(2, applied); assertEquals(1, target.writes); assertFalse(prefs.isSyncDirty());
+    }
+    @Test public void cycleRollbackReadbackFailureWritesOnlyOnce() throws Exception {
+        SyncMeta b = base(); byte[] old = target.stored;
+        SyncMeta newer = next(b); store.commit(bytes(local, newer), newer); target.stored = old;
+        target.afterWrite = () -> target.stored = old;
+        cycle(() -> true);
+        assertEquals(1, target.writes); assertTrue(prefs.isSyncDirty());
+        assertEquals(1, prefs.getSyncRollbacks());
+    }
+    @Test public void cycleValidRemoteRaceRestartsMerge() throws Exception {
+        SyncMeta b = base();
+        byte[] changed = bytes(new JSONObject(local.toString()).put("icons_optimized", false), next(b));
+        target.onRead = () -> { if (target.reads == 2) { target.stored = changed; } };
+        cycle(() -> true);
+        assertEquals(1, target.writes); assertEquals(2, applied);
+        assertFalse(local.getBoolean("icons_optimized"));
+        assertArrayEquals(target.stored, store.current());
+    }
+    @Test public void cycleEditAfterApplyRemainsDirty() throws Exception {
+        base(); local.put("icons_optimized", false); target.afterWrite = () -> {
+            try { local.put("icons_optimized", true); }
+            catch (JSONException e) { throw new RuntimeException(e); }
+        };
+        cycle(() -> true);
+        assertTrue(prefs.isSyncDirty()); assertTrue(local.getBoolean("icons_optimized"));
+        assertArrayEquals(target.stored, store.current());
     }
 
-    @Test
-    public void testPushRefusesWeakKdf() throws VaultFileException {
-        _prefs.setSyncUri(Uri.parse("content://sync/aegis.json"));
-        _syncManager.schedulePush(createEncryptedVaultBytes(CryptoUtils.CRYPTO_SCRYPT_N));
-        assertEquals(0, _fakeTarget.writeCount);
-        assertTrue(_prefs.isSyncDirty());
-        assertFalse(_prefs.getSyncLastResult().isSuccessful());
+    @Test public void actualCycleRejectsLocalVersionChangedDuringRead() throws Exception {
+        VaultManager vaults = prepareManagerPull();
+        target.onRead = () -> {
+            if (target.reads != 1) { return; }
+            CountDownLatch changed = new CountDownLatch(1);
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                try { vaults.getVault().setIconsOptimized(false); vaults.save(); }
+                catch (Exception e) { throw new RuntimeException(e); }
+                finally { changed.countDown(); }
+            });
+            try { assertTrue(changed.await(5, TimeUnit.SECONDS)); }
+            catch (InterruptedException e) { throw new RuntimeException(e); }
+        };
+        drainCycle();
+        assertFalse(vaults.getVault().areIconsOptimized());
+        assertTrue(target.reads >= 4); assertEquals(1, target.writes);
+    }
+    @Test public void cycleDeletionProducesAuthenticatedTombstone() throws Exception {
+        local = VaultMergerTest.vault(VaultMergerTest.entry(1)); base();
+        local = new Vault().toJson(); cycle(() -> true);
+        JSONObject written = VaultFile.fromBytes(target.stored).getContent(creds);
+        assertEquals(0, written.getJSONArray("entries").length());
+        assertEquals(VaultMergerTest.id(1), RemoteState.metadata(written).getTombstones().get(0).uuid.toString());
+    }
+    @Test public void cycleConflictUpdatesCardCount() throws Exception {
+        local = VaultMergerTest.vault(VaultMergerTest.entry(1)); SyncMeta b = base();
+        JSONObject remote = new JSONObject(local.toString());
+        remote.getJSONArray("entries").getJSONObject(0).put("note", "remote");
+        target.stored = bytes(remote, next(b));
+        local.getJSONArray("entries").getJSONObject(0).put("note", "local");
+        cycle(() -> true);
+        assertEquals(1, prefs.getSyncConflicts()); assertEquals(2, local.getJSONArray("entries").length());
+    }
+    @Test public void cycleBothPasswordChangesKeepBothAndNotify() throws Exception {
+        SyncMeta b = base(); VaultFileCredentials original = creds;
+        SlotList remoteSlots = new SlotList(); remoteSlots.add(credentials().getSlots().iterator().next());
+        VaultFileCredentials remoteCreds = new VaultFileCredentials(original.getKey(), remoteSlots);
+        SyncMeta remoteMeta = SyncMeta.next(b, null, SyncCanonical.slotsHash(remoteSlots), Collections.emptyList(), 1);
+        target.stored = VaultRepository.encodeForSync(local, remoteMeta, remoteCreds);
+        SlotList localSlots = new SlotList(); localSlots.add(credentials().getSlots().iterator().next());
+        creds = new VaultFileCredentials(original.getKey(), localSlots);
+        cycle(() -> true);
+        assertEquals(2, creds.getSlots().findAll(PasswordSlot.class).size());
+        assertEquals("password_both", prefs.getSyncNotice()); assertFalse(prefs.isSyncDirty());
     }
 
-    private static byte[] createEncryptedVaultBytes() throws VaultFileException {
-        return createEncryptedVaultBytes(CryptoUtils.CRYPTO_SCRYPT_N_NEW);
+    @Test public void cycleOlderCompletionCannotClearNewRequestDirty() {
+        List<Runnable> queued = new ArrayList<>();
+        manager = new VaultSyncManager(prefs, new DirectExecutor() {
+            public void execute(Runnable r) { queued.add(r); }
+        }, uri -> target);
+        cycle(() -> true);
+        target.afterWrite = () -> cycle(() -> true);
+        queued.remove(0).run();
+        assertEquals(1, queued.size()); assertTrue(prefs.isSyncDirty());
+        assertEquals(1, target.writes);
     }
 
-    private static byte[] createEncryptedVaultBytes(int n) throws VaultFileException {
+    @Test public void idleCycleKeepsBytesRevisionAndLocalVault() throws Exception {
+        SyncMeta before = base(); byte[] original = target.stored;
+        cycle(() -> true);
+        assertEquals(0, target.writes); assertArrayEquals(original, target.stored);
+        assertEquals(before.getRev(), inspect().meta.getRev()); assertFalse(prefs.isSyncDirty());
+    }
+    @Test public void restoredBackupEntrySurvivesNextCycle() throws Exception {
+        JSONObject backup = VaultMergerTest.vault(VaultMergerTest.entry(1));
+        local = backup; base(); local = new Vault().toJson(); cycle(() -> true);
+        local = backup; cycle(() -> true);
+        assertEquals(1, local.getJSONArray("entries").length());
+        assertTrue(inspect().meta.getTombstones().isEmpty());
+    }
+    @Test public void missingRemoteMetadataIsRollback() throws Exception {
+        base(); VaultFile file = new VaultFile(); file.setContent(local, creds); target.stored = file.toBytes();
+        assertEquals(RemoteState.Kind.ROLLBACK, inspect().kind);
+    }
+    @Test public void unrelatedEqualRevisionIsRollback() throws Exception {
+        base(); target.stored = bytes(local, next(null));
+        assertEquals(RemoteState.Kind.ROLLBACK, inspect().kind);
+    }
+    @Test public void workerErrorsBecomeSafeResultAndSyncCanBeDisabled() {
+        target.onRead = () -> { throw new StackOverflowError("SECRET"); };
+        cycle(() -> true); blocked();
+        assertFalse(prefs.getSyncLastResult().getError().contains("SECRET"));
+        prefs.clearSyncState(); assertNull(prefs.getSyncUri());
+    }
+
+    @Test public void forkUsesCommonPasswordSlots() throws Exception {
+        SyncMeta common = base();
+        SlotList replacement = new SlotList(); replacement.add(credentials().getSlots().iterator().next());
+        VaultFileCredentials remoteCreds = new VaultFileCredentials(creds.getKey(), replacement);
+        SyncMeta branch = next(common); store.commit(bytes(local, branch), branch);
+        SyncMeta remote = SyncMeta.next(common, null, SyncCanonical.slotsHash(replacement), Collections.emptyList(), 1);
+        target.stored = VaultRepository.encodeForSync(local, remote, remoteCreds);
+        assertEquals(RemoteState.Kind.FORK, inspect().kind);
+        cycle(() -> true);
+        assertEquals(SyncCanonical.slotsHash(replacement), SyncCanonical.slotsHash(creds.getSlots()));
+        assertFalse(prefs.isSyncDirty());
+    }
+    @Test public void unknownPasswordChangeBlocksWithoutAcknowledgingRemote() throws Exception {
+        SyncMeta b = base();
+        SlotList replacement = new SlotList(); replacement.add(credentials().getSlots().iterator().next());
+        VaultFileCredentials remoteCreds = new VaultFileCredentials(creds.getKey(), replacement);
+        SyncMeta unrelated = SyncMeta.next(null, null, SyncCanonical.slotsHash(replacement), Collections.emptyList(), 1);
+        SyncMeta remote = SyncMeta.next(unrelated, null, SyncCanonical.slotsHash(replacement), Collections.emptyList(), 1);
+        target.stored = VaultRepository.encodeForSync(local, remote, remoteCreds);
+        assertEquals(RemoteState.Kind.UNKNOWN, inspect().kind);
+        cycle(() -> true); blocked();
+        assertEquals(b.getId().toString(), prefs.getSyncBaseId());
+        assertEquals("slots_rejected", prefs.getSyncNotice());
+    }
+    @Test public void syncResultsNeverPersistExceptionText() {
+        prefs.setSyncLastResult(new Preferences.BackupResult(new IOException("SECRET")));
+        assertFalse(prefs.getSyncLastResult().getError().contains("SECRET"));
+    }
+
+    @Test public void actualIdleCycleDoesNotSaveOrBackup() throws Exception {
+        base();
+        manager = new VaultSyncManager(prefs, new DirectExecutor() {
+            public void execute(Runnable r) { cycles.add(r); }
+        }, uri -> target);
+        int[] calls = {0, 0};
+        VaultManager vaults = new VaultManager(context, null) {
+            @Override public void save() { calls[0]++; }
+            @Override public void scheduleBackup() { calls[1]++; }
+        };
+        org.robolectric.util.ReflectionHelpers.setField(vaults, "_sync", manager);
+        prefs.setIsBackupsEnabled(true);
         try {
-            VaultFileCredentials creds = new VaultFileCredentials(MasterKey.generate(), new SlotList());
-            PasswordSlot slot = new PasswordSlot();
-            SCryptParameters params = new SCryptParameters(
-                    n,
-                    CryptoUtils.CRYPTO_SCRYPT_r,
-                    CryptoUtils.CRYPTO_SCRYPT_p,
-                    CryptoUtils.generateSalt()
-            );
-            SecretKey key = slot.deriveKey("correct-horse-battery-staple".toCharArray(), params);
-            Cipher cipher = CryptoUtils.createEncryptCipher(key);
-            slot.setKey(creds.getKey(), cipher);
-            creds.getSlots().add(slot);
+            vaults.loadFrom(VaultFile.fromBytes(store.current()), creds);
+            VaultRepository original = vaults.getVault();
+            drainCycle();
+            assertSame(original, vaults.getVault());
+            assertEquals(0, calls[0]); assertEquals(0, calls[1]);
+            assertEquals(0, target.writes); assertFalse(prefs.isSyncDirty());
+        } finally { prefs.setIsBackupsEnabled(false); }
+    }
+    @Test public void outOfMemoryBecomesErrorCard() {
+        target.onRead = () -> { throw new OutOfMemoryError("SECRET"); };
+        cycle(() -> true); blocked();
+        assertTrue(prefs.getSyncLastResult().getError().contains("OutOfMemoryError"));
+        assertFalse(prefs.getSyncLastResult().getError().contains("SECRET"));
+    }
 
-            VaultFile file = new VaultFile();
-            file.setContent(new Vault().toJson(), creds.exportable());
-            return file.toBytes();
-        } catch (SlotException | java.security.GeneralSecurityException e) {
-            throw new RuntimeException(e);
-        }
+    @Test public void rejectedSlotsNeverBecomeAcknowledgedAncestor() throws Exception {
+        SyncMeta b = base();
+        SlotList empty = new SlotList();
+        VaultFileCredentials remoteCreds = new VaultFileCredentials(creds.getKey(), empty);
+        SyncMeta remote = SyncMeta.next(b, null, SyncCanonical.slotsHash(empty), Collections.emptyList(), 1);
+        VaultFile file = new VaultFile();
+        file.setContent(new JSONObject(local.toString()).put("sync", remote.toJson()), remoteCreds);
+        target.stored = file.toBytes();
+        cycle(() -> true); blocked();
+        assertEquals(b.getId().toString(), prefs.getSyncBaseId());
+        assertEquals("slots_rejected", prefs.getSyncNotice());
     }
 
     private static class FakeSyncTarget implements SyncTarget {
-        byte[] stored;
-        int writeCount;
-        IOException nextWriteException;
-
-        @Override
-        public byte[] read() {
-            return stored != null ? stored : new byte[0];
+        byte[] stored = new byte[0]; int reads, writes;
+        boolean corruptWrite, changeOnSecondRead;
+        IOException readException;
+        Runnable onRead, afterWrite;
+        public byte[] read() throws IOException {
+            reads++; if (onRead != null) { onRead.run(); }
+            if (readException != null) { throw readException; }
+            if (changeOnSecondRead && reads == 2) { stored = new byte[]{'{'}; }
+            return stored;
         }
-
-        @Override
-        public void write(byte[] data) throws IOException {
-            writeCount++;
-            if (nextWriteException != null) {
-                throw nextWriteException;
-            }
-            stored = data;
+        public void write(byte[] bytes) {
+            writes++; stored = corruptWrite ? new byte[]{'{'} : bytes;
+            if (afterWrite != null) { afterWrite.run(); }
         }
-
-        @Override
-        public String fingerprint() {
-            return stored != null ? VaultSyncManager.sha256Hex(stored) : null;
-        }
+        public String fingerprint() { return VaultSyncManager.sha256Hex(stored); }
     }
-
-    private static class DirectExecutorService extends AbstractExecutorService {
-        private boolean _shutdown;
-
-        @Override
-        public void shutdown() {
-            _shutdown = true;
-        }
-
-        @Override
-        public List<Runnable> shutdownNow() {
-            _shutdown = true;
-            return Collections.emptyList();
-        }
-
-        @Override
-        public boolean isShutdown() {
-            return _shutdown;
-        }
-
-        @Override
-        public boolean isTerminated() {
-            return _shutdown;
-        }
-
-        @Override
-        public boolean awaitTermination(long timeout, TimeUnit unit) {
-            return true;
-        }
-
-        @Override
-        public void execute(Runnable command) {
-            command.run();
-        }
+    private static class DirectExecutor extends AbstractExecutorService {
+        public void execute(Runnable r) { r.run(); }
+        public void shutdown() {}
+        public List<Runnable> shutdownNow() { return Collections.emptyList(); }
+        public boolean isShutdown() { return false; }
+        public boolean isTerminated() { return false; }
+        public boolean awaitTermination(long time, TimeUnit unit) { return true; }
     }
 }

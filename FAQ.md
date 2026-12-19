@@ -137,3 +137,8 @@ workaround, you can try extracting the ZIP archive on a computer, recreating it
 without a password and then importing that into Aegis. Another option is
 extracting the ZIP archive on a computer and importing the resulting
 Accounts.txt file into Aegis with the "Plain text" import option.
+
+### Does changing my password invalidate old cloud versions and backups?
+
+No. A password change replaces the password slot, not the master key.
+Old passwords still open old cloud versions and backups.

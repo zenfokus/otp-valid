@@ -9,9 +9,12 @@ import androidx.core.util.AtomicFile;
 import com.beemdevelopment.aegis.otp.GoogleAuthInfo;
 import com.beemdevelopment.aegis.util.Cloner;
 import com.beemdevelopment.aegis.util.IOUtils;
+import com.beemdevelopment.aegis.vault.sync.SyncCanonical;
+import com.beemdevelopment.aegis.vault.sync.SyncMeta;
 import com.beemdevelopment.aegis.widgets.PinnedWidget;
 import com.google.zxing.WriterException;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
@@ -24,6 +27,7 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -36,7 +40,7 @@ public class VaultRepository {
     public static final String FILENAME_PREFIX_EXPORT_HTML = "aegis-export-html";
 
     @NonNull
-    private final Vault _vault;
+    private Vault _vault;
 
     @Nullable
     private VaultFileCredentials _creds;
@@ -111,6 +115,43 @@ public class VaultRepository {
         }
 
         return new VaultRepository(context, vault, creds);
+    }
+
+    public void replaceContents(JSONObject content, VaultFileCredentials credentials) throws VaultException {
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
+            throw new IllegalStateException("Vault replacement requires main thread");
+        }
+        Vault replacement = Vault.fromJson(content);
+        _vault = replacement;
+        _creds = credentials.clone();
+    }
+
+    public JSONObject snapshotForSync() {
+        return _vault.toJson();
+    }
+
+    public byte[] exportForSync(SyncMeta meta,
+                                VaultFileCredentials creds) throws VaultRepositoryException {
+        return encodeForSync(_vault.toJson(), meta, creds);
+    }
+
+    public static byte[] encodeForSync(JSONObject snapshot,
+            SyncMeta meta,
+            VaultFileCredentials creds) throws VaultRepositoryException {
+        try {
+            VaultFile file = new VaultFile();
+            JSONObject content = new JSONObject(snapshot.toString());
+            VaultFileCredentials syncCreds = Objects.requireNonNull(creds).syncable();
+            if (!meta.getSlotsHash().equals(SyncCanonical
+                    .slotsHash(syncCreds.getSlots()))) {
+                throw new IllegalArgumentException("Sync header hash mismatch");
+            }
+            content.put("sync", meta.toJson());
+            file.setContent(content, syncCreds);
+            return file.toBytes();
+        } catch (JSONException | VaultFileException e) {
+            throw new VaultRepositoryException(e);
+        }
     }
 
     void save() throws VaultRepositoryException {

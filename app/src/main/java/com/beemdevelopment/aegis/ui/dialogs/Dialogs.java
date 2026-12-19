@@ -136,6 +136,7 @@ public class Dialogs {
         FormSheet sheet = new FormSheet(activity)
                 .setTitle(R.string.set_password)
                 .setCancelable(cancelable);
+        if (new Preferences(activity).isSyncEnabled()) { sheet.setMessage(R.string.sync_password_history_warning); }
         View view = sheet.inflate(R.layout.dialog_password);
         EditText textPassword = view.findViewById(R.id.text_password);
         EditText textPasswordConfirm = view.findViewById(R.id.text_password_confirm);
