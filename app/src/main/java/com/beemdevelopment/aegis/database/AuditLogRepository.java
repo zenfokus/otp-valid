@@ -62,6 +62,16 @@ public class AuditLogRepository {
         insert(auditLogEntry);
     }
 
+    public void addRecoverySetEvent() {
+        AuditLogEntry auditLogEntry = new AuditLogEntry(EventType.RECOVERY_SET);
+        insert(auditLogEntry);
+    }
+
+    public void addRecoveryRemovedEvent() {
+        AuditLogEntry auditLogEntry = new AuditLogEntry(EventType.RECOVERY_REMOVED);
+        insert(auditLogEntry);
+    }
+
     public void insert(AuditLogEntry auditLogEntry) {
         _executor.execute(() -> {
             _auditLogDao.insert(auditLogEntry);

@@ -93,6 +93,26 @@ public class RecoveryUnlockHelperTest {
         assertEquals(1, slots.findBackupPasswordSlots().size());
     }
 
+    @Test
+    public void testNormalizeRecoveryInput() {
+        assertArrayEquals(new char[0], RecoveryUnlockHelper.normalizeRecoveryInput(null));
+        assertArrayEquals(new char[0], RecoveryUnlockHelper.normalizeRecoveryInput(new char[0]));
+        assertArrayEquals(new char[0], RecoveryUnlockHelper.normalizeRecoveryInput("   ---  ".toCharArray()));
+
+        assertArrayEquals(
+                "apple-banana-cherry".toCharArray(),
+                RecoveryUnlockHelper.normalizeRecoveryInput("  Apple   Banana  CHERRY  ".toCharArray())
+        );
+        assertArrayEquals(
+                "apple-banana-cherry".toCharArray(),
+                RecoveryUnlockHelper.normalizeRecoveryInput("apple-banana-cherry".toCharArray())
+        );
+        assertArrayEquals(
+                "apple-banana-cherry".toCharArray(),
+                RecoveryUnlockHelper.normalizeRecoveryInput("--Apple-- _Banana_\tCherry\n".toCharArray())
+        );
+    }
+
     private PasswordSlot createPasswordSlot(char[] password, boolean isBackup, boolean isRecovery) throws SlotException {
         SCryptParameters params = new SCryptParameters(
                 CryptoUtils.CRYPTO_SCRYPT_N,

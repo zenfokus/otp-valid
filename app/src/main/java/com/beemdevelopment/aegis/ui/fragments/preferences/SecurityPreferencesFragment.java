@@ -157,11 +157,12 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
                 new OptionsBottomSheet(requireContext())
                         .setTitle(R.string.pref_recovery_passphrase_title)
                         .addOption(R.drawable.ic_outline_refresh_24, R.string.recovery_passphrase_replace, () ->
-                                RecoveryPassphraseDialog.show(requireActivity(), new SetRecoveryPassphraseListener()))
-                        .addDestructiveOption(R.drawable.ic_outline_delete_24, R.string.recovery_passphrase_remove, this::confirmRemoveRecoveryPassphrase)
+                                verifyCurrentPasswordAndRun(() -> RecoveryPassphraseDialog.show(requireActivity(), new SetRecoveryPassphraseListener())))
+                        .addDestructiveOption(R.drawable.ic_outline_delete_24, R.string.recovery_passphrase_remove, () ->
+                                verifyCurrentPasswordAndRun(this::confirmRemoveRecoveryPassphrase))
                         .show();
             } else {
-                RecoveryPassphraseDialog.show(requireActivity(), new SetRecoveryPassphraseListener());
+                verifyCurrentPasswordAndRun(() -> RecoveryPassphraseDialog.show(requireActivity(), new SetRecoveryPassphraseListener()));
             }
             return true;
         });
@@ -372,6 +373,28 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
         }
     }
 
+    private void verifyCurrentPasswordAndRun(@NonNull Runnable onVerified) {
+        Dialogs.showPasswordInputDialog(requireContext(), R.string.set_password_confirm, R.string.recovery_passphrase_password_confirm_message, password -> {
+            List<PasswordSlot> slots = _vaultManager.getVault().getCredentials().getSlots().findRegularPasswordSlots();
+            PasswordSlotDecryptTask.Params params = new PasswordSlotDecryptTask.Params(slots, password);
+            PasswordSlotDecryptTask task = new PasswordSlotDecryptTask(requireContext(), result -> {
+                Arrays.fill(password, '\0');
+                if (result != null) {
+                    onVerified.run();
+                } else {
+                    Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Aegis_AlertDialog_Error)
+                            .setTitle(R.string.unlock_vault_error)
+                            .setMessage(R.string.invalid_password)
+                            .setIconAttribute(android.R.attr.alertDialogIcon)
+                            .setCancelable(false)
+                            .setPositiveButton(android.R.string.ok, null)
+                            .create());
+                }
+            });
+            task.execute(getLifecycle(), params);
+        }, null);
+    }
+
     private void confirmRemoveRecoveryPassphrase() {
         Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Aegis_AlertDialog_Warning)
                 .setTitle(R.string.recovery_passphrase_remove_title)
@@ -385,6 +408,7 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
                     }
                     _vaultManager.getVault().setCredentials(creds);
                     saveAndBackupVault();
+                    _auditLogRepository.addRecoveryRemovedEvent();
                     updateEncryptionPreferences();
                 })
                 .setNegativeButton(android.R.string.no, null)
@@ -414,6 +438,7 @@ public class SecurityPreferencesFragment extends PreferencesFragment {
 
             _vaultManager.getVault().setCredentials(creds);
             saveAndBackupVault();
+            _auditLogRepository.addRecoverySetEvent();
             updateEncryptionPreferences();
         }
 

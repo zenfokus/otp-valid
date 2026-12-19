@@ -52,6 +52,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
 import javax.crypto.Cipher;
+import javax.crypto.SecretKey;
 
 public class Dialogs {
     private Dialogs() {
@@ -164,18 +165,27 @@ public class Dialogs {
 
                 char[] password = EditTextHelper.getEditTextChars(textPassword);
                 PasswordSlot slot = new PasswordSlot();
-                KeyDerivationTask task = new KeyDerivationTask(activity, (passSlot, key) -> {
-                    Arrays.fill(password, '\0');
-                    Cipher cipher;
-                    try {
-                        cipher = Slot.createEncryptCipher(key);
-                    } catch (SlotException e) {
-                        listener.onException(e);
-                        sheet.cancel();
-                        return;
+                KeyDerivationTask task = new KeyDerivationTask(activity, new KeyDerivationTask.Callback() {
+                    @Override
+                    public void onTaskFinished(PasswordSlot passSlot, SecretKey key) {
+                        Arrays.fill(password, '\0');
+                        Cipher cipher;
+                        try {
+                            cipher = Slot.createEncryptCipher(key);
+                        } catch (SlotException e) {
+                            listener.onException(e);
+                            sheet.cancel();
+                            return;
+                        }
+                        listener.onSlotResult(slot, cipher);
+                        sheet.dismiss();
                     }
-                    listener.onSlotResult(slot, cipher);
-                    sheet.dismiss();
+
+                    @Override
+                    public void onException(Throwable error) {
+                        Arrays.fill(password, '\0');
+                        sheet.cancel();
+                    }
                 });
                 KeyDerivationTask.Params params = new KeyDerivationTask.Params(slot, password);
                 task.execute(activity.getLifecycle(), params);

@@ -43,6 +43,8 @@ import com.beemdevelopment.aegis.vault.slots.SlotException;
 import com.beemdevelopment.aegis.vault.slots.SlotIntegrityException;
 import com.beemdevelopment.aegis.vault.slots.SlotList;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import java.util.Arrays;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.List;
@@ -172,7 +174,7 @@ public class AuthActivity extends AegisActivity {
             char[] password = EditTextHelper.getEditTextChars(_textPassword);
             List<PasswordSlot> slots = _slots.findAll(PasswordSlot.class);
             PasswordSlotDecryptTask.Params params = new PasswordSlotDecryptTask.Params(slots, password);
-            PasswordSlotDecryptTask task = new PasswordSlotDecryptTask(AuthActivity.this, new PasswordDerivationListener());
+            PasswordSlotDecryptTask task = new PasswordSlotDecryptTask(AuthActivity.this, new PasswordDerivationListener(password, false));
             task.execute(getLifecycle(), params);
 
             _decryptButton.setEnabled(false);
@@ -388,9 +390,19 @@ public class AuthActivity extends AegisActivity {
     }
 
     private class PasswordDerivationListener implements PasswordSlotDecryptTask.Callback {
+        private final char[] _password;
+        private final boolean _isRecoveryRetry;
+
+        PasswordDerivationListener(char[] password, boolean isRecoveryRetry) {
+            _password = password;
+            _isRecoveryRetry = isRecoveryRetry;
+        }
+
         @Override
         public void onTaskFinished(PasswordSlotDecryptTask.Result result) {
             if (result != null) {
+                Arrays.fill(_password, '\0');
+
                 // replace the old slot with the repaired one
                 if (result.isSlotRepaired()) {
                     _slots.replace(result.getSlot());
@@ -407,7 +419,28 @@ public class AuthActivity extends AegisActivity {
                 }
 
                 finish(result.getKey(), result.isSlotRepaired());
+            } else if (!_isRecoveryRetry) {
+                List<PasswordSlot> recoverySlots = _slots.findRecoverySlots();
+                char[] normalized = RecoveryUnlockHelper.normalizeRecoveryInput(_password);
+                boolean changed = !Arrays.equals(normalized, _password);
+                Arrays.fill(_password, '\0');
+
+                if (!recoverySlots.isEmpty() && normalized.length > 0 && changed) {
+                    PasswordSlotDecryptTask.Params params = new PasswordSlotDecryptTask.Params(recoverySlots, normalized);
+                    PasswordSlotDecryptTask task = new PasswordSlotDecryptTask(
+                            AuthActivity.this,
+                            new PasswordDerivationListener(normalized, true)
+                    );
+                    task.execute(getLifecycle(), params);
+                    return;
+                }
+
+                Arrays.fill(normalized, '\0');
+                _decryptButton.setEnabled(true);
+                _auditLogRepository.addVaultUnlockFailedPasswordEvent();
+                onInvalidPassword();
             } else {
+                Arrays.fill(_password, '\0');
                 _decryptButton.setEnabled(true);
 
                 _auditLogRepository.addVaultUnlockFailedPasswordEvent();

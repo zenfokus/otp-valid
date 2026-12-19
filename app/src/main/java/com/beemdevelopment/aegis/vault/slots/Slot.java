@@ -133,10 +133,16 @@ public abstract class Slot extends UUIDMap.Value {
                     slot = new RawSlot(uuid, key, keyParams);
                     break;
                 case Slot.TYPE_PASSWORD:
+                    int n = obj.getInt("n");
+                    int r = obj.getInt("r");
+                    int p = obj.getInt("p");
+                    if (n < (1 << 14) || n > (1 << 17) || (n & (n - 1)) != 0 || r != 8 || p < 1 || p > 4) {
+                        throw new SlotException("invalid scrypt parameters");
+                    }
                     SCryptParameters scryptParams = new SCryptParameters(
-                            obj.getInt("n"),
-                            obj.getInt("r"),
-                            obj.getInt("p"),
+                            n,
+                            r,
+                            p,
                             Hex.decode(obj.getString("salt"))
                     );
                     boolean repaired = obj.optBoolean("repaired", false);

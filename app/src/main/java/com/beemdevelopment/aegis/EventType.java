@@ -9,7 +9,9 @@ public enum EventType {
     ENTRY_SHARED,
     VAULT_UNLOCK_FAILED_PASSWORD,
     VAULT_UNLOCK_FAILED_BIOMETRICS,
-    VAULT_UNLOCKED_RECOVERY;
+    VAULT_UNLOCKED_RECOVERY,
+    RECOVERY_SET,
+    RECOVERY_REMOVED;
     private static EventType[] _values;
 
     static {
@@ -38,6 +40,10 @@ public enum EventType {
                 return R.string.event_title_vault_unlock_failed_biometrics;
             case VAULT_UNLOCKED_RECOVERY:
                 return R.string.event_title_vault_unlocked_recovery;
+            case RECOVERY_SET:
+                return R.string.event_title_recovery_set;
+            case RECOVERY_REMOVED:
+                return R.string.event_title_recovery_removed;
             default:
                 return R.string.event_unknown;
         }
