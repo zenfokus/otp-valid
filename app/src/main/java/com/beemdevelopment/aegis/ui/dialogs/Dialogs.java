@@ -32,6 +32,7 @@ import com.beemdevelopment.aegis.BackupsVersioningStrategy;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.helpers.EditTextHelper;
+import com.beemdevelopment.aegis.helpers.PassphraseFieldHelper;
 import com.beemdevelopment.aegis.helpers.PasswordStrengthHelper;
 import com.beemdevelopment.aegis.helpers.SimpleTextWatcher;
 import com.beemdevelopment.aegis.importers.DatabaseImporter;
@@ -144,6 +145,8 @@ public class Dialogs {
         TextView textPasswordStrength = view.findViewById(R.id.text_password_strength);
         TextInputLayout textPasswordWrapper = view.findViewById(R.id.text_password_wrapper);
         CheckBox switchToggleVisibility = view.findViewById(R.id.check_toggle_visibility);
+        View buttonGeneratePassphrase = view.findViewById(R.id.button_generate_passphrase);
+        TextView textPassphraseNotice = view.findViewById(R.id.text_passphrase_notice);
         PasswordStrengthHelper passStrength = new PasswordStrengthHelper(
                 textPassword, barPasswordStrength, textPasswordStrength, textPasswordWrapper);
 
@@ -208,6 +211,15 @@ public class Dialogs {
         });
         textPassword.addTextChangedListener(watcher);
         textPasswordConfirm.addTextChangedListener(watcher);
+
+        PassphraseFieldHelper.attach(
+                activity,
+                buttonGeneratePassphrase,
+                textPassword,
+                textPasswordConfirm,
+                switchToggleVisibility,
+                textPassphraseNotice
+        );
 
         sheet.showKeyboard(textPassword).show();
     }

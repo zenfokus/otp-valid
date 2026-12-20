@@ -806,4 +806,7 @@
 <string name="sync_recovery_export">Kopie vor Sync-Beitritt exportieren</string>
 <string name="sync_recovery_none">Keine Kopie vor Sync-Beitritt vorhanden</string>
     <string name="sync_policy_too_many_password_slots">Cloud-Sync unterstützt höchstens 16 Passwort-Slots.</string>
+    <string name="generate_passphrase">Passphrase erzeugen</string>
+    <string name="generated_passphrase_notice">Notiere dir diese Passphrase an einem sicheren Ort.</string>
+    <string name="passphrase_generate_error">Beim Erzeugen der Passphrase ist ein Fehler aufgetreten.</string>
 </resources>

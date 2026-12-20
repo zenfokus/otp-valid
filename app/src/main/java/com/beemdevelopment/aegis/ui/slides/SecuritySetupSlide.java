@@ -24,6 +24,7 @@ import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.helpers.BiometricSlotInitializer;
 import com.beemdevelopment.aegis.helpers.BiometricsHelper;
 import com.beemdevelopment.aegis.helpers.EditTextHelper;
+import com.beemdevelopment.aegis.helpers.PassphraseFieldHelper;
 import com.beemdevelopment.aegis.helpers.PasswordStrengthHelper;
 import com.beemdevelopment.aegis.helpers.SimpleTextWatcher;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
@@ -59,6 +60,8 @@ public class SecuritySetupSlide extends SlideFragment {
         _barPasswordStrength = view.findViewById(R.id.progressBar);
         _textPasswordStrength = view.findViewById(R.id.text_password_strength);
         _textPasswordWrapper = view.findViewById(R.id.text_password_wrapper);
+        View buttonGeneratePassphrase = view.findViewById(R.id.button_generate_passphrase);
+        TextView textPassphraseNotice = view.findViewById(R.id.text_passphrase_notice);
 
         _checkPasswordVisibility.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
@@ -81,6 +84,15 @@ public class SecuritySetupSlide extends SlideFragment {
                 passStrength.measure(requireContext());
             }
         }));
+
+        PassphraseFieldHelper.attach(
+                requireContext(),
+                buttonGeneratePassphrase,
+                _textPassword,
+                _textPasswordConfirm,
+                _checkPasswordVisibility,
+                textPassphraseNotice
+        );
 
         return view;
     }
