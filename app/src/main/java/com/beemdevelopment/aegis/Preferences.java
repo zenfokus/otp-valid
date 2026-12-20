@@ -798,10 +798,21 @@ public class Preferences {
     public String getSyncNotice() { return _prefs.getString("pref_sync_notice", null); }
     public void setSyncNotice(String notice) { _prefs.edit().putString("pref_sync_notice", notice).apply(); }
 
-    public void clearSyncState() {
+    public void clearSyncState() { clearSyncState(false); }
+
+    public void clearSyncState(boolean panic) {
         synchronized (com.beemdevelopment.aegis.vault.sync.SyncBaseStore.class) {
             setSyncUri(null);
-            com.beemdevelopment.aegis.vault.sync.SyncBaseStore.clear(getSyncDirectory());
+            if (panic) { com.beemdevelopment.aegis.vault.sync.SyncBaseStore.clear(getSyncDirectory()); }
+            else {
+                java.io.File[] files = getSyncDirectory().listFiles();
+                if (files != null) { for (java.io.File file : files) {
+                    if (!file.getName().startsWith("pre-join-")) {
+                        com.beemdevelopment.aegis.vault.sync.SyncBaseStore.clear(file);
+                    }
+                } }
+                getSyncDirectory().delete(); // Empty directories only; recovery copies survive.
+            }
             _prefs.edit()
                     .remove("pref_sync_uri")
                     .remove("pref_sync_base_hash")

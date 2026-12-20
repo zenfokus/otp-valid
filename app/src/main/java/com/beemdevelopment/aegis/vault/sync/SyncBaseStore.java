@@ -95,6 +95,17 @@ public final class SyncBaseStore {
         return id;
     }
 
+    /** Target changes invalidate ancestry, but must preserve pre-join recovery files. */
+    public void resetTracking() {
+        File[] files = directory.listFiles((dir, name) -> name.startsWith("base-")
+                || name.startsWith("pending.json"));
+        if (files != null) {
+            for (File file : files) { new AtomicFile(file).delete(); }
+        }
+        prefs.setSyncBaseId(null);
+        prefs.setSyncBaseHash(null);
+    }
+
     public static void clear(File directory) {
         File[] files = directory.listFiles();
         if (files != null) { for (File file : files) { clear(file); } }

@@ -23,13 +23,17 @@ import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.tasks.PasswordSlotDecryptTask;
+import com.beemdevelopment.aegis.ui.tasks.SyncJoinTask;
 import com.beemdevelopment.aegis.vault.VaultBackupManager;
 import com.beemdevelopment.aegis.vault.VaultFileCredentials;
 import com.beemdevelopment.aegis.vault.VaultRepositoryException;
 import com.beemdevelopment.aegis.vault.slots.PasswordSlot;
+import com.beemdevelopment.aegis.vault.sync.SyncJoin;
 import com.beemdevelopment.aegis.vault.sync.SyncPolicy;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import org.json.JSONObject;
 
 import java.util.Arrays;
 import java.util.List;
@@ -49,6 +53,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
 
     private SwitchPreferenceCompat _syncPreference;
     private Preference _syncLocationPreference;
+    private Preference _syncJoinPreference;
     private Preference _syncTriggerPreference;
     private Preference _syncStatusPreference;
     private final SyncPolicy _syncPolicy = new SyncPolicy();
@@ -71,6 +76,53 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
                 }
             });
 
+    private final ActivityResultLauncher<Intent> syncJoinResultLauncher =
+            registerForActivityResult(new StartActivityForResult(), activityResult -> {
+                Intent data = activityResult.getData();
+                int resultCode = activityResult.getResultCode();
+                if (data != null) {
+                    onSelectSyncJoinResult(resultCode, data);
+                }
+            });
+
+    @Override public void onSaveInstanceState(android.os.Bundle state) {
+        super.onSaveInstanceState(state); state.putString("recoveryExportName", recoveryExportName);
+    }
+
+    private String recoveryExportName;
+    private final ActivityResultLauncher<Intent> recoveryExportLauncher =
+            registerForActivityResult(new StartActivityForResult(), result -> {
+                if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null
+                        || recoveryExportName == null) { return; }
+                java.io.File source = new java.io.File(_prefs.getSyncDirectory(), recoveryExportName);
+                try (java.io.InputStream in = new java.io.FileInputStream(source);
+                     java.io.OutputStream out = requireContext().getContentResolver()
+                             .openOutputStream(result.getData().getData(), "wt")) {
+                    if (out == null) { throw new java.io.IOException("No export stream"); }
+                    byte[] buffer = new byte[8192]; int count;
+                    while ((count = in.read(buffer)) != -1) { out.write(buffer, 0, count); }
+                } catch (Exception e) {
+                    Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
+                }
+            });
+
+    private void exportRecovery() {
+        java.io.File[] files = _prefs.getSyncDirectory().listFiles((dir, name) ->
+                name.startsWith("pre-join-") && name.endsWith(".json"));
+        if (files == null || files.length == 0) {
+            Toast.makeText(requireContext(), R.string.sync_recovery_none, Toast.LENGTH_LONG).show(); return;
+        }
+        Arrays.sort(files, java.util.Comparator.comparing(java.io.File::getName));
+        String[] names = Arrays.stream(files).map(java.io.File::getName).toArray(String[]::new);
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.sync_recovery_export).setItems(names, (dialog, which) -> {
+                    recoveryExportName = names[which];
+                    recoveryExportLauncher.launch(new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                            .addCategory(Intent.CATEGORY_OPENABLE).setType("application/json")
+                            .putExtra(Intent.EXTRA_TITLE, recoveryExportName));
+                }).create());
+    }
+
     @Override
     public void onResume() {
         super.onResume();
@@ -81,6 +133,8 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         addPreferencesFromResource(R.xml.preferences_backups);
+        if (savedInstanceState != null) { recoveryExportName = savedInstanceState.getString("recoveryExportName"); }
+        requirePreference("pref_sync_recovery_export").setOnPreferenceClickListener(p -> { exportRecovery(); return true; });
 
         _backupsPasswordWarningPreference = requirePreference("pref_backups_warning_password");
         _builtinBackupStatusPreference = requirePreference("pref_status_backup_builtin");
@@ -217,6 +271,12 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         _syncLocationPreference = requirePreference("pref_sync_location");
         _syncLocationPreference.setOnPreferenceClickListener(preference -> {
             createSyncFile();
+            return true;
+        });
+
+        _syncJoinPreference = requirePreference("pref_sync_join");
+        _syncJoinPreference.setOnPreferenceClickListener(preference -> {
+            openSyncJoinFile();
             return true;
         });
 
@@ -430,6 +490,9 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
             case NO_PASSWORD_SLOT:
                 messageRes = R.string.sync_policy_no_password_slot;
                 break;
+            case TOO_MANY_PASSWORD_SLOTS:
+                messageRes = R.string.sync_policy_too_many_password_slots;
+                break;
             case SLOT_KDF_TOO_WEAK:
                 messageRes = R.string.sync_policy_slot_kdf_too_weak;
                 break;
@@ -494,6 +557,129 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         scheduleSyncPush();
     }
 
+    private void releaseJoinPermission(android.content.ContentResolver resolver, Uri uri) {
+        if (uri.equals(_prefs.getSyncUri())) { return; }
+        try { resolver.releasePersistableUriPermission(uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION); }
+        catch (SecurityException ignored) { }
+    }
+
+    private void openSyncJoinFile() {
+        if (!_vaultManager.getVault().isEncryptionEnabled()) {
+            showSyncPolicyError(SyncPolicy.Status.VAULT_NOT_ENCRYPTED);
+            return;
+        }
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("*/*")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                        | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        _vaultManager.fireIntentLauncher(this, intent, syncJoinResultLauncher);
+    }
+
+    private void onSelectSyncJoinResult(int resultCode, Intent data) {
+        Uri uri = data == null ? null : data.getData();
+        if (resultCode != Activity.RESULT_OK || uri == null) {
+            return;
+        }
+
+        int flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+        try {
+            requireContext().getContentResolver().takePersistableUriPermission(uri, flags);
+        } catch (SecurityException e) {
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
+            return;
+        }
+
+        Dialogs.showPasswordInputDialog(requireContext(), R.string.sync_join_password_title,
+                R.string.sync_join_password_message, password -> prepareSyncJoin(uri, password),
+                dialog -> releaseJoinPermission(requireContext().getContentResolver(), uri));
+    }
+
+    private void prepareSyncJoin(Uri uri, char[] password) {
+        android.content.ContentResolver resolver = requireContext().getContentResolver();
+        JSONObject localSnapshot;
+        VaultFileCredentials localCredentials;
+        try {
+            localSnapshot = _vaultManager.getVault().snapshotForSync();
+            localCredentials = _vaultManager.getVault().getCredentials().clone();
+        } catch (Exception e) {
+            releaseJoinPermission(resolver, uri);
+            Arrays.fill(password, '\0');
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
+            return;
+        }
+
+        SyncJoinTask task = new SyncJoinTask(requireContext(), getString(R.string.sync_join_progress), result -> {
+            if (!isAdded()) { releaseJoinPermission(resolver, uri); return; }
+            if (result.error != null || result.prepared == null) {
+                releaseJoinPermission(resolver, uri);
+                SyncJoinTask.showError(requireContext(), R.string.sync_join_error,
+                        result.error != null ? result.error : new IllegalStateException("Join preparation failed"));
+                return;
+            }
+            confirmSyncJoin(uri, result.prepared);
+        });
+        try {
+            task.execute(getLifecycle(), new SyncJoinTask.Params(uri, password, localSnapshot, localCredentials));
+        } catch (RuntimeException e) {
+            releaseJoinPermission(resolver, uri);
+            Arrays.fill(password, '\0');
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
+        }
+    }
+
+    private void confirmSyncJoin(Uri uri, SyncJoin.Prepared prepared) {
+        int entryCount;
+        try {
+            entryCount = prepared.getContents().getJSONArray("entries").length();
+        } catch (Exception e) {
+            releaseJoinPermission(requireContext().getContentResolver(), uri);
+            Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
+            return;
+        }
+
+        int messageRes = prepared.isSameVault()
+                ? R.string.sync_join_confirm_same_message
+                : R.string.sync_join_confirm_message;
+        Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.sync_join_confirm_title)
+                .setMessage(getString(messageRes, entryCount, prepared.getDiscardedCount(), prepared.getConflictCount()))
+                .setPositiveButton(R.string.sync_join_confirm_positive, (dialog, which) -> commitSyncJoin(uri, prepared))
+                .setNegativeButton(android.R.string.cancel, (dialog, which) -> releaseJoinPermission(requireContext().getContentResolver(), uri))
+                .setOnCancelListener(dialog -> releaseJoinPermission(requireContext().getContentResolver(), uri))
+                .create());
+    }
+
+    private void commitSyncJoin(Uri uri, SyncJoin.Prepared prepared) {
+        try {
+            _vaultManager.joinCloud(prepared, uri);
+        } catch (Exception e) {
+            releaseJoinPermission(requireContext().getContentResolver(), uri);
+            SyncJoinTask.showError(requireContext(), R.string.sync_join_error, e);
+            return;
+        }
+
+        updateSyncPreference();
+        if ("join_cleanup_failed".equals(_prefs.getSyncNotice())) {
+            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Aegis_AlertDialog_Warning)
+                    .setTitle(R.string.sync_join_success_title)
+                    .setMessage(R.string.sync_join_cleanup_failed)
+                    .setIconAttribute(android.R.attr.alertDialogIcon)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .create());
+        } else if (!prepared.isSameVault()) {
+            Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.sync_join_success_title)
+                    .setMessage(R.string.sync_join_biometrics_hint)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .create());
+        } else {
+            Toast.makeText(requireContext(), R.string.sync_push_scheduled, Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void scheduleSyncPush() {
         try {
             _vaultManager.scheduleSyncPush();
@@ -511,6 +697,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         boolean syncEnabled = _prefs.isSyncEnabled() && encrypted;
         _syncPreference.setChecked(syncEnabled);
         _syncPreference.setEnabled(encrypted);
+        _syncJoinPreference.setEnabled(encrypted);
         _syncLocationPreference.setVisible(syncEnabled);
         _syncTriggerPreference.setVisible(syncEnabled);
         _syncStatusPreference.setVisible(syncEnabled);

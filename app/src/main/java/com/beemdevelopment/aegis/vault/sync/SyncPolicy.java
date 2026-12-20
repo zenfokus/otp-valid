@@ -16,6 +16,7 @@ import java.util.List;
  * Gate policy deciding whether cloud sync may be enabled or used for a vault.
  */
 public class SyncPolicy {
+    public static final int MAX_PASSWORD_SLOTS = 16;
     public static final int MIN_ZXCVBN_SCORE = 3;
     public static final int MIN_SCRYPT_N = CryptoUtils.CRYPTO_SCRYPT_N_NEW;
     private static final int MAX_PASSWORD_LENGTH = 64;
@@ -24,6 +25,7 @@ public class SyncPolicy {
         OK,
         VAULT_NOT_ENCRYPTED,
         NO_PASSWORD_SLOT,
+        TOO_MANY_PASSWORD_SLOTS,
         SLOT_KDF_TOO_WEAK,
         PASSWORD_EMPTY,
         PASSWORD_TOO_WEAK,
@@ -54,6 +56,7 @@ public class SyncPolicy {
 
     public Status checkSlots(SlotList slots) {
         List<PasswordSlot> passwordSlots = slots.findAll(PasswordSlot.class);
+        if (passwordSlots.size() > MAX_PASSWORD_SLOTS) { return Status.TOO_MANY_PASSWORD_SLOTS; }
         if (passwordSlots.isEmpty()) {
             return Status.NO_PASSWORD_SLOT;
         }

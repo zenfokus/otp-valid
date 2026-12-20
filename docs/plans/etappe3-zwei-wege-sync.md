@@ -2,7 +2,7 @@
 
 Entscheidungen (Nutzer, 2026-12-19): 1a alle Passwort-Slots in der Sync-Datei, 2a feldweiser Merge, Kopie nur bei gleichem Feld, 3a beide neuen Passwörter gültig plus Hinweiskarte, 4a Rollback: nichts übernehmen, lokal neu schreiben plus Hinweiskarte.
 
-Stand: Etappe 3: B6 Sicherheitsreview umgesetzt · 2026-12-19 · nächster Schritt: abschließender Review; B7 separat
+Stand: Etappe 3: Sync-Beitritt Review-Fixes · 2026-12-20 · nächster Schritt: abgeschlossen
 
 ## Kontext
 
@@ -158,16 +158,27 @@ Stand: Etappe 3: B6 Sicherheitsreview umgesetzt · 2026-12-19 · nächster Schri
 
 ### B7a Beitritt – Logik
 - Neu `vault/sync/SyncJoin.java`:
-  - Lokaler Masterkey entschlüsselt Remote → gleicher Tresor, normaler Sync mit unbekannter Basis.
+  - Lokaler Masterkey entschlüsselt Remote → gleicher Tresor; aktive Ziel-URI ablehnen, sonst Merge mit unbekannter Basis.
   - Sonst Passwort → `PasswordSlotDecryptTask` auf Remote-Header-Slots → Inhalt entschlüsseln → `slots_hash` prüfen (bei Abweichung Abbruch).
-  - Vorher lokaler Stand mit alten Creds nach `filesDir/sync/pre-join-<Zeit>.json`, zusätzlich `scheduleBackup()`, falls an.
-  - Merge mit leerer Basis; Dubletten ohne gleiche UUID (gleiche `info` + Name + Aussteller) → lokale verwerfen; Gruppen nach Namen zusammenlegen.
+  - Vorher lokaler Stand mit alten Creds nach `filesDir/sync/pre-join-<Zeit>.json`, zusätzlich Backup des alten Stands, falls an; nach Commit Backup des neuen Stands und Android-Backup anstoßen.
+  - Merge mit leerer Basis; Dubletten ohne gleiche UUID (gleiche `info` + Name + Aussteller) → lokale UUID auf Remote-UUID umschreiben, normaler Merge mit Konfliktkopien; Gruppen nach Namen zusammenlegen.
   - Neue Creds = Remote-Masterkey + Remote-Passwort-Slots; lokale Slots entfallen (umschließen alten Masterkey); `KeyStoreHandle.clear()`, Biometrie aus.
   - Gate: `SyncPolicy.checkSlots()` auf Remote-Slots; Stärke wurde beim Ersteller geprüft.
   - Danach Sync-Zyklus schreiben, Basis = geschriebener Stand.
 - Neues Gerät (Intro): Import aus Cloud-Datei → Basis = importierte Bytes, `pref_sync_uri` setzen.
 - Tests: Join mit leerer Basis, Dublettenregel, gleicher Tresor erkannt, falsches Passwort, manipulierter Header, Biometrie-Slots entfernt, pre-join-Datei mit alten Creds lesbar.
 - Profil: Codex, mit Review.
+
+#### B7a Umsetzung (2026-12-20)
+
+- `SyncJoin.prepare(remoteBytes, localSnapshot, oldCredentials, password)` läuft im Worker ohne lokale Änderungen. `Prepared` hält getrennte Kopien; Commit auf Main lehnt zwischenzeitliche Inhalts-/Slotänderungen ab. `VaultManager.joinCloud` bricht alte Sync-Aufträge ab, übernimmt lokal und startet den bestehenden Zyklus. B7b übernimmt SAF-Auswahl, dauerhafte Rechte und Worker/Main-Aufruf.
+- Lokaler Masterkey erkennt denselben Tresor; Merge mit unbekannter Basis, lokale Credentials einschließlich Biometrie bleiben erhalten. UNKNOWN mit abweichenden Passwort-Slots bleibt gemäß B6b blockiert. Fremder Masterkey: Passwortentschlüsselung inklusive Legacy-Encoding-Fallback, ohne Slot-Reparatur; Prüfung des authentifizierten Header-Hashs vor Anwendung. Fehlendes `slots_hash` beim Fremdbeitritt/Intro wird sicherheitshalber abgelehnt. Policy-Gate prüft alle Remote-Passwort-Slots, auch vor der Schlüsselableitung und nochmals vor Übernahme. Passwortarrays und Legacy-Bytes werden gewipt.
+- Fremdbeitritt: Dubletten ohne gemeinsame UUID nach Typ, vollständigem `info`, Name und Aussteller schreiben die lokale UUID auf die Remote-UUID um und erhalten abweichende Felder als Konfliktkopie; gemeinsame UUIDs bleiben beim normalen Merge. Gruppen nach Namen über vorhandenen Merger zusammenlegen. Nur Remote-Passwort-Slots unter Remote-Masterkey werden gespeichert; alte Passwort-/Biometrie-Slots entfallen. Kein eigener Biometrie-Schalter im Ist-Code: aktiv ausschließlich bei vorhandenem Biometrie-Slot.
+- Vor Übernahme: vollständiger alter Tresor mit sämtlichen alten Credentials nach `filesDir/sync/pre-join-<Zeit>-<Zufall>.json`, atomar schreiben, zurücklesen, mit alten Credentials entschlüsseln, Vault validieren und Inhalt vergleichen. Zufallssuffix verhindert Überschreiben bei gleichen Zeitstempeln. Aktivierte Backups werden vor Übernahme mit altem Stand angesetzt; Fehler brechen ab. Recovery-Dateien bleiben beim Zurücksetzen und Trennen erhalten; Export über SAF in den Backup-Einstellungen, Panic löscht sie. Vor replaceAndSave URI entfernen und Tracking zurücksetzen. Nach Commit neuen Stand als Backup und Android-Backup anstoßen.
+- Nutzerentscheidung a (2026-12-20): unveränderter lokaler Tresor nur bis zum lokalen Commit. `VaultRepository.replaceAndSave` validiert und schreibt Inhalt plus Credentials atomar vor Austausch des Arbeitsspeichers. Alte Biometrie-Slots bereits im gespeicherten Credential-Satz ausgeschlossen; erst nach erfolgreichem Speichern KeyStore best effort leeren. Cleanup-Fehler melden `join_cleanup_failed`/Sync-Fehler, kein Rollback. Nachgelagerte Cloud-Fehler lassen Beitritt bestehen und dirty gesetzt; normaler Retry, Pending, Rücklesen und Basis-Commit bleiben im bestehenden geprüften Zyklus.
+- Neues Gerät: `SyncJoin.importCloud` bereitet vor; `VaultManager.importCloud`/`SyncJoin.commitImport` erlauben ausschließlich ein uninitialisiertes Gerät. URI setzen und exakte importierte Bytes als Basis speichern; anschließender normaler Sync. Bestehende Tresordatei wird nie durch Intro-Import überschrieben.
+- Validierung: 375 Unit-Tests grün (352 Bestand plus 23 neue `SyncJoinTest`-Fälle), `assembleGithubDebug` erfolgreich. Zwei anfängliche Testfixture-Fehler behoben: Policy-Test mit parsergültigem schwachem N=2^15; Schreibfehler deterministisch über blockiertes Elternverzeichnis statt von AtomicFile umbenanntem Zielverzeichnis. Geprüft: Join/leere Basis, Dubletten und gemeinsame UUID, Gruppenverweise, gleicher Tresor, UNKNOWN-Slotblockade, Passwort-Wipe, falsches Passwort, Header-Manipulation/fehlender Hash, Slot-Gate, entfernte lokale Biometrie, alle Remote-Passwörter, lesbare Recovery mit alten Credentials, Backup-Reihenfolge/Fehler, lokale Änderung, Sicherungs-/Speicherfehler vor Übernahme, Cleanup-/Cloud-Fehler danach, tatsächlicher Zyklus mit erfolgreichem Retry und exakter geschriebener Basis, Intro-Basis/URI und Überschreibschutz.
+- Paketgrenze: ausschließlich Logik, Tests und Plan-Stand; Oberfläche, UI-Texte für Cleanup-Hinweis und Alltagsdokumentation bleiben B7b. Kein Merge nach main, keine Gerätetests. SAF bietet weiterhin kein atomares Compare-and-Swap.
 
 ### B7b Beitritt – Oberfläche und Doku
 - `BackupsPreferencesFragment` + `res/xml/preferences_backups.xml`: „Mit vorhandener Cloud-Datei verbinden" (`ACTION_OPEN_DOCUMENT`, persistente Rechte), Bestätigungsdialog „Lokaler Tresor übernimmt Cloud-Tresor; Passwort danach = Cloud-Passwort; Biometrie neu einrichten; n Einträge werden zusammengeführt".
@@ -176,6 +187,14 @@ Stand: Etappe 3: B6 Sicherheitsreview umgesetzt · 2026-12-19 · nächster Schri
 - `FAQ.md` (zweites Gerät, Konflikte, Rollback-Hinweis, neues Gerät erkennt keinen Rollback), `PRIVACY.md` (Zwei-Wege, weiterhin nur verschlüsselte Datei), `docs/vault.md`.
 - Prüfung: Lint `:app:lintGithubDebug`, manuell beide Beitrittswege.
 - Profil: Gemini.
+
+#### B7b Umsetzung (2026-12-20)
+
+- `BackupsPreferencesFragment` + `res/xml/preferences_backups.xml`: Eintrag „Mit vorhandener Cloud-Datei verbinden“ (`ACTION_OPEN_DOCUMENT`, persistente Lese-/Schreibrechte mit `SecurityException`-Schutz), Cloud-Passwortabfrage, Hintergrund-Vorbereitung über `SyncJoinTask` (Passwort-`char[]` wird stets genullt), Bestätigungsdialog mit konkreter Eintragsanzahl (`n` zusammengeführte Einträge), Fortschritts- und Fehleranzeige (falsches Passwort, Manipulation/Header-Fehler, Slot-Policy-Gate, ungeklärte Passwortänderungen) sowie `VaultManager.joinCloud`.
+- Nach dem Beitritt: Hinweisdialog zur Neueinrichtung der Biometrie in den Sicherheitseinstellungen; bei `join_cleanup_failed` gezielter Warnhinweis nach dem Beitritt sowie Unterstützung in `MainActivity.updateErrorCard()`.
+- `WelcomeSlide` + `fragment_welcome_slide.xml` + `IntroActivity`: Option „Aus Cloud-Datei übernehmen“ (`ACTION_OPEN_DOCUMENT`, persistente Rechte) über `SyncJoin.importCloud` / `VaultManager.importCloud` mit übersprungenem doppeltem `loadFrom` in `IntroActivity`.
+- Doku & Strings: `FAQ.md` (zweites Gerät, Konflikte, Rollback-Hinweis, neues Gerät erkennt keinen Rollback), `PRIVACY.md` (Zwei-Wege-Sync, weiterhin nur verschlüsselte Datei im gewählten Ordner), `docs/vault.md` und Übersetzungen in `values/strings.xml` und `values-de-rDE/strings.xml`.
+- Prüfung: 376 Unit-Tests grün (375 Bestand + 1 `SyncJoinTaskTest`), `assembleGithubDebug` erfolgreich; `:app:lintGithubDebug` und manuelle Gerätetests nicht ausgeführt (kein Gerät vorhanden).
 
 ### Reihenfolge
 B4 → B5 → B6 → B7a → B7b, je eigener Branch, je Paket ein Chat. B7b kann nach B7a-Schnittstelle parallel zu B7a-Review laufen.
@@ -256,3 +275,16 @@ B4 → B5 → B6 → B7a → B7b, je eigener Branch, je Paket ein Chat. B7b kann
 - 352 Unit-Tests (377 vorher, 38 reine B5-Tests entfernt,
   13 neue Regressionstests); Github-Debug-APK gebaut.
 - Panic-Gerätetest nicht ausgeführt: einzig sichtbarer Emulator offline.
+
+### Security-Review Sync-Beitritt (2026-12-20)
+
+- Befunde 1–10 umgesetzt; 11 und 12 ausdrücklich außerhalb des Auftrags.
+- Absichtliche sichere Vereinfachung: Beitritt zur aktiven URI immer ablehnen;
+  normale Synchronisierung erhält deren Basis. Andere URI: neue Historie.
+- Passwort-Slots maximal 16; Recovery-Eingabe im zweiten Versuch normalisieren.
+- Abgelöste Fragmente verwerfen Worker-Ergebnisse und geben URI-Rechte frei.
+- Bestätigung nennt verworfene Dubletten (immer null), Konfliktkopien und
+  ungültige lokale Backup-/Recovery-Zugänge beim Fremdbeitritt.
+
+- Validierung Review-Fixes: 381 Unit-Tests grün (28 SyncJoin-Fälle),
+  `:app:assembleGithubDebug` erfolgreich; kein Gerätetest.

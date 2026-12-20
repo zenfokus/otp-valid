@@ -287,6 +287,43 @@ public class VaultManager {
         }, allowRepair);
     }
 
+    /** B7a: call prepare on a worker using a main-thread snapshot, then commit on main. */
+    public File joinCloud(com.beemdevelopment.aegis.vault.sync.SyncJoin.Prepared prepared, Uri uri)
+            throws Exception {
+        _sync.cancel();
+        File recovery = com.beemdevelopment.aegis.vault.sync.SyncJoin.commit(prepared,
+                getVault(), _prefs, uri, this::scheduleBackup,
+                () -> new KeyStoreHandle().clear(), () -> {
+                    localVersion++;
+                    scheduleJoinedBackups();
+                    scheduleSync();
+                });
+        for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
+        return recovery;
+    }
+
+    private void scheduleJoinedBackups() {
+        scheduleAndroidBackup();
+        if (_prefs.isBackupsEnabled()) {
+            try { scheduleBackup(); }
+            catch (VaultRepositoryException e) { _prefs.setBuiltInBackupResult(new Preferences.BackupResult(e)); }
+        }
+    }
+
+    /** B7a Intro interface; only valid before a local vault has been created. */
+    public VaultRepository importCloud(com.beemdevelopment.aegis.vault.sync.SyncJoin.Prepared prepared,
+            Uri uri) throws Exception {
+        if (!isVaultInitNeeded()) { throw new IllegalStateException("Vault already initialized"); }
+        _sync.cancel();
+        _repo = com.beemdevelopment.aegis.vault.sync.SyncJoin.commitImport(prepared,
+                _context, _prefs, uri, () -> {});
+        localVersion++;
+        startNotificationService();
+        scheduleJoinedBackups();
+        scheduleSync();
+        return _repo;
+    }
+
     private long lastSyncPull = -30000;
     public void scheduleSyncPull() {
         long now = android.os.SystemClock.elapsedRealtime();

@@ -480,8 +480,27 @@ immediately.
 ##### Sync in everyday use
 
 Use Settings → Backups → Cloud sync → Sync now to start a cycle manually.
+To connect an existing vault to a cloud sync file, use Settings → Backups →
+Connect to existing cloud file; on a new device, use Restore from cloud file on
+the welcome screen. After joining another vault, re-enable biometric unlock in
+Settings → Security (if removing the old biometric key from the Android Keystore
+fails, a notice is shown).
 The conflict card opens the “Sync-Konflikte” group; resolve or remove copies
 there. A parallel password-change notice means both new passwords remain valid.
 Rollback notices explain automatic restoration of the local vault to the cloud.
 Incomplete files without pending require explicit confirmation on the error
-card. Joining another vault remains a separate feature (B7).
+card.
+
+### Pre-join recovery copies
+
+Before joining, an encrypted local copy retains the old vault credentials.
+Settings → Backups → Export pre-join copy exports a selected copy through SAF.
+Disconnecting sync preserves copies; Panic, clearing app data and uninstalling
+remove them. Export externally before relying on them for disaster recovery.
+When joining a different vault, cloud credentials replace local credentials:
+local backup passwords and recovery
+passphrases cease to apply. Without a cloud recovery slot there is no recovery.
+Matching OTP entries adopt the remote UUID; differing fields become conflict
+copies. Joining the active URI is rejected: use normal sync to retain its base.
+Tracking and the old URI are cleared before replacing the vault. New-state
+backups and Android backup are scheduled after commit.

@@ -1819,7 +1819,8 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
            int message = "password_both".equals(_prefs.getSyncNotice())
                    ? R.string.sync_password_both : "provider_old".equals(_prefs.getSyncNotice())
                    ? R.string.sync_provider_old : "slots_rejected".equals(_prefs.getSyncNotice())
-                   ? R.string.sync_slots_rejected : R.string.sync_rollback_notice;
+                   ? R.string.sync_slots_rejected : "join_cleanup_failed".equals(_prefs.getSyncNotice())
+                   ? R.string.sync_join_cleanup_failed : R.string.sync_rollback_notice;
            info = new ErrorCardInfo(getString(message), view -> {
                _prefs.setSyncNotice(null);
                updateErrorCard();

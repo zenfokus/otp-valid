@@ -2,6 +2,7 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/pref_section_backups_title">
+    <Preference android:key="pref_sync_recovery_export" android:title="@string/sync_recovery_export" />
     <Preference
         android:key="pref_backups_warning_password"
         android:persistent="false"
@@ -78,6 +79,10 @@
             android:key="pref_sync_location"
             android:title="@string/pref_sync_location_title"
             android:summary="@string/pref_sync_location_summary" />
+        <Preference
+            android:key="pref_sync_join"
+            android:title="@string/pref_sync_join_title"
+            android:summary="@string/pref_sync_join_summary" />
         <Preference
             android:key="pref_sync_trigger"
             android:title="@string/pref_sync_trigger_title"
