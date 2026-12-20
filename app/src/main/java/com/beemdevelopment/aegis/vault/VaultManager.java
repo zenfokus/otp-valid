@@ -241,47 +241,40 @@ public class VaultManager {
                     }
                 });
             }
-            public java.util.concurrent.CompletableFuture<VaultSyncManager.Snapshot> snapshot(
+            public java.util.concurrent.Future<VaultSyncManager.Snapshot> snapshot(
                     java.util.function.BooleanSupplier valid) {
-                java.util.concurrent.CompletableFuture<VaultSyncManager.Snapshot> result =
-                        new java.util.concurrent.CompletableFuture<>();
-                main.post(() -> {
-                    try {
-                        result.complete(valid.getAsBoolean() && _repo == original
+                java.util.concurrent.FutureTask<VaultSyncManager.Snapshot> result =
+                        new java.util.concurrent.FutureTask<>(() ->
+                                valid.getAsBoolean() && _repo == original
                                 ? new VaultSyncManager.Snapshot(_repo.snapshotForSync(),
                                 _repo.getCredentials(), localVersion) : null);
-                    } catch (Throwable e) { result.completeExceptionally(e); }
-                });
+                main.post(result);
                 return result;
             }
-            public java.util.concurrent.CompletableFuture<Boolean> apply(
+            public java.util.concurrent.Future<Boolean> apply(
                     VaultSyncManager.Snapshot snapshot, JSONObject merged,
                     VaultFileCredentials credentials, java.util.function.BooleanSupplier valid) {
-                java.util.concurrent.CompletableFuture<Boolean> result =
-                        new java.util.concurrent.CompletableFuture<>();
-                main.post(() -> {
-                    try {
+                java.util.concurrent.FutureTask<Boolean> result =
+                        new java.util.concurrent.FutureTask<>(() -> {
                         if (!valid.getAsBoolean() || _repo != original
                                 || snapshot.version != localVersion
                                 || !SyncCanonical.hash(snapshot.content).equals(SyncCanonical.hash(_repo.snapshotForSync()))
                                 || !SyncCanonical.slotsHash(snapshot.credentials.syncable().getSlots()).equals(
                                         SyncCanonical.slotsHash(_repo.getCredentials().syncable().getSlots()))) {
-                            result.complete(false);
-                            return;
+                            return false;
                         }
                         if (SyncCanonical.hash(snapshot.content).equals(SyncCanonical.hash(merged))
                                 && SyncCanonical.slotsHash(snapshot.credentials.syncable().getSlots()).equals(
                                 SyncCanonical.slotsHash(credentials.syncable().getSlots()))) {
-                            result.complete(true);
-                            return;
+                            return true;
                         }
                         _repo.replaceContents(merged, credentials);
                         save();
                         if (_prefs.isBackupsEnabled()) { scheduleBackup(); }
                         for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
-                        result.complete(true);
-                    } catch (Throwable e) { result.completeExceptionally(e); }
+                        return true;
                 });
+                main.post(result);
                 return result;
             }
         }, allowRepair);
