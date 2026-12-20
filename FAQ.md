@@ -69,6 +69,13 @@ resulting in the error displayed to you by Aegis in an error dialog.
 If biometrics works with other apps, but not with Aegis, that means those other
 apps probably perform a weaker form of biometric authentication.
 
+### Can OTP Valid generate a strong password for me?
+
+Yes. When setting a vault or backup password (during initial setup or in
+**Settings -> Security**), tap **Generate passphrase** to generate a random
+6-word Diceware passphrase. It fills both fields and reveals the words so you
+can write them down.
+
 ## Backups
 
 ### How can I back up my Aegis vault to the cloud automatically?
