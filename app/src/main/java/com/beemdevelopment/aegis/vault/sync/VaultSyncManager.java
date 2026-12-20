@@ -42,8 +42,8 @@ public class VaultSyncManager {
     /** Main-thread bridge: each retry captures a fresh local version. */
     public interface CycleHandler {
         default void finished() {}
-        java.util.concurrent.CompletableFuture<Snapshot> snapshot(BooleanSupplier valid);
-        java.util.concurrent.CompletableFuture<Boolean> apply(Snapshot original,
+        java.util.concurrent.Future<Snapshot> snapshot(BooleanSupplier valid);
+        java.util.concurrent.Future<Boolean> apply(Snapshot original,
                 JSONObject merged, VaultFileCredentials credentials, BooleanSupplier valid);
     }
 
