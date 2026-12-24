@@ -7,7 +7,6 @@ import static com.beemdevelopment.aegis.ui.slides.SecurityPickerSlide.CRYPT_TYPE
 
 import android.os.Bundle;
 import android.text.Editable;
-import android.text.method.PasswordTransformationMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -63,17 +62,7 @@ public class SecuritySetupSlide extends SlideFragment {
         View buttonGeneratePassphrase = view.findViewById(R.id.button_generate_passphrase);
         TextView textPassphraseNotice = view.findViewById(R.id.text_passphrase_notice);
 
-        _checkPasswordVisibility.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                _textPassword.setTransformationMethod(null);
-                _textPasswordConfirm.setTransformationMethod(null);
-                _textPassword.clearFocus();
-                _textPasswordConfirm.clearFocus();
-            } else {
-                _textPassword.setTransformationMethod(new PasswordTransformationMethod());
-                _textPasswordConfirm.setTransformationMethod(new PasswordTransformationMethod());
-            }
-        });
+        PassphraseFieldHelper.bindVisibilityToggle(_textPassword, _textPasswordConfirm, _checkPasswordVisibility);
 
         _textPassword.addTextChangedListener(new SimpleTextWatcher(new SimpleTextWatcher.Listener() {
             private final PasswordStrengthHelper passStrength = new PasswordStrengthHelper(

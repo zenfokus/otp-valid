@@ -179,6 +179,7 @@
     <string name="authentication_method_password">Passwort</string>
     <string name="authentication_method_password_description">Zur Freischaltung des Vaults wird ein Passwort benötigt.</string>
     <string name="authentication_method_password_explanation">Warnung: Wenn du dein Passwort vergisst, verlierst du den Zugriff auf deine Token, sofern du keine Wiederherstellungs-Passphrase in den Sicherheits-Einstellungen angelegt hast. Lege sie direkt nach der Einrichtung an.</string>
+    <string name="recovery_password_reset_explanation">Dein Tresor wurde mit der Wiederherstellungs-Passphrase entsperrt. Lege nach dem Passwortwechsel bitte unter Einstellungen &gt; Sicherheit eine neue Wiederherstellungs-Passphrase an.</string>
     <string name="authentication_method_biometrics">Biometrie</string>
     <string name="authentication_method_biometrics_description">Zusätzlich zu einem Passwort können biometrische Daten, die auf diesem Gerät registriert sind, wie ein Fingerabdruck oder dein Gesicht, verwendet werden, um den Vault zu entsperren.</string>
     <string name="authentication">Vault entsperren</string>

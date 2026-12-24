@@ -163,6 +163,7 @@
     <string name="event_description_recovery_removed">The recovery passphrase was removed</string>
     <string name="recovery_unlock_notice_title">Recovery passphrase used</string>
     <string name="recovery_unlock_notice_message">Your vault was unlocked with your recovery passphrase. Please renew your recovery passphrase under Settings &gt; Security.</string>
+    <string name="recovery_password_reset_explanation">Your vault was unlocked using your recovery passphrase. After setting a new password, please create a new recovery passphrase under Settings &gt; Security.</string>
     <string name="event_unknown">Unknown event type</string>
     <string name="audit_log_entry_deleted">(deleted)</string>
 

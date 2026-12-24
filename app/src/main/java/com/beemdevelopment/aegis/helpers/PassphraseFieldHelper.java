@@ -1,6 +1,7 @@
 package com.beemdevelopment.aegis.helpers;
 
 import android.content.Context;
+import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -39,6 +40,37 @@ public final class PassphraseFieldHelper {
             @NonNull TextView noticeView
     ) {
         attach(context, generateButton, textPassword, textPasswordConfirm, visibilityCheckBox, noticeView, null);
+    }
+
+    /**
+     * Binds {@code visibilityCheckBox} to toggle plain-text multi-line display vs.
+     * masked single-line password display on both password fields without altering inputType.
+     */
+    public static void bindVisibilityToggle(
+            @NonNull EditText textPassword,
+            @NonNull EditText textPasswordConfirm,
+            @NonNull CheckBox visibilityCheckBox
+    ) {
+        visibilityCheckBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            applyFieldVisibility(textPassword, isChecked);
+            applyFieldVisibility(textPasswordConfirm, isChecked);
+            if (isChecked) {
+                textPassword.clearFocus();
+                textPasswordConfirm.clearFocus();
+            }
+        });
+    }
+
+    private static void applyFieldVisibility(@NonNull EditText field, boolean visible) {
+        if (visible) {
+            field.setTransformationMethod(null);
+            field.setHorizontallyScrolling(false);
+            field.setMaxLines(Integer.MAX_VALUE);
+        } else {
+            field.setMaxLines(1);
+            field.setHorizontallyScrolling(true);
+            field.setTransformationMethod(new PasswordTransformationMethod());
+        }
     }
 
     static void attach(
