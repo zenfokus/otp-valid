@@ -1786,21 +1786,45 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
                });
            }, view -> showHideErrorCardDialog(ErrorCardType.BACKUP_ERROR));
        } else if (_prefs.isSyncEnabled() && syncRes != null && !syncRes.isSuccessful() && !_hiddenErrorCards.contains(ErrorCardType.SYNC_ERROR)) {
-           info = new ErrorCardInfo(getString("slots_rejected".equals(_prefs.getSyncNotice())
-                       ? R.string.sync_slots_rejected : R.string.sync_error_bar_message), view -> {
-               if (syncRes.getError() != null && syncRes.getError().startsWith(
-                       com.beemdevelopment.aegis.vault.sync.VaultSyncManager.IncompleteRemoteException.class.getName())) {
-                   Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
-                           .setMessage(R.string.sync_incomplete_confirm)
-                           .setPositiveButton(R.string.sync_overwrite_local, (dialog, which) ->
-                                   _vaultManager.scheduleSyncOverwrite())
-                           .setNegativeButton(android.R.string.cancel, null).create());
-                   return;
-               }
-               Dialogs.showSyncErrorDialog(this, syncRes, (dialog, which) -> {
-                   startPreferencesActivity(BackupsPreferencesFragment.class, "pref_sync");
-               });
-           }, view -> showHideErrorCardDialog(ErrorCardType.SYNC_ERROR));
+           String syncErr = syncRes.getError() != null ? syncRes.getError() : "";
+           if (syncErr.startsWith(com.beemdevelopment.aegis.vault.sync.SyncCredentialException.class.getName())) {
+               info = new ErrorCardInfo(getString(R.string.sync_error_credentials_missing), view -> showWebDavCredentialsDialog(),
+                       view -> showHideErrorCardDialog(ErrorCardType.SYNC_ERROR));
+           } else if (syncErr.startsWith(com.beemdevelopment.aegis.vault.sync.SyncAuthException.class.getName())) {
+               info = new ErrorCardInfo(getString(R.string.sync_error_auth_failed), view -> showWebDavCredentialsDialog(),
+                       view -> showHideErrorCardDialog(ErrorCardType.SYNC_ERROR));
+           } else if (syncErr.startsWith(com.beemdevelopment.aegis.vault.sync.SyncTransportException.class.getName())
+                   && syncErr.contains("TLS certificate invalid")) {
+               info = new ErrorCardInfo(getString(R.string.sync_error_tls_invalid), view ->
+                       Dialogs.showSyncErrorDialog(this, syncRes, (dialog, which) ->
+                               startPreferencesActivity(BackupsPreferencesFragment.class, "pref_sync")),
+                       view -> showHideErrorCardDialog(ErrorCardType.SYNC_ERROR));
+           } else if (syncErr.startsWith(com.beemdevelopment.aegis.vault.sync.SyncTransportException.class.getName())
+                   && syncErr.contains("Cloud file missing")) {
+               info = new ErrorCardInfo(getString(R.string.sync_error_cloud_file_missing), view ->
+                       Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                               .setMessage(R.string.sync_recreate_confirm)
+                               .setPositiveButton(R.string.sync_recreate_cloud_file, (dialog, which) ->
+                                       _vaultManager.scheduleSyncOverwrite())
+                               .setNegativeButton(android.R.string.cancel, null).create()),
+                       view -> showHideErrorCardDialog(ErrorCardType.SYNC_ERROR));
+           } else {
+               info = new ErrorCardInfo(getString("slots_rejected".equals(_prefs.getSyncNotice())
+                           ? R.string.sync_slots_rejected : R.string.sync_error_bar_message), view -> {
+                   if (syncErr.startsWith(
+                           com.beemdevelopment.aegis.vault.sync.VaultSyncManager.IncompleteRemoteException.class.getName())) {
+                       Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(this)
+                               .setMessage(R.string.sync_incomplete_confirm)
+                               .setPositiveButton(R.string.sync_overwrite_local, (dialog, which) ->
+                                       _vaultManager.scheduleSyncOverwrite())
+                               .setNegativeButton(android.R.string.cancel, null).create());
+                       return;
+                   }
+                   Dialogs.showSyncErrorDialog(this, syncRes, (dialog, which) -> {
+                       startPreferencesActivity(BackupsPreferencesFragment.class, "pref_sync");
+                   });
+               }, view -> showHideErrorCardDialog(ErrorCardType.SYNC_ERROR));
+           }
        } else if (_prefs.isSyncEnabled() && _prefs.getSyncConflicts() > 0
                && !_hiddenErrorCards.contains(ErrorCardType.SYNC_CONFLICTS)) {
            info = new ErrorCardInfo(getString(R.string.sync_conflicts, _prefs.getSyncConflicts()), view -> {
@@ -1856,6 +1880,34 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
      * OTP Valid: hides a notice above the list, either until the next launch of the app or
      * permanently. A permanently hidden notice is turned on again in the backup settings.
      */
+    private void showWebDavCredentialsDialog() {
+        Uri syncUri = _prefs.getSyncUri();
+        if (syncUri == null || !"https".equals(syncUri.getScheme()) || !_vaultManager.isVaultLoaded()) {
+            startPreferencesActivity(BackupsPreferencesFragment.class, "pref_sync");
+            return;
+        }
+        String initialUser = null;
+        try (com.beemdevelopment.aegis.vault.sync.WebDavCredentialStore.Credentials existing =
+                     new com.beemdevelopment.aegis.vault.sync.WebDavCredentialStore(_prefs)
+                             .load(syncUri, _vaultManager.getVault().getCredentials().getKey())) {
+            initialUser = existing.user;
+        } catch (Exception ignored) {
+        }
+        com.beemdevelopment.aegis.ui.dialogs.WebDavDialog.show(
+                this, R.string.pref_sync_credentials_title, syncUri, initialUser, (uri, user, password) -> {
+                    try {
+                        new com.beemdevelopment.aegis.vault.sync.WebDavCredentialStore(_prefs).save(
+                                uri, _vaultManager.getVault().getCredentials().getKey(), user, password);
+                    } catch (Exception e) {
+                        Dialogs.showErrorDialog(this, R.string.sync_push_error, e);
+                        return;
+                    }
+                    Toast.makeText(this, R.string.webdav_credentials_saved, Toast.LENGTH_SHORT).show();
+                    _vaultManager.scheduleSync();
+                    updateErrorCard();
+                });
+    }
+
     private void showHideErrorCardDialog(ErrorCardType type) {
         OptionsBottomSheet sheet = new OptionsBottomSheet(this)
                 .setTitle(R.string.hide_notice)

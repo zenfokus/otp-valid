@@ -767,8 +767,7 @@ public class Preferences {
     public void setSyncLastResult(@Nullable BackupResult res) {
         String json = res == null ? null : new BackupResult(res._time,
                 res._error == null ? null : res._errorClass + ": "
-                + (com.beemdevelopment.aegis.vault.sync.SyncCredentialException.class.getName().equals(res._errorClass)
-                ? com.beemdevelopment.aegis.vault.sync.SyncCredentialException.SAFE_MESSAGE : "Sync failed"),
+                + BackupResult.sanitizeSyncMessage(res._errorClass, res._errorMessage),
                 res._isPermissionError).toJson();
         _prefs.edit().putString("pref_sync_last_result", json).apply();
     }
@@ -936,25 +935,53 @@ public class Preferences {
         private boolean _isBuiltIn;
         private final String _error;
         private String _errorClass;
+        private String _errorMessage;
         private final boolean _isPermissionError;
 
         public BackupResult(@Nullable Exception e) {
             this(new Date(), e == null ? null : e.toString(),
                     e instanceof VaultBackupPermissionException || e instanceof SyncPermissionException);
             _errorClass = e == null ? null : e.getClass().getName();
+            _errorMessage = e == null ? null : e.getMessage();
         }
 
         public static BackupResult syncFailure(Throwable e) {
-            return new BackupResult(new Date(), e.getClass().getName() + ": "
-                    + (e instanceof com.beemdevelopment.aegis.vault.sync.SyncCredentialException
-                    ? com.beemdevelopment.aegis.vault.sync.SyncCredentialException.SAFE_MESSAGE : "Sync failed"),
+            String errorClass = e.getClass().getName();
+            return new BackupResult(new Date(), errorClass + ": " + sanitizeSyncMessage(errorClass, e.getMessage()),
                     e instanceof SyncPermissionException);
+        }
+
+        private static String sanitizeSyncMessage(@Nullable String errorClass, @Nullable String rawMessage) {
+            if (com.beemdevelopment.aegis.vault.sync.SyncCredentialException.class.getName().equals(errorClass)) {
+                return com.beemdevelopment.aegis.vault.sync.SyncCredentialException.SAFE_MESSAGE;
+            }
+            if (rawMessage != null) {
+                if (com.beemdevelopment.aegis.vault.sync.SyncAuthException.class.getName().equals(errorClass)
+                        && rawMessage.matches("HTTP (401|403) [^\\s/:]+")) {
+                    return rawMessage;
+                }
+                if (com.beemdevelopment.aegis.vault.sync.SyncTransportException.class.getName().equals(errorClass)) {
+                    if ("Cloud file missing; explicit recreation required".equals(rawMessage)
+                            || "Cloud file exceeds 64 MB".equals(rawMessage)
+                            || rawMessage.matches("TLS certificate invalid [^\\s/:]+")
+                            || rawMessage.matches("HTTP 409 [^\\s/:]+ directory missing")
+                            || rawMessage.matches("HTTP 507 [^\\s/:]+ storage full")
+                            || rawMessage.matches("HTTP 3\\d\\d [^\\s/:]+ redirect [^\\s/:]+")) {
+                        return rawMessage;
+                    }
+                }
+            }
+            return "Sync failed";
         }
 
         private BackupResult(Date time, @Nullable String error, boolean isPermissionError) {
             _time = time;
             _error = error;
-            _errorClass = error == null ? null : error.split(":", 2)[0];
+            if (error != null) {
+                String[] parts = error.split(": ", 2);
+                _errorClass = parts[0];
+                _errorMessage = parts.length > 1 ? parts[1] : null;
+            }
             _isPermissionError = isPermissionError;
         }
 

@@ -11,12 +11,14 @@ import android.view.ViewGroup;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.importers.AegisImporter;
 import com.beemdevelopment.aegis.importers.DatabaseImporter;
 import com.beemdevelopment.aegis.importers.DatabaseImporterException;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.WebDavDialog;
 import com.beemdevelopment.aegis.ui.intro.SlideFragment;
 import com.beemdevelopment.aegis.ui.tasks.ImportFileTask;
 import com.beemdevelopment.aegis.ui.tasks.SyncJoinTask;
@@ -24,6 +26,7 @@ import com.beemdevelopment.aegis.vault.VaultFileCredentials;
 import com.beemdevelopment.aegis.vault.VaultManager;
 import com.beemdevelopment.aegis.vault.VaultRepository;
 import com.beemdevelopment.aegis.vault.sync.SyncJoin;
+import com.beemdevelopment.aegis.vault.sync.WebDavCredentialStore;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -69,13 +72,17 @@ public class WelcomeSlide extends SlideFragment {
             vaultImportResultLauncher.launch(intent);
         });
         view.findViewById(R.id.btnImportCloud).setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
-                    .addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType("*/*")
-                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
-                            | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
-            cloudImportResultLauncher.launch(intent);
+            WebDavDialog.showTargetChoiceDialog(requireContext(), R.string.sync_join_target_choose_title,
+                    () -> {
+                        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                                .addCategory(Intent.CATEGORY_OPENABLE)
+                                .setType("*/*")
+                                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                                        | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                        cloudImportResultLauncher.launch(intent);
+                    },
+                    this::startWebDavCloudImport);
         });
         return view;
     }
@@ -103,34 +110,58 @@ public class WelcomeSlide extends SlideFragment {
         }
 
         Dialogs.showPasswordInputDialog(requireContext(), R.string.sync_join_password_title,
-                R.string.sync_join_password_message, password -> startImportCloud(uri, password),
+                R.string.sync_join_password_message, password -> startImportCloud(uri, password, null),
                 dialog -> releaseJoinPermission(requireContext().getContentResolver(), uri));
     }
 
-    private void startImportCloud(Uri uri, char[] password) {
+    private void startWebDavCloudImport() {
+        WebDavDialog.show(requireContext(), R.string.webdav_setup_title, null, null, (uri, user, password) -> {
+            WebDavCredentialStore.Credentials webDav = new WebDavCredentialStore.Credentials(user, password);
+            Dialogs.showPasswordInputDialog(requireContext(), R.string.sync_join_password_title,
+                    R.string.sync_join_password_message,
+                    cloudPassword -> startImportCloud(uri, cloudPassword, webDav),
+                    dialog -> webDav.close());
+        });
+    }
+
+    private void startImportCloud(Uri uri, char[] password, @Nullable WebDavCredentialStore.Credentials webDav) {
         android.content.ContentResolver resolver = requireContext().getContentResolver();
         SyncJoinTask task = new SyncJoinTask(requireContext(), getString(R.string.intro_import_cloud_progress), result -> {
-            if (!isAdded()) { releaseJoinPermission(resolver, uri); return; }
+            if (!isAdded()) {
+                releaseJoinPermission(resolver, uri);
+                if (webDav != null) { webDav.close(); }
+                return;
+            }
             if (result.error != null || result.prepared == null) {
                 releaseJoinPermission(resolver, uri);
+                if (webDav != null) { webDav.close(); }
                 SyncJoinTask.showError(requireContext(), R.string.intro_import_cloud_error_title,
                         result.error != null ? result.error : new IllegalStateException("Cloud import failed"));
                 return;
             }
-            commitCloudImport(uri, result.prepared);
+            commitCloudImport(uri, result.prepared, webDav);
         });
         try {
-            task.execute(getLifecycle(), new SyncJoinTask.Params(uri, password, null, null));
+            SyncJoinTask.Params params = webDav == null
+                    ? new SyncJoinTask.Params(uri, password, null, null)
+                    : new SyncJoinTask.Params(uri, password, null, null, webDav.user, webDav.password.clone());
+            task.execute(getLifecycle(), params);
         } catch (RuntimeException e) {
             releaseJoinPermission(resolver, uri);
+            if (webDav != null) { webDav.close(); }
             Arrays.fill(password, '\0');
             Dialogs.showErrorDialog(requireContext(), R.string.intro_import_cloud_error_title, e);
         }
     }
 
-    private void commitCloudImport(Uri uri, SyncJoin.Prepared prepared) {
+    private void commitCloudImport(Uri uri, SyncJoin.Prepared prepared,
+            @Nullable WebDavCredentialStore.Credentials webDav) {
         try {
-            _vaultManager.importCloud(prepared, uri);
+            if (webDav != null) {
+                _vaultManager.importCloud(prepared, uri, webDav);
+            } else {
+                _vaultManager.importCloud(prepared, uri);
+            }
         } catch (Exception e) {
             releaseJoinPermission(requireContext().getContentResolver(), uri);
             SyncJoinTask.showError(requireContext(), R.string.intro_import_cloud_error_title, e);

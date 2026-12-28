@@ -11,7 +11,12 @@ import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.vault.VaultFileCredentials;
 import com.beemdevelopment.aegis.vault.VaultFileException;
 import com.beemdevelopment.aegis.vault.sync.SafSyncTarget;
+import com.beemdevelopment.aegis.vault.sync.SyncAuthException;
+import com.beemdevelopment.aegis.vault.sync.SyncCredentialException;
 import com.beemdevelopment.aegis.vault.sync.SyncJoin;
+import com.beemdevelopment.aegis.vault.sync.SyncTarget;
+import com.beemdevelopment.aegis.vault.sync.SyncTransportException;
+import com.beemdevelopment.aegis.vault.sync.WebDavSyncTarget;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import org.json.JSONObject;
@@ -37,7 +42,19 @@ public class SyncJoinTask extends ProgressDialogTask<SyncJoinTask.Params, SyncJo
         setPriority();
         Params params = args[0];
         try {
-            byte[] remote = new SafSyncTarget(_context, params.uri).read().bytes;
+            byte[] remote;
+            if ("https".equals(params.uri.getScheme())) {
+                if (params.webDavUser == null || params.webDavPassword == null) {
+                    throw new SyncCredentialException();
+                }
+                SyncTarget.Remote observed = new WebDavSyncTarget(params.uri, params.webDavUser, params.webDavPassword).read();
+                if (observed.tag == null) {
+                    throw new SyncTransportException("Cloud file missing");
+                }
+                remote = observed.bytes;
+            } else {
+                remote = new SafSyncTarget(_context, params.uri).read().bytes;
+            }
             SyncJoin.Prepared prepared = params.localSnapshot == null
                     ? SyncJoin.importCloud(remote, params.password)
                     : SyncJoin.prepare(remote, params.localSnapshot, params.localCredentials, params.password);
@@ -47,6 +64,9 @@ public class SyncJoinTask extends ProgressDialogTask<SyncJoinTask.Params, SyncJo
         } finally {
             if (params.password != null) {
                 Arrays.fill(params.password, '\0');
+            }
+            if (params.webDavPassword != null) {
+                Arrays.fill(params.webDavPassword, '\0');
             }
         }
     }
@@ -80,6 +100,32 @@ public class SyncJoinTask extends ProgressDialogTask<SyncJoinTask.Params, SyncJo
                 || error instanceof VaultFileException) {
             return R.string.sync_join_error_tampered;
         }
+        if (error instanceof SyncCredentialException) {
+            return R.string.sync_error_credentials_missing;
+        }
+        if (error instanceof SyncAuthException) {
+            return R.string.webdav_test_error_auth;
+        }
+        if (error instanceof SyncTransportException) {
+            if ("Cloud file missing".equals(msg)) {
+                return R.string.sync_join_error_file_missing;
+            }
+            if (msg != null) {
+                if (msg.startsWith("TLS certificate invalid")) {
+                    return R.string.webdav_test_error_tls;
+                }
+                if (msg.endsWith("directory missing")) {
+                    return R.string.webdav_test_error_dir_missing;
+                }
+                if (msg.endsWith("storage full")) {
+                    return R.string.webdav_test_error_storage_full;
+                }
+                if (msg.contains(" redirect ")) {
+                    return R.string.webdav_test_error_redirect;
+                }
+            }
+            return R.string.webdav_test_error_connection;
+        }
         return 0;
     }
 
@@ -108,13 +154,25 @@ public class SyncJoinTask extends ProgressDialogTask<SyncJoinTask.Params, SyncJo
         public final JSONObject localSnapshot;
         @Nullable
         public final VaultFileCredentials localCredentials;
+        @Nullable
+        public final String webDavUser;
+        @Nullable
+        public final char[] webDavPassword;
 
         public Params(Uri uri, char[] password, @Nullable JSONObject localSnapshot,
                 @Nullable VaultFileCredentials localCredentials) {
+            this(uri, password, localSnapshot, localCredentials, null, null);
+        }
+
+        public Params(Uri uri, char[] password, @Nullable JSONObject localSnapshot,
+                @Nullable VaultFileCredentials localCredentials,
+                @Nullable String webDavUser, @Nullable char[] webDavPassword) {
             this.uri = uri;
             this.password = password;
             this.localSnapshot = localSnapshot;
             this.localCredentials = localCredentials;
+            this.webDavUser = webDavUser;
+            this.webDavPassword = webDavPassword;
         }
     }
 

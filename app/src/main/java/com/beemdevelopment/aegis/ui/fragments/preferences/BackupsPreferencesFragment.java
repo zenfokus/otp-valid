@@ -23,6 +23,7 @@ import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
 import com.beemdevelopment.aegis.helpers.SafHelper;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
+import com.beemdevelopment.aegis.ui.dialogs.WebDavDialog;
 import com.beemdevelopment.aegis.ui.tasks.PasswordSlotDecryptTask;
 import com.beemdevelopment.aegis.ui.tasks.SyncJoinTask;
 import com.beemdevelopment.aegis.vault.VaultBackupManager;
@@ -31,6 +32,9 @@ import com.beemdevelopment.aegis.vault.VaultRepositoryException;
 import com.beemdevelopment.aegis.vault.slots.PasswordSlot;
 import com.beemdevelopment.aegis.vault.sync.SyncJoin;
 import com.beemdevelopment.aegis.vault.sync.SyncPolicy;
+import com.beemdevelopment.aegis.vault.sync.SyncTarget;
+import com.beemdevelopment.aegis.vault.sync.WebDavCredentialStore;
+import com.beemdevelopment.aegis.vault.sync.WebDavSyncTarget;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -54,6 +58,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
 
     private SwitchPreferenceCompat _syncPreference;
     private Preference _syncLocationPreference;
+    private Preference _syncCredentialsPreference;
     private Preference _syncJoinPreference;
     private Preference _syncTriggerPreference;
     private Preference _syncStatusPreference;
@@ -271,13 +276,19 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
 
         _syncLocationPreference = requirePreference("pref_sync_location");
         _syncLocationPreference.setOnPreferenceClickListener(preference -> {
-            createSyncFile();
+            chooseSyncTarget();
+            return true;
+        });
+
+        _syncCredentialsPreference = requirePreference("pref_sync_credentials");
+        _syncCredentialsPreference.setOnPreferenceClickListener(preference -> {
+            changeWebDavCredentials();
             return true;
         });
 
         _syncJoinPreference = requirePreference("pref_sync_join");
         _syncJoinPreference.setOnPreferenceClickListener(preference -> {
-            openSyncJoinFile();
+            chooseSyncJoinTarget();
             return true;
         });
 
@@ -417,7 +428,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
                 }
                 List<PasswordSlot> backupSlots = creds.getSlots().findBackupPasswordSlots();
                 if (backupSlots.isEmpty()) {
-                    createSyncFile();
+                    chooseSyncTarget();
                 } else {
                     Arrays.fill(password, '\0');
                     Dialogs.showPasswordInputDialog(requireContext(), R.string.set_password_confirm, R.string.sync_backup_password_confirm_message, backupPassword -> {
@@ -437,7 +448,7 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
                                 Arrays.fill(backupPassword, '\0');
                             }
                             if (status.isAllowed()) {
-                                createSyncFile();
+                                chooseSyncTarget();
                             } else {
                                 showSyncPolicyError(SyncPolicy.Status.BACKUP_PASSWORD_TOO_WEAK);
                             }
@@ -523,6 +534,119 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
                 .create());
     }
 
+    private void chooseSyncTarget() {
+        WebDavDialog.showTargetChoiceDialog(requireContext(), R.string.sync_target_choose_title,
+                this::createSyncFile, this::setupWebDavTarget);
+    }
+
+    private void setupWebDavTarget() {
+        WebDavDialog.show(requireContext(), R.string.webdav_setup_title, null, null, (uri, user, password) -> {
+            android.os.Handler mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+            java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newSingleThreadExecutor();
+            androidx.appcompat.app.AlertDialog progress = new MaterialAlertDialogBuilder(requireContext())
+                    .setMessage(R.string.webdav_checking_remote)
+                    .setCancelable(false)
+                    .create();
+            Dialogs.showSecureDialog(progress);
+            executor.execute(() -> {
+                boolean fileExists = false;
+                Exception error = null;
+                try {
+                    SyncTarget.Remote observed = new WebDavSyncTarget(uri, user, password).read();
+                    fileExists = observed.tag != null;
+                } catch (Exception e) {
+                    error = e;
+                }
+                final boolean exists = fileExists;
+                final Exception err = error;
+                mainHandler.post(() -> {
+                    executor.shutdownNow();
+                    if (progress.isShowing()) {
+                        progress.dismiss();
+                    }
+                    if (!isAdded()) {
+                        Arrays.fill(password, '\0');
+                        return;
+                    }
+                    if (err != null) {
+                        Arrays.fill(password, '\0');
+                        showSimpleErrorDialog(R.string.sync_push_error, WebDavDialog.mapTestError(err));
+                        return;
+                    }
+                    if (exists) {
+                        WebDavCredentialStore.Credentials webDav = new WebDavCredentialStore.Credentials(user, password);
+                        Dialogs.showPasswordInputDialog(requireContext(), R.string.sync_join_password_title,
+                                R.string.sync_join_password_message,
+                                cloudPassword -> prepareSyncJoin(uri, cloudPassword, webDav),
+                                dialog -> webDav.close());
+                    } else {
+                        Uri oldUri = _prefs.getSyncUri();
+                        if (oldUri != null && !oldUri.equals(uri)) {
+                            Toast.makeText(requireContext(), R.string.sync_old_file_remains, Toast.LENGTH_LONG).show();
+                        }
+                        // Set URI before saving credentials because setSyncUri() deletes stored credentials on target change.
+                        _prefs.setSyncUri(uri);
+                        try {
+                            new WebDavCredentialStore(_prefs).save(uri,
+                                    _vaultManager.getVault().getCredentials().getKey(), user, password);
+                        } catch (Exception e) {
+                            _prefs.setSyncUri(oldUri);
+                            Dialogs.showErrorDialog(requireContext(), R.string.sync_push_error, e);
+                            return;
+                        }
+                        updateSyncPreference();
+                        scheduleSyncPush();
+                    }
+                });
+            });
+        });
+    }
+
+    private void changeWebDavCredentials() {
+        Uri syncUri = _prefs.getSyncUri();
+        if (syncUri == null || !"https".equals(syncUri.getScheme()) || !_vaultManager.isVaultLoaded()) {
+            return;
+        }
+        String initialUser = null;
+        try (WebDavCredentialStore.Credentials existing = new WebDavCredentialStore(_prefs)
+                .load(syncUri, _vaultManager.getVault().getCredentials().getKey())) {
+            initialUser = existing.user;
+        } catch (Exception ignored) {
+        }
+        WebDavDialog.show(requireContext(), R.string.pref_sync_credentials_title, syncUri, initialUser,
+                (uri, user, password) -> {
+                    try {
+                        new WebDavCredentialStore(_prefs).save(uri,
+                                _vaultManager.getVault().getCredentials().getKey(), user, password);
+                    } catch (Exception e) {
+                        Dialogs.showErrorDialog(requireContext(), R.string.sync_push_error, e);
+                        return;
+                    }
+                    Toast.makeText(requireContext(), R.string.webdav_credentials_saved, Toast.LENGTH_SHORT).show();
+                    _vaultManager.scheduleSync();
+                    updateSyncPreference();
+                });
+    }
+
+    private void chooseSyncJoinTarget() {
+        if (!_vaultManager.getVault().isEncryptionEnabled()) {
+            showSyncPolicyError(SyncPolicy.Status.VAULT_NOT_ENCRYPTED);
+            return;
+        }
+        WebDavDialog.showTargetChoiceDialog(requireContext(), R.string.sync_join_target_choose_title,
+                this::openSyncJoinFile, this::joinWebDavTarget);
+    }
+
+    private void joinWebDavTarget() {
+        WebDavDialog.show(requireContext(), R.string.webdav_setup_title, null, null, (uri, user, password) -> {
+            WebDavCredentialStore.Credentials webDav = new WebDavCredentialStore.Credentials(user, password);
+            Dialogs.showPasswordInputDialog(requireContext(), R.string.sync_join_password_title,
+                    R.string.sync_join_password_message,
+                    cloudPassword -> prepareSyncJoin(uri, cloudPassword, webDav),
+                    dialog -> webDav.close());
+        });
+    }
+
     private void createSyncFile() {
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
                 .addCategory(Intent.CATEGORY_OPENABLE)
@@ -594,11 +718,11 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         }
 
         Dialogs.showPasswordInputDialog(requireContext(), R.string.sync_join_password_title,
-                R.string.sync_join_password_message, password -> prepareSyncJoin(uri, password),
+                R.string.sync_join_password_message, password -> prepareSyncJoin(uri, password, null),
                 dialog -> releaseJoinPermission(requireContext().getContentResolver(), uri));
     }
 
-    private void prepareSyncJoin(Uri uri, char[] password) {
+    private void prepareSyncJoin(Uri uri, char[] password, @Nullable WebDavCredentialStore.Credentials webDav) {
         android.content.ContentResolver resolver = requireContext().getContentResolver();
         JSONObject localSnapshot;
         VaultFileCredentials localCredentials;
@@ -607,36 +731,49 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
             localCredentials = _vaultManager.getVault().getCredentials().clone();
         } catch (Exception e) {
             releaseJoinPermission(resolver, uri);
+            if (webDav != null) { webDav.close(); }
             Arrays.fill(password, '\0');
             Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
             return;
         }
 
         SyncJoinTask task = new SyncJoinTask(requireContext(), getString(R.string.sync_join_progress), result -> {
-            if (!isAdded()) { releaseJoinPermission(resolver, uri); return; }
+            if (!isAdded()) {
+                releaseJoinPermission(resolver, uri);
+                if (webDav != null) { webDav.close(); }
+                return;
+            }
             if (result.error != null || result.prepared == null) {
                 releaseJoinPermission(resolver, uri);
+                if (webDav != null) { webDav.close(); }
                 SyncJoinTask.showError(requireContext(), R.string.sync_join_error,
                         result.error != null ? result.error : new IllegalStateException("Join preparation failed"));
                 return;
             }
-            confirmSyncJoin(uri, result.prepared);
+            confirmSyncJoin(uri, result.prepared, webDav);
         });
         try {
-            task.execute(getLifecycle(), new SyncJoinTask.Params(uri, password, localSnapshot, localCredentials));
+            SyncJoinTask.Params params = webDav == null
+                    ? new SyncJoinTask.Params(uri, password, localSnapshot, localCredentials)
+                    : new SyncJoinTask.Params(uri, password, localSnapshot, localCredentials,
+                            webDav.user, webDav.password.clone());
+            task.execute(getLifecycle(), params);
         } catch (RuntimeException e) {
             releaseJoinPermission(resolver, uri);
+            if (webDav != null) { webDav.close(); }
             Arrays.fill(password, '\0');
             Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
         }
     }
 
-    private void confirmSyncJoin(Uri uri, SyncJoin.Prepared prepared) {
+    private void confirmSyncJoin(Uri uri, SyncJoin.Prepared prepared,
+            @Nullable WebDavCredentialStore.Credentials webDav) {
         int entryCount;
         try {
             entryCount = prepared.getContents().getJSONArray("entries").length();
         } catch (Exception e) {
             releaseJoinPermission(requireContext().getContentResolver(), uri);
+            if (webDav != null) { webDav.close(); }
             Dialogs.showErrorDialog(requireContext(), R.string.sync_join_error, e);
             return;
         }
@@ -647,15 +784,26 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         Dialogs.showSecureDialog(new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.sync_join_confirm_title)
                 .setMessage(getString(messageRes, entryCount, prepared.getDiscardedCount(), prepared.getConflictCount()))
-                .setPositiveButton(R.string.sync_join_confirm_positive, (dialog, which) -> commitSyncJoin(uri, prepared))
-                .setNegativeButton(android.R.string.cancel, (dialog, which) -> releaseJoinPermission(requireContext().getContentResolver(), uri))
-                .setOnCancelListener(dialog -> releaseJoinPermission(requireContext().getContentResolver(), uri))
+                .setPositiveButton(R.string.sync_join_confirm_positive, (dialog, which) -> commitSyncJoin(uri, prepared, webDav))
+                .setNegativeButton(android.R.string.cancel, (dialog, which) -> {
+                    releaseJoinPermission(requireContext().getContentResolver(), uri);
+                    if (webDav != null) { webDav.close(); }
+                })
+                .setOnCancelListener(dialog -> {
+                    releaseJoinPermission(requireContext().getContentResolver(), uri);
+                    if (webDav != null) { webDav.close(); }
+                })
                 .create());
     }
 
-    private void commitSyncJoin(Uri uri, SyncJoin.Prepared prepared) {
+    private void commitSyncJoin(Uri uri, SyncJoin.Prepared prepared,
+            @Nullable WebDavCredentialStore.Credentials webDav) {
         try {
-            _vaultManager.joinCloud(prepared, uri);
+            if (webDav != null) {
+                _vaultManager.joinCloud(prepared, uri, webDav);
+            } else {
+                _vaultManager.joinCloud(prepared, uri);
+            }
         } catch (Exception e) {
             releaseJoinPermission(requireContext().getContentResolver(), uri);
             SyncJoinTask.showError(requireContext(), R.string.sync_join_error, e);
@@ -696,16 +844,20 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     private void updateSyncPreference() {
         boolean encrypted = _vaultManager.getVault().isEncryptionEnabled();
         boolean syncEnabled = _prefs.isSyncEnabled() && encrypted;
+        Uri syncUri = _prefs.getSyncUri();
+        boolean isWebDav = syncEnabled && syncUri != null && "https".equals(syncUri.getScheme());
         _syncPreference.setChecked(syncEnabled);
         _syncPreference.setEnabled(encrypted);
         _syncJoinPreference.setEnabled(encrypted);
         _syncLocationPreference.setVisible(syncEnabled);
+        _syncCredentialsPreference.setVisible(isWebDav);
         _syncTriggerPreference.setVisible(syncEnabled);
         _syncStatusPreference.setVisible(syncEnabled);
         if (syncEnabled) {
-            Uri syncUri = _prefs.getSyncUri();
             if (syncUri != null) {
-                String displayName = SafHelper.getFileDisplayName(requireContext(), syncUri);
+                String displayName = isWebDav
+                        ? WebDavDialog.formatHostAndFile(syncUri)
+                        : SafHelper.getFileDisplayName(requireContext(), syncUri);
                 String summary = String.format("%s: %s", getString(R.string.pref_sync_location_summary), displayName);
                 _syncLocationPreference.setSummary(summary);
             }

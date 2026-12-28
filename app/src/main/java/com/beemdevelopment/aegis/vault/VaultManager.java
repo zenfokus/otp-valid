@@ -295,6 +295,25 @@ public class VaultManager {
         return recovery;
     }
 
+    public File joinCloud(com.beemdevelopment.aegis.vault.sync.SyncJoin.Prepared prepared, Uri uri,
+            com.beemdevelopment.aegis.vault.sync.WebDavCredentialStore.Credentials webDav)
+            throws Exception {
+        try {
+            _sync.cancel();
+            File recovery = com.beemdevelopment.aegis.vault.sync.SyncJoin.commit(prepared,
+                    getVault(), _prefs, uri, this::scheduleBackup,
+                    () -> new KeyStoreHandle().clear(), () -> {
+                        localVersion++;
+                        scheduleJoinedBackups();
+                        scheduleSync();
+                    }, webDav);
+            for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
+            return recovery;
+        } finally {
+            webDav.close();
+        }
+    }
+
     private void scheduleJoinedBackups() {
         scheduleAndroidBackup();
         if (_prefs.isBackupsEnabled()) {
@@ -315,6 +334,24 @@ public class VaultManager {
         scheduleJoinedBackups();
         scheduleSync();
         return _repo;
+    }
+
+    public VaultRepository importCloud(com.beemdevelopment.aegis.vault.sync.SyncJoin.Prepared prepared,
+            Uri uri, com.beemdevelopment.aegis.vault.sync.WebDavCredentialStore.Credentials webDav)
+            throws Exception {
+        try {
+            if (!isVaultInitNeeded()) { throw new IllegalStateException("Vault already initialized"); }
+            _sync.cancel();
+            _repo = com.beemdevelopment.aegis.vault.sync.SyncJoin.commitImport(prepared,
+                    _context, _prefs, uri, () -> {}, webDav);
+            localVersion++;
+            startNotificationService();
+            scheduleJoinedBackups();
+            scheduleSync();
+            return _repo;
+        } finally {
+            webDav.close();
+        }
     }
 
     private long lastSyncPull = -30000;
