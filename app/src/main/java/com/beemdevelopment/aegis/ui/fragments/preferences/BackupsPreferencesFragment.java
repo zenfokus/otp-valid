@@ -58,6 +58,11 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     private Preference _syncTriggerPreference;
     private Preference _syncStatusPreference;
     private final SyncPolicy _syncPolicy = new SyncPolicy();
+    private final Runnable _syncListener = () -> {
+        if (isAdded()) {
+            updateSyncPreference();
+        }
+    };
 
     private final ActivityResultLauncher<Intent> backupsResultLauncher =
             registerForActivityResult(new StartActivityForResult(), activityResult -> {
@@ -127,8 +132,15 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     @Override
     public void onResume() {
         super.onResume();
+        _vaultManager.registerSyncListener(_syncListener);
         updateBackupPreference();
         updateSyncPreference();
+    }
+
+    @Override
+    public void onPause() {
+        _vaultManager.unregisterSyncListener(_syncListener);
+        super.onPause();
     }
 
     @Override
@@ -284,8 +296,8 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         _syncTriggerPreference = requirePreference("pref_sync_trigger");
         _syncTriggerPreference.setOnPreferenceClickListener(preference -> {
             if (_prefs.isSyncEnabled()) {
-                scheduleSyncPush();
                 _syncStatusPreference.setVisible(false);
+                scheduleSyncPush();
             }
             return true;
         });

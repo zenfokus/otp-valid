@@ -130,11 +130,11 @@ public class Dialogs {
     }
 
     public static void showSetPasswordDialog(ComponentActivity activity, PasswordSlotListener listener) {
-        showSetPasswordDialog(activity, true, R.string.authentication_method_password_explanation, listener);
+        showSetPasswordDialog(activity, true, 0, listener);
     }
 
     public static void showSetPasswordDialog(ComponentActivity activity, boolean cancelable, PasswordSlotListener listener) {
-        showSetPasswordDialog(activity, cancelable, R.string.authentication_method_password_explanation, listener);
+        showSetPasswordDialog(activity, cancelable, 0, listener);
     }
 
     public static void showSetPasswordDialog(ComponentActivity activity, boolean cancelable, @StringRes int explanationResId, PasswordSlotListener listener) {
@@ -203,6 +203,9 @@ public class Dialogs {
         });
         Button buttonOK = sheet.getPrimaryButton();
         buttonOK.setEnabled(false);
+        if (cancelable) {
+            sheet.setSecondary(android.R.string.cancel, sheet::cancel);
+        }
 
         TextWatcher watcher = new SimpleTextWatcher(text -> {
             boolean equal = EditTextHelper.areEditTextsEqual(textPassword, textPasswordConfirm);
