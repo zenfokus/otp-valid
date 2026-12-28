@@ -10,11 +10,12 @@ import javax.crypto.spec.SecretKeySpec;
 import java.io.*;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.*;
 
 /** Masterkey-bound storage. Callers must close loaded credentials and wipe input passwords. */
 public final class WebDavCredentialStore {
+    private static final java.util.concurrent.atomic.AtomicLong revision = new java.util.concurrent.atomic.AtomicLong();
+    static long revision() { return revision.get(); }
     private final AtomicFile file;
     public WebDavCredentialStore(Preferences prefs) {
         file = new AtomicFile(new File(prefs.getSyncDirectory(), "webdav-credentials.json"));
@@ -65,12 +66,12 @@ public final class WebDavCredentialStore {
             CryptResult encrypted = CryptoUtils.encrypt(plain, cipher(key, uri, null));
             JSONObject json = encrypted.getParams().toJson();
             json.put("v", 1);
-            json.put("user_hash", Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-256").digest(user.getBytes(StandardCharsets.UTF_8))));
             json.put("data", Base64.getEncoder().encodeToString(encrypted.getData()));
             File dir = file.getBaseFile().getParentFile();
             if (!dir.isDirectory() && !dir.mkdirs()) { throw new IOException("Credential directory unavailable"); }
             out = file.startWrite(); out.write(json.toString().getBytes(StandardCharsets.UTF_8));
             file.finishWrite(out); out = null;
+            revision.incrementAndGet();
         } finally {
             if (out != null) { file.failWrite(out); }
             if (plain != null) { Arrays.fill(plain, (byte) 0); }

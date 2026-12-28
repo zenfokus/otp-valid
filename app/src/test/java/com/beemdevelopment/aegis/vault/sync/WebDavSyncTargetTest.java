@@ -96,8 +96,12 @@ public class WebDavSyncTargetTest {
             assertTrue(e.getMessage().contains("" + status)); assertFalse(e.getMessage().contains("secret"));
         }
     }
+    @Test public void streamedOversizeRejected() {
+        server.enqueue(new MockResponse().setChunkedBody(new okio.Buffer().write(new byte[8388609]), 8192));
+        assertThrows(SyncTransportException.class, () -> target().read());
+    }
     @Test public void advertisedOversizeRejected() {
-        server.enqueue(new MockResponse().setHeader("Content-Length", 67108865));
+        server.enqueue(new MockResponse().setHeader("Content-Length", 8388609));
         assertThrows(SyncTransportException.class, () -> target().read());
     }
 }

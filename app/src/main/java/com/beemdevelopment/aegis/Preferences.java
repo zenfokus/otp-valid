@@ -768,7 +768,9 @@ public class Preferences {
         String json = res == null ? null : new BackupResult(res._time,
                 res._error == null ? null : res._errorClass + ": "
                 + (com.beemdevelopment.aegis.vault.sync.SyncCredentialException.class.getName().equals(res._errorClass)
-                ? com.beemdevelopment.aegis.vault.sync.SyncCredentialException.SAFE_MESSAGE : "Sync failed"),
+                ? com.beemdevelopment.aegis.vault.sync.SyncCredentialException.SAFE_MESSAGE
+                    : com.beemdevelopment.aegis.vault.sync.VaultSyncManager.MissingCloudFileException.class.getName().equals(res._errorClass)
+                    ? "Cloud file missing; explicit recreation required" : "Sync failed"),
                 res._isPermissionError).toJson();
         _prefs.edit().putString("pref_sync_last_result", json).apply();
     }
@@ -947,7 +949,9 @@ public class Preferences {
         public static BackupResult syncFailure(Throwable e) {
             return new BackupResult(new Date(), e.getClass().getName() + ": "
                     + (e instanceof com.beemdevelopment.aegis.vault.sync.SyncCredentialException
-                    ? com.beemdevelopment.aegis.vault.sync.SyncCredentialException.SAFE_MESSAGE : "Sync failed"),
+                    ? com.beemdevelopment.aegis.vault.sync.SyncCredentialException.SAFE_MESSAGE
+                    : e instanceof com.beemdevelopment.aegis.vault.sync.VaultSyncManager.MissingCloudFileException
+                    ? "Cloud file missing; explicit recreation required" : "Sync failed"),
                     e instanceof SyncPermissionException);
         }
 

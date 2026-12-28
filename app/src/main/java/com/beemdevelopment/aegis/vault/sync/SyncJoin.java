@@ -188,7 +188,7 @@ public final class SyncJoin {
             throw new IllegalStateException("Already connected; use normal sync");
         }
         WebDavCredentialStore credentialStore = new WebDavCredentialStore(prefs);
-        WebDavCredentialStore.Credentials webDav = credentialStore.exists()
+        WebDavCredentialStore.Credentials webDav = credentialStore.exists() && sameOrigin(prefs.getSyncUri(), uri)
                 ? credentialStore.load(prefs.getSyncUri() == null ? uri : prefs.getSyncUri(),
                         prepared.oldCredentials.getKey()) : null;
         try {
@@ -206,6 +206,18 @@ public final class SyncJoin {
             try { schedule.run(); } catch (Exception e) { prefs.setSyncLastResult(Preferences.BackupResult.syncFailure(e)); }
             return recovery;
         } finally { if (webDav != null) { webDav.close(); } }
+    }
+
+    static boolean sameOrigin(Uri oldTarget, Uri newTarget) {
+        if (oldTarget == null) { return false; }
+        try {
+            java.net.URI a = new java.net.URI(oldTarget.toString());
+            java.net.URI b = new java.net.URI(newTarget.toString());
+            return a.getScheme() != null && a.getScheme().equalsIgnoreCase(b.getScheme())
+                    && a.getHost() != null && a.getHost().equalsIgnoreCase(b.getHost())
+                    && (a.getPort() == -1 ? 443 : a.getPort())
+                        == (b.getPort() == -1 ? 443 : b.getPort());
+        } catch (java.net.URISyntaxException e) { return false; }
     }
 
     public static VaultRepository commitImport(Prepared prepared, android.content.Context context,

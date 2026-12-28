@@ -537,6 +537,12 @@ public class VaultSyncManagerTest {
         }
     }
     private void webDavCycle(boolean save, boolean wrongTarget, boolean unauthorized) throws Exception {
+        webDavCycle(save, wrongTarget, unauthorized, false);
+    }
+    @Test public void emptyWebDav200WithBaseCannotRecreate() throws Exception {
+        webDavCycle(true, false, false, true);
+    }
+    private void webDavCycle(boolean save, boolean wrongTarget, boolean unauthorized, boolean empty) throws Exception {
         okhttp3.tls.HeldCertificate cert = new okhttp3.tls.HeldCertificate.Builder()
                 .addSubjectAlternativeName("localhost").build();
         okhttp3.tls.HandshakeCertificates trust = new okhttp3.tls.HandshakeCertificates.Builder()
@@ -565,7 +571,10 @@ public class VaultSyncManagerTest {
                             trust.sslSocketFactory());
                 }
             });
-            if (unauthorized) {
+            if (empty) {
+                base();
+                server.enqueue(new okhttp3.mockwebserver.MockResponse().setBody(""));
+            } else if (unauthorized) {
                 server.enqueue(new okhttp3.mockwebserver.MockResponse().setResponseCode(401)
                         .setBody("private-password"));
             } else if (save && !wrongTarget) {
@@ -585,14 +594,30 @@ public class VaultSyncManagerTest {
                 });
             }
             cycle(() -> true);
-            if (save && !wrongTarget && !unauthorized) {
+            if (unauthorized) {
+                cycle(() -> true);
+                assertEquals(1, server.getRequestCount());
+                server.enqueue(new okhttp3.mockwebserver.MockResponse().setResponseCode(401));
+                new WebDavCredentialStore(prefs).save(uri, creds.getKey(), "alice", "new".toCharArray());
+                cycle(() -> true);
+                assertEquals(2, server.getRequestCount());
+                manager.cancel();
+                server.enqueue(new okhttp3.mockwebserver.MockResponse().setResponseCode(401));
+                cycle(() -> true);
+                assertEquals(3, server.getRequestCount());
+            }
+            if (empty) {
+                assertFalse(prefs.getSyncLastResult().isSuccessful());
+                assertTrue(prefs.getSyncLastResult().getError().contains("Cloud file missing"));
+                assertEquals(1, server.getRequestCount());
+            } else if (save && !wrongTarget && !unauthorized) {
                 assertTrue(prefs.getSyncLastResult().isSuccessful());
                 assertNotNull(store.current());
                 assertTrue(server.getRequestCount() >= 3);
             } else {
                 assertFalse(prefs.getSyncLastResult().isSuccessful());
                 assertTrue(prefs.isSyncDirty());
-                assertEquals(unauthorized ? 1 : 0, server.getRequestCount());
+                assertEquals(unauthorized ? 3 : 0, server.getRequestCount());
                 assertFalse(prefs.getSyncLastResult().getError().contains("private-password"));
                 if (!unauthorized) {
                     assertTrue(prefs.getSyncLastResult().getError().contains("save credentials again"));

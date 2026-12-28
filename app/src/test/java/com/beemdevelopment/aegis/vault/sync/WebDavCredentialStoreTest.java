@@ -47,6 +47,9 @@ public class WebDavCredentialStoreTest {
     @Test public void targetChangeDeletes() throws Exception { save(); prefs.setSyncUri(Uri.parse("https://example.org/other")); assertFalse(store.exists()); }
     @Test public void noPlaintextOnDiskOrPreferences() throws Exception {
         save();
+        String encoded = new String(Files.readAllBytes(new File(prefs.getSyncDirectory(),
+                "webdav-credentials.json").toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        assertFalse(new org.json.JSONObject(encoded).has("user_hash"));
         for (File root : new File[]{context.getFilesDir(), new File(context.getApplicationInfo().dataDir, "shared_prefs")}) {
             if (!root.exists()) { continue; }
             try (java.util.stream.Stream<java.nio.file.Path> paths = Files.walk(root.toPath())) {

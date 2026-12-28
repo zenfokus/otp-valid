@@ -13,6 +13,7 @@ import android.util.Base64;
 
 /** One fixed HTTPS endpoint; never follows redirects or exposes network exception causes. */
 final class WebDavClient {
+    static final int MAX_BYTES = 8 * 1024 * 1024;
     private final String endpoint;
     private final String authorization;
     private final SSLSocketFactory testTrust;
@@ -21,8 +22,25 @@ final class WebDavClient {
         this.endpoint = endpoint;
         this.testTrust = testTrust;
         if (user.indexOf(':') >= 0) { throw new IllegalArgumentException("Invalid WebDAV username"); }
-        authorization = "Basic " + Base64.encodeToString(
-                (user + ":" + new String(password)).getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+        char[] chars = new char[user.length() + 1 + password.length];
+        java.nio.ByteBuffer encoded = null;
+        byte[] bytes = null;
+        try {
+            user.getChars(0, user.length(), chars, 0);
+            chars[user.length()] = ':';
+            System.arraycopy(password, 0, chars, user.length() + 1, password.length);
+            encoded = StandardCharsets.UTF_8.newEncoder().encode(java.nio.CharBuffer.wrap(chars));
+            bytes = new byte[encoded.remaining()];
+            encoded.get(bytes);
+            // HTTP requires an immutable header; it and platform copies remain until GC.
+            authorization = "Basic " + Base64.encodeToString(bytes, Base64.NO_WRAP);
+        } catch (java.nio.charset.CharacterCodingException e) {
+            throw new IllegalArgumentException("Invalid WebDAV credentials");
+        } finally {
+            java.util.Arrays.fill(chars, '\0');
+            if (bytes != null) { java.util.Arrays.fill(bytes, (byte) 0); }
+            if (encoded != null && encoded.hasArray()) { java.util.Arrays.fill(encoded.array(), (byte) 0); }
+        }
     }
 
     private static final class HttpStatusException extends IOException {
@@ -79,8 +97,13 @@ final class WebDavClient {
             throw new SyncTransportException("Invalid WebDAV HTTPS endpoint");
         }
         HttpsURLConnection connection = null;
+        java.util.Timer watchdog = new java.util.Timer(true);
         try {
             connection = (HttpsURLConnection) url.openConnection();
+            HttpsURLConnection watched = connection;
+            watchdog.schedule(new java.util.TimerTask() {
+                @Override public void run() { watched.disconnect(); }
+            }, 120_000L);
             connection.setInstanceFollowRedirects(false);
             connection.setConnectTimeout(15000);
             connection.setReadTimeout(30000);
@@ -115,11 +138,20 @@ final class WebDavClient {
             }
             if (status < 200 || status >= 300) { throw new HttpStatusException(safe); }
             if (!"GET".equals(method)) { return new Response(new byte[0], null, false); }
-            if (contentLength(connection) > SafSyncTarget.MAX_BYTES) {
-                throw new SyncTransportException("Cloud file exceeds 64 MB");
+            if (contentLength(connection) > MAX_BYTES) {
+                throw new SyncTransportException("Cloud file exceeds 8 MB");
             }
             try (InputStream input = connection.getInputStream()) {
-                return new Response(SafSyncTarget.readLimited(input), connection.getHeaderField("ETag"), false);
+                java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = input.read(buffer)) != -1) {
+                    if (output.size() + count > MAX_BYTES) {
+                        throw new SyncTransportException("Cloud file exceeds 8 MB");
+                    }
+                    output.write(buffer, 0, count);
+                }
+                return new Response(output.toByteArray(), connection.getHeaderField("ETag"), false);
             }
         } catch (SSLException e) {
             throw new SyncTransportException("TLS certificate invalid " + url.getHost());
@@ -129,6 +161,7 @@ final class WebDavClient {
             // Do not retain causes: platform messages may contain URL paths or credentials.
             throw new IOException("WebDAV IO " + url.getHost());
         } finally {
+            watchdog.cancel();
             if (connection != null) { connection.disconnect(); }
         }
     }

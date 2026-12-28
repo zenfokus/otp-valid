@@ -28,6 +28,7 @@ public class VaultSyncManager {
     }
     private volatile long generation;
     private long pushSequence;
+    private volatile long authPausedRevision = -1;
     private volatile String sessionId;
     private final Preferences prefs;
     private final ExecutorService executor;
@@ -55,7 +56,7 @@ public class VaultSyncManager {
         sessionId = prefs.getSyncSessionId();
     }
 
-    public synchronized void cancel() { generation++; }
+    public synchronized void cancel() { generation++; authPausedRevision = -1; }
 
     /** Main-thread bridge: each retry captures a fresh local version. */
     public interface CycleHandler {
@@ -76,6 +77,10 @@ public class VaultSyncManager {
         }
     }
 
+    public static final class MissingCloudFileException extends SyncTransportException {
+        public MissingCloudFileException() { super("Cloud file missing; explicit recreation required"); }
+    }
+
     public static final class IncompleteRemoteException extends IOException {
         public IncompleteRemoteException() { super("Incomplete cloud file; explicit overwrite required"); }
     }
@@ -85,7 +90,7 @@ public class VaultSyncManager {
     public synchronized void scheduleSync(CycleHandler handler, boolean allowRepair) {
         refreshSession();
         Uri uri = prefs.getSyncUri();
-        if (uri == null) { return; }
+        if (uri == null || authPausedRevision == WebDavCredentialStore.revision()) { return; }
         prefs.setSyncDirty(true);
         long token = generation;
         long request = ++pushSequence;
@@ -99,6 +104,7 @@ public class VaultSyncManager {
     }
 
     private void cycle(Uri uri, long token, long request, CycleHandler handler, boolean allowRepair) {
+        if (authPausedRevision == WebDavCredentialStore.revision()) { return; }
         Throwable failure = new IOException("Sync retry limit reached");
         boolean readFailed = false;
         boolean rollbackWritten = false;
@@ -125,9 +131,9 @@ public class VaultSyncManager {
                 remote = observed.bytes; // Never write after a failed read.
                 readFailed = false;
                 byte[] base = store.current();
-                if (target instanceof WebDavSyncTarget && observed.tag == null
+                if (target instanceof WebDavSyncTarget && observed.bytes.length == 0
                         && base != null && !allowRepair) {
-                    throw new SyncTransportException("Cloud file missing; explicit recreation required");
+                    throw new MissingCloudFileException();
                 }
                 RemoteState state;
                 boolean repair = false;
@@ -310,6 +316,7 @@ public class VaultSyncManager {
     private synchronized void fail(Uri uri, long token, Throwable e) {
         synchronized (SyncBaseStore.class) {
             if (active(uri, token)) {
+                if (e instanceof SyncAuthException) { authPausedRevision = WebDavCredentialStore.revision(); }
                 prefs.setSyncDirty(true);
                 prefs.setSyncLastResult(Preferences.BackupResult.syncFailure(e));
             }

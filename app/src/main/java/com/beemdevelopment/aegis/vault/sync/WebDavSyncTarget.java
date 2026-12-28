@@ -34,7 +34,7 @@ public final class WebDavSyncTarget implements SyncTarget {
 
     @Override public void write(byte[] data, @Nullable String expectedTag) throws IOException {
         Objects.requireNonNull(data);
-        if (data.length > SafSyncTarget.MAX_BYTES) { throw new SyncTransportException("Cloud file exceeds 64 MB"); }
+        if (data.length > WebDavClient.MAX_BYTES) { throw new SyncTransportException("Cloud file exceeds 8 MB"); }
         String condition = null;
         String value = null;
         if (expectedTag == null) { condition = "If-None-Match"; value = "*"; }

@@ -95,6 +95,23 @@ public class SyncJoinTest {
         assertThrows(Exception.class, () -> store.load(target, old.getKey()));
     }
 
+    @Test public void joinDiscardsCredentialsForOtherOrigin() throws Exception {
+        Uri previous = Uri.parse("https://example.org/old");
+        prefs.setSyncUri(previous);
+        WebDavCredentialStore store = new WebDavCredentialStore(prefs);
+        store.save(previous, old.getKey(), "alice", "secret".toCharArray());
+        SyncJoin.commit(prepare(), repo, prefs, Uri.parse("https://other.org/new"),
+                () -> {}, () -> {}, () -> {});
+        assertFalse(store.exists());
+    }
+
+    @Test public void originIncludesSchemeAndEffectivePort() {
+        Uri origin = Uri.parse("https://example.org/old");
+        assertTrue(SyncJoin.sameOrigin(origin, Uri.parse("https://EXAMPLE.org:443/new")));
+        assertFalse(SyncJoin.sameOrigin(origin, Uri.parse("https://example.org:8443/new")));
+        assertFalse(SyncJoin.sameOrigin(origin, Uri.parse("http://example.org:443/new")));
+    }
+
     @Test public void joinsWithEmptyBaseAndVerifiableOldCredentialsRecovery() throws Exception {
         JSONObject original = repo.snapshotForSync();
         File recovery = commit(prepare());
