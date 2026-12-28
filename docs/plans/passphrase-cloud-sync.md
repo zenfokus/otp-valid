@@ -155,6 +155,7 @@ Transport: Storage Access Framework (Einzeldatei über `ACTION_CREATE_DOCUMENT`/
 
 ## Etappe 4 (optional, später) – WebDAV direkt
 - `WebDavSyncTarget` hinter `SyncTarget`, `ETag`/`If-Match` für echte Konflikterkennung, nur HTTPS, Zugangsdaten per Android Keystore verschlüsselt. Erst angehen, wenn SAF-Anbieter in Etappe 3 unzuverlässig sind (veraltete Caches). Eigener Plan, `PRIVACY.md` erneut anpassen.
+- Umsetzungsplan: `docs/plans/etappe4-webdav.md` (Zugangsdaten dort mit Masterkey statt Keystore verschlüsselt, siehe Entscheidung 3).
 
 ## Risiken
 
