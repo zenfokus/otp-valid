@@ -723,6 +723,9 @@ public class Preferences {
 
     public void setSyncUri(@Nullable Uri uri) {
         Uri oldUri = getSyncUri();
+        if (!java.util.Objects.equals(oldUri, uri)) {
+            new com.beemdevelopment.aegis.vault.sync.WebDavCredentialStore(this).delete();
+        }
         if (oldUri != null && "content".equals(oldUri.getScheme()) && !oldUri.equals(uri)) {
             try {
                 _syncContext.getContentResolver().releasePersistableUriPermission(oldUri,

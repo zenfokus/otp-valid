@@ -16,7 +16,14 @@ import java.util.function.BooleanSupplier;
 
 /** Serialized remote IO. Pull application is delegated to the main thread. */
 public class VaultSyncManager {
-    public interface TargetFactory { SyncTarget create(Uri uri); }
+    public interface TargetFactory {
+        SyncTarget create(Uri uri);
+        // W3 merge hook: W2 constructs its HTTPS target here.
+        // Copy any required password before returning; the caller immediately wipes it.
+        default SyncTarget create(Uri uri, WebDavCredentialStore.Credentials credentials) {
+            return create(uri);
+        }
+    }
     private volatile long generation;
     private long pushSequence;
     private volatile String sessionId;
@@ -99,7 +106,14 @@ public class VaultSyncManager {
                 Snapshot local = handler.snapshot(() -> active(uri, token)).get();
                 if (local == null || !active(uri, token)) { return; }
                 VaultFileCredentials creds = local.credentials;
-                SyncTarget target = factory.create(uri);
+                SyncTarget target;
+                // W3: credentials are loaded only after obtaining an unlocked snapshot.
+                if ("https".equals(uri.getScheme())) {
+                    try (WebDavCredentialStore.Credentials webDav =
+                            new WebDavCredentialStore(prefs).load(uri, creds.getKey())) {
+                        target = factory.create(uri, webDav);
+                    }
+                } else { target = factory.create(uri); }
                 byte[] remote;
                 readFailed = true;
                 SyncTarget.Remote observed = target.read();

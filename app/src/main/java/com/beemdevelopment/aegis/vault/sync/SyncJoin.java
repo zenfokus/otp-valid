@@ -187,15 +187,25 @@ public final class SyncJoin {
         if (uri.equals(prefs.getSyncUri())) {
             throw new IllegalStateException("Already connected; use normal sync");
         }
-        File recovery = saveRecovery(prepared, prefs);
-        if (prefs.isBackupsEnabled()) { backup.run(); }
-        synchronized (SyncBaseStore.class) {
-            prefs.setSyncUri(null);
-            new SyncBaseStore(prefs).resetTracking();
-        }
-        repository.replaceAndSave(prepared.merged, prepared.credentials);
-        afterCommit(prepared, prefs, uri, cleanup, schedule, false);
-        return recovery;
+        WebDavCredentialStore credentialStore = new WebDavCredentialStore(prefs);
+        WebDavCredentialStore.Credentials webDav = credentialStore.exists()
+                ? credentialStore.load(prefs.getSyncUri() == null ? uri : prefs.getSyncUri(),
+                        prepared.oldCredentials.getKey()) : null;
+        try {
+            File recovery = saveRecovery(prepared, prefs);
+            if (prefs.isBackupsEnabled()) { backup.run(); }
+            synchronized (SyncBaseStore.class) {
+                prefs.setSyncUri(null);
+                new SyncBaseStore(prefs).resetTracking();
+            }
+            repository.replaceAndSave(prepared.merged, prepared.credentials);
+            afterCommit(prepared, prefs, uri, cleanup, () -> {}, false);
+            if (webDav != null && "https".equals(uri.getScheme())) {
+                credentialStore.save(uri, prepared.credentials.getKey(), webDav.user, webDav.password);
+            }
+            try { schedule.run(); } catch (Exception e) { prefs.setSyncLastResult(Preferences.BackupResult.syncFailure(e)); }
+            return recovery;
+        } finally { if (webDav != null) { webDav.close(); } }
     }
 
     public static VaultRepository commitImport(Prepared prepared, android.content.Context context,
@@ -215,6 +225,32 @@ public final class SyncJoin {
         repository.replaceAndSave(prepared.merged, prepared.credentials);
         afterCommit(prepared, prefs, uri, () -> {}, schedule, true);
         return repository;
+    }
+
+    /** Consumes transient WebDAV credentials supplied by the join UI. */
+    public static File commit(Prepared prepared, VaultRepository repository, Preferences prefs,
+            Uri uri, Action backup, Action cleanup, Runnable schedule,
+            WebDavCredentialStore.Credentials webDav) throws Exception {
+        try {
+            File recovery = commit(prepared, repository, prefs, uri, backup, cleanup, () -> {});
+            new WebDavCredentialStore(prefs).save(uri, prepared.credentials.getKey(),
+                    webDav.user, webDav.password);
+            schedule.run();
+            return recovery;
+        } finally { webDav.close(); }
+    }
+
+    /** Consumes transient new-device WebDAV credentials, even when import fails. */
+    public static VaultRepository commitImport(Prepared prepared, android.content.Context context,
+            Preferences prefs, Uri uri, Runnable schedule,
+            WebDavCredentialStore.Credentials webDav) throws Exception {
+        try {
+            VaultRepository repository = commitImport(prepared, context, prefs, uri, () -> {});
+            new WebDavCredentialStore(prefs).save(uri, prepared.credentials.getKey(),
+                    webDav.user, webDav.password);
+            schedule.run();
+            return repository;
+        } finally { webDav.close(); }
     }
 
     private static File saveRecovery(Prepared prepared, Preferences prefs) throws Exception {

@@ -1,6 +1,6 @@
 # Etappe 4 – WebDAV-Sync, Umsetzungsplan
 
-Stand: Etappe 4 · W1 Transport-Abstraktion umgesetzt · 2026-12-28 · nächster Schritt: W2 WebDAV-Transport
+Stand: Etappe 4 · W3 Zugangsdaten-Speicher umgesetzt · 2026-12-28 · nächster Schritt: W2-Factory verbinden
 
 ## Kontext
 
