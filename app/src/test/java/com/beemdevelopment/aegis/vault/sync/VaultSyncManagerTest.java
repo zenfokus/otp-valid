@@ -421,22 +421,58 @@ public class VaultSyncManagerTest {
         assertEquals("slots_rejected", prefs.getSyncNotice());
     }
 
+    @Test public void authReadFailsImmediatelyEvenAfterRecentSuccess() {
+        prefs.setSyncLastSuccess(System.currentTimeMillis());
+        target.readException = new SyncAuthException("unauthorized");
+        cycle(() -> true);
+        assertEquals(1, target.reads); assertEquals(0, target.writes);
+        assertTrue(prefs.isSyncDirty()); assertNotNull(prefs.getSyncLastResult());
+    }
+    @Test public void authWriteFailsWithoutRetry() throws Exception {
+        target.writeException = new SyncAuthException("unauthorized");
+        cycle(() -> true);
+        assertEquals(1, target.writeAttempts); assertEquals(1, applied);
+        assertNotNull(prefs.getSyncLastResult()); assertNull(store.current());
+    }
+    @Test public void conflictWriteMergesFreshRemote() throws Exception {
+        SyncMeta b = base(); local.put("icons_optimized", false);
+        byte[] changed = bytes(new JSONObject(local.toString()), next(b));
+        target.beforeWrite = () -> { target.stored = changed; target.beforeWrite = null; };
+        cycle(() -> true);
+        assertEquals(2, applied); assertEquals(2, target.writeAttempts);
+        assertEquals(1, target.writes); assertFalse(prefs.isSyncDirty());
+        assertArrayEquals(target.stored, store.current());
+    }
+    @Test public void targetFactoryRoutesByScheme() {
+        assertTrue(VaultSyncManager.createTarget(context, Uri.parse("content://sync/file")) instanceof SafSyncTarget);
+        assertThrows(UnsupportedOperationException.class,
+                () -> VaultSyncManager.createTarget(context, Uri.parse("https://example.org/vault")));
+        assertThrows(UnsupportedOperationException.class,
+                () -> VaultSyncManager.createTarget(context, Uri.parse("http://example.org/vault")));
+    }
+
     private static class FakeSyncTarget implements SyncTarget {
         byte[] stored = new byte[0]; int reads, writes;
         boolean corruptWrite, changeOnSecondRead;
         IOException readException;
-        Runnable onRead, afterWrite;
-        public byte[] read() throws IOException {
+        Runnable onRead, afterWrite, beforeWrite;
+        IOException writeException; int writeAttempts;
+        public Remote read() throws IOException {
             reads++; if (onRead != null) { onRead.run(); }
             if (readException != null) { throw readException; }
             if (changeOnSecondRead && reads == 2) { stored = new byte[]{'{'}; }
-            return stored;
+            return new Remote(stored, stored.length == 0 ? null : VaultSyncManager.sha256Hex(stored));
         }
-        public void write(byte[] bytes) {
+        public void write(byte[] bytes, String expectedTag) throws IOException {
+            writeAttempts++;
+            if (writeException != null) { throw writeException; }
+            if (beforeWrite != null) { beforeWrite.run(); }
+            if (!java.util.Objects.equals(expectedTag, read().tag)) {
+                throw new SyncConflictException("changed");
+            }
             writes++; stored = corruptWrite ? new byte[]{'{'} : bytes;
             if (afterWrite != null) { afterWrite.run(); }
         }
-        public String fingerprint() { return VaultSyncManager.sha256Hex(stored); }
     }
     private static class DirectExecutor extends AbstractExecutorService {
         public void execute(Runnable r) { r.run(); }

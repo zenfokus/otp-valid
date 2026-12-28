@@ -26,7 +26,15 @@ public class VaultSyncManager {
     private final SyncBaseStore store;
 
     public VaultSyncManager(Context context) {
-        this(new Preferences(context), Executors.newSingleThreadExecutor(), uri -> new SafSyncTarget(context, uri));
+        this(new Preferences(context), Executors.newSingleThreadExecutor(), uri -> createTarget(context, uri));
+    }
+
+    static SyncTarget createTarget(Context context, Uri uri) {
+        if ("content".equals(uri.getScheme())) { return new SafSyncTarget(context, uri); }
+        if ("https".equals(uri.getScheme())) {
+            throw new UnsupportedOperationException("HTTPS sync is not implemented yet");
+        }
+        throw new UnsupportedOperationException("Unsupported sync URI scheme");
     }
 
     VaultSyncManager(Preferences prefs, ExecutorService executor, TargetFactory factory) {
@@ -94,7 +102,8 @@ public class VaultSyncManager {
                 SyncTarget target = factory.create(uri);
                 byte[] remote;
                 readFailed = true;
-                remote = target.read(); // Never write after a failed read.
+                SyncTarget.Remote observed = target.read();
+                remote = observed.bytes; // Never write after a failed read.
                 readFailed = false;
                 byte[] base = store.current();
                 RemoteState state;
@@ -184,7 +193,6 @@ public class VaultSyncManager {
                         prefs.setSyncNotice("slots_rejected");
                     }
                 }
-                if (!sha256Hex(remote).equals(sha256Hex(target.read()))) { continue; }
                 boolean slotsChanged = state.file == null || !SyncCanonical.slotsHash(
                         mergedCreds.syncable().getSlots()).equals(
                         SyncCanonical.slotsHash(state.file.getHeader().getSlots()));
@@ -193,6 +201,7 @@ public class VaultSyncManager {
                         state.meta.toJson().getJSONArray("tombstones"));
                 if (!repair && state.kind == RemoteState.Kind.UNCHANGED
                         && !merged.isRemoteChanged() && !slotsChanged && !tombstonesChanged) {
+                    if (!Objects.equals(observed.tag, target.read().tag)) { continue; }
                     Snapshot latest = handler.snapshot(() -> active(uri, token)).get();
                     if (latest == null || latest.version != local.version
                             || !SyncCanonical.hash(latest.content).equals(SyncCanonical.hash(local.content))
@@ -216,8 +225,8 @@ public class VaultSyncManager {
                 }
                 if (!active(uri, token)) { return; }
                 if (rollback) { rollbackWritten = true; }
-                target.write(bytes);
-                if (!sha256Hex(bytes).equals(sha256Hex(target.read()))) {
+                target.write(bytes, observed.tag);
+                if (!sha256Hex(bytes).equals(sha256Hex(target.read().bytes))) {
                     throw new IOException("Read-back mismatch");
                 }
                 Snapshot latest = handler.snapshot(() -> active(uri, token)).get();
@@ -234,6 +243,8 @@ public class VaultSyncManager {
                     }
                 }
                 return;
+            } catch (SyncAuthException e) { fail(uri, token, e); return;
+            } catch (SyncConflictException e) { rollbackWritten = false; failure = e; continue;
             } catch (Throwable e) { failure = e; if (e instanceof Error) { break; } }
         }
         if (readFailed && failure instanceof IOException && !(failure instanceof SyncPermissionException)

@@ -37,7 +37,7 @@ public class SyncJoinTask extends ProgressDialogTask<SyncJoinTask.Params, SyncJo
         setPriority();
         Params params = args[0];
         try {
-            byte[] remote = new SafSyncTarget(_context, params.uri).read();
+            byte[] remote = new SafSyncTarget(_context, params.uri).read().bytes;
             SyncJoin.Prepared prepared = params.localSnapshot == null
                     ? SyncJoin.importCloud(remote, params.password)
                     : SyncJoin.prepare(remote, params.localSnapshot, params.localCredentials, params.password);

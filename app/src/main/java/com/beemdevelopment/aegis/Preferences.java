@@ -723,7 +723,7 @@ public class Preferences {
 
     public void setSyncUri(@Nullable Uri uri) {
         Uri oldUri = getSyncUri();
-        if (oldUri != null && !oldUri.equals(uri)) {
+        if (oldUri != null && "content".equals(oldUri.getScheme()) && !oldUri.equals(uri)) {
             try {
                 _syncContext.getContentResolver().releasePersistableUriPermission(oldUri,
                         android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION

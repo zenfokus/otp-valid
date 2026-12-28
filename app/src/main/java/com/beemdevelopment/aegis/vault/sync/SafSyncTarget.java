@@ -26,14 +26,15 @@ public class SafSyncTarget implements SyncTarget {
     }
 
     @Override
-    public byte[] read() throws IOException {
+    public Remote read() throws IOException {
         requirePermissions();
         ContentResolver resolver = _context.getContentResolver();
         try (InputStream inStream = resolver.openInputStream(_uri)) {
             if (inStream == null) {
                 throw new IOException("openInputStream returned null");
             }
-            return readLimited(inStream);
+            byte[] bytes = readLimited(inStream);
+            return new Remote(bytes, bytes.length == 0 ? null : VaultSyncManager.sha256Hex(bytes));
         }
     }
 
@@ -51,10 +52,13 @@ public class SafSyncTarget implements SyncTarget {
     }
 
     @Override
-    public void write(byte[] data) throws IOException {
+    public void write(byte[] data, @Nullable String expectedTag) throws IOException {
         Objects.requireNonNull(data, "data");
         requirePermissions();
 
+        if (!Objects.equals(expectedTag, read().tag)) {
+            throw new SyncConflictException("Sync target changed before write");
+        }
         String expectedHash = VaultSyncManager.sha256Hex(data);
         ContentResolver resolver = _context.getContentResolver();
         try (OutputStream outStream = resolver.openOutputStream(_uri, "wt")) {
@@ -65,21 +69,11 @@ public class SafSyncTarget implements SyncTarget {
             outStream.flush();
         }
 
-        byte[] readBack = read();
+        byte[] readBack = read().bytes;
         String actualHash = VaultSyncManager.sha256Hex(readBack);
         if (readBack.length != data.length || !expectedHash.equals(actualHash)) {
             throw new IOException("Sync write verification failed: read-back hash mismatch");
         }
-    }
-
-    @Override
-    @Nullable
-    public String fingerprint() throws IOException {
-        byte[] data = read();
-        if (data.length == 0) {
-            return null;
-        }
-        return VaultSyncManager.sha256Hex(data);
     }
 
     private void requirePermissions() throws SyncPermissionException {

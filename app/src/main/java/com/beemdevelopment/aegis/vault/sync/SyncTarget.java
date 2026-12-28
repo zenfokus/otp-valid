@@ -1,17 +1,21 @@
 package com.beemdevelopment.aegis.vault.sync;
 
 import androidx.annotation.Nullable;
-
 import java.io.IOException;
 
-/**
- * Abstraction for a remote or external vault sync file target.
- */
+/** External vault storage with a transport-specific version tag. */
 public interface SyncTarget {
-    byte[] read() throws IOException;
+    final class Remote {
+        public final byte[] bytes;
+        @Nullable public final String tag;
+        public Remote(byte[] bytes, @Nullable String tag) {
+            this.bytes = java.util.Objects.requireNonNull(bytes);
+            this.tag = tag;
+        }
+    }
 
-    void write(byte[] data) throws IOException;
+    Remote read() throws IOException;
 
-    @Nullable
-    String fingerprint() throws IOException;
+    /** Write only if the remote version still matches expectedTag (null for an empty target). */
+    void write(byte[] data, @Nullable String expectedTag) throws IOException;
 }

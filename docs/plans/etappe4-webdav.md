@@ -1,6 +1,6 @@
 # Etappe 4 – WebDAV-Sync, Umsetzungsplan
 
-Stand: Etappe 4 Plan · 2026-12-28 · nächster Schritt: Nutzerentscheidungen (Ende), dann W1
+Stand: Etappe 4 · W1 Transport-Abstraktion umgesetzt · 2026-12-28 · nächster Schritt: W2 WebDAV-Transport
 
 ## Kontext
 

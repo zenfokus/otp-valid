@@ -272,9 +272,9 @@ public class SyncJoinTest {
         commit(prepare());
         class Target implements SyncTarget {
             byte[] stored = bytes; boolean fail = true;
-            public byte[] read() { return stored.clone(); }
-            public String fingerprint() { return null; }
-            public void write(byte[] value) throws IOException {
+            public Remote read() { return new Remote(stored.clone(), VaultSyncManager.sha256Hex(stored)); }
+
+            public void write(byte[] value, String expectedTag) throws IOException {
                 if (fail) { throw new IOException("offline"); } stored = value.clone();
             }
         }
