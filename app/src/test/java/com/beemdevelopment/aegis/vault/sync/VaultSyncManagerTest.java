@@ -536,6 +536,75 @@ public class VaultSyncManagerTest {
             if (afterWrite != null) { afterWrite.run(); }
         }
     }
+    private void webDavCycle(boolean save, boolean wrongTarget, boolean unauthorized) throws Exception {
+        okhttp3.tls.HeldCertificate cert = new okhttp3.tls.HeldCertificate.Builder()
+                .addSubjectAlternativeName("localhost").build();
+        okhttp3.tls.HandshakeCertificates trust = new okhttp3.tls.HandshakeCertificates.Builder()
+                .addTrustedCertificate(cert.certificate()).build();
+        try (okhttp3.mockwebserver.MockWebServer server = new okhttp3.mockwebserver.MockWebServer()) {
+            server.useHttps(new okhttp3.tls.HandshakeCertificates.Builder().heldCertificate(cert)
+                    .build().sslSocketFactory(), false);
+            server.start();
+            Uri uri = Uri.parse(server.url("/vault").toString());
+            prefs.setSyncUri(uri);
+            if (save) {
+                new WebDavCredentialStore(prefs).save(wrongTarget
+                        ? Uri.parse(server.url("/other").toString()) : uri,
+                        creds.getKey(), "alice", "private-password".toCharArray());
+            }
+            if (save && !wrongTarget) {
+                try (WebDavCredentialStore.Credentials loaded = new WebDavCredentialStore(prefs).load(uri, creds.getKey())) {
+                    VaultSyncManager.TargetFactory production = target -> { throw new AssertionError(); };
+                    assertTrue(production.create(uri, loaded) instanceof WebDavSyncTarget);
+                }
+            }
+            manager = new VaultSyncManager(prefs, new DirectExecutor(), new VaultSyncManager.TargetFactory() {
+                public SyncTarget create(Uri target) { throw new AssertionError("Credentials required"); }
+                public SyncTarget create(Uri target, WebDavCredentialStore.Credentials credentials) {
+                    return new WebDavSyncTarget(target, credentials.user, credentials.password,
+                            trust.sslSocketFactory());
+                }
+            });
+            if (unauthorized) {
+                server.enqueue(new okhttp3.mockwebserver.MockResponse().setResponseCode(401)
+                        .setBody("private-password"));
+            } else if (save && !wrongTarget) {
+                server.setDispatcher(new okhttp3.mockwebserver.Dispatcher() {
+                    private byte[] remote = new byte[0];
+                    public okhttp3.mockwebserver.MockResponse dispatch(okhttp3.mockwebserver.RecordedRequest request) {
+                        assertEquals(okhttp3.Credentials.basic("alice", "private-password"),
+                                request.getHeader("Authorization"));
+                        if ("PUT".equals(request.getMethod())) {
+                            remote = request.getBody().readByteArray();
+                            return new okhttp3.mockwebserver.MockResponse().setResponseCode(204);
+                        }
+                        return remote.length == 0 ? new okhttp3.mockwebserver.MockResponse().setResponseCode(404)
+                                : new okhttp3.mockwebserver.MockResponse().setHeader("ETag", "\"v1\"")
+                                        .setBody(new okio.Buffer().write(remote));
+                    }
+                });
+            }
+            cycle(() -> true);
+            if (save && !wrongTarget && !unauthorized) {
+                assertTrue(prefs.getSyncLastResult().isSuccessful());
+                assertNotNull(store.current());
+                assertTrue(server.getRequestCount() >= 3);
+            } else {
+                assertFalse(prefs.getSyncLastResult().isSuccessful());
+                assertTrue(prefs.isSyncDirty());
+                assertEquals(unauthorized ? 1 : 0, server.getRequestCount());
+                assertFalse(prefs.getSyncLastResult().getError().contains("private-password"));
+                if (!unauthorized) {
+                    assertTrue(prefs.getSyncLastResult().getError().contains("save credentials again"));
+                }
+            }
+        }
+    }
+    @Test public void webDavStoredCredentialsSync() throws Exception { webDavCycle(true, false, false); }
+    @Test public void webDavMissingCredentialsPause() throws Exception { webDavCycle(false, false, false); }
+    @Test public void webDavWrongAadPauses() throws Exception { webDavCycle(true, true, false); }
+    @Test public void webDavUnauthorizedDoesNotRetry() throws Exception { webDavCycle(true, false, true); }
+
     private static class DirectExecutor extends AbstractExecutorService {
         public void execute(Runnable r) { r.run(); }
         public void shutdown() {}

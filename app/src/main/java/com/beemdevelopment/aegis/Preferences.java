@@ -723,6 +723,9 @@ public class Preferences {
 
     public void setSyncUri(@Nullable Uri uri) {
         Uri oldUri = getSyncUri();
+        if (!java.util.Objects.equals(oldUri, uri)) {
+            new com.beemdevelopment.aegis.vault.sync.WebDavCredentialStore(this).delete();
+        }
         if (oldUri != null && "content".equals(oldUri.getScheme()) && !oldUri.equals(uri)) {
             try {
                 _syncContext.getContentResolver().releasePersistableUriPermission(oldUri,
@@ -763,7 +766,9 @@ public class Preferences {
 
     public void setSyncLastResult(@Nullable BackupResult res) {
         String json = res == null ? null : new BackupResult(res._time,
-                res._error == null ? null : res._errorClass + ": Sync failed",
+                res._error == null ? null : res._errorClass + ": "
+                + (com.beemdevelopment.aegis.vault.sync.SyncCredentialException.class.getName().equals(res._errorClass)
+                ? com.beemdevelopment.aegis.vault.sync.SyncCredentialException.SAFE_MESSAGE : "Sync failed"),
                 res._isPermissionError).toJson();
         _prefs.edit().putString("pref_sync_last_result", json).apply();
     }
@@ -940,7 +945,9 @@ public class Preferences {
         }
 
         public static BackupResult syncFailure(Throwable e) {
-            return new BackupResult(new Date(), e.getClass().getName() + ": Sync failed",
+            return new BackupResult(new Date(), e.getClass().getName() + ": "
+                    + (e instanceof com.beemdevelopment.aegis.vault.sync.SyncCredentialException
+                    ? com.beemdevelopment.aegis.vault.sync.SyncCredentialException.SAFE_MESSAGE : "Sync failed"),
                     e instanceof SyncPermissionException);
         }
 

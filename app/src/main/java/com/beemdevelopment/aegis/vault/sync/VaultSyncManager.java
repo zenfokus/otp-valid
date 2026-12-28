@@ -16,7 +16,16 @@ import java.util.function.BooleanSupplier;
 
 /** Serialized remote IO. Pull application is delegated to the main thread. */
 public class VaultSyncManager {
-    public interface TargetFactory { SyncTarget create(Uri uri); }
+    public interface TargetFactory {
+        SyncTarget create(Uri uri);
+        // Copy any required password before returning; the caller immediately wipes it.
+        default SyncTarget create(Uri uri, WebDavCredentialStore.Credentials credentials) {
+            if ("https".equals(uri.getScheme())) {
+                return new WebDavSyncTarget(uri, credentials.user, credentials.password);
+            }
+            return create(uri);
+        }
+    }
     private volatile long generation;
     private long pushSequence;
     private volatile String sessionId;
@@ -32,7 +41,7 @@ public class VaultSyncManager {
     static SyncTarget createTarget(Context context, Uri uri) {
         if ("content".equals(uri.getScheme())) { return new SafSyncTarget(context, uri); }
         if ("https".equals(uri.getScheme())) {
-            // W2/W3 integration seam: W3 supplies decrypted credentials here.
+            // HTTPS requires the credential-aware factory overload.
             throw new UnsupportedOperationException("WebDAV credentials required");
         }
         throw new UnsupportedOperationException("Unsupported sync URI scheme");
@@ -100,7 +109,16 @@ public class VaultSyncManager {
                 Snapshot local = handler.snapshot(() -> active(uri, token)).get();
                 if (local == null || !active(uri, token)) { return; }
                 VaultFileCredentials creds = local.credentials;
-                SyncTarget target = factory.create(uri);
+                SyncTarget target;
+                // Load credentials only after obtaining an unlocked snapshot.
+                if ("https".equals(uri.getScheme())) {
+                    try (WebDavCredentialStore.Credentials webDav =
+                            new WebDavCredentialStore(prefs).load(uri, creds.getKey())) {
+                        target = factory.create(uri, webDav);
+                    } catch (Exception e) {
+                        throw new SyncCredentialException();
+                    }
+                } else { target = factory.create(uri); }
                 byte[] remote;
                 readFailed = true;
                 SyncTarget.Remote observed = target.read();

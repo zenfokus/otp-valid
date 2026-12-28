@@ -69,6 +69,32 @@ public class SyncJoinTest {
         assertTrue(SyncCanonical.equal(content, repo.snapshotForSync()));
         assertEquals(0, cleanups); assertEquals(0, scheduled);
     }
+    @Test public void importStoresTransientWebDavCredentialsAfterCommit() throws Exception {
+        VaultRepository.deleteFile(context);
+        SyncJoin.Prepared prepared = SyncJoin.importCloud(bytes, PASSWORD.toCharArray());
+        Uri target = Uri.parse("https://example.org/new");
+        WebDavCredentialStore.Credentials transientCredentials =
+                new WebDavCredentialStore.Credentials("alice", "webdav-secret".toCharArray());
+        SyncJoin.commitImport(prepared, context, prefs, target, () -> {}, transientCredentials);
+        assertArrayEquals(new char[13], transientCredentials.password);
+        try (WebDavCredentialStore.Credentials c = new WebDavCredentialStore(prefs).load(target, cloud.getKey())) {
+            assertArrayEquals("webdav-secret".toCharArray(), c.password);
+        }
+    }
+
+    @Test public void joinReencryptsWebDavCredentials() throws Exception {
+        Uri target = Uri.parse("https://example.org/new");
+        Uri previous = Uri.parse("https://example.org/old");
+        prefs.setSyncUri(previous);
+        WebDavCredentialStore store = new WebDavCredentialStore(prefs);
+        store.save(previous, old.getKey(), "alice", "webdav-secret".toCharArray());
+        SyncJoin.commit(prepare(), repo, prefs, target, () -> {}, () -> {}, () -> {});
+        try (WebDavCredentialStore.Credentials c = store.load(target, cloud.getKey())) {
+            assertArrayEquals("webdav-secret".toCharArray(), c.password);
+        }
+        assertThrows(Exception.class, () -> store.load(target, old.getKey()));
+    }
+
     @Test public void joinsWithEmptyBaseAndVerifiableOldCredentialsRecovery() throws Exception {
         JSONObject original = repo.snapshotForSync();
         File recovery = commit(prepare());
