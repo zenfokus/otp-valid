@@ -443,6 +443,68 @@ public class VaultSyncManagerTest {
         assertEquals(1, target.writes); assertFalse(prefs.isSyncDirty());
         assertArrayEquals(target.stored, store.current());
     }
+    @Test public void webDavConcurrentWriterMergesWithoutLoss() throws Exception {
+        local = VaultMergerTest.vault(VaultMergerTest.entry(1));
+        SyncMeta b = base();
+        JSONObject remoteEdit = new JSONObject(local.toString());
+        remoteEdit.getJSONArray("entries").getJSONObject(0).put("note", "remote");
+        local.getJSONArray("entries").getJSONObject(0).put("note", "local");
+        byte[] initial = target.stored;
+        byte[] concurrent = bytes(remoteEdit, next(b));
+        okhttp3.tls.HeldCertificate cert = new okhttp3.tls.HeldCertificate.Builder()
+                .addSubjectAlternativeName("localhost").build();
+        javax.net.ssl.SSLSocketFactory trust = new okhttp3.tls.HandshakeCertificates.Builder()
+                .addTrustedCertificate(cert.certificate()).build().sslSocketFactory();
+        try (okhttp3.mockwebserver.MockWebServer server = new okhttp3.mockwebserver.MockWebServer()) {
+            server.useHttps(new okhttp3.tls.HandshakeCertificates.Builder().heldCertificate(cert).build().sslSocketFactory(), false);
+            java.util.concurrent.atomic.AtomicReference<byte[]> stored = new java.util.concurrent.atomic.AtomicReference<>(initial);
+            java.util.concurrent.atomic.AtomicInteger puts = new java.util.concurrent.atomic.AtomicInteger();
+            server.setDispatcher(new okhttp3.mockwebserver.Dispatcher() {
+                public okhttp3.mockwebserver.MockResponse dispatch(okhttp3.mockwebserver.RecordedRequest request) {
+                    if ("PUT".equals(request.getMethod())) {
+                        if (puts.incrementAndGet() == 1) {
+                            stored.set(concurrent);
+                            return new okhttp3.mockwebserver.MockResponse().setResponseCode(412);
+                        }
+                        assertEquals("\"v2\"", request.getHeader("If-Match"));
+                        stored.set(request.getBody().readByteArray());
+                        return new okhttp3.mockwebserver.MockResponse().setResponseCode(204);
+                    }
+                    return new okhttp3.mockwebserver.MockResponse().setBody(new okio.Buffer().write(stored.get()))
+                            .setHeader("ETag", puts.get() == 0 ? "\"v1\"" : "\"v2\"");
+                }
+            });
+            server.start();
+            Uri endpoint = Uri.parse(server.url("/vault").toString());
+            manager = new VaultSyncManager(prefs, new DirectExecutor(),
+                    uri -> new WebDavSyncTarget(endpoint, "alice", "secret".toCharArray(), trust));
+            cycle(() -> true);
+            assertEquals(2, puts.get()); assertEquals(2, applied);
+            assertFalse(prefs.isSyncDirty()); assertArrayEquals(stored.get(), store.current());
+            JSONObject written = VaultFile.fromBytes(stored.get()).getContent(creds);
+            assertEquals(2, written.getJSONArray("entries").length());
+            java.util.Set<String> notes = new java.util.HashSet<>();
+            for (int i = 0; i < 2; i++) { notes.add(written.getJSONArray("entries").getJSONObject(i).getString("note")); }
+            assertEquals(new java.util.HashSet<>(Arrays.asList("local", "remote")), notes);
+        }
+    }
+    @Test public void webDavMissingWithBaseNeverRecreatesSilently() throws Exception {
+        base();
+        okhttp3.tls.HeldCertificate cert = new okhttp3.tls.HeldCertificate.Builder()
+                .addSubjectAlternativeName("localhost").build();
+        try (okhttp3.mockwebserver.MockWebServer server = new okhttp3.mockwebserver.MockWebServer()) {
+            server.useHttps(new okhttp3.tls.HandshakeCertificates.Builder().heldCertificate(cert).build().sslSocketFactory(), false);
+            server.enqueue(new okhttp3.mockwebserver.MockResponse().setResponseCode(404)); server.start();
+            javax.net.ssl.SSLSocketFactory trust = new okhttp3.tls.HandshakeCertificates.Builder()
+                    .addTrustedCertificate(cert.certificate()).build().sslSocketFactory();
+            Uri endpoint = Uri.parse(server.url("/vault").toString());
+            manager = new VaultSyncManager(prefs, new DirectExecutor(),
+                    uri -> new WebDavSyncTarget(endpoint, "alice", "secret".toCharArray(), trust));
+            cycle(() -> true);
+            assertEquals(1, server.getRequestCount()); assertTrue(prefs.isSyncDirty());
+            assertEquals(0, applied); assertFalse(prefs.getSyncLastResult().isSuccessful());
+        }
+    }
     @Test public void targetFactoryRoutesByScheme() {
         assertTrue(VaultSyncManager.createTarget(context, Uri.parse("content://sync/file")) instanceof SafSyncTarget);
         assertThrows(UnsupportedOperationException.class,

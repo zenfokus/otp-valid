@@ -1,0 +1,103 @@
+package com.beemdevelopment.aegis.vault.sync;
+
+import android.net.Uri;
+import okhttp3.mockwebserver.*;
+import okhttp3.tls.*;
+import org.junit.*;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import java.io.IOException;
+import static org.junit.Assert.*;
+
+@RunWith(RobolectricTestRunner.class)
+public class WebDavSyncTargetTest {
+    private MockWebServer server;
+    private HandshakeCertificates trust;
+    @Before public void setup() throws Exception {
+        HeldCertificate cert = new HeldCertificate.Builder().addSubjectAlternativeName("localhost").build();
+        trust = new HandshakeCertificates.Builder().addTrustedCertificate(cert.certificate()).build();
+        server = new MockWebServer();
+        server.useHttps(new HandshakeCertificates.Builder().heldCertificate(cert).build().sslSocketFactory(), false);
+        server.start();
+    }
+    @After public void close() throws Exception { server.shutdown(); }
+    private WebDavSyncTarget target() {
+        return new WebDavSyncTarget(Uri.parse(server.url("/secret-path").toString()), "alice", "secret".toCharArray(), trust.sslSocketFactory());
+    }
+    private MockResponse file(String body, String tag) {
+        MockResponse response = new MockResponse().setBody(body);
+        return tag == null ? response : response.setHeader("ETag", tag);
+    }
+    @Test public void strongTagConditionalPutAndVerification() throws Exception {
+        server.enqueue(file("old", "\"v1\"")); server.enqueue(new MockResponse().setResponseCode(204));
+        server.enqueue(file("new", "\"v2\""));
+        WebDavSyncTarget target = target(); SyncTarget.Remote remote = target.read();
+        assertArrayEquals("old".getBytes(), remote.bytes); assertTrue(target.hasStrongEtag());
+        target.write("new".getBytes(), remote.tag);
+        assertNotNull(server.takeRequest().getHeader("Authorization"));
+        RecordedRequest put = server.takeRequest(); assertEquals("PUT", put.getMethod());
+        assertEquals("\"v1\"", put.getHeader("If-Match"));
+    }
+    @Test public void missingUsesCreateCondition() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(404)); server.enqueue(new MockResponse().setResponseCode(201));
+        server.enqueue(file("new", "\"v1\""));
+        WebDavSyncTarget target = target(); assertNull(target.read().tag); target.write("new".getBytes(), null);
+        server.takeRequest(); assertEquals("*", server.takeRequest().getHeader("If-None-Match"));
+    }
+    @Test public void preconditionFails() {
+        server.enqueue(new MockResponse().setResponseCode(412));
+        assertThrows(SyncConflictException.class, () -> target().write(new byte[0], "etag:\"a\""));
+    }
+    @Test public void authFailsSafely() {
+        server.enqueue(new MockResponse().setResponseCode(401).setBody("secret"));
+        IOException e = assertThrows(SyncAuthException.class, () -> target().read());
+        assertFalse(e.toString().contains("secret")); assertNull(e.getCause());
+    }
+    @Test public void redirectNeverContactsOtherHost() throws Exception {
+        try (MockWebServer other = new MockWebServer()) {
+            other.start(); server.enqueue(new MockResponse().setResponseCode(302).setHeader("Location", other.url("/token")));
+            assertThrows(SyncTransportException.class, () -> target().read());
+            assertEquals(0, other.getRequestCount());
+        }
+    }
+    @Test public void invalidEndpointsNeverConnect() {
+        for (String endpoint : new String[]{"http://localhost/", "https://alice:secret@localhost/", "https://localhost/?secret", "https://localhost/#secret"}) {
+            WebDavSyncTarget t = new WebDavSyncTarget(Uri.parse(endpoint), "alice", "secret".toCharArray());
+            IOException e = assertThrows(IOException.class, t::read); assertFalse(e.toString().contains("secret"));
+        }
+        assertEquals(0, server.getRequestCount());
+    }
+    @Test public void unknownCertificateRejected() {
+        WebDavSyncTarget t = new WebDavSyncTarget(Uri.parse(server.url("/").toString()), "alice", "secret".toCharArray());
+        assertThrows(SyncTransportException.class, t::read);
+        // Robolectric lacks AndroidCAStore: also exercise a real rejecting TLS handshake.
+        WebDavSyncTarget platform = new WebDavSyncTarget(Uri.parse(server.url("/").toString()),
+                "alice", "secret".toCharArray(),
+                (javax.net.ssl.SSLSocketFactory) javax.net.ssl.SSLSocketFactory.getDefault());
+        SyncTransportException failure = assertThrows(SyncTransportException.class, platform::read);
+        assertTrue(failure.getMessage().contains("certificate invalid"));
+        assertEquals(0, server.getRequestCount());
+    }
+    @Test public void weakAndMissingTagsUseHashComparison() throws Exception {
+        for (String tag : new String[]{"W/\"v1\"", null}) {
+            server.enqueue(file("old", tag)); server.enqueue(file("changed", tag));
+            WebDavSyncTarget t = target(); String observed = t.read().tag; assertFalse(t.hasStrongEtag());
+            assertThrows(SyncConflictException.class, () -> t.write("new".getBytes(), observed));
+        }
+    }
+    @Test public void verificationMismatchFails() {
+        server.enqueue(new MockResponse().setResponseCode(204)); server.enqueue(file("wrong", "\"v2\""));
+        assertThrows(IOException.class, () -> target().write("new".getBytes(), "etag:\"v1\""));
+    }
+    @Test public void permanentAndTransientStatuses() {
+        for (int status : new int[]{403,409,507,423,429,500}) {
+            server.enqueue(new MockResponse().setResponseCode(status));
+            IOException e = assertThrows(IOException.class, () -> target().read());
+            assertTrue(e.getMessage().contains("" + status)); assertFalse(e.getMessage().contains("secret"));
+        }
+    }
+    @Test public void advertisedOversizeRejected() {
+        server.enqueue(new MockResponse().setHeader("Content-Length", 67108865));
+        assertThrows(SyncTransportException.class, () -> target().read());
+    }
+}

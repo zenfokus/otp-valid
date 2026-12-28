@@ -32,7 +32,8 @@ public class VaultSyncManager {
     static SyncTarget createTarget(Context context, Uri uri) {
         if ("content".equals(uri.getScheme())) { return new SafSyncTarget(context, uri); }
         if ("https".equals(uri.getScheme())) {
-            throw new UnsupportedOperationException("HTTPS sync is not implemented yet");
+            // W2/W3 integration seam: W3 supplies decrypted credentials here.
+            throw new UnsupportedOperationException("WebDAV credentials required");
         }
         throw new UnsupportedOperationException("Unsupported sync URI scheme");
     }
@@ -106,6 +107,10 @@ public class VaultSyncManager {
                 remote = observed.bytes; // Never write after a failed read.
                 readFailed = false;
                 byte[] base = store.current();
+                if (target instanceof WebDavSyncTarget && observed.tag == null
+                        && base != null && !allowRepair) {
+                    throw new SyncTransportException("Cloud file missing; explicit recreation required");
+                }
                 RemoteState state;
                 boolean repair = false;
                 try {
@@ -243,7 +248,7 @@ public class VaultSyncManager {
                     }
                 }
                 return;
-            } catch (SyncAuthException e) { fail(uri, token, e); return;
+            } catch (SyncAuthException | SyncTransportException e) { fail(uri, token, e); return;
             } catch (SyncConflictException e) { rollbackWritten = false; failure = e; continue;
             } catch (Throwable e) { failure = e; if (e instanceof Error) { break; } }
         }
