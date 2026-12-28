@@ -7,7 +7,6 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
-import android.text.method.PasswordTransformationMethod;
 import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -63,15 +62,7 @@ public class PassphraseFieldHelperTest {
         assertEquals(View.GONE, noticeView.getVisibility());
         assertFalse(visibilityCheckBox.isChecked());
 
-        visibilityCheckBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                textPassword.setTransformationMethod(null);
-                textPasswordConfirm.setTransformationMethod(null);
-            } else {
-                textPassword.setTransformationMethod(new PasswordTransformationMethod());
-                textPasswordConfirm.setTransformationMethod(new PasswordTransformationMethod());
-            }
-        });
+        PassphraseFieldHelper.bindVisibilityToggle(textPassword, textPasswordConfirm, visibilityCheckBox);
 
         PasswordStrengthHelper passStrength = new PasswordStrengthHelper(
                 textPassword, barPasswordStrength, textPasswordStrength, textPasswordWrapper);
@@ -95,8 +86,16 @@ public class PassphraseFieldHelperTest {
         assertTrue(visibilityCheckBox.isChecked());
         assertNull(textPassword.getTransformationMethod());
         assertNull(textPasswordConfirm.getTransformationMethod());
+        assertTrue(textPassword.getMaxLines() > 1);
+        assertTrue(textPasswordConfirm.getMaxLines() > 1);
         assertEquals(View.VISIBLE, noticeView.getVisibility());
         assertTrue(barPasswordStrength.getProgress() > 0);
         assertFalse(textPasswordStrength.getText().toString().isEmpty());
+
+        visibilityCheckBox.setChecked(false);
+        assertEquals(1, textPassword.getMaxLines());
+        assertEquals(1, textPasswordConfirm.getMaxLines());
+        assertNotNull(textPassword.getTransformationMethod());
+        assertNotNull(textPasswordConfirm.getTransformationMethod());
     }
 }

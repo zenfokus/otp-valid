@@ -130,15 +130,25 @@ public class Dialogs {
     }
 
     public static void showSetPasswordDialog(ComponentActivity activity, PasswordSlotListener listener) {
-        showSetPasswordDialog(activity, true, listener);
+        showSetPasswordDialog(activity, true, R.string.authentication_method_password_explanation, listener);
     }
 
     public static void showSetPasswordDialog(ComponentActivity activity, boolean cancelable, PasswordSlotListener listener) {
+        showSetPasswordDialog(activity, cancelable, R.string.authentication_method_password_explanation, listener);
+    }
+
+    public static void showSetPasswordDialog(ComponentActivity activity, boolean cancelable, @StringRes int explanationResId, PasswordSlotListener listener) {
         FormSheet sheet = new FormSheet(activity)
                 .setTitle(R.string.set_password)
                 .setCancelable(cancelable);
         if (new Preferences(activity).isSyncEnabled()) { sheet.setMessage(R.string.sync_password_history_warning); }
         View view = sheet.inflate(R.layout.dialog_password);
+        TextView textExplanation = view.findViewById(R.id.text_password_explanation);
+        if (explanationResId != 0) {
+            textExplanation.setText(explanationResId);
+        } else {
+            textExplanation.setVisibility(View.GONE);
+        }
         EditText textPassword = view.findViewById(R.id.text_password);
         EditText textPasswordConfirm = view.findViewById(R.id.text_password_confirm);
         ProgressBar barPasswordStrength = view.findViewById(R.id.progressBar);
@@ -150,17 +160,7 @@ public class Dialogs {
         PasswordStrengthHelper passStrength = new PasswordStrengthHelper(
                 textPassword, barPasswordStrength, textPasswordStrength, textPasswordWrapper);
 
-        switchToggleVisibility.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                textPassword.setTransformationMethod(null);
-                textPasswordConfirm.setTransformationMethod(null);
-                textPassword.clearFocus();
-                textPasswordConfirm.clearFocus();
-            } else {
-                textPassword.setTransformationMethod(new PasswordTransformationMethod());
-                textPasswordConfirm.setTransformationMethod(new PasswordTransformationMethod());
-            }
-        });
+        PassphraseFieldHelper.bindVisibilityToggle(textPassword, textPasswordConfirm, switchToggleVisibility);
 
         sheet.setPrimary(R.string.save, () -> {
                 if (!EditTextHelper.areEditTextsEqual(textPassword, textPasswordConfirm)) {

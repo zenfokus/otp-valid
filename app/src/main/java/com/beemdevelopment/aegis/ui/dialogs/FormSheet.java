@@ -15,6 +15,8 @@ import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.beemdevelopment.aegis.R;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
@@ -44,6 +46,12 @@ public class FormSheet {
         _primary = _view.findViewById(R.id.form_primary);
         _secondary = _view.findViewById(R.id.form_secondary);
         _primary.setVisibility(View.GONE);
+        ViewCompat.setOnApplyWindowInsetsListener(_view, (v, insets) -> {
+            int ime = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+            int nav = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom;
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), Math.max(0, ime - nav));
+            return insets;
+        });
     }
 
     /**

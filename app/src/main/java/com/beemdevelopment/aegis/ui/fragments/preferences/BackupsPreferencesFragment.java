@@ -21,6 +21,7 @@ import androidx.preference.SwitchPreferenceCompat;
 import com.beemdevelopment.aegis.BackupsVersioningStrategy;
 import com.beemdevelopment.aegis.Preferences;
 import com.beemdevelopment.aegis.R;
+import com.beemdevelopment.aegis.helpers.SafHelper;
 import com.beemdevelopment.aegis.ui.dialogs.Dialogs;
 import com.beemdevelopment.aegis.ui.tasks.PasswordSlotDecryptTask;
 import com.beemdevelopment.aegis.ui.tasks.SyncJoinTask;
@@ -704,7 +705,8 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         if (syncEnabled) {
             Uri syncUri = _prefs.getSyncUri();
             if (syncUri != null) {
-                String summary = String.format("%s: %s", getString(R.string.pref_sync_location_summary), Uri.decode(syncUri.toString()));
+                String displayName = SafHelper.getFileDisplayName(requireContext(), syncUri);
+                String summary = String.format("%s: %s", getString(R.string.pref_sync_location_summary), displayName);
                 _syncLocationPreference.setSummary(summary);
             }
             updateStatusPreference(_syncStatusPreference, _prefs.getSyncLastResult(),

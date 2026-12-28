@@ -6,6 +6,8 @@ import android.net.Uri;
 import android.provider.OpenableColumns;
 import android.webkit.MimeTypeMap;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.documentfile.provider.DocumentFile;
 
 public class SafHelper {
@@ -26,6 +28,62 @@ public class SafHelper {
         }
 
         return uri.getLastPathSegment();
+    }
+
+    /**
+     * Resolves a human-readable file name for {@code uri} using {@link OpenableColumns#DISPLAY_NAME}
+     * and {@link DocumentFile#getName()}, falling back to the decoded URI string.
+     */
+    @NonNull
+    public static String getFileDisplayName(@NonNull Context context, @NonNull Uri uri) {
+        String queriedName = null;
+        if ("content".equals(uri.getScheme())) {
+            try (Cursor cursor = context.getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                if (cursor != null && cursor.moveToFirst()) {
+                    int index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                    if (index != -1) {
+                        queriedName = cursor.getString(index);
+                    }
+                }
+            } catch (RuntimeException ignored) {
+                // Fall back to DocumentFile / URI if provider query fails or permission was revoked
+            }
+        }
+
+        String documentName = null;
+        if (queriedName == null || queriedName.trim().isEmpty()) {
+            try {
+                DocumentFile file = DocumentFile.fromSingleUri(context, uri);
+                if (file != null) {
+                    documentName = file.getName();
+                }
+            } catch (RuntimeException ignored) {
+                // Fall back to URI
+            }
+        }
+
+        return resolveFileDisplayName(uri, queriedName, documentName);
+    }
+
+    @NonNull
+    static String resolveFileDisplayName(
+            @NonNull Uri uri,
+            @Nullable String queriedDisplayName,
+            @Nullable String documentFileName
+    ) {
+        if (queriedDisplayName != null && !queriedDisplayName.trim().isEmpty()) {
+            return queriedDisplayName;
+        }
+        if (documentFileName != null && !documentFileName.trim().isEmpty()) {
+            return documentFileName;
+        }
+        if ("file".equals(uri.getScheme())) {
+            String lastSegment = uri.getLastPathSegment();
+            if (lastSegment != null && !lastSegment.trim().isEmpty()) {
+                return lastSegment;
+            }
+        }
+        return Uri.decode(uri.toString());
     }
 
     public static String getMimeType(Context context, Uri uri) {

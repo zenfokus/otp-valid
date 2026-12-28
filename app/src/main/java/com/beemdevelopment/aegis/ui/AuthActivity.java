@@ -314,7 +314,7 @@ public class AuthActivity extends AegisActivity {
     }
 
     private void showRecoveryPasswordResetDialog(MasterKey key) {
-        Dialogs.showSetPasswordDialog(this, false, new Dialogs.PasswordSlotListener() {
+        Dialogs.showSetPasswordDialog(this, false, R.string.recovery_password_reset_explanation, new Dialogs.PasswordSlotListener() {
             @Override
             public void onSlotResult(PasswordSlot slot, Cipher cipher) {
                 try {
