@@ -25,24 +25,27 @@ public final class WebDavSyncTarget implements SyncTarget {
 
     @Override public Remote read() throws IOException {
         WebDavClient.Response response = client.request("GET", null, null, null);
-        String etag = response.etag;
-        strongEtag = etag != null && etag.matches("\"[!#-~]*\"");
+        strongEtag = false;
         if (response.missing) { return new Remote(response.bytes, null); }
-        return new Remote(response.bytes, strongEtag ? "etag:" + etag
-                : "hash:" + VaultSyncManager.sha256Hex(response.bytes));
+        String etag = WebDavClient.requireStrongEtag(response.etag);
+        strongEtag = true;
+        return new Remote(response.bytes, "etag:" + etag);
     }
 
     @Override public void write(byte[] data, @Nullable String expectedTag) throws IOException {
         Objects.requireNonNull(data);
         if (data.length > WebDavClient.MAX_BYTES) { throw new SyncTransportException("Cloud file exceeds 8 MB"); }
-        String condition = null;
-        String value = null;
+        String condition;
+        String value;
         if (expectedTag == null) { condition = "If-None-Match"; value = "*"; }
-        else if (expectedTag.startsWith("etag:")) { condition = "If-Match"; value = expectedTag.substring(5); }
-        else if (!Objects.equals(expectedTag, read().tag)) {
-            throw new SyncConflictException("WebDAV changed before write");
-        }
+        else if (expectedTag.startsWith("etag:")) {
+            condition = "If-Match";
+            value = WebDavClient.requireStrongEtag(expectedTag.substring(5));
+        } else { throw new SyncUnsupportedServerException(); }
         client.request("PUT", data, condition, value);
-        if (!Arrays.equals(data, read().bytes)) { throw new IOException("WebDAV write verification failed"); }
+        // Verification GET also loads the validator when the PUT response omitted it.
+        Remote verified = read();
+        if (verified.tag == null) { throw new SyncUnsupportedServerException(); }
+        if (!Arrays.equals(data, verified.bytes)) { throw new IOException("WebDAV write verification failed"); }
     }
 }

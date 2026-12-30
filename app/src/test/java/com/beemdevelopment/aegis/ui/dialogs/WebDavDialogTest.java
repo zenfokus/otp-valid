@@ -60,6 +60,17 @@ public class WebDavDialogTest {
     }
 
     @Test
+    public void unsupportedServerHasLocalizedErrorAndSafePersistedMessage() {
+        com.beemdevelopment.aegis.vault.sync.SyncUnsupportedServerException error =
+                new com.beemdevelopment.aegis.vault.sync.SyncUnsupportedServerException();
+        assertEquals(com.beemdevelopment.aegis.R.string.webdav_error_strong_etag_required,
+                WebDavDialog.mapTestError(error));
+        Preferences prefs = new Preferences(ApplicationProvider.getApplicationContext());
+        prefs.setSyncLastResult(Preferences.BackupResult.syncFailure(error));
+        assertTrue(prefs.getSyncLastResult().getError().contains(error.SAFE_MESSAGE));
+    }
+
+    @Test
     public void syncLastResult_preservesSafeWebDavErrorsAndSanitizesUnknown() {
         Preferences prefs = new Preferences(ApplicationProvider.getApplicationContext());
         prefs.clearSyncState(true);

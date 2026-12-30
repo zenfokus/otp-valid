@@ -274,6 +274,9 @@ public final class WebDavDialog {
 
     @StringRes
     public static int mapTestError(@NonNull Exception e) {
+        if (e instanceof com.beemdevelopment.aegis.vault.sync.SyncUnsupportedServerException) {
+            return R.string.webdav_error_strong_etag_required;
+        }
         if (e instanceof SyncAuthException) {
             return R.string.webdav_test_error_auth;
         }

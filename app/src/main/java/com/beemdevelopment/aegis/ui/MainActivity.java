@@ -1787,7 +1787,11 @@ public class MainActivity extends AegisActivity implements EntryListView.Listene
            }, view -> showHideErrorCardDialog(ErrorCardType.BACKUP_ERROR));
        } else if (_prefs.isSyncEnabled() && syncRes != null && !syncRes.isSuccessful() && !_hiddenErrorCards.contains(ErrorCardType.SYNC_ERROR)) {
            String syncErr = syncRes.getError() != null ? syncRes.getError() : "";
-           if (syncErr.startsWith(com.beemdevelopment.aegis.vault.sync.SyncCredentialException.class.getName())) {
+           if (syncErr.startsWith(com.beemdevelopment.aegis.vault.sync.SyncUnsupportedServerException.class.getName())) {
+               info = new ErrorCardInfo(getString(R.string.webdav_error_strong_etag_required), view ->
+                       startPreferencesActivity(BackupsPreferencesFragment.class, "pref_sync"),
+                       view -> showHideErrorCardDialog(ErrorCardType.SYNC_ERROR));
+           } else if (syncErr.startsWith(com.beemdevelopment.aegis.vault.sync.SyncCredentialException.class.getName())) {
                info = new ErrorCardInfo(getString(R.string.sync_error_credentials_missing), view -> showWebDavCredentialsDialog(),
                        view -> showHideErrorCardDialog(ErrorCardType.SYNC_ERROR));
            } else if (syncErr.startsWith(com.beemdevelopment.aegis.vault.sync.SyncAuthException.class.getName())) {

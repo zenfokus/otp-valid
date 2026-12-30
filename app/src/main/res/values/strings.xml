@@ -935,4 +935,5 @@
     <string name="sync_error_cloud_file_missing"><b>Cloud file missing</b></string>
     <string name="sync_recreate_confirm">The cloud file no longer exists on the server. Recreate it from the local vault?</string>
     <string name="sync_recreate_cloud_file">Recreate</string>
+    <string name="webdav_error_strong_etag_required">Server not supported: this WebDAV server does not support strong ETags.</string>
 </resources>

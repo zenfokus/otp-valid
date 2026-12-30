@@ -573,7 +573,7 @@ public class VaultSyncManagerTest {
             });
             if (empty) {
                 base();
-                server.enqueue(new okhttp3.mockwebserver.MockResponse().setBody(""));
+                server.enqueue(new okhttp3.mockwebserver.MockResponse().setHeader("ETag", "\"v1\"").setBody(""));
             } else if (unauthorized) {
                 server.enqueue(new okhttp3.mockwebserver.MockResponse().setResponseCode(401)
                         .setBody("private-password"));

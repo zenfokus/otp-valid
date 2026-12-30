@@ -82,7 +82,20 @@ final class WebDavClient {
         }
     }
 
+    static String requireStrongEtag(String etag) throws SyncUnsupportedServerException {
+        if (etag == null || !etag.matches("\\\"[!#-~]*\\\"")) {
+            throw new SyncUnsupportedServerException();
+        }
+        return etag;
+    }
+
     Response request(String method, byte[] data, String condition, String tag) throws IOException {
+        if ("PUT".equals(method)) {
+            if ("If-Match".equals(condition)) { requireStrongEtag(tag); }
+            else if (!"If-None-Match".equals(condition) || !"*".equals(tag)) {
+                throw new SyncUnsupportedServerException();
+            }
+        }
         // Validate immediately before every connection, including verification GETs.
         URL url;
         try {
@@ -137,7 +150,9 @@ final class WebDavClient {
                 throw new SyncTransportException(safe + (status == 507 ? " storage full" : " directory missing"));
             }
             if (status < 200 || status >= 300) { throw new HttpStatusException(safe); }
-            if (!"GET".equals(method)) { return new Response(new byte[0], null, false); }
+            String etag = connection.getHeaderField("ETag");
+            if ("GET".equals(method) || etag != null) { requireStrongEtag(etag); }
+            if (!"GET".equals(method)) { return new Response(new byte[0], etag, false); }
             if (contentLength(connection) > MAX_BYTES) {
                 throw new SyncTransportException("Cloud file exceeds 8 MB");
             }
@@ -151,7 +166,7 @@ final class WebDavClient {
                     }
                     output.write(buffer, 0, count);
                 }
-                return new Response(output.toByteArray(), connection.getHeaderField("ETag"), false);
+                return new Response(output.toByteArray(), etag, false);
             }
         } catch (SSLException e) {
             throw new SyncTransportException("TLS certificate invalid " + url.getHost());

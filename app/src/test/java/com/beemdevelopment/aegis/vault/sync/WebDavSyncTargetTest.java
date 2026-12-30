@@ -78,12 +78,50 @@ public class WebDavSyncTargetTest {
         assertTrue(failure.getMessage().contains("certificate invalid"));
         assertEquals(0, server.getRequestCount());
     }
-    @Test public void weakAndMissingTagsUseHashComparison() throws Exception {
-        for (String tag : new String[]{"W/\"v1\"", null}) {
-            server.enqueue(file("old", tag)); server.enqueue(file("changed", tag));
-            WebDavSyncTarget t = target(); String observed = t.read().tag; assertFalse(t.hasStrongEtag());
-            assertThrows(SyncConflictException.class, () -> t.write("new".getBytes(), observed));
+    @Test public void missingGetEtagRejected() {
+        server.enqueue(file("old", null));
+        assertThrows(SyncUnsupportedServerException.class, () -> target().read());
+    }
+    @Test public void weakGetEtagRejected() {
+        server.enqueue(file("old", "W/\"v1\""));
+        assertThrows(SyncUnsupportedServerException.class, () -> target().read());
+    }
+    @Test public void emptyGetEtagRejected() {
+        server.enqueue(file("old", ""));
+        assertThrows(SyncUnsupportedServerException.class, () -> target().read());
+    }
+    @Test public void invalidExpectedTagsNeverSendPut() {
+        for (String tag : new String[]{"hash:old", "etag:", "etag:W/\"v1\"", "etag:invalid"}) {
+            assertThrows(SyncUnsupportedServerException.class, () -> target().write(new byte[0], tag));
         }
+        assertEquals(0, server.getRequestCount());
+    }
+    @Test public void unsupportedPutEtagRejected() {
+        for (String tag : new String[]{"", "W/\"v2\""}) {
+            server.enqueue(new MockResponse().setResponseCode(204).setHeader("ETag", tag));
+            assertThrows(SyncUnsupportedServerException.class,
+                    () -> target().write("new".getBytes(), "etag:\"v1\""));
+        }
+    }
+    @Test public void absentPutEtagRequiresStrongVerificationTag() {
+        for (String tag : new String[]{null, "", "W/\"v2\""}) {
+            server.enqueue(new MockResponse().setResponseCode(204));
+            server.enqueue(file("new", tag));
+            assertThrows(SyncUnsupportedServerException.class,
+                    () -> target().write("new".getBytes(), "etag:\"v1\""));
+        }
+    }
+    @Test public void strongPutEtagAndVerificationSucceed() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(204).setHeader("ETag", "\"v2\""));
+        server.enqueue(file("new", "\"v2\""));
+        target().write("new".getBytes(), "etag:\"v1\"");
+        assertEquals("\"v1\"", server.takeRequest().getHeader("If-Match"));
+        assertEquals("GET", server.takeRequest().getMethod());
+    }
+    @Test public void missingVerificationFileRejectedEvenForEmptyWrite() {
+        server.enqueue(new MockResponse().setResponseCode(201));
+        server.enqueue(new MockResponse().setResponseCode(404));
+        assertThrows(SyncUnsupportedServerException.class, () -> target().write(new byte[0], null));
     }
     @Test public void verificationMismatchFails() {
         server.enqueue(new MockResponse().setResponseCode(204)); server.enqueue(file("wrong", "\"v2\""));

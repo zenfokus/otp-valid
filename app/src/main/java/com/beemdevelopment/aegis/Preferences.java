@@ -958,6 +958,9 @@ public class Preferences {
             if (com.beemdevelopment.aegis.vault.sync.VaultSyncManager.MissingCloudFileException.class.getName().equals(errorClass)) {
                 return "Cloud file missing; explicit recreation required";
             }
+            if (com.beemdevelopment.aegis.vault.sync.SyncUnsupportedServerException.class.getName().equals(errorClass)) {
+                return com.beemdevelopment.aegis.vault.sync.SyncUnsupportedServerException.SAFE_MESSAGE;
+            }
             if (rawMessage != null) {
                 if (com.beemdevelopment.aegis.vault.sync.SyncAuthException.class.getName().equals(errorClass)
                         && rawMessage.matches("HTTP (401|403) [^\\s/:]+")) {
