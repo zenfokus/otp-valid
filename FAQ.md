@@ -96,16 +96,43 @@ storage of your device and then have a separate app (like
 ### How do I set up cloud sync (e.g. with Nextcloud)?
 
 In **Settings -> Backups -> Cloud sync**, turn on **Cloud sync**, confirm your
-vault password (a strong password or passphrase is required), and choose a
-target file in your cloud provider app (such as Nextcloud) via Android's file
-picker. OTP Valid pushes the encrypted vault file there automatically on save;
-there are no OTP Valid servers, and anyone who has the file and your backup password (if set), otherwise your vault password, or
-your recovery passphrase can open the vault.
+vault password (a strong password or passphrase is required), and choose between:
+
+- **Storage provider app (SAF):** choose a target file in your cloud provider
+  app (such as Nextcloud) via Android's file picker.
+- **WebDAV server (direct):** enter the full HTTPS file URL (for example
+  `https://cloud.example.com/remote.php/dav/files/<user>/<folder>/aegis-sync.json`),
+  your username, and a password. Using an **app password** (such as a Nextcloud
+  app password) is strongly recommended.
+
+OTP Valid pushes the encrypted vault file there automatically on save; there are
+no OTP Valid servers, and anyone who has the file and your backup password (if
+set), otherwise your vault password, or your recovery passphrase can open the
+vault.
 
 The storage provider may retain older versions that still open with the old
 password. Disabling sync, disabling encryption, and changing the sync target
 do not delete the cloud file. Delete old files and version history at the
 storage provider when needed.
+
+### What are the requirements and security properties of WebDAV sync?
+
+- **HTTPS only:** Plain `http://` URLs and HTTP redirects are rejected.
+- **System certificates only:** Only certificates trusted by Android's system
+  certificate store (e.g. Let's Encrypt) are accepted. Self-signed
+  certificates and custom certificate pins are not supported. On Android 6
+  (API 23), TLS protocol support depends on the system TLS stack.
+- **Strong ETags required:** The server must provide strong ETags so OTP Valid
+  can detect concurrent changes safely (`If-Match`). Servers that do not
+  return strong ETags are rejected.
+- **Local credential storage:** Username and password are encrypted locally
+  with your vault's Master Key and are excluded from Android backups. Because
+  the WebDAV URL (`pref_sync_uri`) is stored unencrypted in app preferences and
+  may be included in Android cloud backups if enabled, **never enter credentials
+  in the URL**. While the vault is unlocked and syncing, credentials
+  temporarily reside in memory (JVM heap).
+- **Switching transports:** Switching between a storage provider app (SAF) and
+  a WebDAV server works as a normal sync target change.
 
 ### How do I connect a second device to my cloud sync file?
 

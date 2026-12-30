@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- OTP Valid: no plain HTTP. The only connections are the optional icon pack download and the
-     update check of the GitHub build, both over HTTPS to GitHub. -->
+<!-- OTP Valid: cleartext HTTP traffic is disabled (cleartextTrafficPermitted="false") and only
+     system certificates are trusted (no user CAs, self-signed certificates, or custom pins).
+     Applies to the optional icon pack download, GitHub update check, and WebDAV sync (which also
+     enforces HTTPS in code, since Android 6 / API 23 ignores network_security_config.xml). -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
