@@ -220,6 +220,7 @@ public class VaultManager {
             _prefs.setSyncDirty(true);
             _prefs.setSyncLastResult(new Preferences.BackupResult(
                     new IllegalStateException(_context.getString(R.string.sync_policy_push_blocked))));
+            for (Runnable listener : new ArrayList<>(_syncListeners)) { listener.run(); }
             return;
         }
         scheduleSync();

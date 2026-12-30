@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
@@ -58,6 +60,12 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     private Preference _syncTriggerPreference;
     private Preference _syncStatusPreference;
     private final SyncPolicy _syncPolicy = new SyncPolicy();
+    private final Handler _mainHandler = new Handler(Looper.getMainLooper());
+    private final Runnable _syncListener = () -> _mainHandler.post(() -> {
+        if (isAdded()) {
+            updateSyncPreference();
+        }
+    });
 
     private final ActivityResultLauncher<Intent> backupsResultLauncher =
             registerForActivityResult(new StartActivityForResult(), activityResult -> {
@@ -127,8 +135,15 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
     @Override
     public void onResume() {
         super.onResume();
+        _vaultManager.registerSyncListener(_syncListener);
         updateBackupPreference();
         updateSyncPreference();
+    }
+
+    @Override
+    public void onPause() {
+        _vaultManager.unregisterSyncListener(_syncListener);
+        super.onPause();
     }
 
     @Override
@@ -284,8 +299,8 @@ public class BackupsPreferencesFragment extends PreferencesFragment {
         _syncTriggerPreference = requirePreference("pref_sync_trigger");
         _syncTriggerPreference.setOnPreferenceClickListener(preference -> {
             if (_prefs.isSyncEnabled()) {
-                scheduleSyncPush();
                 _syncStatusPreference.setVisible(false);
+                scheduleSyncPush();
             }
             return true;
         });
