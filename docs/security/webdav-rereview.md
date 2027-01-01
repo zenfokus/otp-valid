@@ -115,3 +115,19 @@ Konsistenzthemen sowie die serverseitige Abhängigkeit bedingter PUTs (M1).
 ## Freigabe
 Merge in main: ja. M1 und Quick Wins N5/N7/N2 als Folgepaket vor dem nächsten Release.
 Umsetzung: Profil Coder (Backend, Codex); Nachprüfung M1 durch Security-Profil.
+
+## Umsetzung am 2027-01-01
+
+- M1 erledigt: Verbindungstest prüft vorhandene Bytes per PUT mit
+  `If-None-Match: *`; nur 412 bestätigt Unterstützung. EN/DE-Fehlertext ergänzt.
+- N5 erledigt: Redirect-Status enthält ausschließlich `Redirect rejected`,
+  kein Ziel aus Location. Dialog verwendet weiterhin übersetzte Meldungen.
+- N7 erledigt: Whitelist für 8 MB, PUT-404 und IPv6; Regressionstests ergänzt.
+- N2 erledigt: Auth-Pause an Ziel-URI und Credential-Revision gebunden.
+- N8 erledigt: Manager-Test für 401-Pause erweitert, Zielwechsel separat geprüft;
+  HTTPS-MockWebServer-Test bestätigt Watchdog-Abbruch mit verkürzter Testfrist.
+  Produktionsfrist bleibt 120 Sekunden; Android-Gerätetest weiterhin separat nötig.
+
+Validierung: 444 Unit-Tests, keine Fehler oder übersprungenen Tests;
+`:app:assembleGithubDebug` erfolgreich; `:app:lintGithubDebug` erfolgreich
+(0 Fehler, 238 Warnungen, 1 Hinweis). N1/N3/N4/N6 bleiben außerhalb dieses Auftrags.

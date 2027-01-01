@@ -263,7 +263,7 @@ public final class WebDavDialog {
     private static TestResult runConnectionTest(Uri uri, String user, char[] password) {
         try {
             WebDavSyncTarget target = new WebDavSyncTarget(uri, user, password);
-            SyncTarget.Remote observed = target.read();
+            SyncTarget.Remote observed = target.testConnection();
             return new TestResult(observed.tag != null, target.hasStrongEtag(), 0);
         } catch (Exception e) {
             return new TestResult(false, false, mapTestError(e));
@@ -292,7 +292,7 @@ public final class WebDavDialog {
                 if (msg.endsWith("storage full")) {
                     return R.string.webdav_test_error_storage_full;
                 }
-                if (msg.contains(" redirect ")) {
+                if (msg.equals("Redirect rejected")) {
                     return R.string.webdav_test_error_redirect;
                 }
             }

@@ -513,6 +513,17 @@ public class VaultSyncManagerTest {
                 () -> VaultSyncManager.createTarget(context, Uri.parse("http://example.org/vault")));
     }
 
+    @Test public void authPauseDoesNotFollowTargetChange() throws Exception {
+        target.readException = new SyncAuthException("HTTP 401 localhost");
+        cycle(() -> true);
+        int reads = target.reads;
+        cycle(() -> true);
+        assertEquals(reads, target.reads);
+        prefs.setSyncUri(Uri.parse("content://sync/new-target"));
+        cycle(() -> true);
+        assertEquals(reads + 1, target.reads);
+    }
+
     private static class FakeSyncTarget implements SyncTarget {
         byte[] stored = new byte[0]; int reads, writes;
         boolean corruptWrite, changeOnSecondRead;
@@ -605,6 +616,12 @@ public class VaultSyncManagerTest {
                 server.enqueue(new okhttp3.mockwebserver.MockResponse().setResponseCode(401));
                 cycle(() -> true);
                 assertEquals(3, server.getRequestCount());
+                Uri changed = Uri.parse(server.url("/changed").toString());
+                prefs.setSyncUri(changed);
+                new WebDavCredentialStore(prefs).save(changed, creds.getKey(), "alice", "new".toCharArray());
+                server.enqueue(new okhttp3.mockwebserver.MockResponse().setResponseCode(401));
+                cycle(() -> true);
+                assertEquals(4, server.getRequestCount());
             }
             if (empty) {
                 assertFalse(prefs.getSyncLastResult().isSuccessful());
@@ -617,7 +634,7 @@ public class VaultSyncManagerTest {
             } else {
                 assertFalse(prefs.getSyncLastResult().isSuccessful());
                 assertTrue(prefs.isSyncDirty());
-                assertEquals(unauthorized ? 3 : 0, server.getRequestCount());
+                assertEquals(unauthorized ? 4 : 0, server.getRequestCount());
                 assertFalse(prefs.getSyncLastResult().getError().contains("private-password"));
                 if (!unauthorized) {
                     assertTrue(prefs.getSyncLastResult().getError().contains("save credentials again"));

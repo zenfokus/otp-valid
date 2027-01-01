@@ -28,6 +28,34 @@ public class WebDavSyncTargetTest {
         MockResponse response = new MockResponse().setBody(body);
         return tag == null ? response : response.setHeader("ETag", tag);
     }
+    @Test public void connectionProbeRequiresPreconditionFailure() throws Exception {
+        server.enqueue(file("old", "\"v1\""));
+        server.enqueue(new MockResponse().setResponseCode(412));
+        assertNotNull(target().testConnection().tag);
+        server.takeRequest();
+        RecordedRequest put = server.takeRequest();
+        assertEquals("PUT", put.getMethod());
+        assertEquals("*", put.getHeader("If-None-Match"));
+        assertEquals("old", put.getBody().readUtf8());
+    }
+    @Test public void connectionProbeRejectsIgnoringServer() {
+        server.enqueue(file("old", "\"v1\""));
+        server.enqueue(new MockResponse().setResponseCode(204));
+        assertThrows(SyncUnsupportedServerException.class, () -> target().testConnection());
+    }
+    @Test public void connectionProbeMissingFileDoesNotWrite() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(404));
+        assertNull(target().testConnection().tag);
+        assertEquals(1, server.getRequestCount());
+    }
+    @Test public void watchdogAbortsStalledResponse() {
+        server.enqueue(new MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE));
+        WebDavClient client = new WebDavClient(server.url("/").toString(), "alice",
+                "secret".toCharArray(), trust.sslSocketFactory(), 1000);
+        long start = System.nanoTime();
+        assertThrows(IOException.class, () -> client.request("GET", null, null, null));
+        assertTrue(java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start) < 10000);
+    }
     @Test public void strongTagConditionalPutAndVerification() throws Exception {
         server.enqueue(file("old", "\"v1\"")); server.enqueue(new MockResponse().setResponseCode(204));
         server.enqueue(file("new", "\"v2\""));
@@ -56,7 +84,7 @@ public class WebDavSyncTargetTest {
     @Test public void redirectNeverContactsOtherHost() throws Exception {
         try (MockWebServer other = new MockWebServer()) {
             other.start(); server.enqueue(new MockResponse().setResponseCode(302).setHeader("Location", other.url("/token")));
-            assertThrows(SyncTransportException.class, () -> target().read());
+            assertEquals("Redirect rejected", assertThrows(SyncTransportException.class, () -> target().read()).getMessage());
             assertEquals(0, other.getRequestCount());
         }
     }

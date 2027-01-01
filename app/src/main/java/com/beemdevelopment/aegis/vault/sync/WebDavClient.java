@@ -14,11 +14,17 @@ import android.util.Base64;
 /** One fixed HTTPS endpoint; never follows redirects or exposes network exception causes. */
 final class WebDavClient {
     static final int MAX_BYTES = 8 * 1024 * 1024;
+    private final long requestDeadlineMillis;
     private final String endpoint;
     private final String authorization;
     private final SSLSocketFactory testTrust;
 
     WebDavClient(String endpoint, String user, char[] password, SSLSocketFactory testTrust) {
+        this(endpoint, user, password, testTrust, 120_000L);
+    }
+
+    WebDavClient(String endpoint, String user, char[] password, SSLSocketFactory testTrust, long deadlineMillis) {
+        requestDeadlineMillis = deadlineMillis;
         this.endpoint = endpoint;
         this.testTrust = testTrust;
         if (user.indexOf(':') >= 0) { throw new IllegalArgumentException("Invalid WebDAV username"); }
@@ -116,7 +122,7 @@ final class WebDavClient {
             HttpsURLConnection watched = connection;
             watchdog.schedule(new java.util.TimerTask() {
                 @Override public void run() { watched.disconnect(); }
-            }, 120_000L);
+            }, requestDeadlineMillis);
             connection.setInstanceFollowRedirects(false);
             connection.setConnectTimeout(15000);
             connection.setReadTimeout(30000);
@@ -138,12 +144,7 @@ final class WebDavClient {
             if (status == 401 || status == 403) { throw new SyncAuthException(safe); }
             if (status == 412) { throw new SyncConflictException(safe); }
             if (status >= 300 && status < 400) {
-                String host = "unknown";
-                try {
-                    String location = connection.getHeaderField("Location");
-                    if (location != null) { host = new URI(endpoint).resolve(location).getHost(); }
-                } catch (Exception ignored) { /* Never include the untrusted Location value. */ }
-                throw new SyncTransportException(safe + " redirect " + host);
+                throw new SyncTransportException("Redirect rejected");
             }
             if (status == 404 && "GET".equals(method)) { return new Response(new byte[0], null, true); }
             if (status == 409 || status == 507 || status == 404) {

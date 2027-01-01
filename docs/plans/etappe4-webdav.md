@@ -1,6 +1,6 @@
 # Etappe 4 – WebDAV-Sync, Umsetzungsplan
 
-Stand: Etappe 4 · W1–W4 + Sicherheitsfixes integriert (feat/webdav-all), W5 Doku erledigt · 2026-12-30 · offen: Emulator-Test, Re-Review
+Stand: Etappe 4 · Re-Review M1/N5/N7/N2/N8 umgesetzt · 444 Tests, Build und Lint erfolgreich · nächster Schritt: Geräteprüfung · 2027-01-01
 
 ## Kontext
 

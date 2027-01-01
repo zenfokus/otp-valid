@@ -23,6 +23,20 @@ public final class WebDavSyncTarget implements SyncTarget {
 
     public boolean hasStrongEtag() { return strongEtag; }
 
+    /** Probe existing bytes only: a conforming server must reject this PUT. */
+    public Remote testConnection() throws IOException {
+        Remote remote = read();
+        if (remote.tag != null) {
+            try {
+                client.request("PUT", remote.bytes, "If-None-Match", "*");
+            } catch (SyncConflictException expected) {
+                return remote;
+            }
+            throw new SyncUnsupportedServerException();
+        }
+        return remote;
+    }
+
     @Override public Remote read() throws IOException {
         WebDavClient.Response response = client.request("GET", null, null, null);
         strongEtag = false;

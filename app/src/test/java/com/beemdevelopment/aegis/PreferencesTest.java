@@ -19,6 +19,22 @@ import java.util.Date;
 
 @RunWith(RobolectricTestRunner.class)
 public class PreferencesTest {
+    @Test public void syncTransportMessagesAreSanitized() {
+        for (String message : new String[]{"Cloud file exceeds 8 MB",
+                "HTTP 404 localhost directory missing", "HTTP 409 [::1] directory missing",
+                "HTTP 507 [2001:db8::1] storage full", "TLS certificate invalid [::1]",
+                "Redirect rejected"}) {
+            assertTrue(Preferences.BackupResult.syncFailure(
+                    new com.beemdevelopment.aegis.vault.sync.SyncTransportException(message))
+                    .getError().endsWith(": " + message));
+        }
+        assertTrue(Preferences.BackupResult.syncFailure(
+                new com.beemdevelopment.aegis.vault.sync.SyncAuthException("HTTP 401 [::1]"))
+                .getError().endsWith(": HTTP 401 [::1]"));
+        assertTrue(Preferences.BackupResult.syncFailure(
+                new com.beemdevelopment.aegis.vault.sync.SyncTransportException("HTTP 302 localhost redirect bait.example"))
+                .getError().endsWith(": Sync failed"));
+    }
     @Test
     public void testIsPasswordReminderNeeded() {
         long currTime = new Date().getTime();

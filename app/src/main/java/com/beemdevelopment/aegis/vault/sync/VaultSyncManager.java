@@ -29,6 +29,7 @@ public class VaultSyncManager {
     private volatile long generation;
     private long pushSequence;
     private volatile long authPausedRevision = -1;
+    private volatile Uri authPausedUri;
     private volatile String sessionId;
     private final Preferences prefs;
     private final ExecutorService executor;
@@ -90,7 +91,7 @@ public class VaultSyncManager {
     public synchronized void scheduleSync(CycleHandler handler, boolean allowRepair) {
         refreshSession();
         Uri uri = prefs.getSyncUri();
-        if (uri == null || authPausedRevision == WebDavCredentialStore.revision()) { return; }
+        if (uri == null || (authPausedRevision == WebDavCredentialStore.revision() && Objects.equals(authPausedUri, uri))) { return; }
         prefs.setSyncDirty(true);
         long token = generation;
         long request = ++pushSequence;
@@ -104,7 +105,7 @@ public class VaultSyncManager {
     }
 
     private void cycle(Uri uri, long token, long request, CycleHandler handler, boolean allowRepair) {
-        if (authPausedRevision == WebDavCredentialStore.revision()) { return; }
+        if ((authPausedRevision == WebDavCredentialStore.revision() && Objects.equals(authPausedUri, uri))) { return; }
         Throwable failure = new IOException("Sync retry limit reached");
         boolean readFailed = false;
         boolean rollbackWritten = false;
@@ -316,7 +317,7 @@ public class VaultSyncManager {
     private synchronized void fail(Uri uri, long token, Throwable e) {
         synchronized (SyncBaseStore.class) {
             if (active(uri, token)) {
-                if (e instanceof SyncAuthException) { authPausedRevision = WebDavCredentialStore.revision(); }
+                if (e instanceof SyncAuthException) { authPausedUri = uri; authPausedRevision = WebDavCredentialStore.revision(); }
                 prefs.setSyncDirty(true);
                 prefs.setSyncLastResult(Preferences.BackupResult.syncFailure(e));
             }

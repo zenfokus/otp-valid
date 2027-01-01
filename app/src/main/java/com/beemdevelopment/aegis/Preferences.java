@@ -963,16 +963,16 @@ public class Preferences {
             }
             if (rawMessage != null) {
                 if (com.beemdevelopment.aegis.vault.sync.SyncAuthException.class.getName().equals(errorClass)
-                        && rawMessage.matches("HTTP (401|403) [^\\s/:]+")) {
+                        && rawMessage.matches("HTTP (401|403) (?:[A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.%]+\\])")) {
                     return rawMessage;
                 }
                 if (com.beemdevelopment.aegis.vault.sync.SyncTransportException.class.getName().equals(errorClass)) {
                     if ("Cloud file missing; explicit recreation required".equals(rawMessage)
-                            || "Cloud file exceeds 64 MB".equals(rawMessage)
-                            || rawMessage.matches("TLS certificate invalid [^\\s/:]+")
-                            || rawMessage.matches("HTTP 409 [^\\s/:]+ directory missing")
-                            || rawMessage.matches("HTTP 507 [^\\s/:]+ storage full")
-                            || rawMessage.matches("HTTP 3\\d\\d [^\\s/:]+ redirect [^\\s/:]+")) {
+                            || "Cloud file exceeds 8 MB".equals(rawMessage)
+                            || rawMessage.matches("TLS certificate invalid (?:[A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.%]+\\])")
+                            || rawMessage.matches("HTTP (404|409) (?:[A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.%]+\\]) directory missing")
+                            || rawMessage.matches("HTTP 507 (?:[A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.%]+\\]) storage full")
+                            || "Redirect rejected".equals(rawMessage)) {
                         return rawMessage;
                     }
                 }
