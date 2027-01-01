@@ -1,6 +1,6 @@
 # Etappe 4 – WebDAV-Sync, Umsetzungsplan
 
-Stand: Etappe 4 · W2/W3 verbunden · 2026-12-28 · nächster Schritt: W4 Oberfläche
+Stand: Etappe 4 · W1–W4 + Sicherheitsfixes integriert (feat/webdav-all), W5 Doku erledigt · 2026-12-30 · offen: Emulator-Test, Re-Review
 
 ## Kontext
 

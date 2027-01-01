@@ -15,11 +15,11 @@ device and nowhere else.
 OTP Valid has no analytics, no ads, no tracking and no account. It never sends
 your vault or your codes to anyone.
 
-The app connects to the internet in two cases only, both over HTTPS and to
-GitHub only:
+The app connects to the internet only in these cases, all over HTTPS:
 
 - **Icon pack:** when you tap to download the optional
-  [aegis-icons](https://github.com/aegis-icons/aegis-icons) icon pack.
+  [aegis-icons](https://github.com/aegis-icons/aegis-icons) icon pack from
+  GitHub.
 - **Updates** (the APK from GitHub only; store versions have no updater): the
   app asks once whether it may check for updates. Only if you agree, it asks
   GitHub for the latest OTP Valid release at most once a day, when you open the
@@ -28,6 +28,8 @@ GitHub only:
   or your vault. A new version is only downloaded when you tap Update, is
   checked against its published checksum and the OTP Valid signing key, and is
   only installed after you confirm it in the Android installer.
+- **WebDAV cloud sync (optional):** only if you configure a WebDAV server,
+  the app connects directly to that server over HTTPS using system certificates.
 
 GitHub sees your IP address and what was requested, as with any download. See
 [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
@@ -48,16 +50,31 @@ browser. The app itself sends nothing when you tap them.
 
 - Cloud sync is off by default and has no servers of its own.
 - When enabled, two-way cloud sync reads and writes only the encrypted vault file
-  in the folder or file you choose in your cloud provider app (via Android
-  Storage Access Framework). Joining from another device also only reads and
-  merges that encrypted file.
+  either via your cloud provider app (Android Storage Access Framework) or
+  directly on a **WebDAV server** you configure. Joining from another device
+  also only reads and merges that encrypted file.
 - Plaintext passwords and unwrapped encryption keys are not uploaded.
   The encrypted file contains password-protected key slots and your recovery
   slot (if set). It opens with your backup password if set, otherwise your vault
   password, or with your recovery passphrase. Anyone with the file and one of
   these credentials can open the vault.
-- Your cloud provider sees the encrypted file, its size, timestamps, and your
-  IP address through its own app according to its privacy policy.
+- **WebDAV security and data handling:**
+  - Connections use **HTTPS only** with **system certificates only** (no
+    self-signed certificates or custom certificate pins) and no redirects.
+  - Only servers that return **strong ETags** are accepted for conflict
+    detection; servers without strong ETags are rejected.
+  - An **app password** (e.g. a Nextcloud app password) is recommended instead
+    of your main account password.
+  - WebDAV credentials are encrypted locally with your vault's Master Key
+    (AES-256-GCM) and are **not** included in Android backups.
+  - **Important:** The WebDAV target URL (`pref_sync_uri`) is stored
+    unencrypted in app preferences and may be included in Android cloud backups
+    if enabled. Never enter credentials in the WebDAV URL.
+  - **Residual risk:** While the vault is unlocked and syncing, WebDAV
+    credentials temporarily reside in memory (JVM heap).
+- Your cloud or WebDAV provider sees the encrypted file, its size, timestamps,
+  your IP address, and (for WebDAV) your username, according to its privacy
+  policy.
 
 The storage provider may retain older versions that still open with the old
 password. Disabling sync, disabling encryption, and changing the sync target
@@ -67,8 +84,8 @@ storage provider when needed.
 ## Permissions
 
 - Camera: to scan QR codes. Images are processed on the device and not saved.
-- Internet: only for the optional icon pack download and the update check
-  described above.
+- Internet: only for the optional icon pack download, the update check, and
+  optional WebDAV cloud sync described above.
 - Install apps (GitHub build only): to install an update after you confirm it.
 - Biometrics: to unlock the vault, if you turn it on.
 - Notifications and vibration: for lock and code feedback.
